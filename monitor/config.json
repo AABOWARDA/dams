@@ -1,0 +1,49 @@
+{
+  "country": "Ethiopia",
+  "tile_deg": 2.0,
+  "recent_days": 36,
+  "s2_days": 60,
+  "river_min_upland_km2": 1000,
+  "river_buffer_m": 2000,
+  "s1_water_db": -16,
+  "s1_min_passes": 3,
+  "s1_min_fraction": 0.6,
+  "ref_water_fraction": 0.3,
+  "jrc_occurrence_exclude": 25,
+  "bsi_new": 0.15,
+  "bsi_ref_max": 0.0,
+  "ndvi_max": 0.2,
+  "min_poly_km2": 0.1,
+  "known_dam_radius_km": 30,
+  "gdw_reservoirs_asset": "",
+  "levels": {
+    "alarm_water_km2": 1.0,
+    "alarm_water_persist": 3,
+    "warning_water_km2": 0.3,
+    "warning_bare_km2": 0.5,
+    "warning_bare_persist": 2,
+    "width_drop_ratio": 0.7,
+    "width_alarm_persist": 2
+  },
+  "watch_zones": [
+    {"name": "كارادوبي (مخطط)", "coords": [[37.40, 9.85], [37.85, 9.85], [37.85, 10.10], [37.40, 10.10]]},
+    {"name": "بيكو أبو (مخطط)", "coords": [[36.45, 10.05], [36.95, 10.05], [36.95, 10.40], [36.45, 10.40]]},
+    {"name": "مانديا (مخطط)", "coords": [[35.40, 10.50], [35.95, 10.50], [35.95, 10.95], [35.40, 10.95]]}
+  ],
+  "width_checkpoints": [
+    {"name": "أباي أسفل سد النهضة", "river": "أباي", "lon": 34.95, "lat": 11.27, "radius_m": 1500},
+    {"name": "تكزي عند الحدود", "river": "تكزي", "lon": 36.60, "lat": 14.27, "radius_m": 1500},
+    {"name": "بارو عند جامبيلا", "river": "بارو", "lon": 34.58, "lat": 8.25, "radius_m": 1500}
+  ],
+  "known_dams": [
+    ["GERD", 11.214, 35.089], ["Gilgel Gibe III", 6.844, 37.301], ["Tekeze", 13.348, 38.742],
+    ["Koysha", 6.584, 36.565], ["Zarema May-Day", 13.738, 37.800], ["Genale Dawa III", 5.510, 39.718],
+    ["Genale Dawa VI", 5.680, 40.930], ["Arjo Didessa", 8.520, 36.669], ["Koka", 8.468, 39.156],
+    ["Tendaho", 11.690, 40.955], ["Megech", 12.505, 37.462], ["Geba", 8.211, 36.073],
+    ["Gilgel Gibe I", 7.831, 37.322], ["Melka Wakena", 7.225, 39.462], ["Chomen", 9.561, 37.413],
+    ["Amerti-Neshe", 9.789, 37.269], ["Kessem", 9.150, 39.883], ["Rib", 12.031, 38.008],
+    ["Alwero", 7.872, 34.499], ["Angereb", 12.613, 37.486], ["Gidabo", 6.438, 38.168],
+    ["Omo Kuraz", 6.302, 36.053], ["Aba Samuel", 8.788, 38.706], ["Gefersa", 9.064, 38.642],
+    ["Legedadi", 9.068, 38.962], ["Dire", 9.148, 38.934], ["Midmar", 14.204, 38.911]
+  ]
+}

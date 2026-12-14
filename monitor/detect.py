@@ -24,6 +24,7 @@ import json
 import math
 import os
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "monitor", "config.json"), encoding="utf-8"))
@@ -115,6 +116,13 @@ def vectors(ee, mask, geom, scale):
             for f in fc.getInfo()["features"]]
 
 
+def ensure_folder(ee, path):
+    try:
+        ee.data.getAsset(path)
+    except ee.EEException:
+        ee.data.createAsset({"type": "FOLDER"}, path)
+
+
 def scan(ee, run_date):
     end = ee.Date(run_date.isoformat()).advance(1, "day")
     r0, s20 = end.advance(-CFG["recent_days"], "day"), end.advance(-CFG["s2_days"], "day")
@@ -124,42 +132,28 @@ def scan(ee, run_date):
     jrc = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select("occurrence").unmask(0)
     gdw = (ee.Image(0).paint(ee.FeatureCollection(CFG["gdw_reservoirs_asset"]), 1)
            .focal_max(500, "circle", "meters") if CFG.get("gdw_reservoirs_asset") else ee.Image(0))
-    dets, done, skipped = [], [], []
+    dets, skipped = [], []
 
-    def water_tile(x, y, d):
-        """New-water detection on one tile; on time-out split into four and retry (down to 0.5°)."""
-        tile = ee.Geometry.Rectangle([x, y, x + d, y + d]).intersection(aoi, 100)
-        if tile.area(1000).getInfo() < 1e6:
-            return
-        try:
-            rz = river_zone(ee, tile, CFG["river_buffer_m"])
-            water, _ = s1_water(ee, tile, r0, end)
-            ref = s1_any(ee, tile, py(r0), py(end)).Or(jrc.gt(CFG["jrc_occurrence_exclude"]))
-            changed = water.And(ref.Not()).And(rz)
-            found = [{**p, "type": "new_water"} for p in vectors(ee, changed.And(gdw.Not()), tile, 30)]
-            if CFG.get("gdw_reservoirs_asset"):
-                found += [{**p, "type": "known_growth", "known": "GDW"}
-                          for p in vectors(ee, changed.And(gdw), tile, 30)]
-            dets.extend(found)
-            done.append(d * d)
-            print(f"  ok {x},{y} ({d}°): {len(found)} polygons", flush=True)
-        except ee.EEException as e:
-            if "timed out" in str(e).lower() and d > 0.5:
-                print(f"  split {x},{y} ({d}°)", flush=True)
-                h = d / 2
-                for dx, dy in ((0, 0), (h, 0), (0, h), (h, h)):
-                    water_tile(round(x + dx, 6), round(y + dy, 6), h)
-            else:
-                print(f"  SKIP {x},{y} ({d}°): {str(e)[:120]}", flush=True)
-                skipped.append([x, y, d])
+    # 1) new water over the whole country as ONE batch task (no 5-minute limit), result to a temp asset
+    rz = river_zone(ee, aoi, CFG["river_buffer_m"])
+    water, _ = s1_water(ee, aoi, r0, end)
+    ref = s1_any(ee, aoi, py(r0), py(end)).Or(jrc.gt(CFG["jrc_occurrence_exclude"]))
+    changed = water.And(ref.Not()).And(rz)
+    label = changed.add(changed.And(gdw)).rename("label").selfMask().toInt()   # 1 new, 2 inside GDW reservoir
+    polys = label.reduceToVectors(geometry=aoi, scale=CFG.get("water_scale_m", 30), geometryType="polygon",
+                                  eightConnected=True, labelProperty="label", maxPixels=1e13, tileScale=16)
+    pts = (polys.map(lambda f: ee.Feature(f.geometry().centroid(10),
+                                          {"label": f.get("label"), "km2": f.geometry().area(10).divide(1e6)}))
+           .filter(ee.Filter.gte("km2", CFG["min_poly_km2"])))
+    folder = f'projects/{os.environ["EE_PROJECT"]}/assets/dams'
+    ensure_folder(ee, folder)
+    asset = f'{folder}/water_{run_date.isoformat().replace("-", "")}_{dt.datetime.now().strftime("%H%M%S")}'
+    task = ee.batch.Export.table.toAsset(collection=pts, description="dams_new_water", assetId=asset)
+    task.start()
+    print(f"batch task started: {task.id} -> {asset}", flush=True)
+    t0 = dt.datetime.now()
 
-    d = CFG["tile_deg"]
-    tiles = [(x, y) for x in frange(33, 48, d) for y in frange(3, 15, d)]
-    for i, (x, y) in enumerate(tiles, 1):
-        print(f"tile {i}/{len(tiles)} {x},{y}", flush=True)
-        water_tile(x, y, d)
-
-    # construction: Sentinel-2 bare soil, only inside the watch zones (planned / suspected dam sites)
+    # 2) construction: Sentinel-2 bare soil, only inside the watch zones (planned / suspected dam sites)
     for z in CFG["watch_zones"]:
         g = ee.Geometry.Polygon([z["coords"]])
         try:
@@ -188,15 +182,38 @@ def scan(ee, run_date):
         if b and b > 0.05 and a is not None and a / b < CFG["levels"]["width_drop_ratio"]:
             dets.append({"type": "width_drop", "lon": cp["lon"], "lat": cp["lat"], "km2": 0,
                          "ratio": round(a / b, 2), "name": cp["name"], "river": cp["river"]})
+    # 3) wait for the batch task and read its result
+    limit = CFG.get("batch_timeout_min", 240)
+    while True:
+        st = task.status()
+        state = st.get("state")
+        mins = (dt.datetime.now() - t0).seconds // 60
+        print(f"  batch {state} ({mins} min)", flush=True)
+        if state in ("COMPLETED", "FAILED", "CANCELLED"):
+            break
+        if mins >= limit:
+            task.cancel()
+            state, st = "TIMEOUT", {"error_message": f"exceeded {limit} min"}
+            break
+        time.sleep(60)
+    if state == "COMPLETED":
+        feats = ee.FeatureCollection(asset).sort("km2", False).limit(3000).getInfo()["features"]
+        for f in feats:
+            lon, lat = f["geometry"]["coordinates"]
+            pr = f["properties"]
+            det = {"lon": lon, "lat": lat, "km2": pr["km2"], "type": "new_water"}
+            if int(pr["label"]) == 2:
+                det.update(type="known_growth", known="GDW")
+            dets.append(det)
+        print(f"new-water polygons: {len(feats)}", flush=True)
+        try:
+            ee.data.deleteAsset(asset)
+        except ee.EEException:
+            pass
+    else:
+        skipped.append(f'new_water: {state} {st.get("error_message", "")}'[:200])
     print(f"skipped: {skipped}", flush=True)
     return dets, scenes, skipped
-
-
-def frange(a, b, s):
-    v = a
-    while v < b:
-        yield round(v, 6)
-        v += s
 
 
 # ---------------------------------------------------------------- alert logic (pure, testable)

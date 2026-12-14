@@ -45,6 +45,12 @@ def ee_init():
     return ee
 
 
+def safe(ee, col, bands):
+    """Append one fully-masked image so reductions of an empty collection still have bands."""
+    blank = ee.Image.constant([0] * len(bands)).rename(bands).updateMask(0)
+    return col.merge(ee.ImageCollection([blank]))
+
+
 def s1_water(ee, geom, start, end):
     """Returns (water_mask, pass_count) for a window; water must hold in both orbit directions when both exist."""
     th, minp, frac = CFG["s1_water_db"], CFG["s1_min_passes"], CFG["s1_min_fraction"]
@@ -58,6 +64,7 @@ def s1_water(ee, geom, start, end):
 
     def stats(direction):
         c = col.filter(ee.Filter.eq("orbitProperties_pass", direction)).map(wet)
+        c = safe(ee, c, ["w"])
         return c.mean().unmask(0), c.count().unmask(0)
 
     fa, na = stats("ASCENDING")
@@ -75,8 +82,8 @@ def s1_any(ee, geom, start, end):
            .filter(ee.Filter.eq("instrumentMode", "IW"))
            .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VV")).select("VV")
            .map(lambda i: i.updateMask(i.gt(-30)).focal_median(50, "circle", "meters")
-                .lt(CFG["s1_water_db"])))
-    return col.mean().unmask(0).gte(CFG["ref_water_fraction"])
+                .lt(CFG["s1_water_db"]).rename("w")))
+    return safe(ee, col, ["w"]).mean().unmask(0).gte(CFG["ref_water_fraction"])
 
 
 def s2_bsi(ee, geom, start, end):
@@ -84,8 +91,8 @@ def s2_bsi(ee, geom, start, end):
     col = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(geom).filterDate(start, end)
            .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 60))
            .linkCollection(cs, ["cs"])
-           .map(lambda i: i.updateMask(i.select("cs").gte(0.6))))
-    m = col.median()
+           .map(lambda i: i.updateMask(i.select("cs").gte(0.6)).select(["B2", "B4", "B8", "B11"])))
+    m = safe(ee, col, ["B2", "B4", "B8", "B11"]).median()
     b, r, n, s1 = [m.select(x).divide(10000) for x in ("B2", "B4", "B8", "B11")]
     bsi = s1.add(r).subtract(n.add(b)).divide(s1.add(r).add(n).add(b)).rename("bsi")
     ndvi = n.subtract(r).divide(n.add(r)).rename("ndvi")
@@ -149,9 +156,8 @@ def scan(ee, run_date):
         for p in vectors(ee, bare, tile, 20):
             dets.append({**p, "type": "construction"})
 
-        scenes += (ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(tile)
-                   .filterDate(r0, end).size().getInfo())
 
+    scenes = ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(aoi).filterDate(r0, end).size().getInfo()
     for cp in CFG["width_checkpoints"]:
         g = ee.Geometry.Point([cp["lon"], cp["lat"]]).buffer(cp["radius_m"])
         now, _ = s1_water(ee, g, r0, end)
@@ -334,7 +340,7 @@ def main():
     args = ap.parse_args()
     if args.selftest:
         return selftest()
-    run_date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.utcnow().date()
+    run_date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(dt.timezone.utc).date()
     ee = ee_init()
     dets, scenes = scan(ee, run_date)
     history = load("history.json", {})

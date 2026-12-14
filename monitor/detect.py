@@ -59,8 +59,7 @@ def s1_water(ee, geom, start, end):
            .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VV")).select("VV"))
 
     def wet(img):
-        vv = img.updateMask(img.gt(-30)).focal_median(50, "circle", "meters")
-        return vv.lt(th).rename("w")
+        return img.updateMask(img.gt(-30)).lt(th).rename("w")
 
     def stats(direction):
         c = col.filter(ee.Filter.eq("orbitProperties_pass", direction)).map(wet)
@@ -72,7 +71,7 @@ def s1_water(ee, geom, start, end):
     both = na.gte(2).And(nd.gte(2))
     w_both = fa.gte(frac).And(fd.gte(frac))
     w_single = fa.max(fd).gte(0.75).And(na.add(nd).gte(minp))
-    water = w_single.where(both, w_both)
+    water = w_single.where(both, w_both).focal_mode(1)
     return water.rename("water"), na.add(nd).rename("n")
 
 
@@ -81,8 +80,7 @@ def s1_any(ee, geom, start, end):
     col = (ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(geom).filterDate(start, end)
            .filter(ee.Filter.eq("instrumentMode", "IW"))
            .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VV")).select("VV")
-           .map(lambda i: i.updateMask(i.gt(-30)).focal_median(50, "circle", "meters")
-                .lt(CFG["s1_water_db"]).rename("w")))
+           .map(lambda i: i.updateMask(i.gt(-30)).lt(CFG["s1_water_db"]).rename("w")))
     return safe(ee, col, ["w"]).mean().unmask(0).gte(CFG["ref_water_fraction"])
 
 
@@ -124,50 +122,74 @@ def scan(ee, run_date):
     aoi = (ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
            .filter(ee.Filter.eq("country_na", CFG["country"])).geometry())
     jrc = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select("occurrence").unmask(0)
-    zones = ee.FeatureCollection([ee.Feature(ee.Geometry.Polygon([z["coords"]]), {"name": z["name"]})
-                                  for z in CFG["watch_zones"]])
-    zone_img = ee.Image(0).paint(zones, 1)
     gdw = (ee.Image(0).paint(ee.FeatureCollection(CFG["gdw_reservoirs_asset"]), 1)
            .focal_max(500, "circle", "meters") if CFG.get("gdw_reservoirs_asset") else ee.Image(0))
+    dets, done, skipped = [], [], []
 
-    dets, scenes = [], 0
+    def water_tile(x, y, d):
+        """New-water detection on one tile; on time-out split into four and retry (down to 0.5°)."""
+        tile = ee.Geometry.Rectangle([x, y, x + d, y + d]).intersection(aoi, 100)
+        if tile.area(1000).getInfo() < 1e6:
+            return
+        try:
+            rz = river_zone(ee, tile, CFG["river_buffer_m"])
+            water, _ = s1_water(ee, tile, r0, end)
+            ref = s1_any(ee, tile, py(r0), py(end)).Or(jrc.gt(CFG["jrc_occurrence_exclude"]))
+            changed = water.And(ref.Not()).And(rz)
+            found = [{**p, "type": "new_water"} for p in vectors(ee, changed.And(gdw.Not()), tile, 30)]
+            if CFG.get("gdw_reservoirs_asset"):
+                found += [{**p, "type": "known_growth", "known": "GDW"}
+                          for p in vectors(ee, changed.And(gdw), tile, 30)]
+            dets.extend(found)
+            done.append(d * d)
+            print(f"  ok {x},{y} ({d}°): {len(found)} polygons", flush=True)
+        except ee.EEException as e:
+            if "timed out" in str(e).lower() and d > 0.5:
+                print(f"  split {x},{y} ({d}°)", flush=True)
+                h = d / 2
+                for dx, dy in ((0, 0), (h, 0), (0, h), (h, h)):
+                    water_tile(round(x + dx, 6), round(y + dy, 6), h)
+            else:
+                print(f"  SKIP {x},{y} ({d}°): {str(e)[:120]}", flush=True)
+                skipped.append([x, y, d])
+
     d = CFG["tile_deg"]
     tiles = [(x, y) for x in frange(33, 48, d) for y in frange(3, 15, d)]
     for i, (x, y) in enumerate(tiles, 1):
-        tile = ee.Geometry.Rectangle([x, y, x + d, y + d]).intersection(aoi, 100)
-        if tile.area(1000).getInfo() < 1e6:
-            continue
         print(f"tile {i}/{len(tiles)} {x},{y}", flush=True)
-        rz = river_zone(ee, tile, CFG["river_buffer_m"])
+        water_tile(x, y, d)
 
-        water, n = s1_water(ee, tile, r0, end)
-        ref = s1_any(ee, tile, py(r0), py(end)).Or(jrc.gt(CFG["jrc_occurrence_exclude"]))
-        changed = water.And(ref.Not()).And(rz)
-        for p in vectors(ee, changed.And(gdw.Not()), tile, 30):
-            dets.append({**p, "type": "new_water"})
-        if CFG.get("gdw_reservoirs_asset"):
-            for p in vectors(ee, changed.And(gdw), tile, 30):
-                dets.append({**p, "type": "known_growth", "known": "GDW"})
-
-        bsi, ndvi = s2_bsi(ee, tile, s20, end)
-        bsi_ref, _ = s2_bsi(ee, tile, py(s20), py(end))
-        bare = (bsi.gt(CFG["bsi_new"]).And(ndvi.lt(CFG["ndvi_max"])).And(bsi_ref.lt(CFG["bsi_ref_max"]))
-                .And(rz.Or(zone_img)).unmask(0))
-        for p in vectors(ee, bare, tile, 20):
-            dets.append({**p, "type": "construction"})
-
+    # construction: Sentinel-2 bare soil, only inside the watch zones (planned / suspected dam sites)
+    for z in CFG["watch_zones"]:
+        g = ee.Geometry.Polygon([z["coords"]])
+        try:
+            bsi, ndvi = s2_bsi(ee, g, s20, end)
+            bsi_ref, _ = s2_bsi(ee, g, py(s20), py(end))
+            bare = (bsi.gt(CFG["bsi_new"]).And(ndvi.lt(CFG["ndvi_max"])).And(bsi_ref.lt(CFG["bsi_ref_max"]))
+                    .unmask(0))
+            found = vectors(ee, bare, g, 20)
+            dets.extend({**p, "type": "construction", "name": z["name"]} for p in found)
+            print(f"zone {z['name']}: {len(found)} polygons", flush=True)
+        except ee.EEException as e:
+            print(f"  SKIP zone {z['name']}: {str(e)[:120]}", flush=True)
+            skipped.append(z["name"])
 
     scenes = ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(aoi).filterDate(r0, end).size().getInfo()
     for cp in CFG["width_checkpoints"]:
-        g = ee.Geometry.Point([cp["lon"], cp["lat"]]).buffer(cp["radius_m"])
-        now, _ = s1_water(ee, g, r0, end)
-        before = s1_any(ee, g, py(r0), py(end))
-        rd = lambda im: im.reduceRegion(ee.Reducer.mean(), g, 20).values().get(0)
-        a, b = ee.List([rd(now), rd(before)]).getInfo()
+        try:
+            g = ee.Geometry.Point([cp["lon"], cp["lat"]]).buffer(cp["radius_m"])
+            now, _ = s1_water(ee, g, r0, end)
+            before = s1_any(ee, g, py(r0), py(end))
+            rd = lambda im: im.reduceRegion(ee.Reducer.mean(), g, 20).values().get(0)
+            a, b = ee.List([rd(now), rd(before)]).getInfo()
+        except ee.EEException as e:
+            print(f"  SKIP checkpoint {cp['name']}: {str(e)[:120]}", flush=True)
+            continue
         if b and b > 0.05 and a is not None and a / b < CFG["levels"]["width_drop_ratio"]:
             dets.append({"type": "width_drop", "lon": cp["lon"], "lat": cp["lat"], "km2": 0,
                          "ratio": round(a / b, 2), "name": cp["name"], "river": cp["river"]})
-    return dets, scenes
+    print(f"skipped: {skipped}", flush=True)
+    return dets, scenes, skipped
 
 
 def frange(a, b, s):
@@ -342,9 +364,12 @@ def main():
         return selftest()
     run_date = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(dt.timezone.utc).date()
     ee = ee_init()
-    dets, scenes = scan(ee, run_date)
+    dets, scenes, skipped = scan(ee, run_date)
     history = load("history.json", {})
     doc, notes = update(history, dets, run_date, scenes)
+    if skipped:
+        doc["skipped"] = skipped
+        doc["source"] += f" — لم يكتمل المسح في {len(skipped)} مربع/منطقة"
     save("history.json", history)
     save("alerts.json", doc)
     print(f"{len(doc['alerts'])} alerts, {len(notes)} new/escalated", flush=True)

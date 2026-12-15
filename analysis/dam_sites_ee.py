@@ -126,7 +126,7 @@ def stage_b(rows, cands, chunk, scale):
             cost = ee.Image(1).updateMask(z.lt(crest)).updateMask(barrier.Not()).clip(region)
             seed = ee.Image(0).paint(ee.FeatureCollection([ee.Feature(ee.Geometry.Point(f.get("seed")).buffer(120))]), 1)
             reach = cost.cumulativeCost(source=seed, maxDistance=60000).mask()
-            depth = crest.subtract(z).max(0)
+            depth = ee.Image.constant(crest).subtract(z).max(0)
             st = ee.Image.pixelArea().rename("a").addBands(depth.multiply(ee.Image.pixelArea()).rename("v")) \
                 .updateMask(reach).reduceRegion(ee.Reducer.sum(), region, scale, maxPixels=1e9, tileScale=4)
             return ee.Feature(None, {"cid": f.get("cid"), "area_km2": ee.Number(st.get("a")).divide(1e6),

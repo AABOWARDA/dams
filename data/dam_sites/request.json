@@ -1,1 +1,1 @@
-{"stage": "A", "limit": 0, "chunk": 100}
+{"stage": "B", "limit": 0, "chunk": 5, "scale": 120}

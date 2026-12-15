@@ -3,7 +3,7 @@ Sentinel-2 true-colour images of the planned Blue Nile dam sites, same season on
 plus a simple change measure: area that became bare / disturbed ground (BSI rise) within 4 km.
 Writes data/dam_sites/img/<site>_<period>.png and data/dam_sites/img/change.json
 """
-import json, os, requests, ee
+import json, math, os, ee
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "dam_sites", "img")
@@ -40,10 +40,17 @@ if __name__ == "__main__":
         for per, (a, b) in PERIODS.items():
             img, n = comp(region, a, b)
             imgs[per] = img
-            url = img.visualize(bands=["B4", "B3", "B2"], min=0, max=3000, gamma=1.3) \
-                .getThumbURL({"region": region, "dimensions": 800, "format": "png"})
+            # computePixels needs only the computation permission (thumbnails need a writer role)
+            dy, dx = 4000 / 110540, 4000 / (111320 * math.cos(math.radians(lat)))
+            png = ee.data.computePixels({
+                "expression": img.visualize(bands=["B4", "B3", "B2"], min=0, max=3000, gamma=1.3),
+                "fileFormat": "PNG",
+                "grid": {"dimensions": {"width": 800, "height": 800},
+                         "affineTransform": {"scaleX": 2 * dx / 800, "shearX": 0, "translateX": lon - dx,
+                                             "shearY": 0, "scaleY": -2 * dy / 800, "translateY": lat + dy},
+                         "crsCode": "EPSG:4326"}})
             with open(os.path.join(OUT, f"{name}_{per}.png"), "wb") as f:
-                f.write(requests.get(url, timeout=120).content)
+                f.write(png)
             change.setdefault(name, {})[f"scenes_{per}"] = n.getInfo()
         new_bare = bsi(imgs["2026"]).gt(0.1).And(bsi(imgs["2025"]).lt(0.0)).selfMask()
         area = new_bare.multiply(ee.Image.pixelArea()).reduceRegion(ee.Reducer.sum(), region, 10, maxPixels=1e9)

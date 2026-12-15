@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install earthengine-api
+      - run: pip install earthengine-api requests
       - name: Earth Engine
         env:
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
@@ -32,12 +32,16 @@ jobs:
         run: |
           ARGS=$(python -c "import json;r=json.load(open('data/dam_sites/request.json'));print(f\"--stage {r['stage']} --limit {r.get('limit',0)} --chunk {r.get('chunk',100)} --scale {r.get('scale',120)}\")")
           echo "args: $ARGS"
-          python analysis/dam_sites_ee.py $ARGS
+          if python -c "import json,sys;sys.exit(0 if json.load(open('data/dam_sites/request.json'))['stage']=='IMG' else 1)"; then
+            python analysis/site_images_ee.py
+          else
+            python analysis/dam_sites_ee.py $ARGS
+          fi
       - name: Commit results
         if: always()
         run: |
           git config user.name "rivers-monitor"
           git config user.email "actions@users.noreply.github.com"
-          git add data/dam_sites/stage*.json || true
+          git add data/dam_sites/stage*.json data/dam_sites/img || true
           git diff --cached --quiet || git commit -m "dam sites: stage results"
           git pull --rebase -q && git push

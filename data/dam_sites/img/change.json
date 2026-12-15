@@ -1,0 +1,30 @@
+{
+ "mandaya": {
+  "scenes_2025": 15,
+  "scenes_2026": 15,
+  "new_bare_km2": 0.0,
+  "lon": 35.5758,
+  "lat": 10.0609
+ },
+ "beko_abo": {
+  "scenes_2025": 15,
+  "scenes_2026": 18,
+  "new_bare_km2": 0.0,
+  "lon": 37.0347,
+  "lat": 10.291
+ },
+ "karadobi": {
+  "scenes_2025": 31,
+  "scenes_2026": 34,
+  "new_bare_km2": 0.0,
+  "lon": 37.6713,
+  "lat": 9.8641
+ },
+ "gerd_reference": {
+  "scenes_2025": 16,
+  "scenes_2026": 17,
+  "new_bare_km2": 0.0,
+  "lon": 35.0931,
+  "lat": 11.2153
+ }
+}

@@ -7,8 +7,8 @@ Stage A (all candidate points, data/dam_sites/candidates.csv):
     returned as (signed distance m, elevation m) lists
   - flow: the HydroSHEDS Free-Flowing Rivers reach with the largest drainage area within
     1.5 km: DIS_AV_CMS (mean discharge, m3/s) and UPLAND_SKM (km2)
-Stage B (shortlist, data/dam_sites/shortlist.csv with columns cid, crest):
-  - reservoir at crest elevation: cells below the crest that are reachable from a seed
+Stage B (shortlist, data/dam_sites/shortlist.csv with columns cid, crest, bed):
+  - reservoir at crest elevation: cells between bed and crest elevation that are reachable from a seed
     400 m upstream without crossing the dam line (cumulativeCost flood fill), within 50 km;
     returns area (km2) and volume (million m3)
 
@@ -111,7 +111,7 @@ def stage_b(rows, cands, chunk, scale):
         for r in part:
             c = byid[r["cid"]]
             feats.append(ee.Feature(ee.Geometry.Point([float(c["lon"]), float(c["lat"])]), {
-                "cid": int(r["cid"]), "crest": float(r["crest"]),
+                "cid": int(r["cid"]), "crest": float(r["crest"]), "bed": float(r["bed"]),
                 "seed": [float(c["seed_lon"]), float(c["seed_lat"])],
                 "t": [float(c["t1_lon"]), float(c["t1_lat"]), float(c["t2_lon"]), float(c["t2_lat"])]}))
         fc = ee.FeatureCollection(feats)
@@ -123,7 +123,10 @@ def stage_b(rows, cands, chunk, scale):
             line = ee.Geometry.LineString([[t.get(0), t.get(1)], [t.get(2), t.get(3)]])
             region = p.buffer(50000)
             barrier = ee.Image(0).paint(ee.FeatureCollection([ee.Feature(line)]), 1, 3)
-            cost = ee.Image(1).updateMask(z.lt(crest)).updateMask(barrier.Not()).clip(region)
+            # flood only cells between the river bed and the crest: cells below the bed are the
+            # downstream valley or other valleys, through which the fill would leak around the dam
+            cost = ee.Image(1).updateMask(z.lt(crest)).updateMask(z.gte(ee.Number(f.get("bed")).subtract(2))) \
+                .updateMask(barrier.Not()).clip(region)
             seed = ee.Image(0).paint(ee.FeatureCollection([ee.Feature(ee.Geometry.Point(f.get("seed")).buffer(120))]), 1)
             reach = cost.cumulativeCost(source=seed, maxDistance=60000).mask()
             depth = ee.Image.constant(crest).subtract(z).max(0)

@@ -91,7 +91,10 @@ def stage_a(rows, chunk):
         res = call(fc.map(per))
         for f in res["features"]:
             p = f["properties"]
-            out.append({k: p.get(k) for k in ("cid", "bed", "q", "up", "s", "z")})
+            o = {k: p.get(k) for k in ("cid", "bed", "q", "up")}
+            o["s"] = [round(v) for v in (p.get("s") or [])]
+            o["z"] = [round(v, 1) for v in (p.get("z") or [])]
+            out.append(o)
         print(f"stage A {min(s + chunk, len(rows))}/{len(rows)}", flush=True)
         if (s // chunk) % 10 == 0:
             save("stageA.json", out)

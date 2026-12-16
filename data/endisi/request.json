@@ -1,13 +1,96 @@
 {
- "sites_only": true,
- "groups": [
+ "batch": [
   {
-   "group": "Abay_mainstem_year_thr0",
-   "label": "Blue Nile (Abay) \u2013 main stem \u2013 2024-12 vs 2026-11"
+   "river": "Angereb",
+   "scope": "all"
   },
   {
-   "group": "Didessa_main_2024-12_2026-11",
-   "label": "Didessa \u2013 main stem \u2013 2024-12 vs 2026-11"
+   "river": "Atbara",
+   "scope": "all"
+  },
+  {
+   "river": "Birr",
+   "scope": "all"
+  },
+  {
+   "river": "Blue Nile",
+   "scope": "all"
+  },
+  {
+   "river": "Casa",
+   "scope": "all"
+  },
+  {
+   "river": "Dabus",
+   "scope": "all"
+  },
+  {
+   "river": "Didessa",
+   "scope": "all"
+  },
+  {
+   "river": "Dindar",
+   "scope": "all"
+  },
+  {
+   "river": "Galegu",
+   "scope": "all"
+  },
+  {
+   "river": "Gandua",
+   "scope": "all"
+  },
+  {
+   "river": "Gash",
+   "scope": "all"
+  },
+  {
+   "river": "Giba",
+   "scope": "all"
+  },
+  {
+   "river": "Goangh",
+   "scope": "all"
+  },
+  {
+   "river": "Guder",
+   "scope": "all"
+  },
+  {
+   "river": "Gumara",
+   "scope": "all"
+  },
+  {
+   "river": "Hanger",
+   "scope": "all"
+  },
+  {
+   "river": "Jamma",
+   "scope": "all"
+  },
+  {
+   "river": "Kusa",
+   "scope": "all"
+  },
+  {
+   "river": "Lesser Abay",
+   "scope": "all"
+  },
+  {
+   "river": "Muger",
+   "scope": "all"
+  },
+  {
+   "river": "Reb",
+   "scope": "all"
+  },
+  {
+   "river": "Shinfa",
+   "scope": "all"
+  },
+  {
+   "river": "Tekeze",
+   "scope": "all"
   }
  ]
 }

@@ -49,7 +49,10 @@ def main():
     if a.cmd == "plan":
         if a.event == "push":
             req = json.load(open(os.path.join(DATA, "request.json")))
-            out = ["__file__:" + g["group"] for g in req["groups"]] if "groups" in req else ["__file__"]
+            if "batch" in req:
+                out = [f"__batch__:{b['river']}|{b.get('scope', 'all')}" for b in req["batch"]]
+            else:
+                out = ["__file__:" + g["group"] for g in req["groups"]] if "groups" in req else ["__file__"]
         elif a.event == "schedule" or a.river in ("", "ALL"):
             out = rivers()
         else:
@@ -66,6 +69,8 @@ def main():
         json.dump(req, open(a.out, "w"), ensure_ascii=False, indent=1)
         print(req.get("group"))
         return
+    if a.river.startswith("__batch__:"):
+        a.river, a.scope = a.river.split(":", 1)[1].split("|")
     scope = a.scope or ("all" if a.event == "schedule" else "main")
     base, comp = last_years()
     if a.base_start and a.base_end:

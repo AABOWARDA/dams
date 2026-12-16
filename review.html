@@ -7,60 +7,66 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Overpass:wght@800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4f626b,#9fb3bb);--sea:light-dark(#bfe3ee,#123542);--line:light-dark(#d9d8c6,#24414d);--brown:light-dark(#a8551b,#e08a4a);--alarm:light-dark(#d6127e,#ff4fa8);--panel:light-dark(#ffffff,#102630)}
+:root{color-scheme:dark;--bg:#0b141b;--bg2:#101d26;--panel:#14232d;--panel2:#1a2c38;--ink:#eef4f6;--mute:#a7bac3;--line:#2a4150;--accent:#4cc3e6;--gold:#e5b93a;--dam:#ff5c8a;--brown:#f09a4e;--ok:#5fd38d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2{line-height:1.2;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-.num{font-family:Overpass,"IBM Plex Sans",sans-serif;font-weight:800}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.num{font-family:Overpass,"IBM Plex Sans",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
 button,select,textarea,input{font:inherit;color:inherit}
-button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--alarm);outline-offset:2px}
-header.top{background:var(--sea);padding:24px 0 18px}
-header.top h1{font-size:clamp(26px,4vw,40px);font-weight:700}
-header.top p{margin:8px 0 0;max-width:80ch;color:var(--mute)}
-header.top a{color:inherit}
-.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
-.bar select,.bar button{border:1px solid var(--line);background:var(--panel);padding:8px 12px;min-height:44px;border-radius:6px}
-.bar button{cursor:pointer}
-.bar label.chk{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
-.bar input[type=checkbox]{width:20px;height:20px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px;margin-top:16px;background:var(--line);border:1px solid var(--line)}
-.kpis div{background:var(--bg);padding:10px 14px}
-.kpis b{display:block;font-size:30px;line-height:1.1}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible,.pic:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+header.top{background:linear-gradient(180deg,#12303d 0%,var(--bg) 100%);padding:30px 0 22px;border-bottom:1px solid var(--line)}
+header.top h1{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.01em}
+header.top p{margin:10px 0 0;max-width:85ch;color:var(--mute);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}
+.bar label{color:var(--mute);font-size:15px}
+.bar select,.bar button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 12px;min-height:44px;border-radius:8px;margin-left:6px}
+.bar button{cursor:pointer;background:var(--accent);color:#06222d;border-color:var(--accent);font-weight:700}
+.bar button:hover{filter:brightness(1.1)}
+.bar label.chk{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;color:var(--ink)}
+.bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.kpis b{display:block;font-size:32px;line-height:1.1;color:var(--ink)}
 .kpis span{font-size:14px;color:var(--mute)}
-main{padding:18px 0 40px;display:grid;gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.card>header{padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;border-bottom:1px solid var(--line)}
-.card h2{font-size:20px}
-.meta{font-size:14px;color:var(--mute)}
-.meta a{color:var(--ink)}
-.imgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line)}
-@media(max-width:820px){.imgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-figure{margin:0;background:var(--panel)}
+main{padding:22px 0 48px;display:grid;gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 6px 24px #0006}
+.card>header{padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--line);background:var(--panel2)}
+.card h2{font-size:22px}
+.meta{font-size:15px;color:var(--mute)}
+.imgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#000}
+@media(max-width:860px){.imgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0;background:#000}
 .pic{position:relative;cursor:zoom-in}
 .pic img{display:block;width:100%;height:auto}
 .pic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ol{display:none}
 body.show-ol .ol{display:inline}
-figcaption{font-size:13px;padding:4px 8px}
-.tag{position:absolute;top:6px;left:6px;background:#000a;color:#fff;font-size:12px;padding:1px 8px;border-radius:99px;z-index:1}
-.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;padding:12px 14px}
-@media(max-width:820px){.foot{grid-template-columns:minmax(0,1fr)}}
-.metrics{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
-.metrics b{color:var(--ink);font-weight:500}
-.verdict{display:grid;gap:8px}
-.verdict select,.verdict textarea{border:1px solid var(--line);background:var(--bg);padding:8px;min-height:44px;border-radius:6px}
+figcaption{font-size:14px;padding:6px 10px;background:var(--panel);color:var(--ink);font-weight:500}
+.tag{position:absolute;top:8px;left:8px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;z-index:1;letter-spacing:.02em}
+.tag.b{background:#0b141bcc;color:#cfe3ea;border:1px solid #cfe3ea66}
+.tag.a{background:var(--accent);color:#06222d}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;padding:14px 18px}
+@media(max-width:860px){.foot{grid-template-columns:minmax(0,1fr)}}
+.metrics{font-size:14px;color:var(--mute);display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 16px;align-content:start}
+.metrics b{color:var(--ink);font-weight:700}
+.verdict{display:grid;gap:10px}
+.verdict label{color:var(--mute);font-size:15px;display:grid;gap:4px}
+.verdict select,.verdict textarea{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:8px 10px;min-height:44px;border-radius:8px}
 .verdict textarea{resize:vertical}
-.card[data-v=gold]{border-left:6px solid #c9a227}
-.card[data-v=dam]{border-left:6px solid var(--alarm)}
+.verdict textarea::placeholder{color:#7f95a0}
+.card[data-v=gold]{border-left:6px solid var(--gold)}
+.card[data-v=dam]{border-left:6px solid var(--dam)}
 .card[data-v=road],.card[data-v=urban]{border-left:6px solid var(--brown)}
-.card[data-v=false]{border-left:6px solid var(--mute);opacity:.75}
-.empty{padding:40px;text-align:center;color:var(--mute)}
+.card[data-v=false]{border-left:6px solid #5a6e78;opacity:.7}
+.card[data-v=unclear]{border-left:6px solid var(--accent)}
+.empty{padding:48px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
 dialog{border:0;padding:0;background:transparent;max-width:96vw}
 dialog .pic{cursor:zoom-out}
 dialog .pic img{max-width:96vw;max-height:86vh;width:auto}
-dialog p{color:#fff;margin:6px 0 0;text-align:center}
-dialog::backdrop{background:#000d}
+dialog p{color:#fff;margin:8px 0 0;text-align:center}
+dialog::backdrop{background:#000e}
 </style>
 </head>
 <body>
@@ -145,7 +151,7 @@ function render(){
       <span class="meta num">${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</span>
       <span class="meta">${x.area_ha.toFixed(1)} ha · ${RULE[x.rule]||x.rule}</span>
       <span class="meta"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wb}" target="_blank" rel="noopener">Esri Wayback</a></span></header>
-      <div class="imgs">${x.images.map((im,i)=>`<figure><div class="pic" role="button" tabindex="0" aria-label="Enlarge ${im.label}"><span class="tag">${i<2?'Before':'After'}</span>
+      <div class="imgs">${x.images.map((im,i)=>`<figure><div class="pic" role="button" tabindex="0" aria-label="Enlarge ${im.label}"><span class="tag ${i<2?'b':'a'}">${i<2?'Before':'After'}</span>
         <img loading="lazy" src="${BASE+data.group}/sites/${im.file}" alt="Sentinel-2 ${im.label}, site ${x.n}">${ov}</div>
         <figcaption><b>${im.label}</b></figcaption></figure>`).join('')}</div>
       <div class="foot"><div class="metrics">

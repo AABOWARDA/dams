@@ -2,7 +2,7 @@ name: endisi
 
 # ENDISI new built-up / bare ground along river corridors, tile by tile, then review sites.
 #  - Run workflow (Actions tab): choose a river (or ALL), main stem or with tributaries, periods, threshold.
-#  - Schedule: every 3 months, all rivers with tributaries, last 12 months vs the 12 before.
+#  - No schedule: runs only when started.
 #  - Push of data/endisi/request.json: runs that file as it is.
 on:
   workflow_dispatch:
@@ -56,8 +56,6 @@ on:
       threshold:
         description: "ENDISI threshold (0.0 = sensitive, 0.1 = strict)"
         default: "0.0"
-  schedule:
-    - cron: "0 2 5 1,4,7,10 *"   # 5 Jan, Apr, Jul, Oct, 04:00 Cairo
   push:
     paths: ["data/endisi/request.json"]
 

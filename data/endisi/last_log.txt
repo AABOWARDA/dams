@@ -1,16 +1,39 @@
 group Guder_test: 19 tiles
   pass1: 10/19 tiles, 1 s
   pass1: 19/19 tiles, 2 s
+pass1 errors: 0 []
 alpha = 0.0416 from 1424922 pixel-observations
   pass2: 10/19 tiles, 1 s
-  pass2: 19/19 tiles, 2 s
+  pass2: 19/19 tiles, 1 s
+pass2 errors: 0
 Otsu = -0.310; threshold used = -0.310
-  pass3: 10/19 tiles, 1 s
+  pass3: 10/19 tiles, 2 s
   pass3: 19/19 tiles, 2 s
-Traceback (most recent call last):
-  File "/home/runner/work/dams/dams/analysis/endisi_tiles.py", line 254, in <module>
-    main()
-  File "/home/runner/work/dams/dams/analysis/endisi_tiles.py", line 225, in main
-    "n_polygons": len(b["poly"]["features"])})
-                      ~~~~~~~~~^^^^^^^^^^^^
-KeyError: 'features'
+{
+ "group": "Guder_test",
+ "tiles": 19,
+ "tiles_ok": 19,
+ "errors": [],
+ "alpha": 0.04155910663638733,
+ "otsu": -0.31000000000000005,
+ "thr_used": -0.31000000000000005,
+ "thr_mode": "otsu",
+ "base": [
+  "2025-10-15",
+  "2025-12-14"
+ ],
+ "comp": [
+  "2026-10-15",
+  "2026-12-14"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 1424922,
+ "corridor_km2": 279.4,
+ "built_base_ha": 10808.0,
+ "built_comp_ha": 11692.5,
+ "new_ha": 1099.3,
+ "polygons": 0,
+ "minutes": 0.1
+}

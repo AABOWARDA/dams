@@ -1,0 +1,64 @@
+group Dindar_all_2024-12_2026-11: 94 tiles
+  pass1: 10/94 tiles, 11 s
+  pass1: 20/94 tiles, 40 s
+  pass1: 30/94 tiles, 45 s
+  pass1: 40/94 tiles, 84 s
+  pass1: 50/94 tiles, 87 s
+  pass1: 60/94 tiles, 108 s
+  pass1: 70/94 tiles, 108 s
+  pass1: 80/94 tiles, 139 s
+  pass1: 90/94 tiles, 139 s
+  pass1: 94/94 tiles, 139 s
+pass1 errors: 0 []
+alpha = 0.0584 from 6138528 pixel-observations
+  pass2: 10/94 tiles, 7 s
+  pass2: 20/94 tiles, 24 s
+  pass2: 30/94 tiles, 24 s
+  pass2: 40/94 tiles, 25 s
+  pass2: 50/94 tiles, 32 s
+  pass2: 60/94 tiles, 59 s
+  pass2: 70/94 tiles, 59 s
+  pass2: 80/94 tiles, 59 s
+  pass2: 90/94 tiles, 59 s
+  pass2: 94/94 tiles, 59 s
+pass2 errors: 0
+Otsu = -0.320; threshold used = 0.000
+  pass3: 10/94 tiles, 16 s
+  pass3: 20/94 tiles, 16 s
+  pass3: 30/94 tiles, 35 s
+  pass3: 40/94 tiles, 223 s
+  pass3: 50/94 tiles, 223 s
+  pass3: 60/94 tiles, 223 s
+  pass3: 70/94 tiles, 223 s
+  pass3: 80/94 tiles, 223 s
+  pass3: 90/94 tiles, 223 s
+  pass3: 94/94 tiles, 223 s
+{
+ "group": "Dindar_all_2024-12_2026-11",
+ "tiles": 94,
+ "tiles_ok": 94,
+ "errors": [],
+ "alpha": 0.05843802511374044,
+ "otsu": -0.31999999999999995,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 6138528,
+ "corridor_km2": 1197.2,
+ "built_base_ha": 2770.6,
+ "built_comp_ha": 2689.9,
+ "new_ha": 174.4,
+ "polygons": 87,
+ "minutes": 7.0
+}
+Dindar_all_2024-12_2026-11: 87 polygons, 0 kept

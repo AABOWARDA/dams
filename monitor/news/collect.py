@@ -59,10 +59,11 @@ def stems(*words):
 DAMWORD = (r"(?:dams?|hydro\w*|reservoirs?|barrages?|presas?|embalses?|diga|dighe|staudamm\w*|damm|baraj\w*|"
            r"barragem|bendungan|plotin\w*|irrigation project)")
 DAM_T = re.compile(r"(?<!\w)" + DAMWORD + r"(?!\w)|(?<!\w)(?:ال|ل|ب|و|بال|لل|وال)?(?:سد|سدود|سدا|السدود)(?!\w)|"
-                   r"ግድብ|ግድቦች|大坝|水坝|水电站|水库|大壩|плотин|гэс(?!\w)|(?<!\w)סכר|ダム|댐|बांध|hidha")
+                   r"ግድብ|ግድቦች|大坝|水坝|水电站|水库|大壩|плотин|гэс(?!\w)|(?<!\w)סכר|ダム|댐|बांध|(?<!\w)hidhaa?(?!\w)")
 ETH_T = stems("ethiopia", "éthiopi", "etiopi", "äthiopi", "etiyopya", "эфиопи", "إثيوبيا", "الإثيوبي", "إثيوبي",
               "ኢትዮጵያ", "埃塞俄比亚", "埃塞", "衣索比亞", "אתיופיה", "اتیوپی", "itoophiyaa", "itoobiya", "addis ababa",
               "اديس ابابا", "አዲስ አበባ", "エチオピア", "에티오피아", "इथियोपिया")
+EGY_T = stems("egypt", "sudan", "cairo", "مصر", "السودان", "القاهرة", "egipt", "égypte", "ägypt", "mısır", "ግብፅ", "埃及", "египе", "египт")
 NILE_T = stems("nile", "nilo", "nil bleu", "nil", "النيل", "ዓባይ", "አባይ", "abay", "尼罗河", "нил")
 
 CATS = [  # id, words tried on the headline, GDELT themes used only as a fallback
@@ -73,18 +74,17 @@ CATS = [  # id, words tried on the headline, GDELT themes used only as a fallbac
     ("new", stems("new dam", "new dams", "more dams", "three dams", "three new", "three more", "ten dams", "plans to build",
                   "plan to build", "to build", "feasibility", "proposed dam", "planned dam", "nouveaux barrages",
                   "nouveau barrage", "nuevas presas", "nuove dighe", "yeni baraj", "سدود جديدة", "سد جديد", "سدود اخري",
-                  "سدود اضافية", "ثلاثة سدود", "3 سدود", "بناء سد", "دراسة جدوي", "تخطط لبناء", "اعتزام", "አዲስ ግድብ",
+                  "سدود اضافية", "ثلاثة سدود", "3 سدود", "سدا جديدا", "بناء سد جديد", "السدود الجديدة", "السد الجديد", "سد اثيوبيا الجديد", "next nile dams", "دراسة جدوي", "تخطط لبناء", "اعتزام", "አዲስ ግድብ",
                   "አዳዲስ ግድቦች", "新大坝", "新水坝", "новые плотин", "новых плотин"), ()),
-    ("finance", stems("loan", "fund", "financ", "billion", "million", "contract", "tender", "invest", "bond", "credit",
-                      "award", "prêt", "financement", "préstamo", "prestito", "kredi", "قرض", "تمويل", "مليار", "مليون",
-                      "عقد", "مناقص", "استثمار", "ብድር", "ቢሊዮን", "贷款", "融资", "合同", "亿", "кредит", "млрд"),
+    ("finance", stems("loan", "fund", "financ", "contract", "tender", "invest", "bond", "credit",
+                      "award", "prêt", "financement", "préstamo", "prestito", "kredi", "قرض", "تمويل", "عقد", "مناقص", "استثمار", "ብድር", "贷款", "融资", "合同", "кредит"),
      ("ECON_DEBT", "ECON_FOREIGNINVEST")),
     ("construction", stems("construction", "complet", "progress", "percent", "per cent", "contractor", "inaugurat", "built",
                            "concrete", "achèvement", "travaux", "avanza", "avanzamento", "inşaat", "fertigstell",
                            "انشاء", "تشييد", "اكتمال", "افتتاح", "تدشين", "نسبة انجاز", "بناء", "ግንባታ", "ተመረቀ",
                            "በመቶ", "建设", "竣工", "落成", "строительств"), ("INFRASTRUCTURE",)),
     ("politics", stems("egypt", "sudan", "cairo", "trump", "negotiat", "talks", "agreement", "dispute", "tension", "threat",
-                       "warn", "mediat", "diploma", "security council", "minister", "sisi", "abiy", "water security",
+                       "warn", "mediat", "diploma", "security council", "minister", "sisi", "abiy", "water security", "war", "wars", "conflict", "rights", "sovereign", "müzakere", "savaş", "guerre",
                        "egipt", "egitto", "égypte", "ägypt", "mısır", "trilater", "treaty", "legal", "مصر", "السودان",
                        "القاهرة", "مفاوضات", "تفاوض", "اتفاق", "ازمة", "نزاع", "توتر", "تهديد", "تحذير", "وساطة",
                        "مجلس الامن", "وزير", "السيسي", "ابي احمد", "ترامب", "الامن المائي", "احادي", "عبد العاطي",
@@ -92,7 +92,7 @@ CATS = [  # id, words tried on the headline, GDELT themes used only as a fallbac
                        "переговор"), ("NEGOTIAT", "DIPLOMA", "TREATY", "ULTIMATUM")),
     ("operation", stems("filling", "fill", "turbine", "generat", "electric", "power", "megawatt", "mw", "export", "water level",
                         "discharge", "spillway", "gates", "remplissage", "électric", "energ", "énerg", "elektrik", "strom",
-                        "ملء", "توربين", "كهرباء", "الكهرباء", "توليد", "ميجاوات", "تصدير", "بوابات", "منسوب", "المفيض",
+                        "ملء", "توربين", "كهرباء", "الكهرباء", "توليد", "ميجاوات", "تصدير", "بوابات", "منسوب", "المفيض", "تدفق", "تصرفات",
                         "تصريف", "تشغيل", "مفيض", "بحيرة السد", "التخزين", "ኤሌክትሪክ", "ኃይል", "ሜጋ ዋት", "ሙሌት", "发电", "蓄水",
                         "电力", "электро"), ("FUELPRICES", "ENERGY")),
     ("impact", stems("environment", "climate", "resettle", "displac", "farm", "irrigat", "fish", "community", "drought",
@@ -225,6 +225,12 @@ def parse_gkg_line(raw, translated):
                 ts=dt.datetime.strptime(f[1][:14], "%Y%m%d%H%M%S").replace(tzinfo=UTC).isoformat(timespec="minutes"))
 
 
+def tidy(t):
+    """GDELT puts spaces around punctuation; remove them."""
+    t = re.sub(r"\s+([,.:;!?،؛؟»)])(?=\s|$)", r"\1", t)
+    return re.sub(r"([«(])\s+", r"\1", t).strip()
+
+
 def analyse(a):
     """Article dict -> news item dict, or None if it is not about dams in Ethiopia."""
     title, names, locs = a["title"], a.get("names", []), a.get("locs", [])
@@ -244,6 +250,10 @@ def analyse(a):
     cc = collections.Counter(l[2] for l in locs)
     et_share = cc["ET"] / max(1, sum(cc.values()))
     top_et = bool(cc) and cc["ET"] == max(cc.values())
+    if a.get("src") == "doc" and not (t_dams or t_cands or DAM_T.search(nt)):
+        # DOC API also matches sidebars and "related" links, so the headline has to be on topic
+        if not ((ETH_T.search(nt) or NILE_T.search(nt)) and a.get("dam_query")):
+            return None
     t_eth, t_dam = bool(ETH_T.search(nt)), bool(DAM_T.search(nt))
     eth = t_eth or cc["ET"] > 0 or bool(ETH_T.search(norm(summary))) or bool(NILE_T.search(nt)) or a.get("eth_query", False)
     if not eth:
@@ -260,7 +270,8 @@ def analyse(a):
             good.setdefault(c, [])
     if not dams and not good and not (t_dam and (t_eth or top_et)) and not a.get("dam_query"):
         return None
-    main = bool(t_dams) or (t_dam and (t_eth or (top_et and et_share >= 0.3))) or (bool(t_cands) and bool(good)) \
+    main = (bool(t_dams) or (t_dam and (t_eth or (top_et and et_share >= 0.3)))
+                                 or (t_dam and bool(EGY_T.search(nt)) and dams["gerd"] + a.get("dam_query", 0) > 0)) or (bool(t_cands) and bool(good)) \
         or (sum(dams.values()) >= 4 and (t_eth or top_et)) or (bool(find_dams(summary)) and a.get("src") == "rss")
     cat, basis = classify(title, a.get("themes", ""))
     # places named close to a dam name
@@ -274,7 +285,7 @@ def analyse(a):
                 places[key] = (round(la, 4), round(lo, 4))
                 k = offs.setdefault(d, {})
                 k[key] = min(k.get(key, 9999), abs(lo_off - o))
-    return dict(id=hashlib.sha1(a["url"].encode()).hexdigest()[:12], t=title[:300], u=a["url"], d=a["domain"],
+    return dict(id=hashlib.sha1(a["url"].encode()).hexdigest()[:12], t=tidy(title)[:300], u=a["url"], d=a["domain"],
                 l=a["lang"], ts=a["ts"], c=cat, cb=basis, m=int(main), s=[d for d, _ in dams.most_common()] + [slug(c) for c in good],
                 src=a.get("src", "gkg"), _cand={slug(c): c for c in good}, _places=places, _near=offs)
 
@@ -349,7 +360,7 @@ def run_doc(span):
         u = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
             dict(query=q, mode="artlist", format="json", maxrecords=250, timespan=span, sort="datedesc"))
         for k in range(4):
-            time.sleep(6 + 10 * k)
+            time.sleep(8 + 25 * k)
             try:
                 body = get(u, 60).decode("utf-8", "replace")
                 arts = json.loads(body, strict=False).get("articles", []) if body.lstrip().startswith("{") else None
@@ -445,7 +456,8 @@ def save(name, obj, **kw):
 
 
 def title_key(t):
-    return re.sub(r"\W+", " ", norm(re.split(r"\s+[|–—-]\s+[^|–—-]{2,40}$", t)[0])).strip()
+    """Longest part of the headline, so 'Site | Headline' and 'Headline - Site' compare equal."""
+    return re.sub(r"\W+", " ", norm(max(re.split(r"\s+(?:[|–—-]|::)\s+", t), key=len))).strip()
 
 
 def merge(old, new):
@@ -453,6 +465,7 @@ def merge(old, new):
     by_id, by_key, added = {i["id"]: i for i in old}, {}, []
     for i in old:
         by_key.setdefault(title_key(i["t"]), i)
+    old_mention = (dt.datetime.now(UTC) - dt.timedelta(days=KEEP_MENTION)).isoformat(timespec="minutes")
     seen = set(by_id) | {x for i in old for x in i.get("dup", [])}
     rank = dict(rss=0, gkg=1, doc=2)
     for n in sorted(new, key=lambda x: (x["ts"], rank[x["src"]])):
@@ -466,6 +479,8 @@ def merge(old, new):
                     added.append(dict(n, s=extra, _same=True))
             continue
         seen.add(n["id"])
+        if not n["m"] and n["ts"] < old_mention:
+            continue
         added.append(n)
         k = title_key(n["t"])
         e = by_key.get(k) if len(k) >= 25 else None
@@ -544,7 +559,18 @@ def export(sites):
              properties={c: s.get(c) for c in cols if c not in ("lat", "lon")}) for s in sites if s["lat"] is not None]))
 
 
-def main(hours):
+def shard(i, of, days):
+    """One slice of a long backfill; the slices are merged by --parts."""
+    now = dt.datetime.now(UTC)
+    step = dt.timedelta(days=days) / of
+    its, st = run_gkg(now - step * (i + 1), now - step * i - dt.timedelta(minutes=20 if i == 0 else 0))
+    print(st)
+    json.dump(dict(items=its, status=st), open(f"part_{i}.json", "w", encoding="utf-8"), ensure_ascii=False)
+    if not st["ok"]:
+        sys.exit("no file could be read")
+
+
+def main(hours, parts=None):
     os.makedirs(OUT, exist_ok=True)
     now = dt.datetime.now(UTC)
     state = load("state.json", {})
@@ -555,7 +581,13 @@ def main(hours):
         start = dt.datetime.fromisoformat(state["gkg_to"]) if state.get("gkg_to") else end - dt.timedelta(hours=48)
         start = max(start, end - dt.timedelta(hours=MAX_CATCHUP_H))
     first = not state.get("doc_done")
-    gk, s1 = run_gkg(start, end)
+    if parts:
+        blobs = [json.load(open(os.path.join(parts, f), encoding="utf-8")) for f in sorted(os.listdir(parts)) if f.endswith(".json")]
+        gk = [i for b in blobs for i in b["items"]]
+        s1 = dict(name="GDELT GKG (65 لغة)", ok=bool(blobs), n=len(gk), note=f"أرشيف من {len(blobs)} أجزاء")
+        end = dt.datetime.fromisoformat(state["gkg_to"]) if state.get("gkg_to") else end
+    else:
+        gk, s1 = run_gkg(start, end)
     dc, s2 = run_doc("3m" if first else "3d")
     rs, s3 = run_feeds()
     status = [s1, s2] + s3
@@ -622,6 +654,12 @@ def selftest():
     rss = b'<rss><channel><item><title>Ethiopia: Megech Dam nears completion</title><link>https://a.b/c</link><pubDate>Wed, 16 Dec 2026 10:00:00 +0300</pubDate><description>x</description></item></channel></rss>'
     r = analyse(parse_feed(rss, dict(lang="en"))[0])
     assert r["s"] == ["megech"] and r["c"] == "construction"
+    assert title_key("Arab News | A look at how dams fuel fears") == title_key("A look at how dams fuel fears - WRAL")
+    assert tidy("Ethiopia : Beyond GERD , next") == "Ethiopia: Beyond GERD, next"
+    lib = dict(url="https://x.com/2", domain="x.com", title="Liberia: Protesters Demand Senate Reject Deal", lang="eng",
+               ts=it["ts"], src="doc", eth_query=True, dam_query=True)
+    assert analyse(lib) is None
+    assert f("سد ميجيش لم يكتمل") == ["megech"] and classify("وزير الري يعلق على افتتاح إثيوبيا سدا جديدا")[0] == "new"
     print("selftest ok")
 
 
@@ -629,5 +667,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--hours", type=int, default=0)
     p.add_argument("--selftest", action="store_true")
+    p.add_argument("--shard", type=int)
+    p.add_argument("--of", type=int, default=10)
+    p.add_argument("--days", type=int, default=90)
+    p.add_argument("--parts")
     o = p.parse_args()
-    selftest() if o.selftest else main(o.hours)
+    if o.selftest:
+        selftest()
+    elif o.shard is not None:
+        shard(o.shard, o.of, o.days)
+    else:
+        main(o.hours, o.parts)

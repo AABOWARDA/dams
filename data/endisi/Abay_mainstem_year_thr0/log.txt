@@ -1,0 +1,6 @@
+sites only
+Abay_mainstem_year_thr0: 70 polygons, 4 kept
+  site 1: 11.2290, 34.9694, 1.88 ha, bare/built rise
+  site 2: 11.5988, 37.4067, 1.37 ha, bare/built rise
+  site 3: 11.6058, 37.4317, 0.70 ha, bare/built rise
+  site 4: 11.5515, 37.3920, 0.59 ha, built

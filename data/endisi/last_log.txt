@@ -1,40 +1,64 @@
-group Guder_thr0: 19 tiles
-  pass1: 10/19 tiles, 3 s
-  pass1: 19/19 tiles, 4 s
+group Abay_mainstem_year: 98 tiles
+  pass1: 10/98 tiles, 18 s
+  pass1: 20/98 tiles, 42 s
+  pass1: 30/98 tiles, 45 s
+  pass1: 40/98 tiles, 62 s
+  pass1: 50/98 tiles, 67 s
+  pass1: 60/98 tiles, 76 s
+  pass1: 70/98 tiles, 86 s
+  pass1: 80/98 tiles, 104 s
+  pass1: 90/98 tiles, 111 s
+  pass1: 98/98 tiles, 120 s
 pass1 errors: 0 []
-alpha = 0.0416 from 1424922 pixel-observations
-  pass2: 10/19 tiles, 3 s
-  pass2: 19/19 tiles, 3 s
+alpha = 0.0683 from 9263324 pixel-observations
+  pass2: 10/98 tiles, 13 s
+  pass2: 20/98 tiles, 33 s
+  pass2: 30/98 tiles, 37 s
+  pass2: 40/98 tiles, 42 s
+  pass2: 50/98 tiles, 46 s
+  pass2: 60/98 tiles, 57 s
+  pass2: 70/98 tiles, 67 s
+  pass2: 80/98 tiles, 76 s
+  pass2: 90/98 tiles, 91 s
+  pass2: 98/98 tiles, 91 s
 pass2 errors: 0
-Otsu = -0.310; threshold used = 0.000
-  pass3: 10/19 tiles, 9 s
-  pass3: 19/19 tiles, 14 s
-chips: 8
+Otsu = -0.330; threshold used = 0.100
+  pass3: 10/98 tiles, 16 s
+  pass3: 20/98 tiles, 31 s
+  pass3: 30/98 tiles, 60 s
+  pass3: 40/98 tiles, 80 s
+  pass3: 50/98 tiles, 117 s
+  pass3: 60/98 tiles, 138 s
+  pass3: 70/98 tiles, 218 s
+  pass3: 80/98 tiles, 218 s
+  pass3: 90/98 tiles, 227 s
+  pass3: 98/98 tiles, 238 s
+chips: 12
 {
- "group": "Guder_thr0",
- "tiles": 19,
- "tiles_ok": 19,
+ "group": "Abay_mainstem_year",
+ "tiles": 98,
+ "tiles_ok": 98,
  "errors": [],
- "alpha": 0.04155910663638733,
- "otsu": -0.31000000000000005,
- "thr_used": 0.0,
- "thr_mode": "0.0",
+ "alpha": 0.0682931065414434,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.1,
+ "thr_mode": "0.1",
  "base": [
-  "2025-10-15",
-  "2025-12-14"
+  "2024-12-01",
+  "2025-11-30"
  ],
  "comp": [
-  "2026-10-15",
-  "2026-12-14"
+  "2025-12-01",
+  "2026-11-30"
  ],
  "dmin": 0.15,
  "mask": "SCL",
  "min_area_m2": 5000,
- "pixel_obs": 1424922,
- "corridor_km2": 279.4,
- "built_base_ha": 2027.1,
- "built_comp_ha": 1997.8,
- "new_ha": 345.7,
- "polygons": 122,
- "minutes": 1.2
+ "pixel_obs": 9263324,
+ "corridor_km2": 1810.7,
+ "built_base_ha": 2370.6,
+ "built_comp_ha": 2194.6,
+ "new_ha": 61.0,
+ "polygons": 14,
+ "minutes": 10.6
 }

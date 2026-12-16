@@ -1,0 +1,3 @@
+Abay_mainstem_year 14
+Abay_mainstem_year_thr0 70
+rows 84

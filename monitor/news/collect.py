@@ -364,8 +364,8 @@ def run_doc(span):
     for q, strong in DOC_Q:
         u = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
             dict(query=q, mode="artlist", format="json", maxrecords=250, timespan=span, sort="datedesc"))
-        for k in range(4):
-            time.sleep(8 + 25 * k)
+        for k in range(2):
+            time.sleep(8 + 20 * k)
             try:
                 body = get(u, 60).decode("utf-8", "replace")
                 arts = json.loads(body, strict=False).get("articles", []) if body.lstrip().startswith("{") else None

@@ -38,7 +38,7 @@ jobs:
         run: |
           set -o pipefail
           H="$IN_HOURS"
-          if [ "$GITHUB_EVENT_NAME" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx data/news/request.json; then
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -f data/news/request.json ] && git diff --name-only HEAD~1 HEAD | grep -qx data/news/request.json; then
             H=$(python -c "import json;print(int(json.load(open('data/news/request.json')).get('hours',0)))")
           fi
           case "$H" in (*[!0-9]*) echo "hours must be a number"; exit 1;; esac

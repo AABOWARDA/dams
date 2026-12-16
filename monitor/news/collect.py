@@ -9,7 +9,7 @@ Only headlines, links and extracted names are stored, never article text.
   python monitor/news/collect.py --selftest      checks the logic offline
 """
 import argparse, collections, concurrent.futures as cf, csv, datetime as dt, hashlib, html, io, json
-import os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
+import os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, urllib.robotparser, zipfile
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
@@ -56,7 +56,7 @@ def stems(*words):
                                for w in words))
 
 
-DAMWORD = (r"(?:dams?|hydro\w*|reservoirs?|barrages?|presas?|embalses?|diga|dighe|staudamm\w*|damm|baraj\w*|"
+DAMWORD = (r"(?:dams?|hydro(?:power|electric\w*|électri\w*|elektri\w*)?|reservoirs?|barrages?|presas?|embalses?|diga|dighe|staudamm\w*|damm|baraj\w*|"
            r"barragem|bendungan|plotin\w*|irrigation project)")
 DAM_T = re.compile(r"(?<!\w)" + DAMWORD + r"(?!\w)|(?<!\w)(?:ال|ل|ب|و|بال|لل|وال)?(?:سد|سدود|سدا|السدود)(?!\w)|"
                    r"ግድብ|ግድቦች|大坝|水坝|水电站|水库|大壩|плотин|гэс(?!\w)|(?<!\w)סכר|ダム|댐|बांध|(?<!\w)hidhaa?(?!\w)")
@@ -70,7 +70,7 @@ CATS = [  # id, words tried on the headline, GDELT themes used only as a fallbac
     ("safety", stems("flood", "collaps", "breach", "safety", "earthquake", "landslide", "overflow", "crack", "inondation",
                      "effondrement", "inund", "alluvion", "terremoto", "deprem", "überschwemm", "فيضان", "انهيار", "زلزال",
                      "زلازل", "غرق", "سيول", "تصدع", "امان السد", "ጎርፍ", "የመሬት መንቀጥቀጥ", "洪水", "地震", "наводнен"),
-     ("NATURAL_DISASTER", "FLOOD", "EARTHQUAKE")),
+     ()),
     ("new", stems("new dam", "new dams", "more dams", "three dams", "three new", "three more", "ten dams", "plans to build",
                   "plan to build", "to build", "feasibility", "proposed dam", "planned dam", "nouveaux barrages",
                   "nouveau barrage", "nuevas presas", "nuove dighe", "yeni baraj", "سدود جديدة", "سد جديد", "سدود اخري",
@@ -160,7 +160,10 @@ FOREIGN = re.compile(r"(?<!\w)(high|aswan|merowe|meroe|roseires|rosaires|sennar|
                      r"bujagali|karuma|owen falls|nalubaale|isimba|nyerere|stiegler\w*|rufiji|mosul|haditha|ataturk|ilisu|"
                      r"thwake|masinga|kiambere|high grand falls|rusumo|nakba|toshka|esna|naga hammadi|assiut|kakhovka|medog|"
                      r"motuo|farakka|tarbela|bhakra|itaipu|derna|mekin|lom pangar|souapiti|zungeru|mambilla|lagdo|"
-                     r"kafue|batoka|lauca|epupa|polihali|katse|mohale|vaal|volta|bagre|manantali|oroville|glen canyon)(?!\w)")
+                     r"kafue|batoka|lauca|fula|bedden|shukoli|lakki|epupa|polihali|katse|mohale|vaal|volta|bagre|manantali|oroville|glen canyon)(?!\w)")
+
+
+COMMON = set(x.strip() for x in open(os.path.join(HERE, "common_en.txt"), encoding="utf-8") if not x.startswith("#"))
 
 
 def find_candidates(text):
@@ -173,7 +176,7 @@ def find_candidates(text):
         while words and norm(words[-1]) in GENERIC:
             words.pop()
         name = " ".join(words)
-        if len(name) < 3 or all(norm(w) in GENERIC for w in words) or FOREIGN.search(norm(name)):
+        if len(name) < 3 or any(norm(w) in GENERIC or norm(w) in COMMON for w in words) or FOREIGN.search(norm(name)):
             continue
         if find_dams(f"{name} Dam") or find_dams(name):
             continue
@@ -254,7 +257,7 @@ def analyse(a):
         # DOC API also matches sidebars and "related" links, so the headline has to be on topic
         if not ((ETH_T.search(nt) or NILE_T.search(nt)) and a.get("dam_query")):
             return None
-    t_eth, t_dam = bool(ETH_T.search(nt)), bool(DAM_T.search(nt))
+    t_eth, t_dam = bool(ETH_T.search(nt)), bool(DAM_T.search(nt)) and "dam tot dam" not in nt
     eth = t_eth or cc["ET"] > 0 or bool(ETH_T.search(norm(summary))) or bool(NILE_T.search(nt)) or a.get("eth_query", False)
     if not eth:
         return None
@@ -272,7 +275,7 @@ def analyse(a):
         return None
     main = (bool(t_dams) or (t_dam and (t_eth or (top_et and et_share >= 0.3)))
                                  or (t_dam and bool(EGY_T.search(nt)) and dams["gerd"] + a.get("dam_query", 0) > 0)) or (bool(t_cands) and bool(good)) \
-        or (sum(dams.values()) >= 4 and (t_eth or top_et)) or (bool(find_dams(summary)) and a.get("src") == "rss")
+        or (sum(dams.values()) >= 6 and (t_eth or top_et)) or (bool(find_dams(summary)) and a.get("src") == "rss")
     cat, basis = classify(title, a.get("themes", ""))
     # places named close to a dam name
     places, offs = {}, {}
@@ -442,6 +445,79 @@ def run_feeds():
     return items, st
 
 
+# ---------------------------------------------------------------- article pages
+ETH_NEAR = re.compile(r"ethiopia|abay|blue nile|omo|awash|tekeze|amhara|tigray|oromia|afar|benishangul|gambella|sidama", re.I)
+OTHER_NEAR = re.compile(r"egypt|south sudan|kenya|uganda|tanzania|congo|china|turkey|türkiye|iraq|zambia|mozambique|nigeria|"
+                        r"ghana|india|pakistan|brazil|libya", re.I)
+
+
+def page_names(body):
+    """Dam names in an article page. The text itself is thrown away."""
+    doc = body.decode("utf-8", "replace")
+    doc = re.sub(r"(?is)<(script|style|nav|footer|aside|header)\b.*?</\1>", " ", doc)
+    paras = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p))).strip() for p in re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", doc)]
+    paras = [p for p in paras if len(p) > 60]        # drops link lists and captions
+    dams, cands = collections.Counter(), {}
+    for p in paras:
+        for d in find_dams(p):
+            dams[d] += 1
+    for p in paras[:200]:
+        for m in CAND.finditer(p[:8000]):
+            if ETH_NEAR.search(p) and not OTHER_NEAR.search(p[max(0, m.start() - 60):m.end() + 60]):
+                for name, _ in find_candidates(m.group(0)):
+                    cands[slug(name)] = name
+    return len(paras), dams, cands
+
+
+def enrich(items, limit=600):
+    """Open the page of each main item once, where robots.txt allows it, to find every dam it names."""
+    todo, robots, out, stat = [i for i in items if i["m"] and "e" not in i][:limit], {}, [], collections.Counter()
+
+    def rules(root):
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            rp.parse(get(root + "/robots.txt", 15).decode("utf-8", "replace").splitlines())
+        except urllib.error.HTTPError as e:
+            rp.parse([] if e.code == 404 else ["User-agent: *", "Disallow: /"])
+        except Exception:
+            rp.parse(["User-agent: *", "Disallow: /"])
+        return rp
+
+    def site(group):
+        root, its = group
+        res, rp = [], rules(root)
+        for i in its:
+            if not rp.can_fetch("ethiopia-dams-news", i["u"]):
+                res.append((i, "refused", None))
+                continue
+            try:
+                req = urllib.request.Request(i["u"], headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    got = page_names(r.read(3_000_000))
+                res.append((i, "read" if got[0] else "empty", got))
+            except Exception:
+                res.append((i, "failed", None))
+            time.sleep(1.5)
+        return res
+
+    for i in todo:
+        p = urllib.parse.urlsplit(i["u"])
+        robots.setdefault(f"{p.scheme}://{p.netloc}", []).append(i)
+    with cf.ThreadPoolExecutor(12) as ex:
+        for res in ex.map(site, robots.items()):
+            for i, what, got in res:
+                stat[what] += 1
+                i["e"] = int(what == "read")
+                if got:
+                    _, dams, cands = got
+                    new = [d for d in dams if d not in i["s"]] + [c for c in cands if c not in i["s"]]
+                    i["s"] += new
+                    if new:
+                        out.append(dict(ts=i["ts"], d=i["d"], l=i["l"], s=new, _cand=cands, _places={}, _near={}))
+    note = f"قُرئ {stat['read']} من {len(todo)}، رفض الموقع {stat['refused']}، تعذر {stat['failed'] + stat['empty']}"
+    return out, dict(name="صفحات الأخبار الأساسية", ok=stat["read"] > 0 or not todo, n=len(out), note=note)
+
+
 # ---------------------------------------------------------------- store
 def load(name, default):
     try:
@@ -598,6 +674,10 @@ def main(hours, parts=None):
     items, reg = load("items.json", dict(items=[]))["items"], load("registry.json", {})
     added = merge(items, gk + dc + rs)
     update_sites(reg, added)
+    more, s4 = enrich(items)
+    update_sites(reg, more)
+    status.append(s4)
+    print("OK  " if s4["ok"] else "FAIL", s4["name"], s4["n"], s4["note"], flush=True)
     cut = lambda d: (now - dt.timedelta(days=d)).isoformat(timespec="minutes")
     items = sorted((i for i in items if i["ts"] >= cut(KEEP_MAIN if i["m"] else KEEP_MENTION)), key=lambda i: i["ts"], reverse=True)
     sites = build_sites(reg, load("reviews.json", dict(sites={})).get("sites", {}))
@@ -660,6 +740,12 @@ def selftest():
                ts=it["ts"], src="doc", eth_query=True, dam_query=True)
     assert analyse(lib) is None
     assert f("سد ميجيش لم يكتمل") == ["megech"] and classify("وزير الري يعلق على افتتاح إثيوبيا سدا جديدا")[0] == "new"
+    for t in ("Corn Dam", "Colt It Dam", "Country Building Dam", "Builds Omo Dam", "Fula Dam", "Minister Dam"):
+        assert not find_candidates(t), t
+    n, d, c = page_names(b"<nav><p>Koysha dam link in a menu that should never be counted by this code at all</p></nav><p>In Ethiopia the government said "
+                         b"Karadobi and Mandaya will follow, after the Wolkayit Irrigation Dam.</p><p>Unrelated: the Thwake Dam in Kenya is a different project and is not ours.</p>")
+    assert n == 2 and set(d) == {"karadobi", "mandaya"} and list(c) == ["c_wolkayit"], (n, d, c)
+    assert analyse(dict(url="https://x.nl/a", domain="x.nl", title="Ethiopische atlete wint Dam tot Damloop", lang="nld", ts=it["ts"])) is None
     print("selftest ok")
 
 

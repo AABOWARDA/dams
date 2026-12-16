@@ -1,6 +1,26 @@
 {
  "groups": [
   {
+   "group": "Birr_all_2024-12_2026-11",
+   "label": "Birr – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:26 UTC"
+  },
+  {
+   "group": "Atbara_all_2024-12_2026-11",
+   "label": "Atbara – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:26 UTC"
+  },
+  {
    "group": "Abay_mainstem_year_thr0",
    "label": "Blue Nile (Abay) – main stem – 2024-12 vs 2026-11",
    "sites": 4,

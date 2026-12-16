@@ -49,7 +49,9 @@ def main():
     if a.cmd == "plan":
         if a.event == "push":
             req = json.load(open(os.path.join(DATA, "request.json")))
-            if "batch" in req:
+            if req.get("reindex"):
+                out = ["__skip__"]
+            elif "batch" in req:
                 out = [f"__batch__:{b['river']}|{b.get('scope', 'all')}" for b in req["batch"]]
             else:
                 out = ["__file__:" + g["group"] for g in req["groups"]] if "groups" in req else ["__file__"]

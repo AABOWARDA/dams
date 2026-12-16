@@ -140,8 +140,8 @@ def main():
             open(os.path.join(out, name), "wb").write(png)
             imgs.append({"file": name, "label": label})
         geo = s["geom"].simplify(0.00003)
-        polys = [geo] if geo.geom_type == "Polygon" else list(getattr(geo, "geoms", []))
-        rings = [[[round(x, 6), round(y, 6)] for x, y in p.exterior.coords] for p in polys if p.geom_type == "Polygon"]
+        parts_ = [geo] if geo.geom_type == "Polygon" else list(getattr(geo, "geoms", []))
+        rings = [[[round(x, 6), round(y, 6)] for x, y in p.exterior.coords] for p in parts_ if p.geom_type == "Polygon"]
         sites.append({"id": f"{group}-{n:03d}", "n": n, "lat": round(lat, 5), "lon": round(lon, 5),
                       "bounds": [round(lon - dx, 6), round(lat - dy, 6), round(lon + dx, 6), round(lat + dy, 6)],
                       "outline": rings,

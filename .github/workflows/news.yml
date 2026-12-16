@@ -1,0 +1,54 @@
+name: dams-news
+
+# News about dams in Ethiopia: collect, classify, register the sites named.
+# Every 6 hours (from the main branch), by hand, or when data/news/request.json or reviews.json is pushed.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Re-read the last N hours (empty = continue from the last run)"
+        required: false
+  push:
+    paths: ["data/news/request.json", "data/news/reviews.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dams-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python monitor/news/collect.py --selftest
+      - name: Collect
+        env:
+          IN_HOURS: ${{ github.event.inputs.hours }}
+        run: |
+          set -o pipefail
+          H="$IN_HOURS"
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx data/news/request.json; then
+            H=$(python -c "import json;print(int(json.load(open('data/news/request.json')).get('hours',0)))")
+          fi
+          case "$H" in (*[!0-9]*) echo "hours must be a number"; exit 1;; esac
+          python -u monitor/news/collect.py --hours "${H:-0}" 2>&1 | tee data/news/last_log.txt
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "rivers-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/news
+          git diff --cached --quiet && exit 0
+          git commit -q -m "news $(date -u +'%F %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

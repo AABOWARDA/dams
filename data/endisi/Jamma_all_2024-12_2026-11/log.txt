@@ -1,0 +1,72 @@
+group Jamma_all_2024-12_2026-11: 110 tiles
+  pass1: 10/110 tiles, 12 s
+  pass1: 20/110 tiles, 14 s
+  pass1: 30/110 tiles, 42 s
+  pass1: 40/110 tiles, 42 s
+  pass1: 50/110 tiles, 80 s
+  pass1: 60/110 tiles, 80 s
+  pass1: 70/110 tiles, 96 s
+  pass1: 80/110 tiles, 96 s
+  pass1: 90/110 tiles, 150 s
+  pass1: 100/110 tiles, 150 s
+  pass1: 110/110 tiles, 150 s
+pass1 errors: 0 []
+alpha = 0.0947 from 6199212 pixel-observations
+  pass2: 10/110 tiles, 8 s
+  pass2: 20/110 tiles, 10 s
+  pass2: 30/110 tiles, 14 s
+  pass2: 40/110 tiles, 58 s
+  pass2: 50/110 tiles, 58 s
+  pass2: 60/110 tiles, 58 s
+  pass2: 70/110 tiles, 58 s
+  pass2: 80/110 tiles, 58 s
+  pass2: 90/110 tiles, 82 s
+  pass2: 100/110 tiles, 82 s
+  pass2: 110/110 tiles, 82 s
+pass2 errors: 0
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/110 tiles, 16 s
+  pass3: 20/110 tiles, 21 s
+  pass3: 30/110 tiles, 36 s
+  pass3: 40/110 tiles, 36 s
+  pass3: 50/110 tiles, 49 s
+  pass3: 60/110 tiles, 49 s
+  pass3: 70/110 tiles, 56 s
+  pass3: 80/110 tiles, 64 s
+  pass3: 90/110 tiles, 83 s
+  pass3: 100/110 tiles, 83 s
+  pass3: 110/110 tiles, 86 s
+{
+ "group": "Jamma_all_2024-12_2026-11",
+ "tiles": 110,
+ "tiles_ok": 110,
+ "errors": [],
+ "alpha": 0.09470901367398987,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 6199212,
+ "corridor_km2": 1212.0,
+ "built_base_ha": 3140.2,
+ "built_comp_ha": 2788.4,
+ "new_ha": 172.1,
+ "polygons": 61,
+ "minutes": 5.3
+}
+Jamma_all_2024-12_2026-11: 61 polygons, 6 kept
+  site 1: 10.0186, 38.6789, 2.28 ha, bare/built rise
+  site 2: 9.7258, 39.6024, 0.91 ha, bare/built rise
+  site 3: 9.8983, 38.9511, 0.75 ha, bare/built rise
+  site 4: 9.6789, 39.5146, 0.63 ha, bare/built rise
+  site 5: 9.9076, 38.9236, 0.55 ha, bare/built rise

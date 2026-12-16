@@ -1,0 +1,186 @@
+group Tekeze_all_2024-12_2026-11: 493 tiles
+  pass1: 10/493 tiles, 46 s
+  pass1: 20/493 tiles, 47 s
+  pass1: 30/493 tiles, 73 s
+  pass1: 40/493 tiles, 73 s
+  pass1: 50/493 tiles, 73 s
+  pass1: 60/493 tiles, 111 s
+  pass1: 70/493 tiles, 121 s
+  pass1: 80/493 tiles, 155 s
+  pass1: 90/493 tiles, 189 s
+  pass1: 100/493 tiles, 195 s
+  pass1: 110/493 tiles, 241 s
+  pass1: 120/493 tiles, 274 s
+  pass1: 130/493 tiles, 274 s
+  pass1: 140/493 tiles, 274 s
+  pass1: 150/493 tiles, 274 s
+  pass1: 160/493 tiles, 312 s
+  pass1: 170/493 tiles, 312 s
+  pass1: 180/493 tiles, 325 s
+  pass1: 190/493 tiles, 342 s
+  pass1: 200/493 tiles, 350 s
+  pass1: 210/493 tiles, 352 s
+  pass1: 220/493 tiles, 378 s
+  pass1: 230/493 tiles, 378 s
+  pass1: 240/493 tiles, 396 s
+  pass1: 250/493 tiles, 401 s
+  pass1: 260/493 tiles, 422 s
+  pass1: 270/493 tiles, 429 s
+  pass1: 280/493 tiles, 442 s
+  pass1: 290/493 tiles, 477 s
+  pass1: 300/493 tiles, 495 s
+  pass1: 310/493 tiles, 495 s
+  pass1: 320/493 tiles, 519 s
+  pass1: 330/493 tiles, 519 s
+  pass1: 340/493 tiles, 556 s
+  pass1: 350/493 tiles, 556 s
+  pass1: 360/493 tiles, 573 s
+  pass1: 370/493 tiles, 624 s
+  pass1: 380/493 tiles, 624 s
+  pass1: 390/493 tiles, 679 s
+  pass1: 400/493 tiles, 679 s
+  pass1: 410/493 tiles, 686 s
+  pass1: 420/493 tiles, 686 s
+  pass1: 430/493 tiles, 698 s
+  pass1: 440/493 tiles, 741 s
+  pass1: 450/493 tiles, 741 s
+  pass1: 460/493 tiles, 741 s
+  pass1: 470/493 tiles, 791 s
+  pass1: 480/493 tiles, 791 s
+  pass1: 490/493 tiles, 791 s
+  pass1: 493/493 tiles, 791 s
+pass1 errors: 0 []
+alpha = 0.0981 from 46092644 pixel-observations
+  pass2: 10/493 tiles, 12 s
+  pass2: 20/493 tiles, 26 s
+  pass2: 30/493 tiles, 35 s
+  pass2: 40/493 tiles, 82 s
+  pass2: 50/493 tiles, 82 s
+  pass2: 60/493 tiles, 142 s
+  pass2: 70/493 tiles, 142 s
+  pass2: 80/493 tiles, 142 s
+  pass2: 90/493 tiles, 142 s
+  pass2: 100/493 tiles, 171 s
+  pass2: 110/493 tiles, 171 s
+  pass2: 120/493 tiles, 184 s
+  pass2: 130/493 tiles, 188 s
+  pass2: 140/493 tiles, 208 s
+  pass2: 150/493 tiles, 221 s
+  pass2: 160/493 tiles, 288 s
+  pass2: 170/493 tiles, 288 s
+  pass2: 180/493 tiles, 288 s
+  pass2: 190/493 tiles, 296 s
+  pass2: 200/493 tiles, 309 s
+  pass2: 210/493 tiles, 324 s
+  pass2: 220/493 tiles, 342 s
+  pass2: 230/493 tiles, 342 s
+  pass2: 240/493 tiles, 383 s
+  pass2: 250/493 tiles, 383 s
+  pass2: 260/493 tiles, 383 s
+  pass2: 270/493 tiles, 395 s
+  pass2: 280/493 tiles, 435 s
+  pass2: 290/493 tiles, 435 s
+  pass2: 300/493 tiles, 438 s
+  pass2: 310/493 tiles, 451 s
+  pass2: 320/493 tiles, 463 s
+  pass2: 330/493 tiles, 495 s
+  pass2: 340/493 tiles, 495 s
+  pass2: 350/493 tiles, 511 s
+  pass2: 360/493 tiles, 526 s
+  pass2: 370/493 tiles, 539 s
+  pass2: 380/493 tiles, 545 s
+  pass2: 390/493 tiles, 571 s
+  pass2: 400/493 tiles, 594 s
+  pass2: 410/493 tiles, 599 s
+  pass2: 420/493 tiles, 603 s
+  pass2: 430/493 tiles, 626 s
+  pass2: 440/493 tiles, 694 s
+  pass2: 450/493 tiles, 703 s
+  pass2: 460/493 tiles, 717 s
+  pass2: 470/493 tiles, 761 s
+  pass2: 480/493 tiles, 808 s
+  pass2: 490/493 tiles, 857 s
+  pass2: 493/493 tiles, 857 s
+pass2 errors: 0
+Otsu = -0.340; threshold used = 0.000
+  pass3: 10/493 tiles, 55 s
+  pass3: 20/493 tiles, 128 s
+  pass3: 30/493 tiles, 144 s
+  pass3: 40/493 tiles, 144 s
+  pass3: 50/493 tiles, 208 s
+  pass3: 60/493 tiles, 215 s
+  pass3: 70/493 tiles, 244 s
+  pass3: 80/493 tiles, 292 s
+  pass3: 90/493 tiles, 311 s
+  pass3: 100/493 tiles, 334 s
+  pass3: 110/493 tiles, 452 s
+  pass3: 120/493 tiles, 569 s
+  pass3: 130/493 tiles, 569 s
+  pass3: 140/493 tiles, 569 s
+  pass3: 150/493 tiles, 628 s
+  pass3: 160/493 tiles, 674 s
+  pass3: 170/493 tiles, 674 s
+  pass3: 180/493 tiles, 674 s
+  pass3: 190/493 tiles, 677 s
+  pass3: 200/493 tiles, 680 s
+  pass3: 210/493 tiles, 706 s
+  pass3: 220/493 tiles, 759 s
+  pass3: 230/493 tiles, 759 s
+  pass3: 240/493 tiles, 820 s
+  pass3: 250/493 tiles, 820 s
+  pass3: 260/493 tiles, 820 s
+  pass3: 270/493 tiles, 856 s
+  pass3: 280/493 tiles, 886 s
+  pass3: 290/493 tiles, 886 s
+  pass3: 300/493 tiles, 916 s
+  pass3: 310/493 tiles, 1004 s
+  pass3: 320/493 tiles, 1004 s
+  pass3: 330/493 tiles, 1033 s
+  pass3: 340/493 tiles, 1050 s
+  pass3: 350/493 tiles, 1082 s
+  pass3: 360/493 tiles, 1095 s
+  pass3: 370/493 tiles, 1121 s
+  pass3: 380/493 tiles, 1148 s
+  pass3: 390/493 tiles, 1177 s
+  pass3: 400/493 tiles, 1185 s
+  pass3: 410/493 tiles, 1207 s
+  pass3: 420/493 tiles, 1229 s
+  pass3: 430/493 tiles, 1244 s
+  pass3: 440/493 tiles, 1265 s
+  pass3: 450/493 tiles, 1293 s
+  pass3: 460/493 tiles, 1294 s
+  pass3: 470/493 tiles, 1350 s
+  pass3: 480/493 tiles, 1375 s
+  pass3: 490/493 tiles, 1380 s
+  pass3: 493/493 tiles, 1440 s
+{
+ "group": "Tekeze_all_2024-12_2026-11",
+ "tiles": 493,
+ "tiles_ok": 493,
+ "errors": [],
+ "alpha": 0.0981272814873427,
+ "otsu": -0.33999999999999997,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 46092644,
+ "corridor_km2": 8915.8,
+ "built_base_ha": 8932.9,
+ "built_comp_ha": 9526.3,
+ "new_ha": 205.7,
+ "polygons": 48,
+ "minutes": 51.5
+}
+Tekeze_all_2024-12_2026-11: 48 polygons, 2 kept
+  site 1: 14.1887, 36.7577, 0.73 ha, bare/built rise
+  site 2: 11.7786, 39.2522, 0.62 ha, bare/built rise

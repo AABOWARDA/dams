@@ -1,0 +1,56 @@
+group Guder_all_2024-12_2026-11: 51 tiles
+  pass1: 10/51 tiles, 16 s
+  pass1: 20/51 tiles, 19 s
+  pass1: 30/51 tiles, 36 s
+  pass1: 40/51 tiles, 50 s
+  pass1: 50/51 tiles, 50 s
+  pass1: 51/51 tiles, 50 s
+pass1 errors: 0 []
+alpha = 0.0516 from 3124530 pixel-observations
+  pass2: 10/51 tiles, 7 s
+  pass2: 20/51 tiles, 10 s
+  pass2: 30/51 tiles, 13 s
+  pass2: 40/51 tiles, 17 s
+  pass2: 50/51 tiles, 22 s
+  pass2: 51/51 tiles, 22 s
+pass2 errors: 0
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/51 tiles, 13 s
+  pass3: 20/51 tiles, 33 s
+  pass3: 30/51 tiles, 33 s
+  pass3: 40/51 tiles, 38 s
+  pass3: 50/51 tiles, 38 s
+  pass3: 51/51 tiles, 38 s
+{
+ "group": "Guder_all_2024-12_2026-11",
+ "tiles": 51,
+ "tiles_ok": 51,
+ "errors": [],
+ "alpha": 0.051601777851424425,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 3124530,
+ "corridor_km2": 612.8,
+ "built_base_ha": 2845.2,
+ "built_comp_ha": 2892.8,
+ "new_ha": 114.2,
+ "polygons": 17,
+ "minutes": 1.9
+}
+Guder_all_2024-12_2026-11: 17 polygons, 4 kept
+  site 1: 8.9777, 37.8642, 1.50 ha, built
+  site 2: 8.9650, 37.8813, 1.14 ha, built
+  site 3: 8.9740, 37.8933, 0.87 ha, bare/built rise
+  site 4: 8.9746, 37.8706, 0.75 ha, built

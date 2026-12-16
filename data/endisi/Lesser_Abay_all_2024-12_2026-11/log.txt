@@ -1,0 +1,49 @@
+group Lesser_Abay_all_2024-12_2026-11: 43 tiles
+  pass1: 10/43 tiles, 19 s
+  pass1: 20/43 tiles, 63 s
+  pass1: 30/43 tiles, 63 s
+  pass1: 40/43 tiles, 70 s
+  pass1: 43/43 tiles, 70 s
+pass1 errors: 0 []
+alpha = 0.0658 from 2691574 pixel-observations
+  pass2: 10/43 tiles, 51 s
+  pass2: 20/43 tiles, 51 s
+  pass2: 30/43 tiles, 51 s
+  pass2: 40/43 tiles, 51 s
+  pass2: 43/43 tiles, 51 s
+pass2 errors: 0
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/43 tiles, 40 s
+  pass3: 20/43 tiles, 40 s
+  pass3: 30/43 tiles, 40 s
+  pass3: 40/43 tiles, 48 s
+  pass3: 43/43 tiles, 48 s
+{
+ "group": "Lesser_Abay_all_2024-12_2026-11",
+ "tiles": 43,
+ "tiles_ok": 43,
+ "errors": [],
+ "alpha": 0.06581882950209225,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 2691574,
+ "corridor_km2": 524.6,
+ "built_base_ha": 1015.4,
+ "built_comp_ha": 770.5,
+ "new_ha": 27.6,
+ "polygons": 0,
+ "minutes": 2.8
+}
+Lesser_Abay_all_2024-12_2026-11: 0 polygons, 0 kept

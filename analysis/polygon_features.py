@@ -24,7 +24,12 @@ def s1(a, b):
     return c.median()
 
 
-img = ee.Image.cat([dw(*r["y1"]).rename([f"{k}_1" for k in DW]), dw(*r["y2"]).rename([f"{k}_2" for k in DW]),
+def wet(year):
+    return ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterDate(f"{year}-06-01", f"{year}-09-30") \
+        .select(["bare", "built"]).mean().reduce(ee.Reducer.sum())
+
+
+img = ee.Image.cat([wet(2025).rename("wetBB_1"), wet(2026).rename("wetBB_2"),dw(*r["y1"]).rename([f"{k}_1" for k in DW]), dw(*r["y2"]).rename([f"{k}_2" for k in DW]),
                     s1(*r["y1"]).rename(["VV_1", "VH_1"]), s1(*r["y2"]).rename(["VV_2", "VH_2"])])
 rows = []
 for g in r["groups"]:
@@ -38,7 +43,7 @@ for g in r["groups"]:
     for f in out.getInfo()["features"]:
         rows.append(f["properties"])
     print(g, len(fc), flush=True)
-keys = ["group", "rank", "area_ha", "lat", "lon", "dENDISI"] + [f"{k}_{t}" for k in DW for t in "12"] + ["VV_1", "VV_2", "VH_1", "VH_2"]
+keys = ["group", "rank", "area_ha", "lat", "lon", "dENDISI"] + [f"{k}_{t}" for k in DW for t in "12"] + ["VV_1", "VV_2", "VH_1", "VH_2", "wetBB_1", "wetBB_2"]
 with open(os.path.join(ROOT, "data", "features", "features.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=keys, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
 print("rows", len(rows))

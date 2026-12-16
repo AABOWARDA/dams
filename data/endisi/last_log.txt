@@ -1,24 +1,24 @@
-group Guder_test: 19 tiles
-  pass1: 10/19 tiles, 2 s
-  pass1: 19/19 tiles, 3 s
+group Guder_thr0: 19 tiles
+  pass1: 10/19 tiles, 3 s
+  pass1: 19/19 tiles, 4 s
 pass1 errors: 0 []
 alpha = 0.0416 from 1424922 pixel-observations
-  pass2: 10/19 tiles, 2 s
-  pass2: 19/19 tiles, 2 s
+  pass2: 10/19 tiles, 3 s
+  pass2: 19/19 tiles, 3 s
 pass2 errors: 0
-Otsu = -0.310; threshold used = 0.100
-  pass3: 10/19 tiles, 3 s
-  pass3: 19/19 tiles, 4 s
+Otsu = -0.310; threshold used = 0.000
+  pass3: 10/19 tiles, 9 s
+  pass3: 19/19 tiles, 14 s
 chips: 8
 {
- "group": "Guder_test",
+ "group": "Guder_thr0",
  "tiles": 19,
  "tiles_ok": 19,
  "errors": [],
  "alpha": 0.04155910663638733,
  "otsu": -0.31000000000000005,
- "thr_used": 0.1,
- "thr_mode": "0.1",
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
  "base": [
   "2025-10-15",
   "2025-12-14"
@@ -32,9 +32,9 @@ chips: 8
  "min_area_m2": 5000,
  "pixel_obs": 1424922,
  "corridor_km2": 279.4,
- "built_base_ha": 938.9,
- "built_comp_ha": 818.2,
- "new_ha": 90.0,
- "polygons": 19,
- "minutes": 0.7
+ "built_base_ha": 2027.1,
+ "built_comp_ha": 1997.8,
+ "new_ha": 345.7,
+ "polygons": 122,
+ "minutes": 1.2
 }

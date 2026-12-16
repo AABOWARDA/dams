@@ -1,0 +1,64 @@
+group Gash_all_2024-12_2026-11: 56 tiles
+  pass1: 10/56 tiles, 123 s
+  pass1: 20/56 tiles, 123 s
+  pass1: 30/56 tiles, 123 s
+  pass1: 40/56 tiles, 123 s
+  pass1: 50/56 tiles, 139 s
+  pass1: 56/56 tiles, 139 s
+pass1 errors: 0 []
+alpha = 0.1185 from 3475328 pixel-observations
+  pass2: 10/56 tiles, 13 s
+  pass2: 20/56 tiles, 17 s
+  pass2: 30/56 tiles, 24 s
+  pass2: 40/56 tiles, 27 s
+  pass2: 50/56 tiles, 39 s
+  pass2: 56/56 tiles, 44 s
+pass2 errors: 0
+Otsu = -0.290; threshold used = 0.000
+  pass3: 10/56 tiles, 22 s
+  pass3: 20/56 tiles, 36 s
+  pass3: 30/56 tiles, 36 s
+  pass3: 40/56 tiles, 44 s
+  pass3: 50/56 tiles, 46 s
+  pass3: 56/56 tiles, 46 s
+{
+ "group": "Gash_all_2024-12_2026-11",
+ "tiles": 56,
+ "tiles_ok": 56,
+ "errors": [],
+ "alpha": 0.11853322524269859,
+ "otsu": -0.29000000000000004,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 3475328,
+ "corridor_km2": 668.0,
+ "built_base_ha": 4829.3,
+ "built_comp_ha": 5175.6,
+ "new_ha": 218.7,
+ "polygons": 107,
+ "minutes": 3.8
+}
+Gash_all_2024-12_2026-11: 107 polygons, 15 kept
+  site 1: 14.7190, 38.0655, 4.59 ha, bare/built rise
+  site 2: 14.9436, 37.2887, 3.62 ha, bare/built rise
+  site 3: 15.1825, 36.5127, 2.97 ha, bare/built rise
+  site 4: 15.1412, 36.7563, 2.08 ha, bare/built rise
+  site 5: 15.1507, 36.7723, 1.58 ha, bare/built rise
+  site 6: 14.8572, 37.2932, 1.54 ha, bare/built rise
+  site 7: 14.9349, 37.2940, 0.96 ha, bare/built rise
+  site 8: 15.1522, 36.6271, 0.96 ha, bare/built rise
+  site 9: 15.1572, 36.6241, 0.77 ha, bare/built rise
+  site 10: 14.9301, 37.2961, 0.69 ha, bare/built rise
+  site 11: 14.9311, 37.7124, 0.50 ha, bare/built rise
+  site 12: 15.1784, 36.5225, 0.50 ha, bare/built rise

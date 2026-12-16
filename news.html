@@ -65,6 +65,14 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vert
 .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .small{font-size:14px;color:var(--mute)}
 section.sec{padding-bottom:22px}
+#s2{width:min(780px,96vw);max-height:96vh;overflow:auto;border:1.5px solid #6b7491;border-radius:10px;background:var(--panel);color:var(--ink);padding:16px}
+#s2::backdrop{background:#000b}
+#s2 .view{position:relative;aspect-ratio:1;background:#0b0d14;margin:10px 0;direction:ltr;max-height:66vh;max-width:66vh;margin-inline:auto}
+#s2 img{width:100%;height:100%;display:block;object-fit:contain}
+#s2 .mark{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0009;pointer-events:none}
+#s2 .msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:#0b0d14cc;font-weight:600;direction:rtl}
+#s2 [hidden]{display:none}#s2 .btn:disabled{opacity:.4;cursor:default}
+.shot{white-space:nowrap}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis div:last-child{grid-column:1/-1}#map{height:360px}.bar label{flex:1 1 140px}.bar select,.bar input[type=search]{max-width:none;width:100%}}
 </style>
 </head>
@@ -106,7 +114,7 @@ section.sec{padding-bottom:22px}
  <section class="sec panel" style="margin-bottom:18px">
   <div class="row"><h2>سجل المواقع</h2><span><a class="btn" href="data/news/sites.csv" download>تحميل الجدول لبرنامج إكسل</a> <a class="btn" href="data/news/sites.geojson" download>تحميل المواقع لبرامج الخرائط</a></span></div>
   <p class="small">لتأكيد موقع أو رفضه أو تصحيح إحداثياته، عدّل <a href="https://github.com/AABOWARDA/dams/edit/main/data/news/reviews.json">ملف المراجعة</a> باستخدام رقم الموقع، مثل: <code dir="ltr">"c_name": {"status": "confirmed", "lat": 9.1, "lon": 37.2}</code></p>
-  <div class="scroll"><table><thead><tr><th>السد / الموقع</th><th>الثقة</th><th>النهر</th><th>الحالة</th><th>الإحداثيات</th><th>أساس الموقع</th><th>أخبار</th><th>مواقع إخبارية</th><th>آخر ذكر</th></tr></thead><tbody id="sites"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>السد / الموقع</th><th>الثقة</th><th>النهر</th><th>الحالة</th><th>صورة سنتنال</th><th>الإحداثيات</th><th>أساس الموقع</th><th>أخبار</th><th>مواقع إخبارية</th><th>آخر ذكر</th></tr></thead><tbody id="sites"></tbody></table></div>
  </section>
 
  <details class="panel" style="margin-bottom:30px"><summary style="cursor:pointer;font-weight:700">حالة المصادر وطريقة العمل</summary>
@@ -114,6 +122,14 @@ section.sec{padding-bottom:22px}
   <div class="scroll"><table><thead><tr><th>المصدر</th><th>الحالة في آخر تشغيل</th><th>أخبار ذات صلة</th><th>تفاصيل</th></tr></thead><tbody id="src"></tbody></table></div>
  </details>
 </main>
+<dialog id="s2" aria-labelledby="s2-t">
+ <div class="row"><h2 id="s2-t"></h2><button class="btn" id="s2-x">إغلاق</button></div>
+ <div id="s2-d" style="font-size:17px;font-weight:600;margin-top:4px"></div>
+ <div class="view"><img id="s2-i" alt=""><span class="mark" id="s2-m"></span><div class="msg" id="s2-g" role="status"></div></div>
+ <div class="grp"><button class="btn" id="s2-new">صورة أحدث</button><button class="btn" id="s2-old">صورة أقدم</button><button class="btn" id="s2-yr">قبل سنة</button><button class="btn" id="s2-top">أحدث صورة</button></div>
+ <div class="grp" style="margin-top:8px"><b>مساحة العرض</b><button class="btn" data-km="4">٤ كم</button><button class="btn" data-km="10">١٠ كم</button><button class="btn" data-km="25">٢٥ كم</button><a class="btn" id="s2-a" target="_blank" rel="noopener">فتح الصورة وحدها</a></div>
+ <p class="small" id="s2-n"></p>
+</dialog>
 <div id="tip" role="status"></div>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
@@ -166,12 +182,12 @@ function pins(cnt){
  SI.filter(s=>s.lat!=null&&(s.known||cnt[s.id])).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)).forEach(s=>{
   const n=cnt[s.id]||0,r=n?Math.min(34,12+Math.sqrt(n)*2):9;
   const ic=L.divIcon({className:"",iconSize:[r,r],html:`<i class="dot ${s.conf}" style="--c:var(${COL[s.conf]});width:${r}px;height:${r}px;margin:0;display:block;opacity:${n?.88:.55};box-shadow:0 0 0 2px var(--panel)"></i>`});
-  L.marker([s.lat,s.lon],{icon:ic,title:s.ar,alt:s.ar}).addTo(layer).bindPopup(`<b>${esc(s.ar)}</b><br>${CONF[s.conf]} · ${esc(s.basis)}<br>${s.river?esc(s.river)+" · ":""}${esc(s.status)}<br><span dir="ltr">${coord(s)}</span><br>${ar(n)} خبر في الفترة<br><a href="#newsbox" data-site="${esc(s.id)}">اعرض أخباره</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">صورة القمر</a>`);
+  L.marker([s.lat,s.lon],{icon:ic,title:s.ar,alt:s.ar}).addTo(layer).bindPopup(`<b>${esc(s.ar)}</b><br>${CONF[s.conf]} · ${esc(s.basis)}<br>${s.river?esc(s.river)+" · ":""}${esc(s.status)}<br><span dir="ltr">${coord(s)}</span><br>${ar(n)} خبر في الفترة<br><button class="tag" data-s2="${esc(s.id)}">صورة سنتنال الحديثة</button><br><a href="#newsbox" data-site="${esc(s.id)}">اعرض أخباره</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">خرائط جوجل</a>`);
  });
 }
 function table(cnt){
  const o={review:0,approx:1,confirmed:2};
- $("sites").innerHTML=[...SI].sort((a,b)=>(b.n>0)-(a.n>0)||o[a.conf]-o[b.conf]||b.n-a.n).map(s=>`<tr><td><button class="tag" data-site="${esc(s.id)}">${esc(s.ar)}</button><br><span class="small" dir="ltr">${esc(s.en)} · ${esc(s.id)}</span></td><td><i class="dot ${s.conf}" style="--c:var(${COL[s.conf]})"></i>${CONF[s.conf]}</td><td>${esc(s.river)||"–"}</td><td>${esc(s.status)}</td><td dir="ltr" style="white-space:nowrap">${s.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">${coord(s)}</a>`:"–"}</td><td>${esc(s.basis)}${s.note?"<br>"+esc(s.note):""}</td><td class="num">${ar(s.n)}</td><td class="num">${ar(s.outlets)}</td><td>${s.last?day(s.last):"–"}</td></tr>`).join("");
+ $("sites").innerHTML=[...SI].sort((a,b)=>(b.n>0)-(a.n>0)||o[a.conf]-o[b.conf]||b.n-a.n).map(s=>`<tr><td><button class="tag" data-site="${esc(s.id)}">${esc(s.ar)}</button><br><span class="small" dir="ltr">${esc(s.en)} · ${esc(s.id)}</span></td><td><i class="dot ${s.conf}" style="--c:var(${COL[s.conf]})"></i>${CONF[s.conf]}</td><td>${esc(s.river)||"–"}</td><td>${esc(s.status)}</td><td>${s.lat!=null?`<button class="tag shot" data-s2="${esc(s.id)}">عرض أحدث صورة</button>`:`<span class="small">لا توجد إحداثيات</span>`}</td><td dir="ltr" style="white-space:nowrap">${s.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">${coord(s)}</a>`:"–"}</td><td>${esc(s.basis)}${s.note?"<br>"+esc(s.note):""}</td><td class="num">${ar(s.n)}</td><td class="num">${ar(s.outlets)}</td><td>${s.last?day(s.last):"–"}</td></tr>`).join("");
 }
 // simplified outline and rivers
 const RIVERS=[
@@ -194,8 +210,46 @@ function initMap(){
  const g=L.layerGroup([L.polygon(fl(ETH),{className:"eth",weight:1.5,fillOpacity:.12,interactive:false}),...RIVERS.map(([n,p,w])=>L.polyline(fl(p),{className:"riv",weight:w,opacity:.7,interactive:false}))]);
  osm.on("tileerror",()=>{if(!map.hasLayer(g))g.addTo(map)});layer=L.layerGroup().addTo(map);
 }
+// Sentinel-2 viewer: scenes and cropped pictures come live from Microsoft Planetary Computer (no key)
+const PC="https://planetarycomputer.microsoft.com/api/";let S=null;
+async function openS2(id){
+ const s=SID[id];if(!s||s.lat==null)return;
+ const me=S={s,list:[],i:0,km:10};$("s2-t").textContent=s.ar;$("s2-d").textContent="";$("s2-i").removeAttribute("src");$("s2-i").alt="";$("s2-m").hidden=true;
+ $("s2-n").textContent=(s.conf==="confirmed"?"":"الإحداثيات غير مؤكدة، فقد يكون موقع السد الفعلي بعيداً عن الدائرة. ")+"الدائرة على إحداثيات السجل. دقة الصورة ١٠ أمتار، والشمال لأعلى. المصدر: Copernicus Sentinel-2 عبر Microsoft Planetary Computer.";
+ msg("جارٍ البحث عن أحدث صورة…");ctl();if(!$("s2").open)$("s2").showModal();
+ try{
+  const r=await fetch(PC+"stac/v1/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({collections:["sentinel-2-l2a"],intersects:{type:"Point",coordinates:[s.lon,s.lat]},datetime:new Date(Date.now()-420*864e5).toISOString()+"/..",query:{"eo:cloud_cover":{lt:20}},sortby:[{field:"datetime",direction:"desc"}],limit:250,fields:{include:["id","bbox","properties.datetime","properties.eo:cloud_cover"],exclude:["assets","links","geometry"]}})});
+  if(!r.ok)throw r.status;
+  const f=(await r.json()).features,by={};
+  // one scene per day: the tile in which the site is farthest from the edge
+  const edge=x=>Math.min(s.lon-x.bbox[0],x.bbox[2]-s.lon,s.lat-x.bbox[1],x.bbox[3]-s.lat);
+  f.forEach(x=>{const k=x.properties.datetime.slice(0,10);if(!by[k]||edge(x)>edge(by[k]))by[k]=x});
+  if(S!==me)return;
+  me.list=Object.keys(by).sort().reverse().map(k=>by[k]);
+  if(!me.list.length)return msg("لا توجد صورة قليلة السحب لهذا الموقع في آخر سنة.");
+  showS2();
+ }catch(e){if(S===me)msg("تعذر الاتصال بمصدر الصور. حاول مرة أخرى بعد قليل.")}
+}
+const msg=t=>{$("s2-g").textContent=t;$("s2-g").hidden=!t};
+function yearAgo(){const t=new Date(S.list[S.i].properties.datetime)-365*864e5;let b=S.i;S.list.forEach((x,i)=>{if(Math.abs(new Date(x.properties.datetime)-t)<Math.abs(new Date(S.list[b].properties.datetime)-t))b=i});return b}
+function ctl(){
+ const n=S.list.length;$("s2-new").disabled=$("s2-top").disabled=!n||S.i===0;$("s2-old").disabled=!n||S.i===n-1;
+ $("s2-yr").disabled=!n||Math.abs(new Date(S.list[S.i].properties.datetime)-new Date(S.list[yearAgo()].properties.datetime)-365*864e5)>45*864e5;
+ $("s2-a").hidden=!n;document.querySelectorAll("[data-km]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.km===S.km));
+}
+function showS2(){
+ const {s,list,i,km}=S,x=list[i],dy=km/2/110.6,dx=km/2/(111.32*Math.cos(s.lat*Math.PI/180)),px=Math.min(1000,Math.max(800,km*100));
+ const u=PC+`data/v1/item/bbox/${[s.lon-dx,s.lat-dy,s.lon+dx,s.lat+dy].map(v=>v.toFixed(5)).join(",")}/${px}x${px}.png?collection=sentinel-2-l2a&item=${encodeURIComponent(x.id)}&assets=visual&asset_bidx=${encodeURIComponent("visual|1,2,3")}&nodata=0`;
+ const im=$("s2-i");$("s2-d").textContent=`تاريخ التصوير: ${day(x.properties.datetime)} · السحب في المشهد كله: ${ar(Math.round(x.properties["eo:cloud_cover"]))}٪ · صورة ${ar(i+1)} من ${ar(list.length)}`;
+ msg("جارٍ تحميل الصورة…");$("s2-m").hidden=true;
+ im.onload=()=>{msg("");$("s2-m").hidden=false};im.onerror=()=>msg("تعذر تحميل هذه الصورة. جرّب «صورة أقدم».");
+ im.alt=`صورة سنتنال لموقع ${s.ar} بتاريخ ${day(x.properties.datetime)}`;im.src=u;$("s2-a").href=u;ctl();
+}
+const go=f=>()=>{if(S&&S.list.length){S.i=f();showS2()}};
+$("s2-new").onclick=go(()=>Math.max(0,S.i-1));$("s2-old").onclick=go(()=>Math.min(S.list.length-1,S.i+1));$("s2-yr").onclick=go(yearAgo);$("s2-top").onclick=go(()=>0);
+$("s2-x").onclick=()=>$("s2").close();$("s2").addEventListener("close",()=>S=null);$("s2").addEventListener("click",e=>{if(e.target===$("s2"))$("s2").close();const k=e.target.closest("[data-km]");if(k&&S){S.km=+k.dataset.km;S.list.length?showS2():ctl()}});
 function pickSite(id){const e=$("f-site");if(![...e.options].some(o=>o.value===id))return;e.value=id;shown=30;render();$("newsbox").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
-document.addEventListener("click",e=>{const d=e.target.closest("[data-days]"),k=e.target.closest("[data-pick]");if(d||k){if(d)$("f-days").value=d.dataset.days;else $("f-cat").value=k.dataset.pick;shown=30;return render()}const s=e.target.closest("[data-site]");if(s){e.preventDefault();map&&map.closePopup();return pickSite(s.dataset.site)}const c=e.target.closest("[data-cat]");if(c){$("f-cat").value=$("f-cat").value===c.dataset.cat?"":c.dataset.cat;shown=30;render()}});
+document.addEventListener("click",e=>{const v=e.target.closest("[data-s2]");if(v)return openS2(v.dataset.s2);const d=e.target.closest("[data-days]"),k=e.target.closest("[data-pick]");if(d||k){if(d)$("f-days").value=d.dataset.days;else $("f-cat").value=k.dataset.pick;shown=30;return render()}const s=e.target.closest("[data-site]");if(s){e.preventDefault();map&&map.closePopup();return pickSite(s.dataset.site)}const c=e.target.closest("[data-cat]");if(c){$("f-cat").value=$("f-cat").value===c.dataset.cat?"":c.dataset.cat;shown=30;render()}});
 $("filters").addEventListener("input",()=>{shown=30;render()});
 $("f-reset").onclick=()=>{$("f-days").value="90";["f-cat","f-site","f-lang","f-q"].forEach(x=>$(x).value="");$("f-all").checked=false;shown=30;render()};
 $("more").onclick=()=>{shown+=30;render()};

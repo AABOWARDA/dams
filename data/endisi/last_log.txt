@@ -1,23 +1,48 @@
-group Guder_year: 19 tiles
-  pass1: 10/19 tiles, 21 s
-  pass1: 19/19 tiles, 23 s
+group Abay_mainstem_year_thr0: 98 tiles
+  pass1: 10/98 tiles, 4 s
+  pass1: 20/98 tiles, 6 s
+  pass1: 30/98 tiles, 7 s
+  pass1: 40/98 tiles, 10 s
+  pass1: 50/98 tiles, 11 s
+  pass1: 60/98 tiles, 13 s
+  pass1: 70/98 tiles, 14 s
+  pass1: 80/98 tiles, 17 s
+  pass1: 90/98 tiles, 19 s
+  pass1: 98/98 tiles, 19 s
 pass1 errors: 0 []
-alpha = 0.0521 from 1424922 pixel-observations
-  pass2: 10/19 tiles, 10 s
-  pass2: 19/19 tiles, 18 s
+alpha = 0.0683 from 9263324 pixel-observations
+  pass2: 10/98 tiles, 3 s
+  pass2: 20/98 tiles, 4 s
+  pass2: 30/98 tiles, 6 s
+  pass2: 40/98 tiles, 8 s
+  pass2: 50/98 tiles, 10 s
+  pass2: 60/98 tiles, 11 s
+  pass2: 70/98 tiles, 15 s
+  pass2: 80/98 tiles, 15 s
+  pass2: 90/98 tiles, 17 s
+  pass2: 98/98 tiles, 17 s
 pass2 errors: 0
-Otsu = -0.330; threshold used = 0.100
-  pass3: 10/19 tiles, 8 s
-  pass3: 19/19 tiles, 8 s
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/98 tiles, 28 s
+  pass3: 20/98 tiles, 52 s
+  pass3: 30/98 tiles, 65 s
+  pass3: 40/98 tiles, 77 s
+  pass3: 50/98 tiles, 95 s
+  pass3: 60/98 tiles, 110 s
+  pass3: 70/98 tiles, 127 s
+  pass3: 80/98 tiles, 151 s
+  pass3: 90/98 tiles, 168 s
+  pass3: 98/98 tiles, 171 s
+chips: 12
 {
- "group": "Guder_year",
- "tiles": 19,
- "tiles_ok": 19,
+ "group": "Abay_mainstem_year_thr0",
+ "tiles": 98,
+ "tiles_ok": 98,
  "errors": [],
- "alpha": 0.05212638640094182,
+ "alpha": 0.0682931065414434,
  "otsu": -0.32999999999999996,
- "thr_used": 0.1,
- "thr_mode": "0.1",
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
  "base": [
   "2024-12-01",
   "2025-11-30"
@@ -29,11 +54,11 @@ Otsu = -0.330; threshold used = 0.100
  "dmin": 0.15,
  "mask": "SCL",
  "min_area_m2": 5000,
- "pixel_obs": 1424922,
- "corridor_km2": 279.4,
- "built_base_ha": 448.4,
- "built_comp_ha": 409.2,
- "new_ha": 10.2,
- "polygons": 0,
- "minutes": 0.8
+ "pixel_obs": 9263324,
+ "corridor_km2": 1810.7,
+ "built_base_ha": 7258.5,
+ "built_comp_ha": 7132.5,
+ "new_ha": 193.4,
+ "polygons": 70,
+ "minutes": 6.5
 }

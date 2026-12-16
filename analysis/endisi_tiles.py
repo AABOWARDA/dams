@@ -187,6 +187,8 @@ def main():
 
     # pass 1 -> alpha
     p1 = run_all(pass1, tiles, req)
+    bad = [str(x)[:200] for x in p1 if isinstance(x, Exception)]
+    print(f"pass1 errors: {len(bad)}", bad[:3], flush=True)
     S = {k: 0.0 for k in ("b", "r", "m", "nb", "nr", "nm")}
     for x in p1:
         if isinstance(x, Exception):
@@ -202,6 +204,7 @@ def main():
 
     # pass 2 -> threshold
     p2 = run_all(pass2, tiles, req, alpha)
+    print(f"pass2 errors: {sum(isinstance(x, Exception) for x in p2)}", flush=True)
     hist = sum(x for x in p2 if not isinstance(x, Exception))
     thr_otsu = otsu(hist)
     thr = thr_otsu if req.get("thr", "otsu") == "otsu" else float(req["thr"])
@@ -222,8 +225,8 @@ def main():
                      "built_base_ha": round((ar.get("built0") or 0) / 1e4, 2),
                      "built_comp_ha": round((ar.get("built1") or 0) / 1e4, 2),
                      "new_ha": round((ar.get("new") or 0) / 1e4, 2),
-                     "n_polygons": len(b["poly"]["features"])})
-        for f in b["poly"]["features"]:
+                     "n_polygons": len(b["poly"].get("features", []))})
+        for f in b["poly"].get("features", []):
             f["properties"].update(tile_id=t["id"], area_ha=round(f["properties"]["area_m2"] / 1e4, 3))
             feats.append(f)
 

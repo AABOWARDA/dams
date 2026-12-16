@@ -1,0 +1,33 @@
+name: spot
+on:
+  push:
+    paths: ["data/spot/request.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install earthengine-api
+      - name: Earth Engine
+        env:
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+        run: |
+          set -o pipefail
+          python -u analysis/spot_series.py 2>&1 | tee data/spot/last_log.txt
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "rivers-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/spot || true
+          git diff --cached --quiet || git commit -m "spot: images"
+          git pull --rebase -q && git push

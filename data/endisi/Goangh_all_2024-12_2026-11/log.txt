@@ -1,0 +1,51 @@
+group Goangh_all_2024-12_2026-11: 45 tiles
+  pass1: 10/45 tiles, 25 s
+  pass1: 20/45 tiles, 36 s
+  pass1: 30/45 tiles, 48 s
+  pass1: 40/45 tiles, 70 s
+  pass1: 45/45 tiles, 70 s
+pass1 errors: 0 []
+alpha = 0.0668 from 2787546 pixel-observations
+  pass2: 10/45 tiles, 12 s
+  pass2: 20/45 tiles, 80 s
+  pass2: 30/45 tiles, 80 s
+  pass2: 40/45 tiles, 84 s
+  pass2: 45/45 tiles, 84 s
+pass2 errors: 0
+Otsu = -0.370; threshold used = 0.000
+  pass3: 10/45 tiles, 12 s
+  pass3: 20/45 tiles, 21 s
+  pass3: 30/45 tiles, 60 s
+  pass3: 40/45 tiles, 60 s
+  pass3: 45/45 tiles, 60 s
+{
+ "group": "Goangh_all_2024-12_2026-11",
+ "tiles": 45,
+ "tiles_ok": 45,
+ "errors": [],
+ "alpha": 0.06677153700183779,
+ "otsu": -0.37,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 2787546,
+ "corridor_km2": 540.8,
+ "built_base_ha": 1128.8,
+ "built_comp_ha": 958.3,
+ "new_ha": 38.7,
+ "polygons": 7,
+ "minutes": 3.6
+}
+Goangh_all_2024-12_2026-11: 7 polygons, 2 kept
+  site 1: 12.5450, 37.4370, 0.86 ha, built
+  site 2: 12.4905, 37.4568, 0.55 ha, bare/built rise

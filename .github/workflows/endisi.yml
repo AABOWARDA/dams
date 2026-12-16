@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install earthengine-api numpy
+      - run: pip install earthengine-api numpy shapely
       - name: Earth Engine
         env:
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
@@ -31,7 +31,12 @@ jobs:
           EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
         run: |
           set -o pipefail
-          python -u analysis/endisi_tiles.py 2>&1 | tee data/endisi/last_log.txt
+          if python -c "import json,sys;sys.exit(0 if json.load(open('data/endisi/request.json')).get('sites_only') else 1)"; then
+            echo "sites only" | tee data/endisi/last_log.txt
+          else
+            python -u analysis/endisi_tiles.py 2>&1 | tee data/endisi/last_log.txt
+          fi
+          python -u analysis/endisi_sites.py 2>&1 | tee -a data/endisi/last_log.txt
       - name: Commit results
         if: always()
         run: |

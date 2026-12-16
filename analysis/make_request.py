@@ -13,6 +13,7 @@ import argparse, datetime as dt, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "endisi")
+EN = {"Blue Nile": "Blue Nile (Abay)", "Tekeze": "Tekeze", "Gash": "Gash (Mareb)"}
 AR = {"Blue Nile": "أباي (النيل الأزرق)", "Tekeze": "تكزي", "Didessa": "ديدسا", "Dabus": "دابوس", "Dindar": "الدندر",
       "Shinfa": "شنفا", "Angereb": "أنجريب", "Atbara": "عطبرة", "Gash": "القاش (مأرب)", "Guder": "جودر", "Muger": "موجر",
       "Jamma": "جيما", "Birr": "بير", "Gumara": "قمارا", "Reb": "ريب", "Lesser Abay": "أباي الصغير", "Kusa": "كوسا",
@@ -47,7 +48,8 @@ def main():
 
     if a.cmd == "plan":
         if a.event == "push":
-            out = ["__file__"]
+            req = json.load(open(os.path.join(DATA, "request.json")))
+            out = ["__file__:" + g["group"] for g in req["groups"]] if "groups" in req else ["__file__"]
         elif a.event == "schedule" or a.river in ("", "ALL"):
             out = rivers()
         else:
@@ -55,9 +57,14 @@ def main():
         print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
         return
 
-    if a.river == "__file__":
-        shutil.copy(os.path.join(DATA, "request.json"), a.out)
-        print(open(a.out).read())
+    if a.river.startswith("__file__"):
+        req = json.load(open(os.path.join(DATA, "request.json")))
+        if ":" in a.river:  # one group of a sites-only batch
+            g = a.river.split(":", 1)[1]
+            req = dict(req, **next(x for x in req["groups"] if x["group"] == g))
+            req.pop("groups", None)
+        json.dump(req, open(a.out, "w"), ensure_ascii=False, indent=1)
+        print(req.get("group"))
         return
     scope = a.scope or ("all" if a.event == "schedule" else "main")
     base, comp = last_years()
@@ -71,7 +78,7 @@ def main():
     tiles = json.load(open(os.path.join(DATA, "river_tiles.json")))[a.river][scope]
     slug = re.sub(r"[^A-Za-z0-9]+", "_", a.river).strip("_")
     group = f"{slug}_{scope}_{base[0][:7]}_{comp[1][:7]}" + ("" if thr == 0 else f"_t{thr:g}")
-    label = f"{AR.get(a.river, a.river)} – {'المجرى الرئيسي' if scope == 'main' else 'بالروافد'} – {base[0]} ← {comp[1]}"
+    label = f"{EN.get(a.river, a.river)} – {'main stem' if scope == 'main' else 'with tributaries'} – {base[0][:7]} vs {comp[1][:7]}"
     req = {"group": group, "label": label, "river": a.river, "scope": scope, "tiles": tiles,
            "base": base, "comp": comp, "thr": thr, "dmin": 0.15, "min_area_m2": 5000, "mask": "SCL", "chips": 0}
     json.dump(req, open(a.out, "w"), ensure_ascii=False, indent=1)

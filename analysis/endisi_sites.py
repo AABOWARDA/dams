@@ -128,12 +128,10 @@ def main():
         lon, lat = c.x, c.y
         dy, dx = HALF_M / 110540, HALF_M / (111320 * math.cos(math.radians(lat)))
         box = ee.Geometry.Rectangle([lon - dx, lat - dy, lon + dx, lat + dy])
-        outline = ee.Image().byte().paint(ee.FeatureCollection([ee.Feature(ee.Geometry(mapping(s["geom"])))]), 1, 2) \
-            .visualize(palette=["ffff00"])
         imgs = []
         for k, (a, b, label) in enumerate(seasons, 1):
             vis, nimg = s2vis(box, a, b)
-            png = ee.data.computePixels({"expression": vis.blend(outline), "fileFormat": "PNG",
+            png = ee.data.computePixels({"expression": vis, "fileFormat": "PNG",
                 "grid": {"dimensions": {"width": PX, "height": PX},
                          "affineTransform": {"scaleX": 2 * dx / PX, "shearX": 0, "translateX": lon - dx,
                                              "shearY": 0, "scaleY": -2 * dy / PX, "translateY": lat + dy},
@@ -141,7 +139,12 @@ def main():
             name = f"site{n:03d}_{k}.png"
             open(os.path.join(out, name), "wb").write(png)
             imgs.append({"file": name, "label": label})
+        geo = s["geom"].simplify(0.00003)
+        polys = [geo] if geo.geom_type == "Polygon" else list(getattr(geo, "geoms", []))
+        rings = [[[round(x, 6), round(y, 6)] for x, y in p.exterior.coords] for p in polys if p.geom_type == "Polygon"]
         sites.append({"id": f"{group}-{n:03d}", "n": n, "lat": round(lat, 5), "lon": round(lon, 5),
+                      "bounds": [round(lon - dx, 6), round(lat - dy, 6), round(lon + dx, 6), round(lat + dy, 6)],
+                      "outline": rings,
                       "area_ha": round(s["area_ha"], 2), "tile_id": s["tile_id"], "rule": s["rule"],
                       "metrics": s["m"], "images": imgs, "window_m": 2 * HALF_M})
         print(f"  site {n}: {lat:.4f}, {lon:.4f}, {s['area_ha']:.2f} ha, {s['rule']}", flush=True)

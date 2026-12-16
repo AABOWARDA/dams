@@ -1,0 +1,177 @@
+group Blue_Nile_all_2024-12_2026-11: 403 tiles
+  pass1: 10/403 tiles, 18 s
+  pass1: 20/403 tiles, 32 s
+  pass1: 30/403 tiles, 49 s
+  pass1: 40/403 tiles, 69 s
+  pass1: 50/403 tiles, 82 s
+  pass1: 60/403 tiles, 82 s
+  pass1: 70/403 tiles, 127 s
+  pass1: 80/403 tiles, 127 s
+  pass1: 90/403 tiles, 127 s
+  pass1: 100/403 tiles, 127 s
+  pass1: 110/403 tiles, 146 s
+  pass1: 120/403 tiles, 146 s
+  pass1: 130/403 tiles, 154 s
+  pass1: 140/403 tiles, 189 s
+  pass1: 150/403 tiles, 189 s
+  pass1: 160/403 tiles, 189 s
+  pass1: 170/403 tiles, 203 s
+  pass1: 180/403 tiles, 215 s
+  pass1: 190/403 tiles, 225 s
+  pass1: 200/403 tiles, 243 s
+  pass1: 210/403 tiles, 252 s
+  pass1: 220/403 tiles, 263 s
+  pass1: 230/403 tiles, 285 s
+  pass1: 240/403 tiles, 287 s
+  pass1: 250/403 tiles, 295 s
+  pass1: 260/403 tiles, 322 s
+  pass1: 270/403 tiles, 334 s
+  pass1: 280/403 tiles, 340 s
+  pass1: 290/403 tiles, 385 s
+  pass1: 300/403 tiles, 387 s
+  pass1: 310/403 tiles, 411 s
+  pass1: 320/403 tiles, 411 s
+  pass1: 330/403 tiles, 427 s
+  pass1: 340/403 tiles, 427 s
+  pass1: 350/403 tiles, 435 s
+  pass1: 360/403 tiles, 442 s
+  pass1: 370/403 tiles, 453 s
+  pass1: 380/403 tiles, 473 s
+  pass1: 390/403 tiles, 474 s
+  pass1: 400/403 tiles, 486 s
+  pass1: 403/403 tiles, 487 s
+pass1 errors: 0 []
+alpha = 0.0696 from 29422668 pixel-observations
+  pass2: 10/403 tiles, 12 s
+  pass2: 20/403 tiles, 26 s
+  pass2: 30/403 tiles, 41 s
+  pass2: 40/403 tiles, 49 s
+  pass2: 50/403 tiles, 56 s
+  pass2: 60/403 tiles, 63 s
+  pass2: 70/403 tiles, 74 s
+  pass2: 80/403 tiles, 86 s
+  pass2: 90/403 tiles, 93 s
+  pass2: 100/403 tiles, 101 s
+  pass2: 110/403 tiles, 112 s
+  pass2: 120/403 tiles, 118 s
+  pass2: 130/403 tiles, 134 s
+  pass2: 140/403 tiles, 135 s
+  pass2: 150/403 tiles, 148 s
+  pass2: 160/403 tiles, 160 s
+  pass2: 170/403 tiles, 163 s
+  pass2: 180/403 tiles, 196 s
+  pass2: 190/403 tiles, 196 s
+  pass2: 200/403 tiles, 203 s
+  pass2: 210/403 tiles, 209 s
+  pass2: 220/403 tiles, 220 s
+  pass2: 230/403 tiles, 232 s
+  pass2: 240/403 tiles, 243 s
+  pass2: 250/403 tiles, 250 s
+  pass2: 260/403 tiles, 279 s
+  pass2: 270/403 tiles, 303 s
+  pass2: 280/403 tiles, 318 s
+  pass2: 290/403 tiles, 338 s
+  pass2: 300/403 tiles, 338 s
+  pass2: 310/403 tiles, 352 s
+  pass2: 320/403 tiles, 389 s
+  pass2: 330/403 tiles, 398 s
+  pass2: 340/403 tiles, 399 s
+  pass2: 350/403 tiles, 412 s
+  pass2: 360/403 tiles, 426 s
+  pass2: 370/403 tiles, 463 s
+  pass2: 380/403 tiles, 463 s
+  pass2: 390/403 tiles, 463 s
+  pass2: 400/403 tiles, 470 s
+  pass2: 403/403 tiles, 471 s
+pass2 errors: 0
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/403 tiles, 60 s
+  pass3: 20/403 tiles, 98 s
+  pass3: 30/403 tiles, 141 s
+  pass3: 40/403 tiles, 161 s
+  pass3: 50/403 tiles, 171 s
+  pass3: 60/403 tiles, 171 s
+  pass3: 70/403 tiles, 194 s
+  pass3: 80/403 tiles, 226 s
+  pass3: 90/403 tiles, 244 s
+  pass3: 100/403 tiles, 244 s
+  pass3: 110/403 tiles, 275 s
+  pass3: 120/403 tiles, 300 s
+  pass3: 130/403 tiles, 322 s
+  pass3: 140/403 tiles, 330 s
+  pass3: 150/403 tiles, 349 s
+  pass3: 160/403 tiles, 363 s
+  pass3: 170/403 tiles, 374 s
+  pass3: 180/403 tiles, 410 s
+  pass3: 190/403 tiles, 416 s
+  pass3: 200/403 tiles, 434 s
+  pass3: 210/403 tiles, 458 s
+  pass3: 220/403 tiles, 489 s
+  pass3: 230/403 tiles, 502 s
+  pass3: 240/403 tiles, 512 s
+  pass3: 250/403 tiles, 542 s
+  pass3: 260/403 tiles, 700 s
+  pass3: 270/403 tiles, 700 s
+  pass3: 280/403 tiles, 700 s
+  pass3: 290/403 tiles, 700 s
+  pass3: 300/403 tiles, 700 s
+  pass3: 310/403 tiles, 700 s
+  pass3: 320/403 tiles, 700 s
+  pass3: 330/403 tiles, 730 s
+  pass3: 340/403 tiles, 730 s
+  pass3: 350/403 tiles, 748 s
+  pass3: 360/403 tiles, 799 s
+  pass3: 370/403 tiles, 799 s
+  pass3: 380/403 tiles, 828 s
+  pass3: 390/403 tiles, 851 s
+  pass3: 400/403 tiles, 877 s
+  pass3: 403/403 tiles, 877 s
+{
+ "group": "Blue_Nile_all_2024-12_2026-11",
+ "tiles": 403,
+ "tiles_ok": 403,
+ "errors": [],
+ "alpha": 0.06963201723105061,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 29422668,
+ "corridor_km2": 5749.1,
+ "built_base_ha": 19818.7,
+ "built_comp_ha": 17774.3,
+ "new_ha": 465.9,
+ "polygons": 156,
+ "minutes": 30.6
+}
+Blue_Nile_all_2024-12_2026-11: 156 polygons, 28 kept
+  site 1: 10.5013, 35.0105, 8.36 ha, bare/built rise
+  site 2: 11.1215, 34.9870, 4.15 ha, trees cleared, stays bare in rains
+  site 3: 10.5014, 34.9916, 2.83 ha, bare/built rise
+  site 4: 10.0621, 37.4987, 2.08 ha, bare/built rise
+  site 5: 11.1526, 34.9842, 1.76 ha, trees cleared, stays bare in rains
+  site 6: 10.3841, 38.7036, 1.73 ha, bare/built rise
+  site 7: 11.2290, 34.9693, 1.72 ha, bare/built rise
+  site 8: 11.1466, 34.9878, 1.53 ha, bare/built rise
+  site 9: 11.5988, 37.4067, 1.29 ha, bare/built rise
+  site 10: 11.1296, 34.9863, 1.25 ha, trees cleared, stays bare in rains
+  site 11: 11.0664, 34.9736, 1.18 ha, trees cleared, stays bare in rains
+  site 12: 10.8653, 38.6810, 1.14 ha, bare/built rise
+  site 13: 11.1167, 34.9905, 1.10 ha, bare/built rise
+  site 14: 11.1644, 34.9855, 0.98 ha, trees cleared, stays bare in rains
+  site 15: 11.6058, 37.4317, 0.70 ha, bare/built rise
+  site 16: 10.5006, 35.0010, 0.67 ha, bare/built rise
+  site 17: 10.3770, 38.6737, 0.63 ha, bare/built rise
+  site 18: 10.5571, 35.0226, 0.63 ha, trees cleared, stays bare in rains
+  site 19: 11.5515, 37.3920, 0.63 ha, built
+  site 20: 10.4964, 35.0023, 0.51 ha, trees cleared, stays bare in rains

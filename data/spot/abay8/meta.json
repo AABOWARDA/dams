@@ -1,0 +1,42 @@
+[
+ {
+  "i": 1,
+  "label": "Dec24-Feb25",
+  "images": 19
+ },
+ {
+  "i": 2,
+  "label": "Mar-May25",
+  "images": 26
+ },
+ {
+  "i": 3,
+  "label": "Jun-Aug25",
+  "images": 28
+ },
+ {
+  "i": 4,
+  "label": "Sep-Nov25",
+  "images": 27
+ },
+ {
+  "i": 5,
+  "label": "Dec25-Feb26",
+  "images": 26
+ },
+ {
+  "i": 6,
+  "label": "Mar-May26",
+  "images": 27
+ },
+ {
+  "i": 7,
+  "label": "Jun-Aug26",
+  "images": 28
+ },
+ {
+  "i": 8,
+  "label": "Sep-Dec26",
+  "images": 31
+ }
+]

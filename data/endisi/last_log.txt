@@ -1,14 +1,15 @@
 group Guder_test: 19 tiles
-  pass1: 10/19 tiles, 4 s
-  pass1: 19/19 tiles, 5 s
+  pass1: 10/19 tiles, 2 s
+  pass1: 19/19 tiles, 3 s
 pass1 errors: 0 []
 alpha = 0.0416 from 1424922 pixel-observations
-  pass2: 10/19 tiles, 3 s
-  pass2: 19/19 tiles, 6 s
+  pass2: 10/19 tiles, 2 s
+  pass2: 19/19 tiles, 2 s
 pass2 errors: 0
 Otsu = -0.310; threshold used = 0.100
-  pass3: 10/19 tiles, 48 s
-  pass3: 19/19 tiles, 48 s
+  pass3: 10/19 tiles, 3 s
+  pass3: 19/19 tiles, 4 s
+chips: 8
 {
  "group": "Guder_test",
  "tiles": 19,
@@ -35,5 +36,5 @@ Otsu = -0.310; threshold used = 0.100
  "built_comp_ha": 818.2,
  "new_ha": 90.0,
  "polygons": 19,
- "minutes": 1.0
+ "minutes": 0.7
 }

@@ -1,8 +1,9 @@
 name: monitor-ethiopia-rivers
 
 on:
-  schedule:
-    - cron: "17 3 */3 * *"   # every 3 days, 05:17 Cairo time (Sentinel-1 revisit is 6 days per orbit)
+  # schedule paused: the scan needs the Earth Engine Resource Writer role for its batch export
+  # schedule:
+  #   - cron: "17 3 */3 * *"   # every 3 days, 05:17 Cairo time (Sentinel-1 revisit is 6 days per orbit)
   workflow_dispatch:
     inputs:
       date:

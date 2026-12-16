@@ -1,11 +1,65 @@
 name: endisi
 
-# ENDISI new built-up along river corridors, tile by tile.
-# Runs when data/endisi/request.json is pushed, or by hand.
+# ENDISI new built-up / bare ground along river corridors, tile by tile, then review sites.
+#  - Run workflow (Actions tab): choose a river (or ALL), main stem or with tributaries, periods, threshold.
+#  - Schedule: every 3 months, all rivers with tributaries, last 12 months vs the 12 before.
+#  - Push of data/endisi/request.json: runs that file as it is.
 on:
+  workflow_dispatch:
+    inputs:
+      river:
+        description: "River (ALL = every river, one job each)"
+        type: choice
+        default: "Blue Nile"
+        options:
+          - "ALL"
+          - "Angereb"
+          - "Atbara"
+          - "Birr"
+          - "Blue Nile"
+          - "Casa"
+          - "Dabus"
+          - "Didessa"
+          - "Dindar"
+          - "Galegu"
+          - "Gandua"
+          - "Gash"
+          - "Giba"
+          - "Goangh"
+          - "Guder"
+          - "Gumara"
+          - "Hanger"
+          - "Jamma"
+          - "Kusa"
+          - "Lesser Abay"
+          - "Muger"
+          - "Reb"
+          - "Shinfa"
+          - "Tekeze"
+      scope:
+        description: "main = main stem only, all = with tributaries"
+        type: choice
+        default: "main"
+        options: ["main", "all"]
+      base_start:
+        description: "Before: start (YYYY-MM-DD). Leave the four dates empty for the last 12 months vs the 12 before"
+        default: ""
+      base_end:
+        description: "Before: end (YYYY-MM-DD)"
+        default: ""
+      comp_start:
+        description: "After: start (YYYY-MM-DD)"
+        default: ""
+      comp_end:
+        description: "After: end (YYYY-MM-DD)"
+        default: ""
+      threshold:
+        description: "ENDISI threshold (0.0 = sensitive, 0.1 = strict)"
+        default: "0.0"
+  schedule:
+    - cron: "0 2 5 1,4,7,10 *"   # 5 Jan, Apr, Jul, Oct, 04:00 Cairo
   push:
     paths: ["data/endisi/request.json"]
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,33 +69,74 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      rivers: ${{ steps.p.outputs.rivers }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "rivers=$(python analysis/make_request.py plan --event '${{ github.event_name }}' --river '${{ inputs.river }}')" >> "$GITHUB_OUTPUT"
+
   run:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        river: ${{ fromJSON(needs.plan.outputs.rivers) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install earthengine-api numpy shapely
+      - name: Request
+        run: >
+          python analysis/make_request.py make --event '${{ github.event_name }}' --river '${{ matrix.river }}'
+          --scope '${{ inputs.scope }}' --base-start '${{ inputs.base_start }}' --base-end '${{ inputs.base_end }}'
+          --comp-start '${{ inputs.comp_start }}' --comp-end '${{ inputs.comp_end }}' --thr '${{ inputs.threshold }}'
+          --out /tmp/request.json
       - name: Earth Engine
         env:
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
           EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
           EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+          REQUEST: /tmp/request.json
         run: |
           set -o pipefail
-          if python -c "import json,sys;sys.exit(0 if json.load(open('data/endisi/request.json')).get('sites_only') else 1)"; then
-            echo "sites only" | tee data/endisi/last_log.txt
+          G=$(python -c "import json;print(json.load(open('/tmp/request.json'))['group'])")
+          mkdir -p "data/endisi/$G"
+          if python -c "import json,sys;sys.exit(0 if json.load(open('/tmp/request.json')).get('sites_only') else 1)"; then
+            echo "sites only" | tee "data/endisi/$G/log.txt"
           else
-            python -u analysis/endisi_tiles.py 2>&1 | tee data/endisi/last_log.txt
+            python -u analysis/endisi_tiles.py 2>&1 | tee "data/endisi/$G/log.txt"
           fi
-          python -u analysis/endisi_sites.py 2>&1 | tee -a data/endisi/last_log.txt
+          python -u analysis/endisi_sites.py 2>&1 | tee -a "data/endisi/$G/log.txt"
       - name: Commit results
         if: always()
         run: |
           git config user.name "rivers-monitor"
           git config user.email "actions@users.noreply.github.com"
           git add data/endisi || true
-          git diff --cached --quiet || git commit -m "endisi: results for $(python -c "import json;print(json.load(open('data/endisi/request.json'))['group'])")"
-          git pull --rebase -q && git push
+          git diff --cached --quiet && exit 0
+          git commit -m "endisi: ${{ matrix.river }}"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i*10)); done
+
+  index:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git pull -q
+          python analysis/rebuild_index.py
+          git config user.name "rivers-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/endisi/sites_index.json
+          git diff --cached --quiet && exit 0
+          git commit -m "endisi: index"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i*10)); done

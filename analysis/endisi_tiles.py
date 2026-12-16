@@ -209,7 +209,7 @@ def run_all(fn, tiles, *a):
 
 # ---------------------------------------------------------------- main
 def main():
-    req = json.load(open(os.path.join(DATA, "request.json")))
+    req = json.load(open(os.environ.get("REQUEST") or os.path.join(DATA, "request.json")))
     group = req["group"]
     allt = json.load(open(os.path.join(DATA, "tiles_corridor.geojson")))["features"]
     want = set(req["tiles"])

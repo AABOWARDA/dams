@@ -58,7 +58,7 @@ def s2vis(box, a, b):
 
 
 def main():
-    req = json.load(open(os.path.join(DATA, "request.json")))
+    req = json.load(open(os.environ.get("REQUEST") or os.path.join(DATA, "request.json")))
     group = req["group"]
     gdir = os.path.join(DATA, group)
     summ = json.load(open(os.path.join(gdir, "summary.json")))
@@ -145,15 +145,10 @@ def main():
                       "area_ha": round(s["area_ha"], 2), "tile_id": s["tile_id"], "rule": s["rule"],
                       "metrics": s["m"], "images": imgs, "window_m": 2 * HALF_M})
         print(f"  site {n}: {lat:.4f}, {lon:.4f}, {s['area_ha']:.2f} ha, {s['rule']}", flush=True)
-    json.dump({"group": group, "base": summ["base"], "comp": summ["comp"], "thr": summ["thr_used"],
+    json.dump({"group": group, "label": req.get("label", group), "base": summ["base"], "comp": summ["comp"], "thr": summ["thr_used"],
                "tiles": summ["tiles"], "polygons": len(polys), "kept_polygons": len(kept),
-               "generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "sites": sites},
+               "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "sites": sites},
               open(os.path.join(out, "sites.json"), "w"), indent=1, ensure_ascii=False)
-    idx_p = os.path.join(DATA, "sites_index.json")
-    idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {"groups": []}
-    idx["groups"] = [g for g in idx["groups"] if g["group"] != group] + [
-        {"group": group, "label": req.get("label", group), "sites": len(sites), "comp": summ["comp"]}]
-    json.dump(idx, open(idx_p, "w"), indent=1, ensure_ascii=False)
 
 
 if __name__ == "__main__":

@@ -136,7 +136,9 @@ def pass3(tile, req, alpha, thr):
         labelProperty="c", reducer=ee.Reducer.mean(), maxPixels=1e9, tileScale=4)
     vec = vec.map(lambda f: f.set({"area_m2": f.geometry().area(1), "dENDISI": f.get("mean")})) \
         .filter(ee.Filter.gte("area_m2", minA)).select(["area_m2", "dENDISI"])
-    return retry(lambda: ee.Dictionary({"areas": areas, "poly": vec}).getInfo())
+    a = retry(lambda: areas.getInfo())
+    v = retry(lambda: vec.getInfo())
+    return {"areas": a, "poly": v}
 
 
 def otsu(counts):

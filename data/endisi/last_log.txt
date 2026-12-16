@@ -1,64 +1,8 @@
-group Abay_mainstem_year_thr0: 98 tiles
-  pass1: 10/98 tiles, 4 s
-  pass1: 20/98 tiles, 6 s
-  pass1: 30/98 tiles, 7 s
-  pass1: 40/98 tiles, 10 s
-  pass1: 50/98 tiles, 11 s
-  pass1: 60/98 tiles, 13 s
-  pass1: 70/98 tiles, 14 s
-  pass1: 80/98 tiles, 17 s
-  pass1: 90/98 tiles, 19 s
-  pass1: 98/98 tiles, 19 s
-pass1 errors: 0 []
-alpha = 0.0683 from 9263324 pixel-observations
-  pass2: 10/98 tiles, 3 s
-  pass2: 20/98 tiles, 4 s
-  pass2: 30/98 tiles, 6 s
-  pass2: 40/98 tiles, 8 s
-  pass2: 50/98 tiles, 10 s
-  pass2: 60/98 tiles, 11 s
-  pass2: 70/98 tiles, 15 s
-  pass2: 80/98 tiles, 15 s
-  pass2: 90/98 tiles, 17 s
-  pass2: 98/98 tiles, 17 s
-pass2 errors: 0
-Otsu = -0.330; threshold used = 0.000
-  pass3: 10/98 tiles, 28 s
-  pass3: 20/98 tiles, 52 s
-  pass3: 30/98 tiles, 65 s
-  pass3: 40/98 tiles, 77 s
-  pass3: 50/98 tiles, 95 s
-  pass3: 60/98 tiles, 110 s
-  pass3: 70/98 tiles, 127 s
-  pass3: 80/98 tiles, 151 s
-  pass3: 90/98 tiles, 168 s
-  pass3: 98/98 tiles, 171 s
-chips: 12
-{
- "group": "Abay_mainstem_year_thr0",
- "tiles": 98,
- "tiles_ok": 98,
- "errors": [],
- "alpha": 0.0682931065414434,
- "otsu": -0.32999999999999996,
- "thr_used": 0.0,
- "thr_mode": "0.0",
- "base": [
-  "2024-12-01",
-  "2025-11-30"
- ],
- "comp": [
-  "2025-12-01",
-  "2026-11-30"
- ],
- "dmin": 0.15,
- "mask": "SCL",
- "min_area_m2": 5000,
- "pixel_obs": 9263324,
- "corridor_km2": 1810.7,
- "built_base_ha": 7258.5,
- "built_comp_ha": 7132.5,
- "new_ha": 193.4,
- "polygons": 70,
- "minutes": 6.5
-}
+sites only
+Abay_mainstem_year_thr0: 70 polygons, 4 kept
+  site 1: 11.2290, 34.9694, 1.88 ha, bare/built rise
+  site 2: 11.5988, 37.4067, 1.37 ha, bare/built rise
+  site 3: 11.6058, 37.4317, 0.70 ha, bare/built rise
+  site 4: 11.5515, 37.3920, 0.59 ha, built
+/home/runner/work/dams/dams/analysis/endisi_sites.py:150: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "sites": sites},

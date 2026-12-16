@@ -1,0 +1,166 @@
+{
+ "group": "Abay_mainstem_year_thr0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "thr": 0.0,
+ "tiles": 98,
+ "polygons": 70,
+ "kept_polygons": 4,
+ "generated": "2026-12-16 20:32 UTC",
+ "sites": [
+  {
+   "id": "Abay_mainstem_year_thr0-001",
+   "n": 1,
+   "lat": 11.22896,
+   "lon": 34.96939,
+   "area_ha": 1.88,
+   "tile_id": "T037_010",
+   "rule": "bare/built rise",
+   "metrics": {
+    "d_bare_built": 0.241,
+    "built_2": 0.108,
+    "d_trees": -0.262,
+    "water": 0.069,
+    "d_wet_bare_built": 0.198,
+    "dVV_dB": -0.46,
+    "dVH_dB": -2.19
+   },
+   "images": [
+    {
+     "file": "site001_1.png",
+     "label": "Mar 2025–May 2025"
+    },
+    {
+     "file": "site001_2.png",
+     "label": "Sep 2025–Nov 2025"
+    },
+    {
+     "file": "site001_3.png",
+     "label": "Mar 2026–May 2026"
+    },
+    {
+     "file": "site001_4.png",
+     "label": "Sep 2026–Nov 2026"
+    }
+   ],
+   "window_m": 1500
+  },
+  {
+   "id": "Abay_mainstem_year_thr0-002",
+   "n": 2,
+   "lat": 11.59878,
+   "lon": 37.40666,
+   "area_ha": 1.37,
+   "tile_id": "T041_037",
+   "rule": "bare/built rise",
+   "metrics": {
+    "d_bare_built": 0.27,
+    "built_2": 0.597,
+    "d_trees": -0.039,
+    "water": 0.051,
+    "d_wet_bare_built": 0.168,
+    "dVV_dB": 1.36,
+    "dVH_dB": 0.08
+   },
+   "images": [
+    {
+     "file": "site002_1.png",
+     "label": "Mar 2025–May 2025"
+    },
+    {
+     "file": "site002_2.png",
+     "label": "Sep 2025–Nov 2025"
+    },
+    {
+     "file": "site002_3.png",
+     "label": "Mar 2026–May 2026"
+    },
+    {
+     "file": "site002_4.png",
+     "label": "Sep 2026–Nov 2026"
+    }
+   ],
+   "window_m": 1500
+  },
+  {
+   "id": "Abay_mainstem_year_thr0-003",
+   "n": 3,
+   "lat": 11.60578,
+   "lon": 37.43172,
+   "area_ha": 0.7,
+   "tile_id": "T041_037",
+   "rule": "bare/built rise",
+   "metrics": {
+    "d_bare_built": 0.359,
+    "built_2": 0.585,
+    "d_trees": -0.058,
+    "water": 0.042,
+    "d_wet_bare_built": 0.508,
+    "dVV_dB": 5.43,
+    "dVH_dB": 1.65
+   },
+   "images": [
+    {
+     "file": "site003_1.png",
+     "label": "Mar 2025–May 2025"
+    },
+    {
+     "file": "site003_2.png",
+     "label": "Sep 2025–Nov 2025"
+    },
+    {
+     "file": "site003_3.png",
+     "label": "Mar 2026–May 2026"
+    },
+    {
+     "file": "site003_4.png",
+     "label": "Sep 2026–Nov 2026"
+    }
+   ],
+   "window_m": 1500
+  },
+  {
+   "id": "Abay_mainstem_year_thr0-004",
+   "n": 4,
+   "lat": 11.55148,
+   "lon": 37.39204,
+   "area_ha": 0.59,
+   "tile_id": "T040_037",
+   "rule": "built",
+   "metrics": {
+    "d_bare_built": 0.022,
+    "built_2": 0.69,
+    "d_trees": -0.002,
+    "water": 0.039,
+    "d_wet_bare_built": 0.045,
+    "dVV_dB": 0.23,
+    "dVH_dB": 3.41
+   },
+   "images": [
+    {
+     "file": "site004_1.png",
+     "label": "Mar 2025–May 2025"
+    },
+    {
+     "file": "site004_2.png",
+     "label": "Sep 2025–Nov 2025"
+    },
+    {
+     "file": "site004_3.png",
+     "label": "Mar 2026–May 2026"
+    },
+    {
+     "file": "site004_4.png",
+     "label": "Sep 2026–Nov 2026"
+    }
+   ],
+   "window_m": 1500
+  }
+ ]
+}

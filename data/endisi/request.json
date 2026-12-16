@@ -32,5 +32,6 @@
  "thr": "otsu",
  "dmin": 0.15,
  "min_area_m2": 5000,
- "mask": "SCL"
+ "mask": "SCL",
+ "run": 2
 }

@@ -29,7 +29,9 @@ jobs:
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
           EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
           EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
-        run: python analysis/endisi_tiles.py
+        run: |
+          set -o pipefail
+          python -u analysis/endisi_tiles.py 2>&1 | tee data/endisi/last_log.txt
       - name: Commit results
         if: always()
         run: |

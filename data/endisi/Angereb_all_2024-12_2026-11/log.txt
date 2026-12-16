@@ -1,0 +1,67 @@
+group Angereb_all_2024-12_2026-11: 106 tiles
+  pass1: 10/106 tiles, 18 s
+  pass1: 20/106 tiles, 43 s
+  pass1: 30/106 tiles, 43 s
+  pass1: 40/106 tiles, 49 s
+  pass1: 50/106 tiles, 63 s
+  pass1: 60/106 tiles, 89 s
+  pass1: 70/106 tiles, 101 s
+  pass1: 80/106 tiles, 103 s
+  pass1: 90/106 tiles, 139 s
+  pass1: 100/106 tiles, 175 s
+  pass1: 106/106 tiles, 175 s
+pass1 errors: 0 []
+alpha = 0.0756 from 7958002 pixel-observations
+  pass2: 10/106 tiles, 16 s
+  pass2: 20/106 tiles, 28 s
+  pass2: 30/106 tiles, 40 s
+  pass2: 40/106 tiles, 47 s
+  pass2: 50/106 tiles, 77 s
+  pass2: 60/106 tiles, 124 s
+  pass2: 70/106 tiles, 124 s
+  pass2: 80/106 tiles, 124 s
+  pass2: 90/106 tiles, 129 s
+  pass2: 100/106 tiles, 142 s
+  pass2: 106/106 tiles, 147 s
+pass2 errors: 0
+Otsu = -0.340; threshold used = 0.000
+  pass3: 10/106 tiles, 23 s
+  pass3: 20/106 tiles, 35 s
+  pass3: 30/106 tiles, 35 s
+  pass3: 40/106 tiles, 44 s
+  pass3: 50/106 tiles, 60 s
+  pass3: 60/106 tiles, 91 s
+  pass3: 70/106 tiles, 91 s
+  pass3: 80/106 tiles, 94 s
+  pass3: 90/106 tiles, 110 s
+  pass3: 100/106 tiles, 123 s
+  pass3: 106/106 tiles, 126 s
+{
+ "group": "Angereb_all_2024-12_2026-11",
+ "tiles": 106,
+ "tiles_ok": 106,
+ "errors": [],
+ "alpha": 0.07561439170822531,
+ "otsu": -0.33999999999999997,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 7958002,
+ "corridor_km2": 1540.3,
+ "built_base_ha": 2096.8,
+ "built_comp_ha": 1767.9,
+ "new_ha": 60.4,
+ "polygons": 7,
+ "minutes": 7.5
+}
+Angereb_all_2024-12_2026-11: 7 polygons, 0 kept

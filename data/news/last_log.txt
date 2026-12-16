@@ -1,0 +1,21 @@
+OK   GDELT GKG (65 لغة) 24 768/768 ملف، 1142500 خبر مفحوص
+OK   GDELT DOC API 129 نتائج الاستعلامات: 128 / تعذر: HTTPError HTTP Error 429: Too Many Requests / 13
+FAIL Addis Standard 0 HTTPError: HTTP Error 403: Forbidden
+FAIL The Reporter Ethiopia 0 ParseError: not well-formed (invalid token): line 1, column 119
+FAIL Ethiopian Reporter (አማርኛ) 0 ParseError: not well-formed (invalid token): line 1, column 119
+OK   Fana (አማርኛ) 0 9 خبر في الخلاصة
+OK   Fana English 0 10 خبر في الخلاصة
+OK   Fana عربي 0 10 خبر في الخلاصة
+OK   Addis Fortune 0 12 خبر في الخلاصة
+OK   Capital Ethiopia 0 4 خبر في الخلاصة
+FAIL Borkena 0 HTTPError: HTTP Error 502: Bad Gateway
+FAIL Addis Insight 0 URLError: <urlopen error [Errno 101] Network is unreachable>
+OK   BBC News አማርኛ 0 46 خبر في الخلاصة
+OK   BBC Afaan Oromoo 1 39 خبر في الخلاصة
+OK   BBC ትግርኛ 0 62 خبر في الخلاصة
+OK   BBC عربي 0 25 خبر في الخلاصة
+FAIL Sudan Tribune 0 HTTPError: HTTP Error 403: Forbidden
+OK   Dabanga 0 12 خبر في الخلاصة
+FAIL allAfrica Ethiopia 0 URLError: <urlopen error [Errno 111] Connection refused>
+OK   International Rivers 0 10 خبر في الخلاصة
+added 154, stored 54 items (35 main), 46 sites

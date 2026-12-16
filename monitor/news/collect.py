@@ -74,7 +74,7 @@ CATS = [  # id, words tried on the headline, GDELT themes used only as a fallbac
     ("new", stems("new dam", "new dams", "more dams", "three dams", "three new", "three more", "ten dams", "plans to build",
                   "plan to build", "to build", "feasibility", "proposed dam", "planned dam", "nouveaux barrages",
                   "nouveau barrage", "nuevas presas", "nuove dighe", "yeni baraj", "سدود جديدة", "سد جديد", "سدود اخري",
-                  "سدود اضافية", "ثلاثة سدود", "3 سدود", "سدا جديدا", "بناء سد جديد", "السدود الجديدة", "السد الجديد", "سد اثيوبيا الجديد", "next nile dams", "دراسة جدوي", "تخطط لبناء", "اعتزام", "አዲስ ግድብ",
+                  "سدود اضافية", "ثلاثة سدود", "3 سدود", "سدا جديدا", "بناء سد جديد", "السدود الجديدة", "السد الجديد", "سد اثيوبيا الجديد", "next nile dams", "next move on the nile", "build dams", "سدود اثيوبيا الجديده", "بناء السدود", "اي سد اخر", "construire des barrages", "construction de barrages", "prochaine initiative", "دراسة جدوي", "تخطط لبناء", "اعتزام", "አዲስ ግድብ",
                   "አዳዲስ ግድቦች", "新大坝", "新水坝", "новые плотин", "новых плотин"), ()),
     ("finance", stems("loan", "fund", "financ", "contract", "tender", "invest", "bond", "credit",
                       "award", "prêt", "financement", "préstamo", "prestito", "kredi", "قرض", "تمويل", "عقد", "مناقص", "استثمار", "ብድር", "贷款", "融资", "合同", "кредит"),
@@ -96,7 +96,7 @@ CATS = [  # id, words tried on the headline, GDELT themes used only as a fallbac
                         "تصريف", "تشغيل", "مفيض", "بحيرة السد", "التخزين", "ኤሌክትሪክ", "ኃይል", "ሜጋ ዋት", "ሙሌት", "发电", "蓄水",
                         "电力", "электро"), ("FUELPRICES", "ENERGY")),
     ("impact", stems("environment", "climate", "resettle", "displac", "farm", "irrigat", "fish", "community", "drought",
-                     "tourism", "lake turkana", "environnement", "irrigu", "بيئة", "بيئي", "مناخ", "تهجير", "زراع", "ري",
+                     "tourism", "lake turkana", "environnement", "irrigu", "بيئة", "بيئي", "مناخ", "تهجير", "زراع",
                      "جفاف", "سياحة", "መስኖ", "አካባቢ", "环境", "灌溉", "орошени"), ("ENV_", "DISPLACE")),
 ]
 
@@ -154,11 +154,11 @@ energy irrigation electric power project projects small mini micro multipurpose 
 massive east west north south northern southern eastern western central and of on for with from after before in at to by is
 are world china chinese turkey turkish italian italy kenya kenyan somalia tigray amhara oromia afar sidama gambella
 benishangul gumuz african-built biggest historic contested another other many more three two ten four key major iconic
-flagship abay abbay near existing completed self funded news video photo photos opinion analysis""".split())
+maize post pre grand flagship abay abbay near existing completed self funded news video photo photos opinion analysis""".split())
 FOREIGN = re.compile(r"(?<!\w)(high|aswan|merowe|meroe|roseires|rosaires|sennar|jebel awlia|jebel aulia|gebel aulia|setit|"
                      r"upper atbara|khashm el girba|kajbar|dal|hoover|three gorges|kariba|cahora bassa|inga|akosombo|kainji|"
                      r"bujagali|karuma|owen falls|nalubaale|isimba|nyerere|stiegler\w*|rufiji|mosul|haditha|ataturk|ilisu|"
-                     r"thwake|masinga|kiambere|high grand falls|rusumo|nakba|toshka|esna|naga hammadi|assiut|kakhovka|medog|"
+                     r"mekedatu|cauvery|thwake|masinga|kiambere|high grand falls|rusumo|nakba|toshka|esna|naga hammadi|assiut|kakhovka|medog|"
                      r"motuo|farakka|tarbela|bhakra|itaipu|derna|mekin|lom pangar|souapiti|zungeru|mambilla|lagdo|"
                      r"kafue|batoka|lauca|fula|bedden|shukoli|lakki|epupa|polihali|katse|mohale|vaal|volta|bagre|manantali|oroville|glen canyon)(?!\w)")
 
@@ -176,7 +176,7 @@ def find_candidates(text):
         while words and norm(words[-1]) in GENERIC:
             words.pop()
         name = " ".join(words)
-        if len(name) < 3 or any(norm(w) in GENERIC or norm(w) in COMMON for w in words) or FOREIGN.search(norm(name)):
+        if len(name) < 3 or any(x in GENERIC or x in COMMON for w in words for x in norm(w).split()) or FOREIGN.search(norm(name)):
             continue
         if find_dams(f"{name} Dam") or find_dams(name):
             continue
@@ -257,6 +257,8 @@ def analyse(a):
         # DOC API also matches sidebars and "related" links, so the headline has to be on topic
         if not ((ETH_T.search(nt) or NILE_T.search(nt)) and a.get("dam_query")):
             return None
+    if FOREIGN.search(nt) and not (ETH_T.search(nt) or t_dams):
+        return None
     t_eth, t_dam = bool(ETH_T.search(nt)), bool(DAM_T.search(nt)) and "dam tot dam" not in nt
     eth = t_eth or cc["ET"] > 0 or bool(ETH_T.search(norm(summary))) or bool(NILE_T.search(nt)) or a.get("eth_query", False)
     if not eth:
@@ -672,6 +674,14 @@ def main(hours, parts=None):
     if not any(s["ok"] for s in status):
         sys.exit("no source could be reached; stored data left as it was")
     items, reg = load("items.json", dict(items=[]))["items"], load("registry.json", {})
+    # rules improve over time: apply the current ones to what is already stored
+    reg = {k: v for k, v in reg.items() if k in BYID or find_candidates(v.get("name", "") + " Dam")}
+    items = [i for i in items if not FOREIGN.search(norm(i["t"])) or ETH_T.search(norm(i["t"])) or i["s"]]
+    for i in items:
+        i["s"] = [x for x in i["s"] if x in BYID or x in reg]
+        c, b = classify(i["t"])
+        if b == "title" or i["cb"] == "title":
+            i["c"], i["cb"] = c, b
     added = merge(items, gk + dc + rs)
     update_sites(reg, added)
     more, s4 = enrich(items)

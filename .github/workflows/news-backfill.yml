@@ -1,7 +1,7 @@
 name: dams-news-backfill
 
 # Rebuild the news archive from GDELT for the last N days, in parallel slices.
-# Runs by hand, or when data/news/backfill.json {"days": 90} is pushed.
+# Runs by hand (90 days), or when data/news/backfill.json {"days": 90} is pushed.
 on:
   workflow_dispatch:
   push:
@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          D=$(python -c "import json;print(int(json.load(open('data/news/backfill.json'))['days']))")
+          D=$(python -c "import json,os;p='data/news/backfill.json';print(int(json.load(open(p))['days']) if os.path.exists(p) else 90)")
           python -u monitor/news/collect.py --shard ${{ matrix.i }} --of 12 --days "$D"
       - uses: actions/upload-artifact@v4
         with:

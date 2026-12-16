@@ -34,6 +34,7 @@ header p{margin:6px 0 0;max-width:75ch;color:var(--mute)}
 #map{height:470px;background:var(--sea);direction:ltr;margin-top:10px;z-index:0}
 #map .leaflet-popup-content{direction:rtl;text-align:right;font:14px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
 #map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:var(--panel);color:var(--ink)}
+.eth{stroke:var(--brown);fill:var(--brown)}.riv{stroke:var(--river)}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:8px;color:var(--mute)}
 .key i,.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px;border:2px solid var(--c);background:var(--c)}
 .approx{background:transparent!important}.review{border-radius:2px!important;transform:rotate(45deg)}
@@ -55,8 +56,8 @@ table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--mute);font-weight:500}
 .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .small{font-size:13px;color:var(--mute)}
-section.sec{padding:0 0 22px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.bar{position:static}#map{height:360px}.bar label{flex:1 1 140px}.bar select,.bar input[type=search]{max-width:none;width:100%}}
+section.sec{padding-bottom:22px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.bar{position:static}.kpis div:last-child{grid-column:1/-1}#map{height:360px}.bar label{flex:1 1 140px}.bar select,.bar input[type=search]{max-width:none;width:100%}}
 </style>
 </head>
 <body>
@@ -68,7 +69,7 @@ section.sec{padding:0 0 22px}
 </div></header>
 
 <div class="bar"><div class="wrap" id="filters">
- <label>الفترة<select id="f-days"><option value="1">آخر يوم</option><option value="7">آخر ٧ أيام</option><option value="30" selected>آخر ٣٠ يوماً</option><option value="0">كل المحفوظ</option></select></label>
+ <label>الفترة<select id="f-days"><option value="1">آخر يوم</option><option value="7">آخر ٧ أيام</option><option value="30">آخر ٣٠ يوماً</option><option value="90" selected>آخر ٩٠ يوماً</option><option value="0">كل المحفوظ</option></select></label>
  <label>التصنيف<select id="f-cat"></select></label>
  <label>السد<select id="f-site"></select></label>
  <label>اللغة<select id="f-lang"></select></label>
@@ -162,17 +163,31 @@ function table(cnt){
  const o={review:0,approx:1,confirmed:2};
  $("sites").innerHTML=[...SI].sort((a,b)=>(b.n>0)-(a.n>0)||o[a.conf]-o[b.conf]||b.n-a.n).map(s=>`<tr><td><button class="tag" data-site="${esc(s.id)}">${esc(s.ar)}</button><br><span class="small" dir="ltr">${esc(s.en)} · ${esc(s.id)}</span></td><td><i class="dot ${s.conf}" style="--c:var(${COL[s.conf]})"></i>${CONF[s.conf]}</td><td>${esc(s.river)||"–"}</td><td>${esc(s.status)}</td><td dir="ltr" style="white-space:nowrap">${s.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">${coord(s)}</a>`:"–"}</td><td>${esc(s.basis)}${s.note?"<br>"+esc(s.note):""}</td><td class="num">${ar(s.n)}</td><td class="num">${ar(s.outlets)}</td><td>${s.last?day(s.last):"–"}</td></tr>`).join("");
 }
+// simplified outline and rivers, same as the satellite page
+const RIVERS=[
+ ["أباي",[[37.39,11.6],[37.58,11.48],[37.85,11.15],[38.15,10.6],[38.2,10.2],[38.05,10.05],[37.75,9.95],[37.45,9.98],[37.15,10.05],[36.85,10.15],[36.55,10.3],[36.2,10.45],[35.85,10.6],[35.45,10.9],[35.09,11.21],[34.75,11.4]],3.2],
+ ["تكزي",[[39.1,11.95],[39.05,12.4],[38.9,12.8],[38.74,13.35],[38.4,13.75],[37.9,14.0],[37.3,14.2],[36.55,14.28]],2.4],
+ ["ديدسا",[[36.62,7.9],[36.67,8.52],[36.4,9.2],[36.2,9.8],[36.05,10.3],[35.95,10.55]],1.6],
+ ["بليس",[[36.9,11.45],[36.3,11.25],[35.6,11.12],[35.2,11.17]],1.4],
+ ["بارو",[[35.7,8.3],[35.1,8.3],[34.58,8.25],[34.0,8.35],[33.3,8.45]],2.2],
+ ["أومو",[[37.75,8.6],[37.4,8.0],[37.32,7.5],[37.3,6.84],[36.9,6.7],[36.56,6.58],[36.05,6.3],[35.95,5.6],[36.02,4.65]],2.4],
+ ["أواش",[[38.4,8.95],[39.16,8.47],[39.9,8.9],[40.2,9.5],[40.4,10.4],[40.95,11.69],[41.7,11.3]],2],
+ ["جينالي",[[39.2,6.4],[39.72,5.51],[40.93,5.68],[41.9,4.2]],1.8],
+ ["شبيلي",[[39.0,7.25],[39.46,7.23],[40.5,7.0],[42.0,6.5],[43.3,5.6],[45.1,5.05]],1.8]];
+const ETH=[[36.45,14.3],[37.4,14.4],[37.9,14.88],[38.5,14.42],[39.1,14.74],[39.7,14.5],[40.9,14.1],[41.6,13.45],[42.4,12.47],[41.75,11.6],[42.3,11.0],[42.9,10.98],[43.6,9.4],[44.0,9.0],[45.0,8.5],[46.0,8.0],[47.98,7.99],[46.5,6.5],[45.0,4.95],[43.7,4.6],[42.0,4.0],[41.9,3.98],[41.0,3.95],[39.85,3.85],[39.05,3.5],[38.1,3.6],[36.9,4.45],[35.9,4.6],[35.3,5.5],[34.7,6.6],[34.0,7.25],[33.0,7.8],[33.2,8.4],[34.1,8.6],[34.1,9.5],[34.3,10.6],[34.6,10.9],[35.0,11.6],[35.6,12.6],[36.1,12.7],[36.4,13.6]];
 function initMap(){
  if(!window.L)return;
  map=L.map("map",{scrollWheelZoom:false}).setView([9.6,38.6],6);
  const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
  const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar, Earthstar Geographics"});
- L.control.layers({"خريطة":osm,"قمر صناعي":sat}).addTo(map);layer=L.layerGroup().addTo(map);
+ L.control.layers({"خريطة":osm,"قمر صناعي":sat}).addTo(map);const fl=p=>p.map(([x,y])=>[y,x]);
+ const g=L.layerGroup([L.polygon(fl(ETH),{className:"eth",weight:1.5,fillOpacity:.12,interactive:false}),...RIVERS.map(([n,p,w])=>L.polyline(fl(p),{className:"riv",weight:w,opacity:.7,interactive:false}))]);
+ osm.on("tileerror",()=>{if(!map.hasLayer(g))g.addTo(map)});layer=L.layerGroup().addTo(map);
 }
 function pickSite(id){const e=$("f-site");if(![...e.options].some(o=>o.value===id))return;e.value=id;shown=30;render();$("newsbox").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 document.addEventListener("click",e=>{const s=e.target.closest("[data-site]");if(s){e.preventDefault();map&&map.closePopup();return pickSite(s.dataset.site)}const c=e.target.closest("[data-cat]");if(c){$("f-cat").value=$("f-cat").value===c.dataset.cat?"":c.dataset.cat;shown=30;render()}});
 $("filters").addEventListener("input",()=>{shown=30;render()});
-$("f-reset").onclick=()=>{$("f-days").value="30";["f-cat","f-site","f-lang","f-q"].forEach(x=>$(x).value="");$("f-all").checked=false;shown=30;render()};
+$("f-reset").onclick=()=>{$("f-days").value="90";["f-cat","f-site","f-lang","f-q"].forEach(x=>$(x).value="");$("f-all").checked=false;shown=30;render()};
 $("more").onclick=()=>{shown+=30;render()};
 $("trend").addEventListener("pointermove",e=>{const t=e.target.dataset.tip,p=$("tip");p.style.display=t?"block":"none";if(t){p.textContent=t;p.style.left=Math.max(6,Math.min(innerWidth-190,e.clientX+12))+"px";p.style.top=e.clientY-38+"px"}});
 $("trend").addEventListener("pointerleave",()=>$("tip").style.display="none");

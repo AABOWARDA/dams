@@ -1,0 +1,16 @@
+group Guder_test: 19 tiles
+  pass1: 10/19 tiles, 1 s
+  pass1: 19/19 tiles, 2 s
+alpha = 0.0416 from 1424922 pixel-observations
+  pass2: 10/19 tiles, 1 s
+  pass2: 19/19 tiles, 2 s
+Otsu = -0.310; threshold used = -0.310
+  pass3: 10/19 tiles, 1 s
+  pass3: 19/19 tiles, 2 s
+Traceback (most recent call last):
+  File "/home/runner/work/dams/dams/analysis/endisi_tiles.py", line 254, in <module>
+    main()
+  File "/home/runner/work/dams/dams/analysis/endisi_tiles.py", line 225, in main
+    "n_polygons": len(b["poly"]["features"])})
+                      ~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'features'

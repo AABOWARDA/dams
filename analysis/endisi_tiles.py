@@ -141,6 +141,39 @@ def pass3(tile, req, alpha, thr):
     return {"areas": a, "poly": v}
 
 
+def chips(feats, req, out, n=8, half=750):
+    """Sentinel-2 true-colour chips (1.5 x 1.5 km) before / after for the n largest polygons."""
+    import math
+    d = os.path.join(out, "chips")
+    os.makedirs(d, exist_ok=True)
+    for old in os.listdir(d):
+        os.remove(os.path.join(d, old))
+    top = sorted(feats, key=lambda f: -f["properties"]["area_m2"])[:n]
+    meta = []
+    for i, f in enumerate(top, 1):
+        g = ee.Geometry(f["geometry"])
+        lon, lat = g.centroid(1).coordinates().getInfo()
+        dy, dx = half / 110540, half / (111320 * math.cos(math.radians(lat)))
+        box = ee.Geometry.Rectangle([lon - dx, lat - dy, lon + dx, lat + dy])
+        for tag, per in (("base", req["base"]), ("comp", req["comp"])):
+            img, _ = s2(box, *per, req.get("mask", "SCL"))
+            vis = img.visualize(bands=["B4", "B3", "B2"], min=0.0, max=0.3, gamma=1.3)
+            outline = ee.Image().byte().paint(ee.FeatureCollection([ee.Feature(g)]), 1, 2) \
+                .visualize(palette=["ffff00"])
+            png = retry(lambda: ee.data.computePixels({
+                "expression": vis.blend(outline), "fileFormat": "PNG",
+                "grid": {"dimensions": {"width": 300, "height": 300},
+                         "affineTransform": {"scaleX": 2 * dx / 300, "shearX": 0, "translateX": lon - dx,
+                                             "shearY": 0, "scaleY": -2 * dy / 300, "translateY": lat + dy},
+                         "crsCode": "EPSG:4326"}}))
+            open(os.path.join(d, f"{i:02d}_{tag}.png"), "wb").write(png)
+        meta.append({"rank": i, "lon": round(lon, 5), "lat": round(lat, 5),
+                     "area_ha": f["properties"]["area_ha"], "tile_id": f["properties"]["tile_id"],
+                     "dENDISI": round(f["properties"]["dENDISI"] or 0, 3)})
+    json.dump(meta, open(os.path.join(d, "chips.json"), "w"), indent=1)
+    print(f"chips: {len(meta)}", flush=True)
+
+
 def otsu(counts):
     centres = LO + (np.arange(NBINS) + 0.5) * (HI - LO) / NBINS
     w = counts / counts.sum()
@@ -239,6 +272,8 @@ def main():
             w.writerows(rows)
     json.dump({"type": "FeatureCollection", "features": feats},
               open(os.path.join(out, "new_builtup.geojson"), "w"))
+    if req.get("chips", 0) and feats:
+        chips(feats, req, out, n=int(req["chips"]))
     centres = (LO + (np.arange(NBINS) + 0.5) * (HI - LO) / NBINS).round(3).tolist()
     summary = {"group": group, "tiles": len(tiles), "tiles_ok": len(rows), "errors": errors,
                "alpha": alpha, "otsu": thr_otsu, "thr_used": thr, "thr_mode": str(req.get("thr", "otsu")),

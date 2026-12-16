@@ -33,5 +33,6 @@
  "dmin": 0.15,
  "min_area_m2": 5000,
  "mask": "SCL",
- "run": 4
+ "run": 5,
+ "chips": 8
 }

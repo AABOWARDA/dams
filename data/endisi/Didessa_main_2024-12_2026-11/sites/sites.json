@@ -1,0 +1,56 @@
+{
+ "group": "Didessa_main_2024-12_2026-11",
+ "label": "ديدسا – المجرى الرئيسي – 2024-12-01 ← 2026-11-30",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "thr": 0.0,
+ "tiles": 45,
+ "polygons": 55,
+ "kept_polygons": 1,
+ "generated": "2026-12-16 21:04 UTC",
+ "sites": [
+  {
+   "id": "Didessa_main_2024-12_2026-11-001",
+   "n": 1,
+   "lat": 8.52083,
+   "lon": 36.66523,
+   "area_ha": 1.78,
+   "tile_id": "T007_029",
+   "rule": "bare/built rise",
+   "metrics": {
+    "d_bare_built": 0.181,
+    "built_2": 0.074,
+    "d_trees": -0.161,
+    "water": 0.059,
+    "d_wet_bare_built": 0.237,
+    "dVV_dB": -0.33,
+    "dVH_dB": -1.6
+   },
+   "images": [
+    {
+     "file": "site001_1.png",
+     "label": "Mar 2025–May 2025"
+    },
+    {
+     "file": "site001_2.png",
+     "label": "Sep 2025–Nov 2025"
+    },
+    {
+     "file": "site001_3.png",
+     "label": "Mar 2026–May 2026"
+    },
+    {
+     "file": "site001_4.png",
+     "label": "Sep 2026–Nov 2026"
+    }
+   ],
+   "window_m": 1500
+  }
+ ]
+}

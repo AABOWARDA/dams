@@ -1,5 +1,5 @@
 {
- "group": "Guder_test",
+ "group": "Guder_thr0",
  "tiles": [
   "T010_040",
   "T010_041",
@@ -29,10 +29,10 @@
   "2026-10-15",
   "2026-12-14"
  ],
- "thr": 0.1,
+ "thr": 0.0,
  "dmin": 0.15,
  "min_area_m2": 5000,
  "mask": "SCL",
- "run": 5,
+ "run": 6,
  "chips": 8
 }

@@ -1,6 +1,216 @@
 {
  "groups": [
   {
+   "group": "Tekeze_all_2024-12_2026-11",
+   "label": "Tekeze – with tributaries – 2024-12 vs 2026-11",
+   "sites": 2,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:59 UTC"
+  },
+  {
+   "group": "Kusa_all_2024-12_2026-11",
+   "label": "Kusa – with tributaries – 2024-12 vs 2026-11",
+   "sites": 43,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:25 UTC"
+  },
+  {
+   "group": "Shinfa_all_2024-12_2026-11",
+   "label": "Shinfa – with tributaries – 2024-12 vs 2026-11",
+   "sites": 1,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:08 UTC"
+  },
+  {
+   "group": "Reb_all_2024-12_2026-11",
+   "label": "Reb – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:05 UTC"
+  },
+  {
+   "group": "Muger_all_2024-12_2026-11",
+   "label": "Muger – with tributaries – 2024-12 vs 2026-11",
+   "sites": 3,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:05 UTC"
+  },
+  {
+   "group": "Jamma_all_2024-12_2026-11",
+   "label": "Jamma – with tributaries – 2024-12 vs 2026-11",
+   "sites": 5,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:03 UTC"
+  },
+  {
+   "group": "Lesser_Abay_all_2024-12_2026-11",
+   "label": "Lesser Abay – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:00 UTC"
+  },
+  {
+   "group": "Blue_Nile_all_2024-12_2026-11",
+   "label": "Blue Nile (Abay) – with tributaries – 2024-12 vs 2026-11",
+   "sites": 20,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 22:00 UTC"
+  },
+  {
+   "group": "Giba_all_2024-12_2026-11",
+   "label": "Giba – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:57 UTC"
+  },
+  {
+   "group": "Hanger_all_2024-12_2026-11",
+   "label": "Hanger – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:56 UTC"
+  },
+  {
+   "group": "Guder_all_2024-12_2026-11",
+   "label": "Guder – with tributaries – 2024-12 vs 2026-11",
+   "sites": 4,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:54 UTC"
+  },
+  {
+   "group": "Gumara_all_2024-12_2026-11",
+   "label": "Gumara – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:54 UTC"
+  },
+  {
+   "group": "Gash_all_2024-12_2026-11",
+   "label": "Gash (Mareb) – with tributaries – 2024-12 vs 2026-11",
+   "sites": 12,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:50 UTC"
+  },
+  {
+   "group": "Goangh_all_2024-12_2026-11",
+   "label": "Goangh – with tributaries – 2024-12 vs 2026-11",
+   "sites": 2,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:49 UTC"
+  },
+  {
+   "group": "Gandua_all_2024-12_2026-11",
+   "label": "Gandua – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:45 UTC"
+  },
+  {
+   "group": "Dabus_all_2024-12_2026-11",
+   "label": "Dabus – with tributaries – 2024-12 vs 2026-11",
+   "sites": 31,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:44 UTC"
+  },
+  {
+   "group": "Galegu_all_2024-12_2026-11",
+   "label": "Galegu – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:40 UTC"
+  },
+  {
+   "group": "Dindar_all_2024-12_2026-11",
+   "label": "Dindar – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:38 UTC"
+  },
+  {
+   "group": "Didessa_all_2024-12_2026-11",
+   "label": "Didessa – with tributaries – 2024-12 vs 2026-11",
+   "sites": 2,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:37 UTC"
+  },
+  {
+   "group": "Angereb_all_2024-12_2026-11",
+   "label": "Angereb – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:31 UTC"
+  },
+  {
+   "group": "Casa_all_2024-12_2026-11",
+   "label": "Casa – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
+   "comp": [
+    "2025-12-01",
+    "2026-11-30"
+   ],
+   "generated": "2026-12-16 21:30 UTC"
+  },
+  {
    "group": "Birr_all_2024-12_2026-11",
    "label": "Birr – with tributaries – 2024-12 vs 2026-11",
    "sites": 0,

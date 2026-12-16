@@ -4,35 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أخبار سدود إثيوبيا</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Overpass:wght@800&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4f626b,#9fb3bb);--sea:light-dark(#bfe3ee,#123542);--line:light-dark(#d9d8c6,#24414d);--river:light-dark(#1f749c,#5cc0e6);--brown:light-dark(#a8551b,#e08a4a);--alarm:light-dark(#c20f70,#ff4fa8);--panel:light-dark(#ffffff,#102630)}
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(vendor/cairo/cairo-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(vendor/cairo/cairo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(vendor/cairo/cairo-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(vendor/cairo/cairo-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(vendor/cairo/cairo-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(vendor/cairo/cairo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--bg:#12141d;--ink:#f3f4fa;--mute:#b4bbd0;--sea:#0b0d14;--line:#3a4058;--river:#4a98ee;--acc:#f5b942;--brown:#e0762f;--alarm:#f0609e;--panel:#1c2030}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.25;margin:0}h2{font-size:21px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 18px}
-.num{font-family:Overpass,"IBM Plex Sans Arabic",sans-serif;font-weight:800}
-a{color:var(--river)}
+.num{font-weight:700}
+a{color:var(--acc)}
 button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--alarm);outline-offset:2px}
-header{background:var(--sea);padding:20px 0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{background:var(--sea);padding:22px 0;border-bottom:3px solid var(--acc)}
 header h1{font-size:clamp(26px,3.8vw,40px)}
 header p{margin:6px 0 0;max-width:75ch;color:var(--mute)}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:16px;background:var(--line);border:1px solid var(--line)}
-.kpis div{background:var(--bg);padding:10px 14px}.kpis b{display:block;font-size:30px;line-height:1.15}.kpis span{font-size:14px;color:var(--mute)}
-.bar{position:sticky;top:0;z-index:1100;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-.bar label{font-size:13px;color:var(--mute);display:grid;gap:2px}
-.bar select,.bar input[type=search]{min-height:42px;padding:4px 10px;border:1px solid var(--line);background:var(--panel);border-radius:6px;color:var(--ink);max-width:210px}
-.bar .ck{display:flex;align-items:center;gap:6px;min-height:42px;font-size:14px;color:var(--ink)}
-.btn{min-height:42px;padding:6px 14px;border:1px solid var(--line);background:var(--panel);border-radius:6px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.kpis div{background:var(--bg);padding:10px 14px}.kpis b{display:block;color:var(--acc);font-size:30px;line-height:1.15}.kpis span{font-size:14px;color:var(--mute)}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.bar label{font-size:16px;font-weight:700;color:var(--ink);display:grid;gap:2px}
+.bar select,.bar input[type=search]{min-height:46px;padding:4px 12px;border:1.5px solid #6b7491;background:#2a3047;border-radius:8px;color:#fff;font-size:16px;font-weight:600;max-width:260px}
+.bar .ck input{width:22px;height:22px;accent-color:var(--acc)}.bar .ck{display:flex;align-items:center;gap:8px;min-height:46px;font-size:16px;color:var(--ink)}
+.btn{min-height:46px;padding:6px 18px;border:1.5px solid #6b7491;background:#2a3047;border-radius:8px;cursor:pointer;text-decoration:none;color:#fff;display:inline-flex;align-items:center;font-size:17px;font-weight:700}
+.btn:hover{border-color:var(--acc)}.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14161f}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}.grp>b{font-size:16px;min-width:62px}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px 0}
 .panel{background:var(--panel);border:1px solid var(--line);padding:14px}
 #map{height:470px;background:var(--sea);direction:ltr;margin-top:10px;z-index:0}
-#map .leaflet-popup-content{direction:rtl;text-align:right;font:14px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+#map .leaflet-popup-content{direction:rtl;text-align:right;font:14px/1.6 Cairo,Tahoma,sans-serif}
 #map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:var(--panel);color:var(--ink)}
 .eth{stroke:var(--brown);fill:var(--brown)}.riv{stroke:var(--river)}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:8px;color:var(--mute)}
@@ -41,41 +47,43 @@ header p{margin:6px 0 0;max-width:75ch;color:var(--mute)}
 #trend{width:100%;height:150px;display:block;direction:ltr;margin-top:8px}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:4px;font-size:13px;z-index:2000;display:none}
 .cats{display:grid;gap:4px;margin-top:8px}
-.cats button{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;border:0;background:none;padding:5px 4px;cursor:pointer;text-align:start;font-size:14px;min-height:32px}
-.cats button[aria-pressed=true]{background:var(--sea)}
-.cats .t{height:10px;display:block}.cats .t i{display:block;height:10px;background:var(--river);border-radius:4px 0 0 4px;min-width:2px}
+.cats button{display:grid;grid-template-columns:180px 1fr 48px;gap:10px;align-items:center;border:0;background:none;padding:5px 4px;cursor:pointer;text-align:start;font-size:16px;font-weight:600;min-height:38px}
+.cats button[aria-pressed=true]{background:#39415e}
+.cats .t{height:10px;display:block}.cats .t i{display:block;height:10px;background:var(--acc);border-radius:4px 0 0 4px;min-width:2px}
 .news{list-style:none;margin:8px 0 0;padding:0}
 .news li{border-top:1px solid var(--line);padding:12px 0}
 .news .ttl{font-weight:700;color:var(--ink);text-decoration:none;display:block;font-size:17px;line-height:1.5;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
 .news .ttl:hover{text-decoration:underline}
-.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px;align-items:center}
+.meta{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px;align-items:center}
 .tag{border:1px solid var(--line);border-radius:4px;padding:0 8px;color:var(--ink);background:var(--bg)}
-button.tag{cursor:pointer;min-height:26px}
+button.tag,a.tag{cursor:pointer;min-height:34px;font-size:15px;font-weight:700;background:#2a3047;border-color:#6b7491;color:#fff;padding:2px 12px;text-decoration:none}button.tag:hover,a.tag:hover{border-color:var(--acc)}
+.leaflet-tile-pane.dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+.leaflet-control-layers,.leaflet-bar a{background:#2a3047!important;color:#fff!important;font:700 16px/30px Cairo,Tahoma}.leaflet-control-attribution{background:#12141dcc!important;color:var(--mute)!important}.leaflet-control-attribution a{color:var(--mute)!important}
 .scroll{overflow-x:auto;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--mute);font-weight:500}
 .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.small{font-size:13px;color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
 section.sec{padding-bottom:22px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.bar{position:static}.kpis div:last-child{grid-column:1/-1}#map{height:360px}.bar label{flex:1 1 140px}.bar select,.bar input[type=search]{max-width:none;width:100%}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis div:last-child{grid-column:1/-1}#map{height:360px}.bar label{flex:1 1 140px}.bar select,.bar input[type=search]{max-width:none;width:100%}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
  <div class="top"><div><h1>أخبار سدود إثيوبيا</h1>
- <p>متابعة آلية لما يُنشر عن السدود في إثيوبيا بلغات العالم، مع تصنيف كل خبر وتسجيل السدود والأماكن المذكورة فيه.</p></div>
- <a class="btn" href="index.html">لوحة الرصد بالأقمار الصناعية</a></div>
+ <p>متابعة آلية لما يُنشر عن السدود في إثيوبيا بلغات العالم، مع تصنيف كل خبر وتسجيل السدود والأماكن المذكورة فيه.</p></div></div>
  <div class="kpis" id="kpis"></div>
 </div></header>
 
 <div class="bar"><div class="wrap" id="filters">
- <label>الفترة<select id="f-days"><option value="1">آخر يوم</option><option value="7">آخر ٧ أيام</option><option value="30">آخر ٣٠ يوماً</option><option value="90" selected>آخر ٩٠ يوماً</option><option value="0">كل المحفوظ</option></select></label>
- <label>التصنيف<select id="f-cat"></select></label>
- <label>السد<select id="f-site"></select></label>
- <label>اللغة<select id="f-lang"></select></label>
- <label>بحث في العناوين<input type="search" id="f-q" placeholder="كلمة بأي لغة"></label>
- <label class="ck"><input type="checkbox" id="f-all"> أظهر الذكر العابر</label>
- <button class="btn" id="f-reset">مسح الفلاتر</button>
+ <div class="grp" role="group" aria-label="الفترة"><b>الفترة</b><button class="btn" data-days="1">آخر يوم</button><button class="btn" data-days="7">آخر أسبوع</button><button class="btn" data-days="30">آخر شهر</button><button class="btn" data-days="90">آخر ٣ أشهر</button><button class="btn" data-days="0">كل الأخبار</button></div>
+ <div class="grp" role="group" aria-label="الموضوع" id="catbtns"><b>الموضوع</b></div>
+ <input type="hidden" id="f-days" value="90"><input type="hidden" id="f-cat" value="">
+ <label>اختر السد<select id="f-site"></select></label>
+ <label>لغة الخبر<select id="f-lang"></select></label>
+ <label>ابحث في العناوين<input type="search" id="f-q" placeholder="اكتب كلمة بأي لغة"></label>
+ <label class="ck"><input type="checkbox" id="f-all"> أضف أخباراً ذكرت السد ضمن موضوع آخر</label>
+ <button class="btn" id="f-reset">إلغاء كل الاختيارات</button>
 </div></div>
 
 <main class="wrap">
@@ -92,17 +100,17 @@ section.sec{padding-bottom:22px}
 
  <section class="sec panel" style="margin-bottom:18px" id="newsbox">
   <div class="row"><h2 id="ncount">الأخبار</h2><span class="small">التصنيف آلي من العنوان، فراجع الخبر الأصلي قبل الاعتماد عليه.</span></div>
-  <ul class="news" id="news"></ul><button class="btn" id="more">عرض المزيد</button>
+  <ul class="news" id="news"></ul><button class="btn" id="more">عرض أخبار أكثر</button>
  </section>
 
  <section class="sec panel" style="margin-bottom:18px">
-  <div class="row"><h2>سجل المواقع</h2><span><a class="btn" href="data/news/sites.csv" download>تحميل Excel (CSV)</a> <a class="btn" href="data/news/sites.geojson" download>تحميل GeoJSON</a></span></div>
+  <div class="row"><h2>سجل المواقع</h2><span><a class="btn" href="data/news/sites.csv" download>تحميل الجدول لبرنامج إكسل</a> <a class="btn" href="data/news/sites.geojson" download>تحميل المواقع لبرامج الخرائط</a></span></div>
   <p class="small">لتأكيد موقع أو رفضه أو تصحيح إحداثياته، عدّل <a href="https://github.com/AABOWARDA/dams/edit/main/data/news/reviews.json">ملف المراجعة</a> باستخدام رقم الموقع، مثل: <code dir="ltr">"c_name": {"status": "confirmed", "lat": 9.1, "lon": 37.2}</code></p>
   <div class="scroll"><table><thead><tr><th>السد / الموقع</th><th>الثقة</th><th>النهر</th><th>الحالة</th><th>الإحداثيات</th><th>أساس الموقع</th><th>أخبار</th><th>مواقع إخبارية</th><th>آخر ذكر</th></tr></thead><tbody id="sites"></tbody></table></div>
  </section>
 
  <details class="panel" style="margin-bottom:30px"><summary style="cursor:pointer;font-weight:700">حالة المصادر وطريقة العمل</summary>
-  <p class="small">يُحفظ العنوان والرابط فقط. العنوان المكرر في أكثر من موقع يُدمج في خبر واحد. «الذكر العابر» خبر ورد فيه اسم سد دون أن يكون موضوعه. السوشيال ميديا غير مشمولة في هذه النسخة.</p>
+  <p class="small">يُحفظ العنوان والرابط فقط. العنوان المكرر في أكثر من موقع يُدمج في خبر واحد. الخبر الذي ورد فيه اسم سد دون أن يكون موضوعه لا يظهر إلا عند اختيار ذلك. السوشيال ميديا غير مشمولة في هذه النسخة.</p>
   <div class="scroll"><table><thead><tr><th>المصدر</th><th>الحالة في آخر تشغيل</th><th>أخبار ذات صلة</th><th>تفاصيل</th></tr></thead><tbody id="src"></tbody></table></div>
  </details>
 </main>
@@ -131,10 +139,12 @@ function pass(i,f,skip){
  return !f.q||i.t.toLowerCase().includes(f.q)||i.d.includes(f.q);
 }
 function render(){
+ document.querySelectorAll("[data-days]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.days===$("f-days").value));
+ document.querySelectorAll("#catbtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pick===$("f-cat").value));
  const f=st(),a=IT.filter(i=>pass(i,f)),cnt={};
  a.forEach(i=>i.s.forEach(s=>cnt[s]=(cnt[s]||0)+1));
  $("ncount").textContent=`الأخبار (${ar(a.length)})`;
- $("news").innerHTML=a.slice(0,shown).map(i=>`<li><a class="ttl" href="${esc(i.u)}" target="_blank" rel="noopener noreferrer">${esc(i.t)}</a><div class="meta"><span class="tag">${CAT[i.c]||""}</span><span>${day(i.ts)}</span><span dir="ltr">${esc(i.d)}</span><span>${esc(lang(i.l))}</span>${i.o&&i.o.length?`<span title="${esc(i.o.join("، "))}">+${ar(i.o.length)} مواقع نشرته</span>`:""}${i.m?"":"<span>ذكر عابر</span>"}${i.l!=="ara"?`<a href="https://translate.google.com/translate?sl=auto&tl=ar&u=${encodeURIComponent(i.u)}" target="_blank" rel="noopener noreferrer">ترجم للعربية</a>`:""}${i.s.filter(s=>SID[s]).slice(0,5).map(s=>`<button class="tag" data-site="${esc(s)}">${esc(SID[s].ar)}</button>`).join("")}</div></li>`).join("")||`<li>لا توجد أخبار بهذه الفلاتر. جرّب فترة أطول أو امسح الفلاتر.</li>`;
+ $("news").innerHTML=a.slice(0,shown).map(i=>`<li><a class="ttl" href="${esc(i.u)}" target="_blank" rel="noopener noreferrer">${esc(i.t)}</a><div class="meta"><span class="tag">${CAT[i.c]||""}</span><span>${day(i.ts)}</span><span dir="ltr">${esc(i.d)}</span><span>${esc(lang(i.l))}</span>${i.o&&i.o.length?`<span title="${esc(i.o.join("، "))}">نُشر أيضاً في ${ar(i.o.length)} من المواقع الأخرى</span>`:""}${i.m?"":"<span>ذُكر السد ضمن موضوع آخر</span>"}${i.l!=="ara"?`<a class="tag" href="https://translate.google.com/translate?sl=auto&tl=ar&u=${encodeURIComponent(i.u)}" target="_blank" rel="noopener noreferrer">ترجمة إلى العربية</a>`:""}${i.s.filter(s=>SID[s]).slice(0,5).map(s=>`<button class="tag" data-site="${esc(s)}">${esc(SID[s].ar)}</button>`).join("")}</div></li>`).join("")||`<li>لا توجد أخبار بهذه الاختيارات. اختر فترة أطول أو اضغط «إلغاء كل الاختيارات».</li>`;
  $("more").hidden=a.length<=shown;
  const b=IT.filter(i=>pass(i,f,"cat")),cc={};b.forEach(i=>cc[i.c]=(cc[i.c]||0)+1);const mx=Math.max(1,...Object.values(cc));
  $("cats").innerHTML=Object.keys(CAT).sort((x,y)=>(x==="other")-(y==="other")||(cc[y]||0)-(cc[x]||0)).map(c=>`<button data-cat="${c}" aria-pressed="${f.cat===c}"><span>${CAT[c]}</span><span class="t"><i style="width:${(cc[c]||0)/mx*100}%"></i></span><span class="num">${ar(cc[c]||0)}</span></button>`).join("");
@@ -146,7 +156,7 @@ function trend(a,f){
  for(let k=n-1;k>=0;k--){const t=new Date(GEN-k*864e5);d.push([t,by[dkey(t)]||0])}
  const W=$("trend").clientWidth||500,H=150,m=Math.max(1,...d.map(x=>x[1])),bw=(W-36)/n,g=bw>6?2:bw>3?1:0,Y=v=>16+(1-v/m)*(H-42);
  let s=`<line x1="0" x2="${W-34}" y1="${Y(m)}" y2="${Y(m)}" stroke="var(--line)"/><line x1="0" x2="${W-34}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><text x="${W-30}" y="${Y(m)+4}" font-size="12" fill="var(--mute)">${ar(m)}</text><text x="${W-30}" y="${Y(0)+4}" font-size="12" fill="var(--mute)">${ar(0)}</text>`;
- d.forEach(([t,v],i)=>{const x=i*bw,h=Y(0)-Y(v),w=Math.min(28,bw-g),r=Math.min(4,w/2,h),x0=x+(bw-w)/2,y=Y(v);if(v)s+=`<path d="M${x0},${Y(0)}V${y+r}Q${x0},${y} ${x0+r},${y}H${x0+w-r}Q${x0+w},${y} ${x0+w},${y+r}V${Y(0)}Z" fill="var(--river)"/>`;s+=`<rect x="${x}" y="0" width="${bw}" height="${H-20}" fill="transparent" data-tip="${day(t)}: ${ar(v)} خبر"/>`});
+ d.forEach(([t,v],i)=>{const x=i*bw,h=Y(0)-Y(v),w=Math.min(28,bw-g),r=Math.min(4,w/2,h),x0=x+(bw-w)/2,y=Y(v);if(v)s+=`<path d="M${x0},${Y(0)}V${y+r}Q${x0},${y} ${x0+r},${y}H${x0+w-r}Q${x0+w},${y} ${x0+w},${y+r}V${Y(0)}Z" fill="var(--acc)"/>`;s+=`<rect x="${x}" y="0" width="${bw}" height="${H-20}" fill="transparent" data-tip="${day(t)}: ${ar(v)} خبر"/>`});
  s+=`<text x="0" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="start" direction="ltr">${day(d[0][0])}</text><text x="${W-34}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="end" direction="ltr">${day(d[n-1][0])}</text>`;
  $("trend").setAttribute("viewBox",`0 0 ${W} ${H}`);$("trend").innerHTML=s;
 }
@@ -163,7 +173,7 @@ function table(cnt){
  const o={review:0,approx:1,confirmed:2};
  $("sites").innerHTML=[...SI].sort((a,b)=>(b.n>0)-(a.n>0)||o[a.conf]-o[b.conf]||b.n-a.n).map(s=>`<tr><td><button class="tag" data-site="${esc(s.id)}">${esc(s.ar)}</button><br><span class="small" dir="ltr">${esc(s.en)} · ${esc(s.id)}</span></td><td><i class="dot ${s.conf}" style="--c:var(${COL[s.conf]})"></i>${CONF[s.conf]}</td><td>${esc(s.river)||"–"}</td><td>${esc(s.status)}</td><td dir="ltr" style="white-space:nowrap">${s.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">${coord(s)}</a>`:"–"}</td><td>${esc(s.basis)}${s.note?"<br>"+esc(s.note):""}</td><td class="num">${ar(s.n)}</td><td class="num">${ar(s.outlets)}</td><td>${s.last?day(s.last):"–"}</td></tr>`).join("");
 }
-// simplified outline and rivers, same as the satellite page
+// simplified outline and rivers
 const RIVERS=[
  ["أباي",[[37.39,11.6],[37.58,11.48],[37.85,11.15],[38.15,10.6],[38.2,10.2],[38.05,10.05],[37.75,9.95],[37.45,9.98],[37.15,10.05],[36.85,10.15],[36.55,10.3],[36.2,10.45],[35.85,10.6],[35.45,10.9],[35.09,11.21],[34.75,11.4]],3.2],
  ["تكزي",[[39.1,11.95],[39.05,12.4],[38.9,12.8],[38.74,13.35],[38.4,13.75],[37.9,14.0],[37.3,14.2],[36.55,14.28]],2.4],
@@ -177,15 +187,15 @@ const RIVERS=[
 const ETH=[[36.45,14.3],[37.4,14.4],[37.9,14.88],[38.5,14.42],[39.1,14.74],[39.7,14.5],[40.9,14.1],[41.6,13.45],[42.4,12.47],[41.75,11.6],[42.3,11.0],[42.9,10.98],[43.6,9.4],[44.0,9.0],[45.0,8.5],[46.0,8.0],[47.98,7.99],[46.5,6.5],[45.0,4.95],[43.7,4.6],[42.0,4.0],[41.9,3.98],[41.0,3.95],[39.85,3.85],[39.05,3.5],[38.1,3.6],[36.9,4.45],[35.9,4.6],[35.3,5.5],[34.7,6.6],[34.0,7.25],[33.0,7.8],[33.2,8.4],[34.1,8.6],[34.1,9.5],[34.3,10.6],[34.6,10.9],[35.0,11.6],[35.6,12.6],[36.1,12.7],[36.4,13.6]];
 function initMap(){
  if(!window.L)return;
- map=L.map("map",{scrollWheelZoom:false}).setView([9.6,38.6],6);
+ map=L.map("map",{scrollWheelZoom:false,zoomControl:false}).setView([9.6,38.6],6);
  const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
  const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar, Earthstar Geographics"});
- L.control.layers({"خريطة":osm,"قمر صناعي":sat}).addTo(map);const fl=p=>p.map(([x,y])=>[y,x]);
+ L.control.zoom({zoomInTitle:"تكبير",zoomOutTitle:"تصغير"}).addTo(map);const dk=()=>map.getPane("tilePane").classList.toggle("dark",map.hasLayer(osm));dk();map.on("baselayerchange",dk);L.control.layers({"خريطة عادية":osm,"صورة القمر الصناعي":sat},null,{collapsed:false}).addTo(map);const fl=p=>p.map(([x,y])=>[y,x]);
  const g=L.layerGroup([L.polygon(fl(ETH),{className:"eth",weight:1.5,fillOpacity:.12,interactive:false}),...RIVERS.map(([n,p,w])=>L.polyline(fl(p),{className:"riv",weight:w,opacity:.7,interactive:false}))]);
  osm.on("tileerror",()=>{if(!map.hasLayer(g))g.addTo(map)});layer=L.layerGroup().addTo(map);
 }
 function pickSite(id){const e=$("f-site");if(![...e.options].some(o=>o.value===id))return;e.value=id;shown=30;render();$("newsbox").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
-document.addEventListener("click",e=>{const s=e.target.closest("[data-site]");if(s){e.preventDefault();map&&map.closePopup();return pickSite(s.dataset.site)}const c=e.target.closest("[data-cat]");if(c){$("f-cat").value=$("f-cat").value===c.dataset.cat?"":c.dataset.cat;shown=30;render()}});
+document.addEventListener("click",e=>{const d=e.target.closest("[data-days]"),k=e.target.closest("[data-pick]");if(d||k){if(d)$("f-days").value=d.dataset.days;else $("f-cat").value=k.dataset.pick;shown=30;return render()}const s=e.target.closest("[data-site]");if(s){e.preventDefault();map&&map.closePopup();return pickSite(s.dataset.site)}const c=e.target.closest("[data-cat]");if(c){$("f-cat").value=$("f-cat").value===c.dataset.cat?"":c.dataset.cat;shown=30;render()}});
 $("filters").addEventListener("input",()=>{shown=30;render()});
 $("f-reset").onclick=()=>{$("f-days").value="90";["f-cat","f-site","f-lang","f-q"].forEach(x=>$(x).value="");$("f-all").checked=false;shown=30;render()};
 $("more").onclick=()=>{shown+=30;render()};
@@ -197,7 +207,7 @@ Promise.all([j("items"),j("sites"),j("sources").catch(()=>({sources:[]}))]).then
  IT=a.items;SI=b.sites;SI.forEach(s=>SID[s.id]=s);GEN=new Date(a.generated);
  const w=IT.filter(i=>i.m&&GEN-new Date(i.ts)<=7*864e5),rv=SI.filter(s=>s.conf==="review"&&s.n>0).length;
  $("kpis").innerHTML=[[ar(w.length),"خبر في آخر ٧ أيام"],[ar(new Set(w.map(i=>i.l)).size),"لغة في آخر ٧ أيام"],[ar(new Set(w.flatMap(i=>i.s)).size),"سد أو موقع ذُكر في آخر ٧ أيام"],[ar(rv),"موقع يحتاج مراجعة"],[GEN.toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"}),"آخر تحديث (القاهرة)"]].map(([v,l],i)=>`<div><b class="num"${i===4?' style="font-size:20px;line-height:1.75"':""}>${v}</b><span>${l}</span></div>`).join("");
- $("f-cat").innerHTML=`<option value="">الكل</option>`+Object.entries(CAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+ $("catbtns").insertAdjacentHTML("beforeend",[["","كل المواضيع"],...Object.entries(CAT)].map(([k,v])=>`<button class="btn" data-pick="${k}">${v}</button>`).join(""));
  $("f-site").innerHTML=`<option value="">الكل</option>`+SI.filter(s=>s.n).map(s=>`<option value="${esc(s.id)}">${esc(s.ar)} (${ar(s.n)})</option>`).join("");
  const lc={};IT.forEach(i=>lc[i.l]=(lc[i.l]||0)+1);
  $("f-lang").innerHTML=`<option value="">الكل</option>`+Object.entries(lc).sort((x,y)=>y[1]-x[1]).map(([k])=>`<option value="${esc(k)}">${esc(lang(k))}</option>`).join("");

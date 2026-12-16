@@ -1,0 +1,18 @@
+{
+ "group": "Casa_all_2024-12_2026-11",
+ "label": "Casa – with tributaries – 2024-12 vs 2026-11",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "thr": 0.0,
+ "tiles": 44,
+ "polygons": 3,
+ "kept_polygons": 0,
+ "generated": "2026-12-16 21:30 UTC",
+ "sites": []
+}

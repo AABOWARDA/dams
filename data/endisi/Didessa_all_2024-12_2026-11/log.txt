@@ -1,0 +1,66 @@
+group Didessa_all_2024-12_2026-11: 96 tiles
+  pass1: 10/96 tiles, 22 s
+  pass1: 20/96 tiles, 24 s
+  pass1: 30/96 tiles, 33 s
+  pass1: 40/96 tiles, 44 s
+  pass1: 50/96 tiles, 44 s
+  pass1: 60/96 tiles, 81 s
+  pass1: 70/96 tiles, 81 s
+  pass1: 80/96 tiles, 97 s
+  pass1: 90/96 tiles, 99 s
+  pass1: 96/96 tiles, 108 s
+pass1 errors: 0 []
+alpha = 0.0418 from 5752812 pixel-observations
+  pass2: 10/96 tiles, 14 s
+  pass2: 20/96 tiles, 15 s
+  pass2: 30/96 tiles, 28 s
+  pass2: 40/96 tiles, 39 s
+  pass2: 50/96 tiles, 39 s
+  pass2: 60/96 tiles, 43 s
+  pass2: 70/96 tiles, 44 s
+  pass2: 80/96 tiles, 57 s
+  pass2: 90/96 tiles, 66 s
+  pass2: 96/96 tiles, 72 s
+pass2 errors: 0
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/96 tiles, 21 s
+  pass3: 20/96 tiles, 21 s
+  pass3: 30/96 tiles, 24 s
+  pass3: 40/96 tiles, 24 s
+  pass3: 50/96 tiles, 25 s
+  pass3: 60/96 tiles, 38 s
+  pass3: 70/96 tiles, 39 s
+  pass3: 80/96 tiles, 70 s
+  pass3: 90/96 tiles, 70 s
+  pass3: 96/96 tiles, 70 s
+{
+ "group": "Didessa_all_2024-12_2026-11",
+ "tiles": 96,
+ "tiles_ok": 96,
+ "errors": [],
+ "alpha": 0.04177318407834197,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 5752812,
+ "corridor_km2": 1131.1,
+ "built_base_ha": 1588.9,
+ "built_comp_ha": 1687.5,
+ "new_ha": 318.2,
+ "polygons": 62,
+ "minutes": 4.2
+}
+Didessa_all_2024-12_2026-11: 62 polygons, 3 kept
+  site 1: 9.6213, 35.8090, 3.70 ha, trees cleared, stays bare in rains
+  site 2: 8.5208, 36.6652, 1.78 ha, bare/built rise

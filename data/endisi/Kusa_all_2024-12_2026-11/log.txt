@@ -1,0 +1,119 @@
+group Kusa_all_2024-12_2026-11: 136 tiles
+  pass1: 10/136 tiles, 20 s
+  pass1: 20/136 tiles, 69 s
+  pass1: 30/136 tiles, 69 s
+  pass1: 40/136 tiles, 178 s
+  pass1: 50/136 tiles, 178 s
+  pass1: 60/136 tiles, 178 s
+  pass1: 70/136 tiles, 178 s
+  pass1: 80/136 tiles, 178 s
+  pass1: 90/136 tiles, 178 s
+  pass1: 100/136 tiles, 178 s
+  pass1: 110/136 tiles, 178 s
+  pass1: 120/136 tiles, 178 s
+  pass1: 130/136 tiles, 195 s
+  pass1: 136/136 tiles, 203 s
+pass1 errors: 0 []
+alpha = 0.0490 from 8966380 pixel-observations
+  pass2: 10/136 tiles, 20 s
+  pass2: 20/136 tiles, 23 s
+  pass2: 30/136 tiles, 55 s
+  pass2: 40/136 tiles, 55 s
+  pass2: 50/136 tiles, 67 s
+  pass2: 60/136 tiles, 73 s
+  pass2: 70/136 tiles, 74 s
+  pass2: 80/136 tiles, 88 s
+  pass2: 90/136 tiles, 141 s
+  pass2: 100/136 tiles, 141 s
+  pass2: 110/136 tiles, 141 s
+  pass2: 120/136 tiles, 141 s
+  pass2: 130/136 tiles, 141 s
+  pass2: 136/136 tiles, 141 s
+pass2 errors: 0
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/136 tiles, 42 s
+  pass3: 20/136 tiles, 42 s
+  pass3: 30/136 tiles, 74 s
+  pass3: 40/136 tiles, 285 s
+  pass3: 50/136 tiles, 285 s
+  pass3: 60/136 tiles, 285 s
+  pass3: 70/136 tiles, 285 s
+  pass3: 80/136 tiles, 285 s
+  pass3: 90/136 tiles, 285 s
+  pass3: 100/136 tiles, 285 s
+  pass3: 110/136 tiles, 285 s
+  pass3: 120/136 tiles, 285 s
+  pass3: 130/136 tiles, 285 s
+  pass3: 136/136 tiles, 285 s
+{
+ "group": "Kusa_all_2024-12_2026-11",
+ "tiles": 136,
+ "tiles_ok": 136,
+ "errors": [],
+ "alpha": 0.04904910975572869,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 8966380,
+ "corridor_km2": 1752.9,
+ "built_base_ha": 1927.2,
+ "built_comp_ha": 2025.1,
+ "new_ha": 508.9,
+ "polygons": 184,
+ "minutes": 10.5
+}
+Kusa_all_2024-12_2026-11: 184 polygons, 57 kept
+  site 1: 10.6876, 34.7805, 11.92 ha, trees cleared, stays bare in rains
+  site 2: 10.8777, 35.8703, 7.72 ha, bare/built rise
+  site 3: 10.7662, 35.8377, 4.98 ha, bare/built rise
+  site 4: 10.7375, 34.7904, 4.59 ha, trees cleared, stays bare in rains
+  site 5: 10.7444, 34.7916, 4.31 ha, bare/built rise
+  site 6: 11.0892, 35.9621, 4.15 ha, bare/built rise
+  site 7: 11.0685, 35.8956, 4.00 ha, bare/built rise
+  site 8: 11.0672, 35.9097, 3.06 ha, bare/built rise
+  site 9: 10.9970, 36.0922, 2.98 ha, bare/built rise
+  site 10: 10.7175, 34.7818, 2.90 ha, bare/built rise
+  site 11: 11.0488, 35.9039, 2.86 ha, bare/built rise
+  site 12: 10.8643, 35.8602, 2.63 ha, bare/built rise
+  site 13: 11.0567, 35.7111, 2.58 ha, bare/built rise
+  site 14: 10.7549, 35.0191, 2.55 ha, trees cleared, stays bare in rains
+  site 15: 10.8233, 36.1093, 2.47 ha, bare/built rise
+  site 16: 11.0205, 36.1351, 2.47 ha, bare/built rise
+  site 17: 11.0138, 35.6195, 2.43 ha, trees cleared, stays bare in rains
+  site 18: 10.7093, 35.8317, 2.27 ha, bare/built rise
+  site 19: 10.7983, 35.8375, 2.19 ha, bare/built rise
+  site 20: 10.9022, 35.8819, 2.19 ha, bare/built rise
+  site 21: 10.9683, 36.4930, 2.00 ha, bare/built rise
+  site 22: 11.0271, 35.6695, 1.61 ha, bare/built rise
+  site 23: 10.7511, 35.8331, 1.57 ha, bare/built rise
+  site 24: 11.0470, 35.5915, 1.45 ha, trees cleared, stays bare in rains
+  site 25: 11.0309, 35.6815, 1.25 ha, trees cleared, stays bare in rains
+  site 26: 10.7236, 35.8393, 0.94 ha, bare/built rise
+  site 27: 10.8979, 35.8738, 0.86 ha, bare/built rise
+  site 28: 10.6653, 35.9184, 0.82 ha, trees cleared, stays bare in rains
+  site 29: 10.9121, 35.8860, 0.82 ha, bare/built rise
+  site 30: 10.7734, 35.8348, 0.78 ha, bare/built rise
+  site 31: 10.9886, 36.0859, 0.74 ha, trees cleared, stays bare in rains
+  site 32: 10.7441, 35.7848, 0.71 ha, bare/built rise
+  site 33: 11.0103, 35.6531, 0.63 ha, trees cleared, stays bare in rains
+  site 34: 11.0810, 35.9508, 0.63 ha, trees cleared, stays bare in rains
+  site 35: 10.8241, 35.8713, 0.59 ha, trees cleared, stays bare in rains
+  site 36: 11.0254, 35.5962, 0.59 ha, trees cleared, stays bare in rains
+  site 37: 11.0645, 35.9144, 0.59 ha, trees cleared, stays bare in rains
+  site 38: 10.8347, 35.8724, 0.55 ha, bare/built rise
+  site 39: 10.8510, 35.8558, 0.55 ha, trees cleared, stays bare in rains
+  site 40: 10.7585, 35.8371, 0.51 ha, trees cleared, stays bare in rains
+  site 41: 10.8288, 35.8434, 0.51 ha, trees cleared, stays bare in rains
+  site 42: 10.9843, 36.0768, 0.51 ha, trees cleared, stays bare in rains
+  site 43: 11.1784, 35.9988, 0.51 ha, built

@@ -1,0 +1,27 @@
+OK   GDELT GKG (65 لغة) 961 أرشيف من 12 أجزاء
+OK   GDELT DOC API 1 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests / 13
+FAIL The Reporter Ethiopia 0 HTTPError: HTTP Error 520: <none>
+FAIL Ethiopian Reporter (አማርኛ) 0 HTTPError: HTTP Error 520: <none>
+OK   Fana (አማርኛ) 0 9 خبر في الخلاصة
+OK   Fana English 0 10 خبر في الخلاصة
+OK   Fana عربي 0 10 خبر في الخلاصة
+OK   Addis Fortune 0 12 خبر في الخلاصة
+OK   Capital Ethiopia 0 4 خبر في الخلاصة
+FAIL Borkena 0 HTTPError: HTTP Error 502: Bad Gateway
+OK   Addis Insight 0 10 خبر في الخلاصة
+OK   BBC News አማርኛ 0 46 خبر في الخلاصة
+OK   BBC Afaan Oromoo 0 39 خبر في الخلاصة
+OK   BBC ትግርኛ 0 62 خبر في الخلاصة
+OK   BBC عربي 0 25 خبر في الخلاصة
+OK   Dabanga 0 12 خبر في الخلاصة
+OK   International Rivers 0 10 خبر في الخلاصة
+OK   Construction Review 0 6 خبر في الخلاصة
+OK   ESI Africa 0 30 خبر في الخلاصة
+FAIL Afrik21 0 URLError: <urlopen error timed out>
+OK   Hydro Review 0 10 خبر في الخلاصة
+OK   Egypt Independent 0 10 خبر في الخلاصة
+OK   Daily News Egypt 0 10 خبر في الخلاصة
+OK   Al Jazeera English 0 25 خبر في الخلاصة
+OK   فرانس 24 عربي 0 24 خبر في الخلاصة
+FAIL DW አማርኛ 0 ParseError: syntax error: line 1, column 0
+added 370, stored 338 items (257 main), 60 sites

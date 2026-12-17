@@ -56,6 +56,9 @@ figcaption{font-size:14px;padding:6px 10px;background:var(--panel);color:var(--i
 .verdict select,.verdict textarea{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:8px 10px;min-height:44px;border-radius:8px}
 .verdict textarea{resize:vertical}
 .verdict textarea::placeholder{color:#7f95a0}
+.team{font-size:14px;color:var(--mute)}
+.team b{color:var(--ink)}
+.saved{font-size:13px;color:var(--ok);min-height:1.2em}
 .card[data-v=gold]{border-left:6px solid var(--gold)}
 .card[data-v=dam]{border-left:6px solid var(--dam)}
 .card[data-v=road],.card[data-v=urban]{border-left:6px solid var(--brown)}
@@ -81,9 +84,11 @@ dialog::backdrop{background:#000e}
      <option value="gold">Gold mining</option><option value="dam">Dam / water works</option>
      <option value="road">Road / quarry</option><option value="urban">Urban growth</option>
      <option value="false">False alarm</option><option value="unclear">Unclear</option></select></label>
+   <label>Your name <input id="who" type="text" placeholder="Reviewer" style="border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 10px;min-height:44px;border-radius:8px;margin-left:6px;width:12em"></label>
    <label class="chk"><input type="checkbox" id="ol"> Show detected area</label>
    <button id="csv" type="button">Export verdicts (CSV)</button>
   </div>
+  <p id="savemode" style="margin:10px 0 0;font-size:14px"></p>
   <div class="kpis">
    <div><b class="num" id="k-sites">–</b><span>sites to review</span></div>
    <div><b class="num" id="k-done">–</b><span>reviewed</span></div>
@@ -99,7 +104,20 @@ dialog::backdrop{background:#000e}
 const BASE='data/endisi/';
 const V={gold:'Gold mining',dam:'Dam / water works',road:'Road / quarry',urban:'Urban growth',false:'False alarm',unclear:'Unclear'};
 const RULE={'bare/built rise':'bare/built ground increased','built':'built-up area','trees cleared, stays bare in rains':'trees cleared, stays bare in the rains'};
-let data=null;
+let data=null,CFG={},TEAM={};
+const VKEY=Object.fromEntries(Object.entries(V).map(([k,t])=>[t,k]));
+async function loadTeam(){
+  TEAM={};if(!CFG.verdicts_url)return;
+  try{const r=await (await fetch(CFG.verdicts_url)).json();
+    (r.rows||[]).forEach(x=>{(TEAM[x.site_id]=TEAM[x.site_id]||{})[x.reviewer||'?']=x});}catch(e){}
+}
+function post(x,t){
+  if(!CFG.verdicts_url)return Promise.resolve(false);
+  const who=($('who').value||'').trim();
+  if(!who){$('who').focus();return Promise.resolve('noname')}
+  return fetch(CFG.verdicts_url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({site_id:x.id,run:data.group,lat:x.lat,lon:x.lon,verdict:t.v||'',note:t.note||'',reviewer:who})}).then(()=>true,()=>false);
+}
 const $=id=>document.getElementById(id);
 const sign=x=>(x>=0?'+':'')+x;
 function store(){try{return JSON.parse(localStorage.getItem('endisi-review')||'{}')}catch(e){return {}}}
@@ -122,7 +140,12 @@ function overlay(x){
     <path d="${marks}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="9"/><path d="${marks}" fill="none" stroke="#fff" stroke-width="5"/>
     <path class="ol" d="${ol}" fill="none" stroke="#ffe600" stroke-width="3" stroke-dasharray="10 7"/></svg>`;
 }
+try{$('who').value=localStorage.getItem('endisi-who')||''}catch(e){}
+$('who').onchange=e=>{try{localStorage.setItem('endisi-who',e.target.value.trim())}catch(_){}};
 async function init(){
+  try{CFG=await (await fetch(BASE+'config.json',{cache:'no-store'})).json()}catch(e){CFG={}}
+  $('savemode').innerHTML=CFG.verdicts_url?'Verdicts are saved to the <b>team sheet</b> (enter your name) and on this device.':'Verdicts are saved <b>on this device only</b>: export CSV to share them.';
+  await loadTeam();
   let idx;
   try{idx=await (await fetch(BASE+'sites_index.json',{cache:'no-store'})).json()}catch(e){$('list').innerHTML='<div class="empty">No results yet.</div>';return}
   const g=$('grp');
@@ -164,9 +187,12 @@ function render(){
         <span>Image width: <b>${(x.window_m/1000).toFixed(1)} km</b></span></div>
        <div class="verdict"><label>Engineer's verdict
          <select><option value="">— choose —</option>${Object.entries(V).map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('')}</select></label>
-         <textarea placeholder="Notes" aria-label="Notes">${(s[x.id]||{}).note||''}</textarea></div></div>`;
-    c.querySelector('select').onchange=e=>{const t=store();t[x.id]=Object.assign(t[x.id]||{},{v:e.target.value});save(t);c.dataset.v=e.target.value;$('k-done').textContent=Object.values(t).filter(y=>y.v).length};
-    c.querySelector('textarea').onchange=e=>{const t=store();t[x.id]=Object.assign(t[x.id]||{},{note:e.target.value});save(t)};
+         <textarea placeholder="Notes" aria-label="Notes">${(s[x.id]||{}).note||''}</textarea>
+         <div class="saved" aria-live="polite"></div>
+         <div class="team">${Object.values(TEAM[x.id]||{}).map(t=>`<b>${t.reviewer}</b>: ${V[t.verdict]||'—'}${t.note?` (${String(t.note).slice(0,80)})`:''}`).join(' · ')||''}</div></div></div>`;
+    const flag=r=>{c.querySelector('.saved').textContent=r===true?'Saved to team sheet ✓':r==='noname'?'Enter your name at the top to save to the team sheet':CFG.verdicts_url?'Could not reach the team sheet: saved on this device':'Saved on this device'};
+    c.querySelector('select').onchange=e=>{const t=store();t[x.id]=Object.assign(t[x.id]||{},{v:e.target.value});save(t);c.dataset.v=e.target.value;$('k-done').textContent=Object.values(t).filter(y=>y.v).length;post(x,t[x.id]).then(flag)};
+    c.querySelector('textarea').onchange=e=>{const t=store();t[x.id]=Object.assign(t[x.id]||{},{note:e.target.value});save(t);post(x,t[x.id]).then(flag)};
     c.querySelectorAll('.pic').forEach(p=>{const open=()=>{$('dlg-pic').innerHTML=p.innerHTML;$('dlg-cap').textContent=p.querySelector('img').alt;$('dlg').showModal()};
       p.onclick=open;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
     L.append(c);

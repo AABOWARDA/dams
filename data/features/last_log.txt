@@ -1,3 +1,2 @@
-Abay_mainstem_year 14
-Abay_mainstem_year_thr0 70
-rows 84
+Kusa_all_2024-12_2026-11 184
+rows 184

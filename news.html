@@ -79,7 +79,8 @@ section.sec{padding-bottom:22px}
 <body>
 <header><div class="wrap">
  <div class="top"><div><h1>أخبار سدود إثيوبيا</h1>
- <p>متابعة آلية لما يُنشر عن السدود في إثيوبيا بلغات العالم، مع تصنيف كل خبر وتسجيل السدود والأماكن المذكورة فيه.</p></div></div>
+ <p>متابعة آلية لما يُنشر عن السدود في إثيوبيا بلغات العالم، مع تصنيف كل خبر وتسجيل السدود والأماكن المذكورة فيه.</p></div>
+ <a class="btn" href="review.html" style="align-self:center">مواقع التغيير على الأنهار من الأقمار الصناعية ←</a></div>
  <div class="kpis" id="kpis"></div>
 </div></header>
 
@@ -98,7 +99,7 @@ section.sec{padding-bottom:22px}
  <div class="grid">
   <section class="panel"><h2>خريطة المواقع</h2>
    <div id="map" role="region" aria-label="خريطة السدود والمواقع المذكورة"></div>
-   <div class="key"><span><i style="--c:var(--river)"></i>إحداثيات معروفة</span><span><i class="approx" style="--c:var(--brown)"></i>موقع تقريبي</span><span><i class="review" style="--c:var(--alarm)"></i>اسم جديد يحتاج مراجعة</span><span>حجم العلامة حسب عدد الأخبار في الفترة المختارة</span></div>
+   <div class="key"><span><i style="--c:var(--river)"></i>إحداثيات معروفة</span><span><i class="approx" style="--c:var(--brown)"></i>موقع تقريبي</span><span><i class="review" style="--c:var(--alarm)"></i>اسم جديد يحتاج مراجعة</span><span>حجم العلامة حسب عدد الأخبار في الفترة المختارة</span><span><i style="--c:#4cc3e6;border-radius:2px"></i>موقع تغيّر على ضفاف الأنهار (أقمار صناعية)</span></div>
   </section>
   <section class="panel">
    <h2>عدد الأخبار يومياً</h2><svg id="trend" role="img" aria-label="عدد الأخبار يومياً"></svg>
@@ -177,17 +178,35 @@ function trend(a,f){
  $("trend").setAttribute("viewBox",`0 0 ${W} ${H}`);$("trend").innerHTML=s;
 }
 const coord=s=>`${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}`;
+// change sites found on the river corridors (review.html), linked by distance
+let CH=[],chLayer;const NEAR_KM=30;
+const km=(a,b,c,d)=>{const R=Math.PI/180,x=Math.sin((c-a)*R/2),y=Math.sin((d-b)*R/2);return 12742*Math.asin(Math.sqrt(y*y+Math.cos(b*R)*Math.cos(d*R)*x*x))};
+const chNear=s=>s.lat==null?[]:CH.map(c=>({c,d:km(s.lon,s.lat,c.lon,c.lat)})).filter(o=>o.d<=NEAR_KM).sort((a,b)=>a.d-b.d);
+const chUrl=c=>`review.html?g=${encodeURIComponent(c.group)}#${encodeURIComponent(c.id)}`;
+const chLine=s=>{const o=chNear(s);return o.length?`${ar(o.length)} موقع تغيّر على بعد ${ar(NEAR_KM)} كم، <a href="${chUrl(o[0].c)}">أقربها على بعد ${ar(Math.round(o[0].d))} كم</a>`:`لا توجد مواقع تغيّر رُصدت على بعد ${ar(NEAR_KM)} كم`};
+async function loadChanges(){
+ try{
+  const idx=await (await fetch("data/endisi/sites_index.json",{cache:"no-cache"})).json();
+  const gs=idx.groups.filter(g=>g.group.includes("_all_"));
+  const all=await Promise.all(gs.map(g=>fetch(`data/endisi/${g.group}/sites/sites.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)));
+  CH=all.filter(Boolean).flatMap(d=>d.sites.map(x=>({id:x.id,n:x.n,lat:x.lat,lon:x.lon,area:x.area_ha,rule:x.rule,group:d.group,label:d.label})));
+ }catch(e){CH=[]}
+ if(map&&window.L){chLayer&&chLayer.remove();chLayer=L.layerGroup().addTo(map);
+  CH.forEach(c=>L.marker([c.lat,c.lon],{icon:L.divIcon({className:"",iconSize:[9,9],html:'<i style="display:block;width:9px;height:9px;background:#4cc3e6;border-radius:2px;box-shadow:0 0 0 1.5px var(--panel)"></i>'}),title:"موقع تغيّر",alt:"موقع تغيّر"})
+   .bindPopup(`<b>موقع تغيّر رقم ${ar(c.n)}</b><br>${esc(c.label||c.group)}<br>${ar(Math.round(c.area*10)/10)} هكتار<br><span dir="ltr">${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}</span><br><a href="${chUrl(c)}">افتح الكارت بصور قبل وبعد</a>`).addTo(chLayer));}
+ render();
+}
 function pins(cnt){
  if(!map)return;layer.clearLayers();const css=getComputedStyle(document.documentElement);
  SI.filter(s=>s.lat!=null&&(s.known||cnt[s.id])).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)).forEach(s=>{
   const n=cnt[s.id]||0,r=n?Math.min(34,12+Math.sqrt(n)*2):9;
   const ic=L.divIcon({className:"",iconSize:[r,r],html:`<i class="dot ${s.conf}" style="--c:var(${COL[s.conf]});width:${r}px;height:${r}px;margin:0;display:block;opacity:${n?.88:.55};box-shadow:0 0 0 2px var(--panel)"></i>`});
-  L.marker([s.lat,s.lon],{icon:ic,title:s.ar,alt:s.ar}).addTo(layer).bindPopup(`<b>${esc(s.ar)}</b><br>${CONF[s.conf]} · ${esc(s.basis)}<br>${s.river?esc(s.river)+" · ":""}${esc(s.status)}<br><span dir="ltr">${coord(s)}</span><br>${ar(n)} خبر في الفترة<br><button class="tag" data-s2="${esc(s.id)}">صورة سنتنال الحديثة</button><br><a href="#newsbox" data-site="${esc(s.id)}">اعرض أخباره</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">خرائط جوجل</a>`);
+  L.marker([s.lat,s.lon],{icon:ic,title:s.ar,alt:s.ar}).addTo(layer).bindPopup(`<b>${esc(s.ar)}</b><br>${CONF[s.conf]} · ${esc(s.basis)}<br>${s.river?esc(s.river)+" · ":""}${esc(s.status)}<br><span dir="ltr">${coord(s)}</span><br>${ar(n)} خبر في الفترة<br>${chLine(s)}<br><button class="tag" data-s2="${esc(s.id)}">صورة سنتنال الحديثة</button><br><a href="#newsbox" data-site="${esc(s.id)}">اعرض أخباره</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">خرائط جوجل</a>`);
  });
 }
 function table(cnt){
  const o={review:0,approx:1,confirmed:2};
- $("sites").innerHTML=[...SI].sort((a,b)=>(b.n>0)-(a.n>0)||o[a.conf]-o[b.conf]||b.n-a.n).map(s=>`<tr><td><button class="tag" data-site="${esc(s.id)}">${esc(s.ar)}</button><br><span class="small" dir="ltr">${esc(s.en)} · ${esc(s.id)}</span></td><td><i class="dot ${s.conf}" style="--c:var(${COL[s.conf]})"></i>${CONF[s.conf]}</td><td>${esc(s.river)||"–"}</td><td>${esc(s.status)}</td><td>${s.lat!=null?`<button class="tag shot" data-s2="${esc(s.id)}">عرض أحدث صورة</button>`:`<span class="small">لا توجد إحداثيات</span>`}</td><td dir="ltr" style="white-space:nowrap">${s.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">${coord(s)}</a>`:"–"}</td><td>${esc(s.basis)}${s.note?"<br>"+esc(s.note):""}</td><td class="num">${ar(s.n)}</td><td class="num">${ar(s.outlets)}</td><td>${s.last?day(s.last):"–"}</td></tr>`).join("");
+ $("sites").innerHTML=[...SI].sort((a,b)=>(b.n>0)-(a.n>0)||o[a.conf]-o[b.conf]||b.n-a.n).map(s=>`<tr><td><button class="tag" data-site="${esc(s.id)}">${esc(s.ar)}</button><br><span class="small" dir="ltr">${esc(s.en)} · ${esc(s.id)}</span></td><td><i class="dot ${s.conf}" style="--c:var(${COL[s.conf]})"></i>${CONF[s.conf]}</td><td>${esc(s.river)||"–"}</td><td>${esc(s.status)}</td><td>${s.lat!=null?`<button class="tag shot" data-s2="${esc(s.id)}">عرض أحدث صورة</button>`:`<span class="small">لا توجد إحداثيات</span>`}</td><td dir="ltr" style="white-space:nowrap">${s.lat!=null?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/@${s.lat},${s.lon},5000m/data=!3m1!1e3">${coord(s)}</a>`:"–"}</td><td>${esc(s.basis)}${s.note?"<br>"+esc(s.note):""}${s.lat!=null&&CH.length?`<br><span class="small">${chLine(s)}</span>`:""}</td><td class="num">${ar(s.n)}</td><td class="num">${ar(s.outlets)}</td><td>${s.last?day(s.last):"–"}</td></tr>`).join("");
 }
 // simplified outline and rivers
 const RIVERS=[
@@ -266,7 +285,8 @@ Promise.all([j("items"),j("sites"),j("sources").catch(()=>({sources:[]}))]).then
  const lc={};IT.forEach(i=>lc[i.l]=(lc[i.l]||0)+1);
  $("f-lang").innerHTML=`<option value="">الكل</option>`+Object.entries(lc).sort((x,y)=>y[1]-x[1]).map(([k])=>`<option value="${esc(k)}">${esc(lang(k))}</option>`).join("");
  $("src").innerHTML=c.sources.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.ok?"✓ يعمل":"✕ لم يستجب"}</td><td class="num">${ar(s.n)}</td><td class="small">${esc(s.note)}</td></tr>`).join("");
- initMap();render();
+ initMap();render();loadChanges();
+ const qs=new URLSearchParams(location.search).get("site");if(qs)pickSite(qs);
 }).catch(e=>{$("ncount").textContent="تعذر تحميل بيانات الأخبار";$("news").innerHTML=`<li>لم يكتمل أول تشغيل بعد، أو تعذر الاتصال. أعد تحميل الصفحة بعد دقائق. (${esc(e)})</li>`;$("more").hidden=true});
 </script>
 </body>

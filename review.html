@@ -75,7 +75,7 @@ dialog::backdrop{background:#000e}
 <body>
 <header class="top">
  <div class="wrap">
-  <h1>Change sites along Ethiopian rivers</h1>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Change sites along Ethiopian rivers</h1><a href="news.html" dir="rtl" style="border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700">أخبار سدود إثيوبيا ←</a></div>
   <p>Each card is a place where the land surface changed inside the river corridor (500 m each side) between two years, found with ENDISI and filtered with Dynamic World. Images are Sentinel‑2 (10 m), four 3‑month periods. White corner marks point at the detected area; tick <i>Show detected area</i> to draw its outline. Compare by eye and record your verdict: verdicts stay in this browser and can be exported as CSV.</p>
   <div class="bar">
    <label>Run <select id="grp"></select></label>
@@ -104,7 +104,9 @@ dialog::backdrop{background:#000e}
 const BASE='data/endisi/';
 const V={gold:'Gold mining',dam:'Dam / water works',road:'Road / quarry',urban:'Urban growth',false:'False alarm',unclear:'Unclear'};
 const RULE={'bare/built rise':'bare/built ground increased','built':'built-up area','trees cleared, stays bare in rains':'trees cleared, stays bare in the rains'};
-let data=null,CFG={},TEAM={};
+let data=null,CFG={},TEAM={},NEWS=[];
+const kmd=(a,b,c,d)=>{const R=Math.PI/180,x=Math.sin((c-a)*R/2),y=Math.sin((d-b)*R/2);return 12742*Math.asin(Math.sqrt(y*y+Math.cos(b*R)*Math.cos(d*R)*x*x))};
+function newsNear(x){return NEWS.filter(n=>n.lat!=null).map(n=>({n,d:kmd(x.lon,x.lat,n.lon,n.lat)})).filter(o=>o.d<=30).sort((a,b)=>a.d-b.d).slice(0,3)}
 const VKEY=Object.fromEntries(Object.entries(V).map(([k,t])=>[t,k]));
 async function loadTeam(){
   TEAM={};if(!CFG.verdicts_url)return;
@@ -146,6 +148,7 @@ async function init(){
   try{CFG=await (await fetch(BASE+'config.json',{cache:'no-store'})).json()}catch(e){CFG={}}
   $('savemode').innerHTML=CFG.verdicts_url?'Verdicts are saved to the <b>team sheet</b> (enter your name) and on this device.':'Verdicts are saved <b>on this device only</b>: export CSV to share them.';
   await loadTeam();
+  try{NEWS=(await (await fetch('data/news/sites.json',{cache:'no-store'})).json()).sites||[]}catch(e){NEWS=[]}
   let idx;
   try{idx=await (await fetch(BASE+'sites_index.json',{cache:'no-store'})).json()}catch(e){$('list').innerHTML='<div class="empty">No results yet.</div>';return}
   const g=$('grp');
@@ -166,14 +169,15 @@ function render(){
   data.sites.forEach(x=>{
     const v=(s[x.id]||{}).v||'';if(v)done++;
     if(f==='todo'&&v)return;if(f!=='all'&&f!=='todo'&&v!==f)return;
-    const c=document.createElement('article');c.className='card';c.dataset.v=v;
+    const c=document.createElement('article');c.className='card';c.dataset.v=v;c.id=x.id;
     const gm=`https://www.google.com/maps/@${x.lat},${x.lon},1200m/data=!3m1!1e3`;
     const wb=`https://livingatlas.arcgis.com/wayback/#mapCenter=${x.lon}%2C${x.lat}%2C17`;
     const m=x.metrics,ov=overlay(x);
     c.innerHTML=`<header><h2>Site <span class="num">${x.n}</span></h2>
       <span class="meta num">${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</span>
       <span class="meta">${x.area_ha.toFixed(1)} ha · ${RULE[x.rule]||x.rule}</span>
-      <span class="meta"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wb}" target="_blank" rel="noopener">Esri Wayback</a></span></header>
+      <span class="meta"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wb}" target="_blank" rel="noopener">Esri Wayback</a></span>
+      ${(()=>{const o=newsNear(x);return o.length?`<span class="meta" style="flex-basis:100%">In the news within 30 km: ${o.map(({n,d})=>`<a href="news.html?site=${encodeURIComponent(n.id)}">${n.en||n.ar}</a> ${Math.round(d)} km (${n.n} items)`).join(' · ')}</span>`:''})()}</header>
       <div class="imgs">${x.images.map((im,i)=>`<figure><div class="pic" role="button" tabindex="0" aria-label="Enlarge ${im.label}"><span class="tag ${i<2?'b':'a'}">${i<2?'Before':'After'}</span>
         <img loading="lazy" src="${BASE+data.group}/sites/${im.file}" alt="Sentinel-2 ${im.label}, site ${x.n}">${ov}</div>
         <figcaption><b>${im.label}</b></figcaption></figure>`).join('')}</div>
@@ -199,6 +203,8 @@ function render(){
   });
   $('k-done').textContent=done;
   if(!L.children.length)L.innerHTML='<div class="empty">No sites in this category.</div>';
+  const h=decodeURIComponent(location.hash.slice(1));const t=h&&document.getElementById(h);
+  if(t){t.scrollIntoView({block:'start'});t.style.outline='3px solid var(--accent)';}
 }
 $('dlg').onclick=()=>$('dlg').close();
 function csv(){

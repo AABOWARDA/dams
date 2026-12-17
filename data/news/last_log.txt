@@ -1,16 +1,16 @@
-OK   GDELT GKG (65 لغة) 2 78/78 ملف، 101865 خبر مفحوص
-FAIL GDELT DOC API 0 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests
+OK   GDELT GKG (65 لغة) 2 56/56 ملف، 108953 خبر مفحوص
+OK   GDELT DOC API 0 نتائج الاستعلامات: 0 / 6 / تعذر: HTTPError HTTP Error 429: Too Many Requests
 FAIL The Reporter Ethiopia 0 HTTPError: HTTP Error 520: <none>
 FAIL Ethiopian Reporter (አማርኛ) 0 HTTPError: HTTP Error 520: <none>
 OK   Fana (አማርኛ) 0 10 خبر في الخلاصة
-OK   Fana English 0 10 خبر في الخلاصة
+OK   Fana English 0 9 خبر في الخلاصة
 OK   Fana عربي 0 10 خبر في الخلاصة
 OK   Addis Fortune 0 12 خبر في الخلاصة
 OK   Capital Ethiopia 0 4 خبر في الخلاصة
 FAIL Borkena 0 HTTPError: HTTP Error 502: Bad Gateway
 OK   Addis Insight 0 10 خبر في الخلاصة
-OK   BBC News አማርኛ 0 46 خبر في الخلاصة
-OK   BBC Afaan Oromoo 0 40 خبر في الخلاصة
+OK   BBC News አማርኛ 0 45 خبر في الخلاصة
+OK   BBC Afaan Oromoo 0 42 خبر في الخلاصة
 OK   BBC ትግርኛ 0 62 خبر في الخلاصة
 OK   BBC عربي 0 25 خبر في الخلاصة
 OK   Dabanga 0 12 خبر في الخلاصة
@@ -24,5 +24,5 @@ OK   Daily News Egypt 0 10 خبر في الخلاصة
 OK   Al Jazeera English 0 25 خبر في الخلاصة
 OK   فرانس 24 عربي 0 24 خبر في الخلاصة
 FAIL DW አማርኛ 0 ParseError: syntax error: line 1, column 0
-OK   صفحات الأخبار الأساسية 0 قُرئ 1 من 1، رفض الموقع 0، تعذر 0
-added 2, stored 318 items (236 main), 46 sites
+OK   صفحات الأخبار الأساسية 0 قُرئ 0 من 0، رفض الموقع 0، تعذر 0
+added 2, stored 317 items (236 main), 46 sites

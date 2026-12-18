@@ -90,6 +90,7 @@ figcaption{font-size:14px;padding:6px 10px;background:var(--panel);color:var(--i
 .legend .n{margin-left:auto;color:var(--mute);font-size:13px}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
 .key i{display:inline-block;vertical-align:middle;margin-right:5px}
+.key .sw{width:22px;height:10px}
 .s2bar{grid-column:1/-1;display:none;background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;gap:8px 14px;align-items:center;flex-wrap:wrap}
 .s2bar.on{display:flex}
 .s2bar input[type=range]{flex:1 1 260px;accent-color:var(--accent);min-height:36px}
@@ -125,7 +126,7 @@ dialog::backdrop{background:#000e}
      <p>Decimal degrees (WGS84). You can paste "lat, lon" in the first box, or click the map. Loads the Sentinel‑2 images at that point.</p></div>
     <div class="box"><h3>Runs <span style="font-weight:400;color:var(--mute);font-size:13px">(click to open)</span></h3>
      <ul class="legend" id="legend"></ul>
-     <div class="key"><span><i style="width:10px;height:10px;border-radius:50%;background:#ff2d2d;border:1px solid #fff"></i>Change site</span><span><i class="sw" style="background:#4cc3e6;opacity:.35"></i>Run extent (10 km tiles)</span><span><i class="sw" style="height:0;border-top:2px dashed #fff"></i>Selected run</span></div></div>
+     <div class="key"><span><i style="width:10px;height:10px;border-radius:50%;background:#ff2d2d;border:1px solid #fff"></i>Change site</span><span><i class="sw" style="background:#4cc3e6;opacity:.35"></i>Run extent (10 km tiles)</span><span><i class="sw" style="background:#fff;opacity:.45"></i>Selected run</span></div></div>
    </div>
    <div class="s2bar" id="s2bar" aria-live="polite">
     <button class="btn ghost" id="s2prev" type="button" aria-label="Older image">◀ Older</button>
@@ -287,7 +288,8 @@ function sitePop(g,id,n,la,lo,ha,rule){return `<b>${short(g)} – site ${n}</b><
 async function initMap(){
   if(!window.L)return;
   MAP=L.map('map').setView([10.6,37.2],6);
-  const dark=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(MAP);
+  const dark=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:16,attribution:'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(MAP);
+  const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
   const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
   [['ext',350],['s2',380],['riv',420],['hi',430],['pts',640]].forEach(([n,z])=>{MAP.createPane(n);MAP.getPane(n).style.zIndex=z});
   MAP.getPane('ext').style.pointerEvents=MAP.getPane('riv').style.pointerEvents=MAP.getPane('hi').style.pointerEvents='none';
@@ -301,7 +303,7 @@ async function initMap(){
   const riv=L.geoJSON(V,{pane:'riv',interactive:false,style:f=>({color:COL[T2R[f.properties.t]]||'#8aa0aa',weight:1.6,opacity:.95})}).addTo(MAP);
   const pts=L.layerGroup().addTo(MAP);
   main.forEach(g=>RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:5.5,color:'#fff',weight:1.2,fillColor:'#ff2d2d',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(pts)));
-  L.control.layers({'Dark map':dark,'Satellite (Esri)':sat},{'River branches analysed':riv,'Run extents (10 km tiles)':ext,'Change sites':pts}).addTo(MAP);
+  L.control.layers({'Dark map':dark,'Satellite (Esri)':sat,'Streets (OSM)':osm},{'River branches analysed':riv,'Run extents (10 km tiles)':ext,'Change sites':pts}).addTo(MAP);
   L.control.scale({imperial:false}).addTo(MAP);
   const ul=$('legend');ul.innerHTML='';
   main.forEach(g=>{const li=document.createElement('li');const n=RUNS[g].sites.length;
@@ -318,7 +320,7 @@ function highlightRun(g){
   if(hiLayer)hiLayer.remove();
   hiLayer=L.featureGroup().addTo(MAP);
   const rings=RUNS[g].tiles.filter(t=>TILES[t]).map(t=>TILES[t].map(ll));
-  if(rings.length)L.polygon(rings,{pane:'hi',color:'#fff',weight:1.1,dashArray:'4 4',fillColor:'#fff',fillOpacity:.07,interactive:false}).addTo(hiLayer);
+  if(rings.length)L.polygon(rings,{pane:'hi',stroke:false,fillColor:'#ffffff',fillOpacity:.22,interactive:false}).addTo(hiLayer);
   if(!g.includes('_all_'))RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:6,color:'#fff',weight:1.2,fillColor:'#ffb000',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(hiLayer));
   document.querySelectorAll('#legend button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
   if(fitNext&&rings.length){MAP.fitBounds(hiLayer.getBounds(),{padding:[24,24],maxZoom:11});fitNext=false;$('map').scrollIntoView({behavior:'smooth',block:'center'})}

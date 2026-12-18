@@ -498,6 +498,33 @@ def run_wp(done):
                 time.sleep(0.5)
             if err and not pages:
                 break
+        if not pages:   # API closed: WordPress also serves its search as a feed, 10 posts a page
+            cut, ferr = after[:10], None
+            for q in WP_TERMS.get(site["lang"], WP_TERMS["en"]):
+                for p in range(1, 31):
+                    try:
+                        got = parse_feed(get(site["url"].rstrip("/") + "/?" + urllib.parse.urlencode(dict(s=q, feed="rss2", paged=p)), 45),
+                                         dict(lang=site["lang"]))
+                    except urllib.error.HTTPError as e:
+                        ferr = None if (e.code == 404 and p > 1) else f"HTTPError {e.code}"
+                        break
+                    except Exception as e:
+                        ferr = f"{type(e).__name__}: {e}"[:80]
+                        break
+                    pages += 1
+                    new = [a for a in got if a["url"] not in seen and a["ts"][:10] >= cut]
+                    for a in new:
+                        seen.add(a["url"])
+                        arts.append(dict(a, src="wp", eth_query=True))
+                    if not got or got[-1]["ts"][:10] < cut:
+                        break
+                    time.sleep(0.5)
+                if ferr and not arts:
+                    break
+            if pages:
+                err = None if not ferr else ferr
+            else:
+                err = f"{err}; feed: {ferr}"
         its = [i for i in map(analyse, arts) if i]
         note = (f"{len(arts)} نتيجة بحث في آخر {days} يوم" if pages else err) + (f" ({err})" if err and pages else "")
         return its, dict(name=site["name"] + " – بحث الموقع", ok=pages > 0, n=len(its), note=note, site=site["name"])

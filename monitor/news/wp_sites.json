@@ -1,0 +1,17 @@
+[
+ {"name": "The Reporter Ethiopia", "lang": "en", "url": "https://www.thereporterethiopia.com"},
+ {"name": "Ethiopian Reporter (አማርኛ)", "lang": "am", "url": "https://www.ethiopianreporter.com"},
+ {"name": "Fana English", "lang": "en", "url": "https://www.fanabc.com/english"},
+ {"name": "Fana (አማርኛ)", "lang": "am", "url": "https://www.fanabc.com"},
+ {"name": "Fana عربي", "lang": "ar", "url": "https://www.fanabc.com/arabic"},
+ {"name": "Capital Ethiopia", "lang": "en", "url": "https://capitalethiopia.com"},
+ {"name": "Borkena", "lang": "en", "url": "https://borkena.com"},
+ {"name": "Addis Insight", "lang": "en", "url": "https://addisinsight.net"},
+ {"name": "Addis Standard", "lang": "en", "url": "https://addisstandard.com"},
+ {"name": "Addis Standard (አማርኛ)", "lang": "am", "url": "https://amharic.addisstandard.com"},
+ {"name": "Walta", "lang": "en", "url": "https://waltainfo.com"},
+ {"name": "The Ethiopian Herald", "lang": "en", "url": "https://www.press.et"},
+ {"name": "Ethiopia Observer", "lang": "en", "url": "https://www.ethiopiaobserver.com"},
+ {"name": "Ethiopian Monitor", "lang": "en", "url": "https://ethiopianmonitor.com"},
+ {"name": "EBC", "lang": "en", "url": "https://www.ebc.et"}
+]

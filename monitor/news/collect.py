@@ -16,7 +16,7 @@ from email.utils import parsedate_to_datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "data", "news")
 UA = "Mozilla/5.0 (compatible; ethiopia-dams-news/1.0; +https://github.com/AABOWARDA/dams)"
-KEEP_MAIN, KEEP_MENTION, MAX_CATCHUP_H = 180, 21, 96
+KEEP_MAIN, KEEP_MENTION, MAX_CATCHUP_H = 400, 21, 96   # main news kept for more than a year
 UTC = dt.timezone.utc
 
 
@@ -277,7 +277,7 @@ def analyse(a):
         return None
     main = (bool(t_dams) or (t_dam and (t_eth or (top_et and et_share >= 0.3)))
                                  or (t_dam and bool(EGY_T.search(nt)) and dams["gerd"] + a.get("dam_query", 0) > 0)) or (bool(t_cands) and bool(good)) \
-        or (sum(dams.values()) >= 6 and (t_eth or top_et)) or (bool(find_dams(summary)) and a.get("src") == "rss")
+        or (sum(dams.values()) >= 6 and (t_eth or top_et)) or (bool(find_dams(summary)) and a.get("src") in ("rss", "wp"))
     cat, basis = classify(title, a.get("themes", ""))
     # places named close to a dam name
     places, offs = {}, {}
@@ -447,6 +447,69 @@ def run_feeds():
     return items, st
 
 
+# ---------------------------------------------------------------- site search on Ethiopian outlets (WordPress)
+WP_TERMS = dict(en=["dam", "hydropower", "hydroelectric", "irrigation"], am=["ግድብ", "ኃይል ማመንጫ", "መስኖ"], ar=["سد", "الطاقة الكهرومائية"])
+
+
+def clean_html(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(s or "")))).strip()
+
+
+def run_wp(done):
+    """Search the outlets in wp_sites.json through their WordPress API (a feed only holds the last few posts):
+    a whole year for an outlet not yet in `done`, else the last 10 days."""
+    sites = json.load(open(os.path.join(HERE, "wp_sites.json"), encoding="utf-8"))
+
+    def one(site):
+        days = 10 if site["name"] in done else 365
+        after = (dt.datetime.now(UTC) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
+        arts, seen, pages, err = [], set(), 0, None
+        for q in WP_TERMS.get(site["lang"], WP_TERMS["en"]):
+            for p in range(1, 11):
+                url = site["url"].rstrip("/") + "/wp-json/wp/v2/posts?" + urllib.parse.urlencode(
+                    dict(search=q, after=after, per_page=100, page=p, orderby="date", _fields="date_gmt,link,title,excerpt"))
+                try:
+                    data = json.loads(get(url, 45))
+                except urllib.error.HTTPError as e:
+                    if e.code == 400 and p > 1:   # asked past the last page
+                        break
+                    err = f"HTTPError {e.code}"
+                    break
+                except Exception as e:
+                    err = f"{type(e).__name__}: {e}"[:80]
+                    break
+                if not isinstance(data, list):
+                    err = "لا يوجد بحث WordPress"
+                    break
+                pages += 1
+                for v in data:
+                    u = v.get("link")
+                    if not u or u in seen or not v.get("date_gmt"):
+                        continue
+                    seen.add(u)
+                    ts = min(dt.datetime.fromisoformat(v["date_gmt"][:19]).replace(tzinfo=UTC), dt.datetime.now(UTC))
+                    arts.append(dict(url=u, domain=urllib.parse.urlsplit(u).netloc.removeprefix("www."),
+                                     title=clean_html((v.get("title") or {}).get("rendered")),
+                                     summary=clean_html((v.get("excerpt") or {}).get("rendered"))[:1500],
+                                     lang=LANG2.get(site["lang"], site["lang"]), ts=ts.isoformat(timespec="minutes"),
+                                     src="wp", eth_query=True))
+                if len(data) < 100:
+                    break
+                time.sleep(0.5)
+            if err and not pages:
+                break
+        its = [i for i in map(analyse, arts) if i]
+        note = (f"{len(arts)} نتيجة بحث في آخر {days} يوم" if pages else err) + (f" ({err})" if err and pages else "")
+        return its, dict(name=site["name"] + " – بحث الموقع", ok=pages > 0, n=len(its), note=note, site=site["name"])
+
+    items, st = [], []
+    with cf.ThreadPoolExecutor(5) as ex:
+        for i, s in ex.map(one, sites):
+            items += i
+            st.append(s)
+    return items, st
+
+
 # ---------------------------------------------------------------- article pages
 ETH_NEAR = re.compile(r"ethiopia|abay|blue nile|omo|awash|tekeze|amhara|tigray|oromia|afar|benishangul|gambella|sidama", re.I)
 OTHER_NEAR = re.compile(r"egypt|south sudan|kenya|uganda|tanzania|congo|china|turkey|türkiye|iraq|zambia|mozambique|nigeria|"
@@ -545,7 +608,7 @@ def merge(old, new):
         by_key.setdefault(title_key(i["t"]), i)
     old_mention = (dt.datetime.now(UTC) - dt.timedelta(days=KEEP_MENTION)).isoformat(timespec="minutes")
     seen = set(by_id) | {x for i in old for x in i.get("dup", [])}
-    rank = dict(rss=0, gkg=1, doc=2)
+    rank = dict(rss=0, wp=0, gkg=1, doc=2)
     for n in sorted(new, key=lambda x: (x["ts"], rank[x["src"]])):
         if n["id"] in seen:
             cur = by_id.get(n["id"])
@@ -637,11 +700,11 @@ def export(sites):
              properties={c: s.get(c) for c in cols if c not in ("lat", "lon")}) for s in sites if s["lat"] is not None]))
 
 
-def shard(i, of, days):
-    """One slice of a long backfill; the slices are merged by --parts."""
-    now = dt.datetime.now(UTC)
-    step = dt.timedelta(days=days) / of
-    its, st = run_gkg(now - step * (i + 1), now - step * i - dt.timedelta(minutes=20 if i == 0 else 0))
+def shard(i, of, days, skip=0):
+    """One slice of a long backfill (days back from now, leaving out the newest `skip` days); merged by --parts."""
+    now = dt.datetime.now(UTC) - dt.timedelta(days=skip)
+    step = dt.timedelta(days=days - skip) / of
+    its, st = run_gkg(now - step * (i + 1), now - step * i - dt.timedelta(minutes=20 if i == 0 and not skip else 0))
     print(st)
     json.dump(dict(items=its, status=st), open(f"part_{i}.json", "w", encoding="utf-8"), ensure_ascii=False)
     if not st["ok"]:
@@ -668,7 +731,8 @@ def main(hours, parts=None):
         gk, s1 = run_gkg(start, end)
     dc, s2 = run_doc("3m" if first else "3d")
     rs, s3 = run_feeds()
-    status = [s1, s2] + s3
+    wp, s5 = run_wp(set(state.get("wp_done", [])))   # a whole year the first time each outlet answers
+    status = [s1, s2] + s3 + s5
     for s in status:
         print(("OK  " if s["ok"] else "FAIL"), s["name"], s["n"], s["note"], flush=True)
     if not any(s["ok"] for s in status):
@@ -682,7 +746,7 @@ def main(hours, parts=None):
         c, b = classify(i["t"])
         if b == "title" or i["cb"] == "title":
             i["c"], i["cb"] = c, b
-    added = merge(items, gk + dc + rs)
+    added = merge(items, gk + dc + rs + wp)
     update_sites(reg, added)
     more, s4 = enrich(items)
     update_sites(reg, more)
@@ -697,7 +761,7 @@ def main(hours, parts=None):
     save("registry.json", reg)
     save("sources.json", dict(generated=stamp, sources=status))
     export(sites)
-    state.update(doc_done=state.get("doc_done") or s2["ok"], last_run=stamp)
+    state.update(doc_done=state.get("doc_done") or s2["ok"], wp_done=sorted(set(state.get("wp_done", [])) | {x.pop("site") for x in s5 if x["ok"]}), last_run=stamp)
     if s1["ok"]:
         state["gkg_to"] = end.isoformat(timespec="minutes")
     save("state.json", state)
@@ -756,6 +820,9 @@ def selftest():
                          b"Karadobi and Mandaya will follow, after the Wolkayit Irrigation Dam.</p><p>Unrelated: the Thwake Dam in Kenya is a different project and is not ours.</p>")
     assert n == 2 and set(d) == {"karadobi", "mandaya"} and list(c) == ["c_wolkayit"], (n, d, c)
     assert analyse(dict(url="https://x.nl/a", domain="x.nl", title="Ethiopische atlete wint Dam tot Damloop", lang="nld", ts=it["ts"])) is None
+    w = analyse(dict(url="https://x.et/megech", domain="x.et", title="Megech project nears completion", summary="The Megech dam in Amhara is 95 percent complete.",
+                     lang="eng", ts=it["ts"], src="wp", eth_query=True))
+    assert w and w["s"] == ["megech"] and w["m"], w
     print("selftest ok")
 
 
@@ -766,11 +833,12 @@ if __name__ == "__main__":
     p.add_argument("--shard", type=int)
     p.add_argument("--of", type=int, default=10)
     p.add_argument("--days", type=int, default=90)
+    p.add_argument("--skip", type=int, default=0)
     p.add_argument("--parts")
     o = p.parse_args()
     if o.selftest:
         selftest()
     elif o.shard is not None:
-        shard(o.shard, o.of, o.days)
+        shard(o.shard, o.of, o.days, o.skip)
     else:
         main(o.hours, o.parts)

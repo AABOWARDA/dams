@@ -281,7 +281,7 @@ function render(){
 // ---------- map: run extents, analysed branches, change sites; Sentinel-2 at a point ----------
 let MAP=null,RUNS={},TILES={},T2R={},COL={},hiLayer=null,fitNext=false;
 const s2={items:[],i:-1,layer:null,pt:null,marker:null};let s2tok=0,s2deb=0;
-const PAL=['#4cc3e6','#f6c445','#7ee081','#ff8fab','#b39ddb','#ff8c42','#5ad1b8','#e6e66a','#6f8fff','#f28be0','#d7b48a','#8ee3ff','#ff6f61','#a3e635','#c084fc','#ffd08a','#2dd4bf','#c7a6ff','#60a5fa','#e879b9','#bef264','#fda4af','#38bdf8','#f59e0b'];
+const PAL=['#4cc3e6','#f6c445','#7ee081','#ff8fab','#b39ddb','#ff8c42','#5ad1b8','#e6e66a','#6f8fff','#f28be0','#d7b48a','#8ee3ff','#ff6f61','#a3e635','#c084fc','#ffd08a','#2dd4bf','#c7a6ff','#60a5fa','#e879b9','#bef264','#fda4af','#a855f7','#f59e0b'];
 const PC='https://planetarycomputer.microsoft.com/api';
 const ll=c=>[c[1],c[0]];
 const short=g=>(RUNS[g]?.label||g).split(' – ')[0];

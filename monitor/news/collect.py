@@ -516,7 +516,7 @@ def run_wp(done):
                     for a in new:
                         seen.add(a["url"])
                         arts.append(dict(a, src="wp", eth_query=True))
-                    if not got or got[-1]["ts"][:10] < cut:
+                    if not new or got[-1]["ts"][:10] < cut:   # no new posts (or the site ignores paging), or past the year
                         break
                     time.sleep(0.5)
                 if ferr and not arts:

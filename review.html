@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethiopian rivers – change sites for review</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Overpass:wght@800&display=swap">
 <style>
@@ -65,6 +66,43 @@ figcaption{font-size:14px;padding:6px 10px;background:var(--panel);color:var(--i
 .card[data-v=false]{border-left:6px solid #5a6e78;opacity:.7}
 .card[data-v=unclear]{border-left:6px solid var(--accent)}
 .empty{padding:48px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr);gap:14px;margin-top:18px}
+@media(max-width:900px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+#map{height:min(62vh,600px);min-height:380px;border:1px solid var(--line);border-radius:12px;background:#0d1a22}
+.dark-tiles{filter:brightness(.95)}
+.side{display:grid;gap:12px;align-content:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.box p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.goto{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.goto label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.goto input,.s2bar select{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:6px 8px;min-height:40px;border-radius:8px;width:100%}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#06222d;font-weight:700;padding:6px 12px;min-height:40px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:var(--panel2);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.legend{max-height:min(34vh,330px);overflow:auto;display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.legend li button{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:center;width:100%;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:14px}
+.legend li button:hover,.legend li button[aria-pressed=true]{background:var(--panel2)}
+.legend li button:focus-visible{outline:2px solid var(--accent)}
+.sw{width:22px;height:10px;border-radius:3px;flex:none}
+.legend .n{margin-left:auto;color:var(--mute);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;vertical-align:middle;margin-right:5px}
+.s2bar{grid-column:1/-1;display:none;background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.s2bar.on{display:flex}
+.s2bar input[type=range]{flex:1 1 260px;accent-color:var(--accent);min-height:36px}
+.s2bar .lbl{font-size:15px;min-width:20ch}
+.s2bar .lbl b{color:var(--ink)}
+.s2bar small{color:var(--mute);font-size:13px;flex-basis:100%}
+.leaflet-container{font:14px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink)}
+.leaflet-popup-content a{color:var(--accent)}
+.leaflet-bar a,.leaflet-control-layers{background:var(--panel2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.leaflet-control-layers label{color:var(--ink)}
+.leaflet-control-attribution{background:#0b141bcc!important;color:var(--mute)!important}
+.leaflet-control-attribution a{color:var(--mute)!important}
 dialog{border:0;padding:0;background:transparent;max-width:96vw}
 dialog .pic{cursor:zoom-out}
 dialog .pic img{max-width:96vw;max-height:86vh;width:auto}
@@ -76,7 +114,34 @@ dialog::backdrop{background:#000e}
 <header class="top">
  <div class="wrap">
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Change sites along Ethiopian rivers</h1><a href="news.html" dir="rtl" style="border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700">أخبار سدود إثيوبيا ←</a></div>
-  <p>Each card is a place where the land surface changed inside the river corridor (500 m each side) between two years, found with ENDISI and filtered with Dynamic World. Images are Sentinel‑2 (10 m), four 3‑month periods. White corner marks point at the detected area; tick <i>Show detected area</i> to draw its outline. Compare by eye and record your verdict: verdicts stay in this browser and can be exported as CSV.</p>
+  <div class="mapwrap">
+   <div id="map" role="region" aria-label="Map of the analysed river branches and change sites"></div>
+   <div class="side">
+    <div class="box"><h3>Go to a point</h3>
+     <form class="goto" id="goto"><label>Latitude (y)<input id="gy" inputmode="decimal" placeholder="11.2147" autocomplete="off"></label>
+      <label>Longitude (x)<input id="gx" inputmode="decimal" placeholder="35.0929" autocomplete="off"></label>
+      <button class="btn" type="submit">Go</button></form>
+     <p id="gmsg" role="alert" style="color:#ff9b9b;margin:4px 0 0"></p>
+     <p>Decimal degrees (WGS84). You can paste "lat, lon" in the first box, or click the map. Loads the Sentinel‑2 images at that point.</p></div>
+    <div class="box"><h3>Runs <span style="font-weight:400;color:var(--mute);font-size:13px">(click to open)</span></h3>
+     <ul class="legend" id="legend"></ul>
+     <div class="key"><span><i style="width:10px;height:10px;border-radius:50%;background:#ff2d2d;border:1px solid #fff"></i>Change site</span><span><i class="sw" style="background:#4cc3e6;opacity:.35"></i>Run extent (10 km tiles)</span><span><i class="sw" style="height:0;border-top:2px dashed #fff"></i>Selected run</span></div></div>
+   </div>
+   <div class="s2bar" id="s2bar" aria-live="polite">
+    <button class="btn ghost" id="s2prev" type="button" aria-label="Older image">◀ Older</button>
+    <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
+    <button class="btn ghost" id="s2next" type="button" aria-label="Newer image">Newer ▶</button>
+    <span class="lbl" id="s2lbl">–</span>
+    <label style="font-size:13px;color:var(--mute)">Cloud ≤ <select id="s2cc"><option>10</option><option selected>30</option><option>60</option><option value="101">any</option></select> %</label>
+    <label style="font-size:13px;color:var(--mute)">Period <select id="s2per"><option value="12">last 12 months</option><option value="24" selected>last 2 years</option><option value="60">last 5 years</option><option value="120">since 2017</option></select></label>
+    <label style="font-size:13px;color:var(--mute)">Bands <select id="s2bd"><option value="tc">True colour</option><option value="fc">False colour (vegetation red)</option></select></label>
+    <label style="font-size:13px;color:var(--mute)">Opacity <input type="range" id="s2op" min="0" max="100" value="100" style="width:90px;min-height:0"></label>
+    <a id="s2cop" target="_blank" rel="noopener" style="font-size:14px">Copernicus Browser ↗</a>
+    <button class="btn ghost" id="s2x" type="button">Close</button>
+    <small id="s2note"></small>
+   </div>
+  </div>
+  <p>The map shows every river branch analysed, coloured by run, with each run's 10 km tiles shaded and the change sites in red. Click a run or a red dot to open its cards, or enter a point to step through its Sentinel‑2 images. Each card below is a place where the land surface changed inside the river corridor (500 m each side) between two years, found with ENDISI and filtered with Dynamic World. Images are Sentinel‑2 (10 m), four 3‑month periods. White corner marks point at the detected area; tick <i>Show detected area</i> to draw its outline. Compare by eye and record your verdict: verdicts stay in this browser and can be exported as CSV.</p>
   <div class="bar">
    <label>Run <select id="grp"></select></label>
    <label>Show <select id="flt">
@@ -99,6 +164,7 @@ dialog::backdrop{background:#000e}
  </div>
 </header>
 <div class="wrap"><main id="list" aria-live="polite"><div class="empty">Loading…</div></main></div>
+<script src="vendor/leaflet/leaflet.js"></script>
 <dialog id="dlg"><div class="pic" id="dlg-pic"></div><p id="dlg-cap"></p></dialog>
 <script>
 const BASE='data/endisi/';
@@ -154,7 +220,8 @@ async function init(){
   const g=$('grp');
   idx.groups.forEach(x=>{const o=document.createElement('option');o.value=x.group;o.textContent=`${x.label} (${x.sites})`;g.append(o)});
   const want=new URLSearchParams(location.search).get('g');if(want)g.value=want;
-  g.onchange=load;$('flt').onchange=render;$('csv').onclick=csv;
+  g.onchange=()=>{fitNext=true;load()};$('flt').onchange=render;
+  initMap();$('csv').onclick=csv;
   load();
 }
 async function load(){
@@ -163,6 +230,7 @@ async function load(){
   $('k-sites').textContent=data.sites.length;$('k-poly').textContent=data.polygons;$('k-tiles').textContent=data.tiles;
   $('k-per').textContent=`${data.base[0].slice(0,7)} → ${data.comp[1].slice(0,7)}`;
   render();
+  highlightRun(data.group);
 }
 function render(){
   const s=store(),f=$('flt').value,L=$('list');L.innerHTML='';let done=0;
@@ -176,7 +244,7 @@ function render(){
     c.innerHTML=`<header><h2>Site <span class="num">${x.n}</span></h2>
       <span class="meta num">${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</span>
       <span class="meta">${x.area_ha.toFixed(1)} ha · ${RULE[x.rule]||x.rule}</span>
-      <span class="meta"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wb}" target="_blank" rel="noopener">Esri Wayback</a></span>
+      <span class="meta"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wb}" target="_blank" rel="noopener">Esri Wayback</a> · <a href="#" class="s2l">Sentinel‑2 timeline</a></span>
       ${(()=>{const o=newsNear(x);return o.length?`<span class="meta" style="flex-basis:100%">In the news within 30 km: ${o.map(({n,d})=>`<a href="news.html?site=${encodeURIComponent(n.id)}">${n.en||n.ar}</a> ${Math.round(d)} km (${n.n} items)`).join(' · ')}</span>`:''})()}</header>
       <div class="imgs">${x.images.map((im,i)=>`<figure><div class="pic" role="button" tabindex="0" aria-label="Enlarge ${im.label}"><span class="tag ${i<2?'b':'a'}">${i<2?'Before':'After'}</span>
         <img loading="lazy" src="${BASE+data.group}/sites/${im.file}" alt="Sentinel-2 ${im.label}, site ${x.n}">${ov}</div>
@@ -199,6 +267,7 @@ function render(){
     c.querySelector('textarea').onchange=e=>{const t=store();t[x.id]=Object.assign(t[x.id]||{},{note:e.target.value});save(t);post(x,t[x.id]).then(flag)};
     c.querySelectorAll('.pic').forEach(p=>{const open=()=>{$('dlg-pic').innerHTML=p.innerHTML;$('dlg-cap').textContent=p.querySelector('img').alt;$('dlg').showModal()};
       p.onclick=open;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
+    c.querySelector('.s2l').onclick=e=>{e.preventDefault();goTo(x.lat,x.lon)};
     L.append(c);
   });
   $('k-done').textContent=done;
@@ -206,6 +275,118 @@ function render(){
   const h=decodeURIComponent(location.hash.slice(1));const t=h&&document.getElementById(h);
   if(t){t.scrollIntoView({block:'start'});t.style.outline='3px solid var(--accent)';}
 }
+
+// ---------- map: run extents, analysed branches, change sites; Sentinel-2 at a point ----------
+let MAP=null,RUNS={},TILES={},T2R={},COL={},hiLayer=null,fitNext=false;
+const s2={items:[],i:-1,layer:null,pt:null,marker:null};let s2tok=0,s2deb=0;
+const PAL=['#4cc3e6','#f6c445','#7ee081','#ff8fab','#b39ddb','#ffb26b','#5ad1b8','#e6e66a','#9fb7ff','#f28be0','#d7b48a','#8ee3ff'];
+const PC='https://planetarycomputer.microsoft.com/api';
+const ll=c=>[c[1],c[0]];
+const short=g=>(RUNS[g]?.label||g).split(' – ')[0];
+function sitePop(g,id,n,la,lo,ha,rule){return `<b>${short(g)} – site ${n}</b><br>${(+ha).toFixed(1)} ha · ${RULE[rule]||rule}<br><span class="num">${la.toFixed(5)}, ${lo.toFixed(5)}</span><br><a href="#" data-card="${id}" data-g="${g}">Open its card ↓</a> · <a href="#" data-s2>Sentinel‑2 timeline</a>`}
+async function initMap(){
+  if(!window.L)return;
+  MAP=L.map('map').setView([10.6,37.2],6);
+  const dark=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(MAP);
+  const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
+  [['ext',350],['s2',380],['riv',420],['hi',430],['pts',640]].forEach(([n,z])=>{MAP.createPane(n);MAP.getPane(n).style.zIndex=z});
+  MAP.getPane('ext').style.pointerEvents=MAP.getPane('riv').style.pointerEvents=MAP.getPane('hi').style.pointerEvents='none';
+  let R,T,V;
+  try{[R,T,V]=await Promise.all(['map/runs.json','map/tiles.json','map/rivers.geojson'].map(u=>fetch(BASE+u,{cache:'no-store'}).then(r=>r.json())))}
+  catch(e){$('legend').innerHTML='<li style="color:var(--mute)">Map layers could not be loaded.</li>';return}
+  RUNS=R.runs;TILES=T;
+  const main=Object.keys(RUNS).filter(g=>g.includes('_all_')).sort((a,b)=>short(a).localeCompare(short(b)));
+  main.forEach((g,i)=>{COL[g]=PAL[i%PAL.length];RUNS[g].tiles.forEach(t=>{if(!T2R[t])T2R[t]=g})});
+  const ext=L.layerGroup(main.map(g=>L.polygon(RUNS[g].tiles.filter(t=>TILES[t]).map(t=>TILES[t].map(ll)),{pane:'ext',stroke:false,fillColor:COL[g],fillOpacity:.17,interactive:false}))).addTo(MAP);
+  const riv=L.geoJSON(V,{pane:'riv',interactive:false,style:f=>({color:COL[T2R[f.properties.t]]||'#8aa0aa',weight:1.6,opacity:.95})}).addTo(MAP);
+  const pts=L.layerGroup().addTo(MAP);
+  main.forEach(g=>RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:5.5,color:'#fff',weight:1.2,fillColor:'#ff2d2d',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(pts)));
+  L.control.layers({'Dark map':dark,'Satellite (Esri)':sat},{'River branches analysed':riv,'Run extents (10 km tiles)':ext,'Change sites':pts}).addTo(MAP);
+  L.control.scale({imperial:false}).addTo(MAP);
+  const ul=$('legend');ul.innerHTML='';
+  main.forEach(g=>{const li=document.createElement('li');const n=RUNS[g].sites.length;
+    li.innerHTML=`<button type="button" data-g="${g}" aria-pressed="false"><span class="sw" style="background:${COL[g]}"></span>${short(g)}<span class="n">${n} site${n===1?'':'s'} · ${RUNS[g].tiles.length} tiles</span></button>`;
+    li.firstChild.onclick=()=>{$('grp').value=g;fitNext=true;load()};ul.append(li)});
+  MAP.on('click',e=>{setPt(e.latlng.lat,e.latlng.lng);L.popup().setLatLng(e.latlng).setContent(`<b class="num">${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}</b><br><a href="#" data-s2>Load Sentinel‑2 images here</a>`).openOn(MAP)});
+  MAP.on('popupopen',e=>{const el=e.popup.getElement();
+    el.querySelectorAll('[data-s2]').forEach(a=>a.onclick=ev=>{ev.preventDefault();const p=e.popup.getLatLng();goTo(p.lat,p.lng)});
+    el.querySelectorAll('[data-card]').forEach(a=>a.onclick=ev=>{ev.preventDefault();openCard(a.dataset.g,a.dataset.card)})});
+  if(data)highlightRun(data.group);
+}
+function highlightRun(g){
+  if(!MAP||!RUNS[g])return;
+  if(hiLayer)hiLayer.remove();
+  hiLayer=L.featureGroup().addTo(MAP);
+  const rings=RUNS[g].tiles.filter(t=>TILES[t]).map(t=>TILES[t].map(ll));
+  if(rings.length)L.polygon(rings,{pane:'hi',color:'#fff',weight:1.1,dashArray:'4 4',fillColor:'#fff',fillOpacity:.07,interactive:false}).addTo(hiLayer);
+  if(!g.includes('_all_'))RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:6,color:'#fff',weight:1.2,fillColor:'#ffb000',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(hiLayer));
+  document.querySelectorAll('#legend button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+  if(fitNext&&rings.length){MAP.fitBounds(hiLayer.getBounds(),{padding:[24,24],maxZoom:11});fitNext=false;$('map').scrollIntoView({behavior:'smooth',block:'center'})}
+}
+async function openCard(g,id){
+  MAP&&MAP.closePopup();$('flt').value='all';
+  history.replaceState(null,'',`?g=${encodeURIComponent(g)}#${encodeURIComponent(id)}`);
+  if($('grp').value!==g){$('grp').value=g;await load()}else render();
+}
+function setPt(la,lo){$('gy').value=la.toFixed(5);$('gx').value=lo.toFixed(5);$('gmsg').textContent=''}
+$('goto').onsubmit=e=>{e.preventDefault();
+  let a=$('gy').value.trim(),b=$('gx').value.trim();const m=a.match(/-?\d+(?:\.\d+)?/g);
+  if(m&&m.length>=2&&!b){a=m[0];b=m[1]}
+  const la=parseFloat(a),lo=parseFloat(b);
+  if(!(la>=-90&&la<=90&&lo>=-180&&lo<=180)){$('gmsg').textContent='Enter latitude (−90 to 90) and longitude (−180 to 180) in decimal degrees.';return}
+  if(la>30||lo<20)$('gmsg').textContent='Note: latitude is y (about 3–16 in Ethiopia) and longitude is x (about 33–48).';else $('gmsg').textContent='';
+  goTo(la,lo)};
+async function goTo(la,lo){
+  if(!MAP)return;setPt(la,lo);s2.pt=[la,lo];MAP.closePopup();
+  if(s2.marker)s2.marker.remove();
+  s2.marker=L.circleMarker([la,lo],{pane:'pts',radius:9,color:'#ffe600',weight:2.5,fill:false,interactive:false}).addTo(MAP);
+  MAP.setView([la,lo],Math.max(MAP.getZoom(),14));
+  $('map').scrollIntoView({behavior:'smooth',block:'center'});
+  await s2search();
+}
+async function s2search(){
+  if(!s2.pt)return;const tok=++s2tok,[la,lo]=s2.pt;
+  $('s2bar').classList.add('on');$('s2lbl').textContent='Searching Sentinel‑2 images…';$('s2note').textContent='';showS2(-1);
+  const months=+$('s2per').value,cc=+$('s2cc').value,end=new Date(),start=new Date();start.setMonth(start.getMonth()-months);
+  let body={collections:['sentinel-2-l2a'],intersects:{type:'Point',coordinates:[lo,la]},datetime:start.toISOString().slice(0,10)+'T00:00:00Z/'+end.toISOString(),limit:250,sortby:[{field:'datetime',direction:'desc'}]};
+  if(cc<=100)body.query={'eo:cloud_cover':{lte:cc}};
+  const items=[];let url=PC+'/stac/v1/search',method='POST',pages=0;
+  try{while(url&&pages<12){
+      const r=await fetch(url,method==='POST'?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();items.push(...(j.features||[]));pages++;
+      const nx=(j.links||[]).find(l=>l.rel==='next');if(!nx)break;
+      url=nx.href;method=(nx.method||'GET').toUpperCase();if(nx.body)body=nx.merge?Object.assign(body,nx.body):nx.body;}}
+  catch(e){if(tok===s2tok)$('s2lbl').textContent='Could not reach the Sentinel‑2 catalogue ('+e.message+'). Try again in a minute.';return}
+  if(tok!==s2tok)return;
+  const by={};items.forEach(f=>{const d=f.properties.datetime.slice(0,10),c=f.properties['eo:cloud_cover'];if(!by[d]||c<by[d].properties['eo:cloud_cover'])by[d]=f});
+  s2.items=Object.values(by).sort((a,b)=>a.properties.datetime<b.properties.datetime?-1:1);
+  const n=s2.items.length;$('s2rng').max=Math.max(0,n-1);
+  if(!n){$('s2lbl').textContent='No Sentinel‑2 images in this period under this cloud limit: raise the limit or the period.';return}
+  showS2(n-1);
+}
+function tileUrl(id){
+  const a=$('s2bd').value==='fc'?'assets=B08&assets=B04&assets=B03&rescale=0%2C4500&nodata=0':'assets=visual&asset_bidx=visual%7C1%2C2%2C3&nodata=0';
+  return `${PC}/data/v1/item/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?collection=sentinel-2-l2a&item=${encodeURIComponent(id)}&${a}&format=png`;
+}
+function showS2(i){
+  if(s2.layer){s2.layer.remove();s2.layer=null}
+  const n=s2.items.length;$('s2prev').disabled=i<=0;$('s2next').disabled=i<0||i>=n-1;$('s2rng').disabled=i<0;
+  if(i<0||!MAP)return;
+  s2.i=i;$('s2rng').value=i;const f=s2.items[i],p=f.properties,d=p.datetime.slice(0,10);
+  s2.layer=L.tileLayer(tileUrl(f.id),{pane:'s2',minZoom:8,maxNativeZoom:15,maxZoom:19,opacity:$('s2op').value/100,attribution:'Contains modified Copernicus Sentinel‑2 data, via Microsoft Planetary Computer'}).addTo(MAP);
+  const sat=String(p.platform||'Sentinel-2').replace(/^s/,'S').replace(/2([abc])$/i,(m,x)=>'2'+x.toUpperCase());
+  $('s2lbl').innerHTML=`<b class="num">${d}</b> · ${sat} · cloud ${Math.round(p['eo:cloud_cover'])} % · image ${i+1} of ${n}`;
+  const [la,lo]=s2.pt;
+  $('s2cop').href=`https://browser.dataspace.copernicus.eu/?zoom=14&lat=${la}&lng=${lo}&fromTime=${d}T00%3A00%3A00.000Z&toTime=${d}T23%3A59%3A59.999Z&datasetId=S2_L2A_CDAS`;
+  $('s2note').textContent='The cloud % is for the whole 110 km image, so a date can still be cloudy at your point: step to the next one. Images show from zoom level 8 in; zoom in for the 10 m detail.';
+}
+$('s2prev').onclick=()=>showS2(s2.i-1);$('s2next').onclick=()=>showS2(s2.i+1);
+$('s2rng').oninput=e=>{clearTimeout(s2deb);const v=+e.target.value;s2deb=setTimeout(()=>showS2(v),220)};
+$('s2cc').onchange=$('s2per').onchange=()=>s2search();
+$('s2bd').onchange=()=>showS2(s2.i);
+$('s2op').oninput=e=>s2.layer&&s2.layer.setOpacity(e.target.value/100);
+$('s2x').onclick=()=>{s2tok++;showS2(-1);s2.items=[];$('s2bar').classList.remove('on');if(s2.marker){s2.marker.remove();s2.marker=null}};
 $('dlg').onclick=()=>$('dlg').close();
 function csv(){
   const s=store(),rows=[['site_id','lat','lon','area_ha','rule','verdict','note']];

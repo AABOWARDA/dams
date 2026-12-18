@@ -141,7 +141,7 @@ jobs:
           python analysis/rebuild_index.py
           git config user.name "rivers-monitor"
           git config user.email "actions@users.noreply.github.com"
-          git add data/endisi/sites_index.json data/endisi/*/sites/sites.json
+          git add data/endisi/sites_index.json data/endisi/map/runs.json data/endisi/*/sites/sites.json
           git diff --cached --quiet && exit 0
           git commit -m "endisi: index"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((i*10)); done

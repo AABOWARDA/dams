@@ -20,3 +20,17 @@ for f in glob.glob(os.path.join(DATA, "*", "sites", "sites.json")):
 groups.sort(key=lambda g: g["generated"], reverse=True)
 json.dump({"groups": groups}, open(p, "w"), ensure_ascii=False, indent=1)
 print(len(groups), "groups")
+
+# map layer: each run's tiles and site points, for the map on review.html
+import csv
+runs = {}
+for g in groups:
+    d = os.path.join(DATA, g["group"])
+    tp = os.path.join(d, "tiles.csv")
+    tiles = [r["tile_id"] for r in csv.DictReader(open(tp))] if os.path.exists(tp) else []
+    s = json.load(open(os.path.join(d, "sites", "sites.json")))
+    runs[g["group"]] = {"label": g["label"], "base": s.get("base"), "comp": s.get("comp"), "tiles": tiles,
+                        "sites": [[x["id"], x["n"], x["lat"], x["lon"], x["area_ha"], x["rule"]] for x in s["sites"]]}
+os.makedirs(os.path.join(DATA, "map"), exist_ok=True)
+json.dump({"runs": runs}, open(os.path.join(DATA, "map", "runs.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+print(len(runs), "runs in map/runs.json")

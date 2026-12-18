@@ -31,9 +31,9 @@
    "generated": "2026-12-16 22:08 UTC"
   },
   {
-   "group": "Reb_all_2024-12_2026-11",
-   "label": "Reb – with tributaries – 2024-12 vs 2026-11",
-   "sites": 0,
+   "group": "Muger_all_2024-12_2026-11",
+   "label": "Muger – with tributaries – 2024-12 vs 2026-11",
+   "sites": 3,
    "comp": [
     "2025-12-01",
     "2026-11-30"
@@ -41,9 +41,9 @@
    "generated": "2026-12-16 22:05 UTC"
   },
   {
-   "group": "Muger_all_2024-12_2026-11",
-   "label": "Muger – with tributaries – 2024-12 vs 2026-11",
-   "sites": 3,
+   "group": "Reb_all_2024-12_2026-11",
+   "label": "Reb – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
    "comp": [
     "2025-12-01",
     "2026-11-30"
@@ -101,9 +101,9 @@
    "generated": "2026-12-16 21:56 UTC"
   },
   {
-   "group": "Guder_all_2024-12_2026-11",
-   "label": "Guder – with tributaries – 2024-12 vs 2026-11",
-   "sites": 4,
+   "group": "Gumara_all_2024-12_2026-11",
+   "label": "Gumara – with tributaries – 2024-12 vs 2026-11",
+   "sites": 0,
    "comp": [
     "2025-12-01",
     "2026-11-30"
@@ -111,9 +111,9 @@
    "generated": "2026-12-16 21:54 UTC"
   },
   {
-   "group": "Gumara_all_2024-12_2026-11",
-   "label": "Gumara – with tributaries – 2024-12 vs 2026-11",
-   "sites": 0,
+   "group": "Guder_all_2024-12_2026-11",
+   "label": "Guder – with tributaries – 2024-12 vs 2026-11",
+   "sites": 4,
    "comp": [
     "2025-12-01",
     "2026-11-30"

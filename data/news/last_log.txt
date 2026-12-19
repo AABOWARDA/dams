@@ -1,9 +1,9 @@
-OK   GDELT GKG (65 لغة) 1 56/56 ملف، 64163 خبر مفحوص
-OK   GDELT DOC API 1 نتائج الاستعلامات: 1 / 2 / تعذر: HTTPError HTTP Error 429: Too Many Requests
+OK   GDELT GKG (65 لغة) 2 72/72 ملف، 83265 خبر مفحوص
+FAIL GDELT DOC API 0 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests
 FAIL The Reporter Ethiopia 0 HTTPError: HTTP Error 520: <none>
 FAIL Ethiopian Reporter (አማርኛ) 0 HTTPError: HTTP Error 520: <none>
 OK   Fana (አማርኛ) 0 10 خبر في الخلاصة
-OK   Fana English 0 10 خبر في الخلاصة
+OK   Fana English 1 10 خبر في الخلاصة
 OK   Fana عربي 1 10 خبر في الخلاصة
 OK   Addis Fortune 0 12 خبر في الخلاصة
 OK   Capital Ethiopia 0 4 خبر في الخلاصة
@@ -19,15 +19,15 @@ OK   Construction Review 0 6 خبر في الخلاصة
 OK   ESI Africa 0 30 خبر في الخلاصة
 FAIL Afrik21 0 URLError: <urlopen error timed out>
 OK   Hydro Review 0 10 خبر في الخلاصة
-OK   Egypt Independent 0 10 خبر في الخلاصة
+OK   Egypt Independent 1 10 خبر في الخلاصة
 OK   Daily News Egypt 0 10 خبر في الخلاصة
 OK   Al Jazeera English 0 25 خبر في الخلاصة
 OK   فرانس 24 عربي 0 24 خبر في الخلاصة
 FAIL DW አማርኛ 0 ParseError: syntax error: line 1, column 0
 FAIL The Reporter Ethiopia – بحث الموقع 0 HTTPError 520; feed: HTTPError 520
 FAIL Ethiopian Reporter (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: HTTPError 520
-OK   Fana English – بحث الموقع 0 14 نتيجة بحث في آخر 10 يوم
-OK   Fana (አማርኛ) – بحث الموقع 1 21 نتيجة بحث في آخر 10 يوم
+OK   Fana English – بحث الموقع 1 16 نتيجة بحث في آخر 10 يوم
+OK   Fana (አማርኛ) – بحث الموقع 2 22 نتيجة بحث في آخر 10 يوم
 OK   Fana عربي – بحث الموقع 1 13 نتيجة بحث في آخر 10 يوم
 OK   Capital Ethiopia – بحث الموقع 0 13 نتيجة بحث في آخر 10 يوم
 FAIL Borkena – بحث الموقع 0 HTTPError 502; feed: HTTPError 502
@@ -39,5 +39,5 @@ FAIL The Ethiopian Herald – بحث الموقع 0 JSONDecodeError: Expecting v
 OK   Ethiopia Observer – بحث الموقع 0 2 نتيجة بحث في آخر 10 يوم
 OK   Ethiopian Monitor – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
 FAIL EBC – بحث الموقع 0 HTTPError 404; feed: ParseError: not well-formed (invalid token): line 38, column 18
-OK   صفحات الأخبار الأساسية 0 قُرئ 1 من 1، رفض الموقع 0، تعذر 0
-added 2, stored 1153 items (1074 main), 52 sites
+OK   صفحات الأخبار الأساسية 0 قُرئ 4 من 4، رفض الموقع 0، تعذر 0
+added 5, stored 1157 items (1078 main), 52 sites

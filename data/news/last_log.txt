@@ -1,17 +1,17 @@
-OK   GDELT GKG (65 لغة) 1 58/58 ملف، 58104 خبر مفحوص
-FAIL GDELT DOC API 0 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests
+OK   GDELT GKG (65 لغة) 1 56/56 ملف، 64163 خبر مفحوص
+OK   GDELT DOC API 1 نتائج الاستعلامات: 1 / 2 / تعذر: HTTPError HTTP Error 429: Too Many Requests
 FAIL The Reporter Ethiopia 0 HTTPError: HTTP Error 520: <none>
 FAIL Ethiopian Reporter (አማርኛ) 0 HTTPError: HTTP Error 520: <none>
 OK   Fana (አማርኛ) 0 10 خبر في الخلاصة
 OK   Fana English 0 10 خبر في الخلاصة
-OK   Fana عربي 0 10 خبر في الخلاصة
+OK   Fana عربي 1 10 خبر في الخلاصة
 OK   Addis Fortune 0 12 خبر في الخلاصة
 OK   Capital Ethiopia 0 4 خبر في الخلاصة
 FAIL Borkena 0 HTTPError: HTTP Error 502: Bad Gateway
 OK   Addis Insight 0 10 خبر في الخلاصة
-OK   BBC News አማርኛ 0 44 خبر في الخلاصة
-OK   BBC Afaan Oromoo 0 42 خبر في الخلاصة
-OK   BBC ትግርኛ 0 61 خبر في الخلاصة
+OK   BBC News አማርኛ 0 43 خبر في الخلاصة
+OK   BBC Afaan Oromoo 0 41 خبر في الخلاصة
+OK   BBC ትግርኛ 0 62 خبر في الخلاصة
 OK   BBC عربي 0 24 خبر في الخلاصة
 OK   Dabanga 0 12 خبر في الخلاصة
 OK   International Rivers 0 10 خبر في الخلاصة
@@ -28,7 +28,7 @@ FAIL The Reporter Ethiopia – بحث الموقع 0 HTTPError 520; feed: HTTPEr
 FAIL Ethiopian Reporter (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: HTTPError 520
 OK   Fana English – بحث الموقع 0 14 نتيجة بحث في آخر 10 يوم
 OK   Fana (አማርኛ) – بحث الموقع 1 21 نتيجة بحث في آخر 10 يوم
-OK   Fana عربي – بحث الموقع 0 12 نتيجة بحث في آخر 10 يوم
+OK   Fana عربي – بحث الموقع 1 13 نتيجة بحث في آخر 10 يوم
 OK   Capital Ethiopia – بحث الموقع 0 13 نتيجة بحث في آخر 10 يوم
 FAIL Borkena – بحث الموقع 0 HTTPError 502; feed: HTTPError 502
 OK   Addis Insight – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
@@ -39,5 +39,5 @@ FAIL The Ethiopian Herald – بحث الموقع 0 JSONDecodeError: Expecting v
 OK   Ethiopia Observer – بحث الموقع 0 2 نتيجة بحث في آخر 10 يوم
 OK   Ethiopian Monitor – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
 FAIL EBC – بحث الموقع 0 HTTPError 404; feed: ParseError: not well-formed (invalid token): line 38, column 18
-OK   صفحات الأخبار الأساسية 0 قُرئ 0 من 0، رفض الموقع 0، تعذر 0
-added 1, stored 1152 items (1073 main), 52 sites
+OK   صفحات الأخبار الأساسية 0 قُرئ 1 من 1، رفض الموقع 0، تعذر 0
+added 2, stored 1153 items (1074 main), 52 sites

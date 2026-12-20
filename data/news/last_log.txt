@@ -1,7 +1,7 @@
-OK   GDELT GKG (65 لغة) 2 72/72 ملف، 83265 خبر مفحوص
-FAIL GDELT DOC API 0 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests
-FAIL The Reporter Ethiopia 0 HTTPError: HTTP Error 520: <none>
-FAIL Ethiopian Reporter (አማርኛ) 0 HTTPError: HTTP Error 520: <none>
+OK   GDELT GKG (65 لغة) 1 64/64 ملف، 44078 خبر مفحوص
+OK   GDELT DOC API 0 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / 2 / 0
+FAIL The Reporter Ethiopia 0 ParseError: not well-formed (invalid token): line 1, column 119
+FAIL Ethiopian Reporter (አማርኛ) 0 ParseError: not well-formed (invalid token): line 1, column 119
 OK   Fana (አማርኛ) 0 10 خبر في الخلاصة
 OK   Fana English 1 10 خبر في الخلاصة
 OK   Fana عربي 1 10 خبر في الخلاصة
@@ -24,20 +24,20 @@ OK   Daily News Egypt 0 10 خبر في الخلاصة
 OK   Al Jazeera English 0 25 خبر في الخلاصة
 OK   فرانس 24 عربي 0 24 خبر في الخلاصة
 FAIL DW አማርኛ 0 ParseError: syntax error: line 1, column 0
-FAIL The Reporter Ethiopia – بحث الموقع 0 HTTPError 520; feed: HTTPError 520
-FAIL Ethiopian Reporter (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: HTTPError 520
+FAIL The Reporter Ethiopia – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: not well-formed (invalid token): line 1, column 148
+FAIL Ethiopian Reporter (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: ParseError: not well-formed (invalid token): line 1, column 172
 OK   Fana English – بحث الموقع 1 16 نتيجة بحث في آخر 10 يوم
 OK   Fana (አማርኛ) – بحث الموقع 2 22 نتيجة بحث في آخر 10 يوم
-OK   Fana عربي – بحث الموقع 1 13 نتيجة بحث في آخر 10 يوم
-OK   Capital Ethiopia – بحث الموقع 0 13 نتيجة بحث في آخر 10 يوم
+OK   Fana عربي – بحث الموقع 1 11 نتيجة بحث في آخر 10 يوم
+FAIL Capital Ethiopia – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: mismatched tag: line 93, column 2
 FAIL Borkena – بحث الموقع 0 HTTPError 502; feed: HTTPError 502
 OK   Addis Insight – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
 FAIL Addis Standard – بحث الموقع 0 HTTPError 403; feed: HTTPError 403
 FAIL Addis Standard (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: HTTPError 403
-FAIL Walta – بحث الموقع 0 HTTPError 520; feed: HTTPError 520
+FAIL Walta – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: not well-formed (invalid token): line 1, column 148
 FAIL The Ethiopian Herald – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: not well-formed (invalid token): line 23, column 52
-OK   Ethiopia Observer – بحث الموقع 0 2 نتيجة بحث في آخر 10 يوم
+FAIL Ethiopia Observer – بحث الموقع 0 HTTPError 409; feed: HTTPError 409
 OK   Ethiopian Monitor – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
 FAIL EBC – بحث الموقع 0 HTTPError 404; feed: ParseError: not well-formed (invalid token): line 38, column 18
-OK   صفحات الأخبار الأساسية 0 قُرئ 4 من 4، رفض الموقع 0، تعذر 0
-added 5, stored 1157 items (1078 main), 52 sites
+OK   صفحات الأخبار الأساسية 0 قُرئ 0 من 0، رفض الموقع 0، تعذر 0
+added 1, stored 1157 items (1078 main), 52 sites

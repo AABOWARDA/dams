@@ -1,0 +1,75 @@
+name: new-water
+
+# New water across Ethiopia (Dynamic World vs the 1984-2021 JRC water map), in 8 shards.
+# Runs when started from the Actions tab, or when data/water/request.json is pushed.
+on:
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "End date (YYYY-MM-DD); empty = today"
+        default: ""
+      months:
+        description: "Length of the window in months"
+        default: "3"
+  push:
+    paths: ["data/water/request.json"]
+
+concurrency: { group: new-water, cancel-in-progress: false }
+permissions: { contents: write }
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q earthengine-api
+      - name: Request from the Run form
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python - <<'PY'
+          import json, os
+          json.dump({"end": "${{ inputs.end }}", "months": int("${{ inputs.months }}" or 3), "min_ha": 2}, open("data/water/request.json", "w"))
+          PY
+      - name: Scan
+        env:
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+        run: python -u analysis/new_water.py shard ${{ matrix.i }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "shard-${{ matrix.i }}"
+          path: "data/water/parts/shard_${{ matrix.i }}.json"
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: data/water/parts, merge-multiple: true }
+      - name: Request from the Run form
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python - <<'PY'
+          import json
+          json.dump({"end": "${{ inputs.end }}", "months": int("${{ inputs.months }}" or 3), "min_ha": 2}, open("data/water/request.json", "w"))
+          PY
+      - run: python -u analysis/new_water.py merge | tee /tmp/merge.log
+      - name: Commit
+        run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/water/index.json data/water/*/new_water.geojson data/water/*/summary.json
+          git commit -m "new water $(date -u +%F)" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

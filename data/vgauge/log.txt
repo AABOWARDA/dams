@@ -1,4 +1,2 @@
-merowe: debug {'dw_images': 729, 'jrc_at_seed': 0, 'vectors_at_seed': 0, 'vectors_in_bbox': 203, 'water_at_seed': 0}
-merowe: outline 0 km2
-merowe: FAILED list index out of range
-failed: ['merowe']
+merowe: outline 1233 km2
+merowe: table 244-376 m, 120 of 120 months with a level

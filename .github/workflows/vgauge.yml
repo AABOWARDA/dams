@@ -31,4 +31,6 @@ jobs:
           git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
           git add data/vgauge/*.json data/vgauge/log.txt
           git commit -m "virtual gauges $(date -u +%F)" || exit 0
-          for k in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
+          # -X theirs keeps this run's files if another commit touched them meanwhile
+          for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          echo "push failed"; exit 1

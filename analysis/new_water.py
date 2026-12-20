@@ -199,6 +199,11 @@ def merge():
     run = R["run"]
     os.makedirs(os.path.join(DATA, run), exist_ok=True)
     json.dump({"type": "FeatureCollection", "request": R, "features": out}, open(os.path.join(DATA, run, "new_water.geojson"), "w"), separators=(",", ":"))
+    # light copy for the dashboard: Nile basin only, coordinates to 4 decimals (about 10 m)
+    def r4(cs): return [round(cs[0], 4), round(cs[1], 4)] if isinstance(cs[0], float) else [r4(x) for x in cs]
+    light = [{"type": "Feature", "properties": f["properties"], "geometry": {"type": f["geometry"]["type"], "coordinates": r4(f["geometry"]["coordinates"])}}
+             for f in out if f["properties"]["nile"]]
+    json.dump({"type": "FeatureCollection", "request": R, "features": light}, open(os.path.join(DATA, run, "new_water_nile.geojson"), "w"), separators=(",", ":"))
     by = {}
     for f in out:
         q = f["properties"]; key = q["class"] + (" (Nile basin)" if q["nile"] else " (outside the Nile basin)")

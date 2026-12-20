@@ -29,7 +29,7 @@
     const [D, R, T, N] = await Promise.all([j(CFG.data), j('data/endisi/map/runs.json').catch(() => ({ runs: {} })), j('data/endisi/map/tiles.json').catch(() => ({})), j('data/news/sites.json').catch(() => ({ sites: [] }))]);
     DAMS = D.dams; RUNS = R.runs; TILES = T; NEWS = N.sites || [];
     try { const ix = await j('data/water/index.json'); const r0 = (ix.runs || []).filter(r => !/test/.test(r.run))[0];
-      if (r0) { WATER = (await j(`data/water/${r0.run}/new_water.geojson`)).features; WRUN = r0; } } catch (e) { WATER = []; }
+      if (r0) { WATER = (await j(`data/water/${r0.run}/new_water_nile.geojson`)).features; WRUN = r0; } } catch (e) { WATER = []; }
     Object.entries(RUNS).filter(([g]) => g.includes('_all_')).forEach(([g, r]) => { r.tiles.forEach(t => { T2R[t] ??= g }); r.sites.forEach(([id, n, la, lo, ha, rule]) => SITES.push({ g, id, n, lat: la, lon: lo, ha, rule })); });
     DAMS.forEach(enrich);
     DAMS.forEach(d => { d.water = d.lat == null ? [] : WATER.map(f => ({ p: f.properties, d: km(d.lat, d.lon, f.properties.lat, f.properties.lon) }))
@@ -140,7 +140,7 @@
     const box = $('water'); if (!box) return;
     if (!WATER.length) { box.innerHTML = '<p class="note">No new-water scan yet.</p>'; return; }
     const mode = $('wf') ? $('wf').value : 'alert';
-    const rows = WATER.map(f => f.properties).filter(p => mode === 'all' ? true : mode === 'nile' ? p.nile : p.alert).slice(0, 400);
+    const rows = WATER.map(f => f.properties).filter(p => mode === 'nile' ? true : p.alert).slice(0, 400);
     $('wsum').textContent = `Scan ${WRUN.start} → ${WRUN.end}: ${WATER.filter(f => f.properties.alert).length} alerts (new since last year, outside any water seen 1984–2021 and away from listed dams, Nile basin), ${WATER.length} water bodies in all.`;
     $('wbody').innerHTML = rows.map(p => `<tr data-ll="${p.lat},${p.lon}"><td>${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td>${WCLS[p.class] || p.class}</td>
       <td class="num">${Math.round(p.now * 100)} %</td><td class="num">${Math.round(p.prev * 100)} %</td><td>${p.dam ? esc(p.dam) + ' · ' + p.dam_km + ' km' : '–'}</td><td>${p.nile ? 'Nile' : 'other'}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('');

@@ -70,6 +70,6 @@ jobs:
       - name: Commit
         run: |
           git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
-          git add data/water/index.json data/water/*/new_water.geojson data/water/*/summary.json
+          git add data/water/index.json data/water/*/new_water.geojson data/water/*/new_water_nile.geojson data/water/*/summary.json
           git commit -m "new water $(date -u +%F)" || exit 0
           for k in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

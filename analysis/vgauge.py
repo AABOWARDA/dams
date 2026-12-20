@@ -55,7 +55,7 @@ def months(start, end):
 def run(r, ee):
     key = r["key"]
     bbox = ee.Geometry.Rectangle(r["bbox"])
-    seed = ee.Geometry.Point([r["seed"][1], r["seed"][0]]).buffer(2000)
+    seed = ee.Geometry.Point([r["seed"][1], r["seed"][0]]).buffer(r.get("seed_m", 2000))
     sc_out = r.get("scale_outline", 60)
     sc = r.get("scale", 30)
     dem = ee.Image("USGS/SRTMGL1_003").select("elevation") if r.get("dem", "SRTM") == "SRTM" else ee.ImageCollection("COPERNICUS/DEM/GLO30").select("DEM").mosaic()
@@ -67,6 +67,10 @@ def run(r, ee):
     wmax = ee.ImageCollection(recent + [jrc.gt(0).rename("w").toByte()]).max().selfMask()
     vec = wmax.reduceToVectors(geometry=bbox, scale=sc_out, geometryType="polygon", eightConnected=True, maxPixels=1e10, bestEffort=True)
     outline = vec.filterBounds(seed).geometry(30).buffer(500, 60)
+    if r.get("dam"):   # cut the water at the dam, keep the part with the seed (drops the river and any reservoir downstream)
+        cut = ee.Geometry.Point([r["dam"][1], r["dam"][0]]).buffer(r.get("cut_m", 1000))
+        parts = ee.FeatureCollection(outline.difference(cut, 30).geometries().map(lambda g: ee.Feature(ee.Geometry(g))))
+        outline = parts.filterBounds(seed).geometry(30)
     info = retry(lambda: ee.Dictionary({"area_km2": outline.area(100).divide(1e6), "geom": outline.simplify(120)}).getInfo())
     print(f"{key}: outline {info['area_km2']:.0f} km2", flush=True)
     # 2. area-elevation-volume table

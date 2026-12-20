@@ -1,5 +1,5 @@
 /**
- * Review verdicts store for https://aabowarda.github.io/dams/review.html
+ * Review verdicts store for the change-sites review page
  * Paste into Extensions > Apps Script of a Google Sheet, then Deploy > New deployment >
  * Web app, Execute as: Me, Who has access: Anyone. Put the web-app URL in data/endisi/config.json.
  *

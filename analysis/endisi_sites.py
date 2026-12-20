@@ -1,7 +1,7 @@
 """
 Turn ENDISI detections into review sites: filter with Dynamic World (and keep Sentinel-1 as context),
 merge nearby polygons into sites, and save Sentinel-2 images of four seasons for each site,
-for engineers to compare by eye on review.html.
+for engineers to compare by eye on the change-sites page.
 
 Reads  data/endisi/request.json  (group) and data/endisi/<group>/{summary.json,new_builtup.geojson}
 Writes data/endisi/<group>/sites/sites.json, data/endisi/<group>/sites/<site>_<k>.png,

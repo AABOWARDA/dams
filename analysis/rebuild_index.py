@@ -21,7 +21,7 @@ groups.sort(key=lambda g: g["generated"], reverse=True)
 json.dump({"groups": groups}, open(p, "w"), ensure_ascii=False, indent=1)
 print(len(groups), "groups")
 
-# map layer: each run's tiles and site points, for the map on review.html
+# map layer: each run's tiles and site points, for the map on the change-sites page
 import csv
 runs = {}
 for g in groups:

@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أخبار سدود إثيوبيا</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -80,7 +81,7 @@ section.sec{padding-bottom:22px}
 <header><div class="wrap">
  <div class="top"><div><h1>أخبار سدود إثيوبيا</h1>
  <p>متابعة آلية لما يُنشر عن السدود في إثيوبيا بلغات العالم، مع تصنيف كل خبر وتسجيل السدود والأماكن المذكورة فيه.</p></div>
- <a class="btn" href="review.html" style="align-self:center">مواقع التغيير على الأنهار من الأقمار الصناعية ←</a></div>
+ <a class="btn" href="review-35972177.html" style="align-self:center">مواقع التغيير على الأنهار من الأقمار الصناعية ←</a></div>
  <div class="kpis" id="kpis"></div>
 </div></header>
 
@@ -178,11 +179,11 @@ function trend(a,f){
  $("trend").setAttribute("viewBox",`0 0 ${W} ${H}`);$("trend").innerHTML=s;
 }
 const coord=s=>`${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}`;
-// change sites found on the river corridors (review.html), linked by distance
+// change sites found on the river corridors (the change-sites page), linked by distance
 let CH=[],chLayer;const NEAR_KM=30;
 const km=(a,b,c,d)=>{const R=Math.PI/180,x=Math.sin((c-a)*R/2),y=Math.sin((d-b)*R/2);return 12742*Math.asin(Math.sqrt(y*y+Math.cos(b*R)*Math.cos(d*R)*x*x))};
 const chNear=s=>s.lat==null?[]:CH.map(c=>({c,d:km(s.lon,s.lat,c.lon,c.lat)})).filter(o=>o.d<=NEAR_KM).sort((a,b)=>a.d-b.d);
-const chUrl=c=>`review.html?g=${encodeURIComponent(c.group)}#${encodeURIComponent(c.id)}`;
+const chUrl=c=>`review-35972177.html?g=${encodeURIComponent(c.group)}#${encodeURIComponent(c.id)}`;
 const chLine=s=>{const o=chNear(s);return o.length?`${ar(o.length)} موقع تغيّر على بعد ${ar(NEAR_KM)} كم، <a href="${chUrl(o[0].c)}">أقربها على بعد ${ar(Math.round(o[0].d))} كم</a>`:`لا توجد مواقع تغيّر رُصدت على بعد ${ar(NEAR_KM)} كم`};
 async function loadChanges(){
  try{

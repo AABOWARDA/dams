@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethiopian rivers – change sites for review</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -115,7 +116,7 @@ dialog::backdrop{background:#000e}
 <body>
 <header class="top">
  <div class="wrap">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Change sites along Ethiopian rivers</h1><a href="news.html" dir="rtl" style="border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700">أخبار سدود إثيوبيا ←</a></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Change sites along Ethiopian rivers</h1><a href="news-65723439.html" dir="rtl" style="border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700">أخبار سدود إثيوبيا ←</a></div>
   <div class="mapwrap">
    <div id="map" role="region" aria-label="Map of the analysed river branches and change sites"></div>
    <div class="side">
@@ -247,7 +248,7 @@ function render(){
       <span class="meta num">${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</span>
       <span class="meta">${x.area_ha.toFixed(1)} ha · ${RULE[x.rule]||x.rule}</span>
       <span class="meta"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wb}" target="_blank" rel="noopener">Esri Wayback</a> · <a href="#" class="s2l">Sentinel‑2 timeline</a></span>
-      ${(()=>{const o=newsNear(x);return o.length?`<span class="meta" style="flex-basis:100%">In the news within 30 km: ${o.map(({n,d})=>`<a href="news.html?site=${encodeURIComponent(n.id)}">${n.en||n.ar}</a> ${Math.round(d)} km (${n.n} items)`).join(' · ')}</span>`:''})()}</header>
+      ${(()=>{const o=newsNear(x);return o.length?`<span class="meta" style="flex-basis:100%">In the news within 30 km: ${o.map(({n,d})=>`<a href="news-65723439.html?site=${encodeURIComponent(n.id)}">${n.en||n.ar}</a> ${Math.round(d)} km (${n.n} items)`).join(' · ')}</span>`:''})()}</header>
       <div class="imgs">${x.images.map((im,i)=>`<figure><div class="pic" role="button" tabindex="0" aria-label="Enlarge ${im.label}"><span class="tag ${i<2?'b':'a'}">${i<2?'Before':'After'}</span>
         <img loading="lazy" src="${BASE+data.group}/sites/${im.file}" alt="Sentinel-2 ${im.label}, site ${x.n}">${ov}</div>
         <figcaption><b>${im.label}</b></figcaption></figure>`).join('')}</div>

@@ -1,1 +1,15 @@
-gerd: outline 2710 km2
+gerd: outline 2305 km2
+gerd: table 493-971 m, 96 of 120 months with a level
+tekeze: outline 298 km2
+tekeze: table 979-1489 m, 114 of 120 months with a level
+gibe3: outline 390 km2
+  retry 1: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 1: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 2: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 2: Image.gt: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 3: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 3: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+gibe3: table 679-1377 m, 93 of 120 months with a level
+merowe: outline 0 km2
+merowe: FAILED list index out of range
+failed: ['merowe']

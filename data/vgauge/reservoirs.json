@@ -72,10 +72,7 @@
    "key": "merowe",
    "name": "Merowe Reservoir",
    "country": "Sudan",
-   "seed": [
-    19.05,
-    32.6
-   ],
+   "seed": "auto",
    "bbox": [
     31.8,
     18.4,
@@ -87,9 +84,8 @@
     18.668,
     32.05
    ],
-   "cut_m": 6000,
-   "seed_m": 6000,
-   "debug": true
+   "cut_m": 1500,
+   "near_m": 15000
   }
  ]
 }

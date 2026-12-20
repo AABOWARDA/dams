@@ -55,7 +55,9 @@ def months(start, end):
 def run(r, ee):
     key = r["key"]
     bbox = ee.Geometry.Rectangle(r["bbox"])
-    seed = ee.Geometry.Point([r["seed"][1], r["seed"][0]]).buffer(r.get("seed_m", 2000))
+    auto = r.get("seed") == "auto"   # no seed point: take the largest water body near the dam, and the largest piece after each cut
+    if not auto:
+        seed = ee.Geometry.Point([r["seed"][1], r["seed"][0]]).buffer(r.get("seed_m", 2000))
     sc_out = r.get("scale_outline", 60)
     sc = r.get("scale", 30)
     dem = ee.Image("USGS/SRTMGL1_003").select("elevation") if r.get("dem", "SRTM") == "SRTM" else ee.ImageCollection("COPERNICUS/DEM/GLO30").select("DEM").mosaic()
@@ -66,6 +68,12 @@ def run(r, ee):
     recent = [dw.filterDate(f"{y}-01-01", f"{y + 1}-01-01").map(lambda i: i.eq(0)).mean().unmask(0).gte(0.3).rename("w").toByte() for y in range(now.year - 3, now.year + 1)]
     wmax = ee.ImageCollection(recent + [jrc.gt(0).rename("w").toByte()]).max().selfMask()
     vec = wmax.reduceToVectors(geometry=bbox, scale=sc_out, geometryType="polygon", eightConnected=True, maxPixels=1e10, bestEffort=True)
+    def keep(geom):
+        fc = ee.FeatureCollection(geom.geometries().map(lambda g: ee.Feature(ee.Geometry(g), {"a": ee.Geometry(g).area(100)})))
+        return ee.Feature(fc.sort("a", False).first()).geometry() if auto else fc.filterBounds(seed).geometry(30)
+    if auto:
+        near = ee.Geometry.Point([r["dam"][1], r["dam"][0]]).buffer(r.get("near_m", 15000))
+        seed = keep(vec.filterBounds(near).geometry(30))
     if r.get("debug"):
         dbg = ee.Dictionary({"vectors_in_bbox": vec.size(), "vectors_at_seed": vec.filterBounds(seed).size(),
                              "water_at_seed": wmax.unmask(0).reduceRegion(ee.Reducer.max(), seed, 30, bestEffort=True).get("w"),
@@ -75,14 +83,12 @@ def run(r, ee):
     outline = vec.filterBounds(seed).geometry(30).buffer(500, 60)
     if r.get("dam"):   # cut the water at the dam, keep the part with the seed (drops the river and any reservoir downstream)
         cut = ee.Geometry.Point([r["dam"][1], r["dam"][0]]).buffer(r.get("cut_m", 1000))
-        parts = ee.FeatureCollection(outline.difference(cut, 30).geometries().map(lambda g: ee.Feature(ee.Geometry(g))))
-        outline = parts.filterBounds(seed).geometry(30)
+        outline = keep(outline.difference(cut, 30))
     op = r.get("open_m", 650)
     if op:   # morphological opening: shrink, keep the piece with the seed, grow back inside the old outline.
         # river channels (and the water below the dam) are narrower than 2*op and drop off; the lake body stays
         shr = outline.buffer(-op, 50)
-        pieces = ee.FeatureCollection(shr.geometries().map(lambda g: ee.Feature(ee.Geometry(g))))
-        outline = pieces.filterBounds(seed).geometry(30).buffer(op + 100, 50).intersection(outline, 30)
+        outline = keep(shr).buffer(op + 100, 50).intersection(outline, 30)
     info = retry(lambda: ee.Dictionary({"area_km2": outline.area(100).divide(1e6), "geom": outline.simplify(120), "fine": outline.simplify(30)}).getInfo())
     print(f"{key}: outline {info['area_km2']:.0f} km2", flush=True)
     # use the outline as a fixed geometry from here on, so the vectorising and the dam cut are not redone for every month

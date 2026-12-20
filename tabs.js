@@ -4,7 +4,7 @@
     ["news","news-65723439.html","الأخبار","News"],
     ["lakes","lakes-87848805.html","البحيرات والخزانات","Lakes & reservoirs"],
     ["rivers","review-35972177.html","التغيرات حول الأنهار","River change sites"],
-    ["dams","dams-79254610.html","السدود القائمة","Existing dams"],
+    ["dams","dams-79254610.html","كل السدود","All dams"],
     ["proposed","proposed-83468688.html","السدود المقترحة","Proposed dams"]];
   var me=document.currentScript.getAttribute("data-tab"), ar=(document.documentElement.lang||"").slice(0,2)==="ar";
   var css=document.createElement("style");

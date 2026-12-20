@@ -26,7 +26,7 @@ dt{color:var(--mute)}dd{margin:0}
 .btn:disabled{opacity:.45;cursor:default}
 .list{margin:4px 0 0;padding-left:18px;font-size:15px}
 .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;margin-right:6px}
-.tag.ok{background:#173b2a;color:#8ff0b6}.tag.uc{background:#45340f;color:#ffd27a}.tag.al{background:#4a1416;color:#ffb3b3}.tag.mu{background:#22323d;color:var(--mute)}
+.tag.ok{background:#173b2a;color:#8ff0b6}.tag.uc{background:#45340f;color:#ffd27a}.tag.al{background:#4a1416;color:#ffb3b3}.tag.pr{background:#1e3d22;color:#a8f0b0}.tag.mu{background:#22323d;color:var(--mute)}
 .tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px;margin-top:14px}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}

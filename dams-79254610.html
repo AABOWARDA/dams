@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Existing and under-construction dams in Ethiopia</title>
+<title>Dams in Ethiopia: existing, under construction and proposed</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/damsview.css?v=202612202003">
+<link rel="stylesheet" href="assets/damsview.css?v=202612202006">
 </head>
 <body>
-<script src="tabs.js?v=202612202003" data-tab="dams"></script>
+<script src="tabs.js?v=202612202006" data-tab="dams"></script>
 <main class="wrap">
- <h1>Existing and under-construction dams in Ethiopia</h1>
- <p class="sub">Every dam in the ministry's list, with the change sites detected along the rivers within 15 km and the news within 30 km. Click a dam for its Sentinel‑2 images. Source: <span id="src"></span>.</p>
+ <h1>Dams in Ethiopia: existing, under construction and proposed</h1>
+ <p class="sub">Every dam in the ministry's lists, existing, under construction and proposed, with the change sites detected along the rivers within 15 km and the news within 30 km. Click a dam for its Sentinel‑2 images. Source: <span id="src"></span>.</p>
  <section class="kpis" id="kpis" aria-label="Summary"></section>
  <div class="bar">
   <label>Sub-basin<select id="fb"></select></label>
-  <label>Show<select id="fs"><option value="">All dams</option><option>Existing</option><option>Under construction</option><option value="near">With a change site ≤15 km</option></select></label>
+  <label>Show<select id="fs"><option value="">All dams</option><option>Existing</option><option>Under construction</option><option>Proposed</option><option value="near">With a change site ≤15 km</option></select></label>
   <label>Search<input id="fq" type="search" placeholder="name, river, purpose…"></label>
   <span class="note" id="count" style="margin:0 0 8px"></span>
  </div>
  <div class="grid">
   <div>
    <div id="map" role="region" aria-label="Map"></div>
-   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span><span><i style="background:transparent;border:2px solid #ff3df2;border-radius:2px"></i>New water: alert</span><span><i style="background:transparent;border:2px solid #b48cff;border-radius:2px"></i>Other new water</span></div>
+   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#7ee081;border:1.5px solid #fff"></i>Proposed</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span><span><i style="background:transparent;border:2px solid #ff3df2;border-radius:2px"></i>New water: alert</span><span><i style="background:transparent;border:2px solid #b48cff;border-radius:2px"></i>Other new water</span></div>
    <div class="s2bar" id="s2bar" aria-live="polite">
     <button class="btn" id="s2prev" type="button">◀ Older</button>
     <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
@@ -49,7 +49,7 @@
  </section>
 </main>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>
-<script src="assets/damsview.js?v=202612202003"></script>
+<script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",proposed:"data/dams/proposed.json",proposedPage:"proposed-83468688.html",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>
+<script src="assets/damsview.js?v=202612202006"></script>
 </body>
 </html>

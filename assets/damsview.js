@@ -79,7 +79,7 @@
     MAP.createPane('wat'); MAP.getPane('wat').style.zIndex = 400;
     const wcol = p => p.alert ? '#ff3df2' : p.class === 'reservoir of a listed dam' ? '#4cc3e6' : p.class === 'at a proposed dam site' ? '#ff3df2' : p.class === 'growth of known water' ? '#3a7bd5' : '#b48cff';
     const wat = L.geoJSON({ type: 'FeatureCollection', features: WATER }, { pane: 'wat', filter: f => f.properties.nile,
-      style: f => ({ color: wcol(f.properties), weight: f.properties.alert ? 2 : 1, fillColor: wcol(f.properties), fillOpacity: f.properties.alert ? .45 : .25 }),
+      style: f => ({ color: wcol(f.properties), weight: f.properties.alert ? 2.5 : 1.5, opacity: 1, fill: true, fillOpacity: 0 }),
       onEachFeature: (f, l) => l.bindPopup(waterPop(f.properties)) });
     if (WATER.length) wat.addTo(MAP);
     window._wat = wat;

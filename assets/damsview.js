@@ -17,9 +17,10 @@
   }
   function enrich(d) {
     if (d.lat == null) { d.sites = []; d.news = []; d.act = -1; return; }
-    d.sites = SITES.map(s => ({ ...s, d: km(d.lat, d.lon, s.lat, s.lon) })).filter(s => s.d <= NEAR).sort((a, b) => a.d - b.d);
+    d.nr = (PROP || d.status === 'Proposed') ? CFG.outer : 15;
+    d.sites = SITES.map(s => ({ ...s, d: km(d.lat, d.lon, s.lat, s.lon) })).filter(s => s.d <= d.nr).sort((a, b) => a.d - b.d);
     d.news = NEWS.filter(n => n.lat != null).map(n => ({ n, d: km(d.lat, d.lon, n.lat, n.lon) })).filter(o => o.d <= 30).sort((a, b) => a.d - b.d);
-    d.inner = d.sites.filter(s => s.d <= (PROP ? CFG.inner : 5)).length;
+    d.inner = d.sites.filter(s => s.d <= CFG.inner).length;
     d.act = PROP ? d.inner * 1000 + d.sites.length : d.sites.length;
     const t = inTile(d.lat, d.lon); d.run = t ? T2R[t] : null;
   }
@@ -37,7 +38,7 @@
     Object.entries(RUNS).filter(([g]) => g.includes('_all_')).forEach(([g, r]) => { r.tiles.forEach(t => { T2R[t] ??= g }); r.sites.forEach(([id, n, la, lo, ha, rule]) => SITES.push({ g, id, n, lat: la, lon: lo, ha, rule })); });
     DAMS.forEach(enrich);
     DAMS.forEach(d => { d.water = d.lat == null ? [] : WATER.map(f => ({ p: f.properties, d: km(d.lat, d.lon, f.properties.lat, f.properties.lon) }))
-      .filter(o => PROP ? o.d <= CFG.outer : (o.p.dam === d.name && o.p.dam_km <= 2)).sort((a, b) => a.d - b.d); });
+      .filter(o => (PROP || d.status === 'Proposed') ? o.d <= CFG.outer : (o.p.dam === d.name && o.p.dam_km <= 2)).sort((a, b) => a.d - b.d); });
     $('src').textContent = D.source;
     kpis(); filters(); map(); table(); s2wire(); waterTable();
     const h = decodeURIComponent(location.hash.slice(1)); if (h) { const d = DAMS.find(x => x.id === h); if (d) pick(d, true); }
@@ -54,7 +55,8 @@
       [DAMS.filter(d => d.status === 'Under construction').length, 'under construction'],
       [DAMS.filter(d => d.status === 'Proposed').length, 'proposed'],
       [Math.round(DAMS.filter(d => d.status !== 'Proposed').reduce((a, d) => a + (typeof d.reservoir_mm3 === 'number' ? d.reservoir_mm3 : 0), 0) / 1000).toLocaleString('en') + ' bcm', 'storage, existing and under construction'],
-      [DAMS.filter(d => d.sites.length).length, 'with a change site within 15 km']
+      [DAMS.filter(d => d.status !== 'Proposed' && d.sites.length).length, 'existing dams with a change site within 15 km'],
+      [DAMS.filter(d => d.status === 'Proposed' && d.inner).length + ' / ' + DAMS.filter(d => d.status === 'Proposed' && d.sites.length).length, `proposed sites with a change site within ${CFG.inner} / ${CFG.outer} km`]
     ];
     $('kpis').innerHTML = k.map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join('');
   }
@@ -88,7 +90,7 @@
       onEachFeature: (f, l) => l.bindPopup(waterPop(f.properties)) });
     if (WATER.length) wat.addTo(MAP);
     window._wat = wat;
-    L.control.layers({ 'Dark map': dark, 'Satellite (Esri)': sat }, { 'Change sites (rivers tab)': chg, [PROP ? 'Impact rings' : 'Dams']: PROP ? window._rings : window._dams, ['New water' + (WRUN ? ` (${WRUN.start} → ${WRUN.end})` : '')]: wat }).addTo(MAP);
+    L.control.layers({ 'Dark map': dark, 'Satellite (Esri)': sat }, { 'Change sites (rivers tab)': chg, 'Dams': window._dams, 'Impact rings of proposed dams (5 and 25 km)': window._rings, ['New water' + (WRUN ? ` (${WRUN.start} → ${WRUN.end})` : '')]: wat }).addTo(MAP);
     L.control.scale({ imperial: false }).addTo(MAP);
     redraw();
   }
@@ -101,7 +103,7 @@
         .bindTooltip(esc(d.name)).on('click', () => pick(d)).addTo(window._dams);
       if (PROP || d.status === 'Proposed') m.setStyle({ color: '#fff', weight: 1.6 });
       MK[d.id] = m;
-      if (PROP) {
+      if (PROP || d.status === 'Proposed') {
         L.circle([d.lat, d.lon], { pane: 'ring', radius: CFG.outer * 1000, color: color(d), weight: 1, opacity: .55, dashArray: '4 6', fill: false, interactive: false }).addTo(window._rings);
         L.circle([d.lat, d.lon], { pane: 'ring', radius: CFG.inner * 1000, color: color(d), weight: 1.6, fillColor: color(d), fillOpacity: .12, interactive: false }).addTo(window._rings);
       }
@@ -115,14 +117,14 @@
       ['act', `Change sites ≤${CFG.inner} / ≤${CFG.outer} km`, 1], ['news', 'News ≤30 km', 1], ['run', 'River run']
     ] : [
       ['name', 'Name'], ['status', 'Status'], ['year', 'Year', 1], ['river', 'River'], ['sub_basin', 'Sub-basin'], ['type', 'Type'], ['height_m', 'Height (m)', 1],
-      ['reservoir_mm3', 'Reservoir (Mm³)', 1], ['purpose', 'Purpose'], ['act', 'Change sites ≤15 km', 1], ['news', 'News ≤30 km', 1]
+      ['reservoir_mm3', 'Reservoir (Mm³)', 1], ['purpose', 'Purpose'], ['act', 'Change sites nearby*', 1], ['news', 'News ≤30 km', 1]
     ];
     const val = (d, k) => k === 'news' ? d.news.length : k === 'run' ? runName(d.run) : d[k];
     const rows = shown().sort((a, b) => { let x = val(a, sortK), y = val(b, sortK); x = typeof x === 'string' ? x.toLowerCase() : x ?? -1e15; y = typeof y === 'string' ? y.toLowerCase() : y ?? -1e15; return (x > y ? 1 : x < y ? -1 : 0) * sortD; });
     $('thead').innerHTML = '<tr>' + cols.map(([k, t, n]) => `<th class="${n ? 'num' : ''}" data-k="${k}" ${sortK === k ? `aria-sort="${sortD > 0 ? 'ascending' : 'descending'}"` : ''} scope="col">${t}</th>`).join('') + '</tr>';
     $('tbody').innerHTML = rows.map(d => '<tr data-id="' + d.id + '"' + (sel === d ? ' class="sel"' : '') + '>' + cols.map(([k, t, n]) => {
       let v;
-      if (k === 'act') v = PROP ? (d.lat == null ? '–' : `${d.inner ? `<span class="tag al">${d.inner}</span>` : '0'} / ${d.sites.length}`) : d.sites.length;
+      if (k === 'act') v = (PROP || d.status === 'Proposed') ? (d.lat == null ? '–' : `${d.inner ? `<span class="tag al">${d.inner}</span>` : '0'} / ${d.sites.length}`) : d.sites.length;
       else if (k === 'status') v = `<span class="tag ${d.status === 'Existing' ? 'ok' : d.status === 'Proposed' ? 'pr' : 'uc'}">${esc(d.status)}</span>`;
       else if (k === 'run') v = d.run ? esc(runName(d.run)) : '<span class="tag mu">not covered</span>';
       else v = k === 'year' ? (d.year ?? '–') : fmt(val(d, k));
@@ -158,20 +160,21 @@
     document.querySelectorAll('#tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === d.id));
     if (d.lat != null && fly) MAP.setView([d.lat, d.lon], PROP ? 11 : 13);
     const rows = PROP ? [['Basin', d.basin], ['Purpose', d.purpose], ['Volume (Mm³)', fmt(d.volume_mm3)], ['Installed power (MW)', fmt(d.hp_mw)], ['Irrigated area (ha)', fmt(d.area_ha)], ['River run', d.run ? runName(d.run) : 'Not covered yet']]
-      : d.status === 'Proposed' ? [['Status', 'Proposed'], ['Basin', d.sub_basin], ['Purpose', d.purpose], ['Volume (Mm³)', d.volume_txt || fmt(d.reservoir_mm3)], ['Installed power (MW)', fmt(d.hp_mw)], ['Irrigated area (ha)', fmt(d.area_ha)]]
+      : d.status === 'Proposed' ? [['Status', 'Proposed'], ['Basin', d.sub_basin], ['Purpose', d.purpose], ['Volume (Mm³)', d.volume_txt || fmt(d.reservoir_mm3)], ['Installed power (MW)', fmt(d.hp_mw)], ['Irrigated area (ha)', fmt(d.area_ha)], ['River run', d.run ? runName(d.run) : 'Not covered yet']]
       : [['Status', d.status + (d.year ? ` (${d.year})` : '')], ['River', d.river], ['Sub-basin', d.sub_basin], ['District', d.district], ['Type', d.type], ['Height (m)', fmt(d.height_m)], ['Crest length (m)', fmt(d.length_m)], ['Reservoir (Mm³)', fmt(d.reservoir_mm3)], ['Purpose', d.purpose]];
     rows.push(['Coordinates', d.lat == null ? 'not given in the list' : `${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}`]);
-    const sites = d.sites.slice(0, 8).map(s => `<li><a href="${CFG.rivers}?g=${encodeURIComponent(s.g)}#${encodeURIComponent(s.id)}">${esc(runName(s.g))} site ${s.n}</a> · ${s.d.toFixed(1)} km · ${(+s.ha).toFixed(1)} ha${PROP && s.d <= CFG.inner ? ' <span class="tag al">inner ring</span>' : ''}</li>`).join('');
+    const sites = d.sites.slice(0, 8).map(s => `<li><a href="${CFG.rivers}?g=${encodeURIComponent(s.g)}#${encodeURIComponent(s.id)}">${esc(runName(s.g))} site ${s.n}</a> · ${s.d.toFixed(1)} km · ${(+s.ha).toFixed(1)} ha${RG && s.d <= CFG.inner ? ' <span class="tag al">inner ring</span>' : ''}</li>`).join('');
     const news = d.news.slice(0, 5).map(({ n, d: dd }) => `<li><a href="${CFG.news}?site=${encodeURIComponent(n.id)}">${esc(n.en || n.ar)}</a> · ${dd.toFixed(0)} km · ${n.n} items</li>`).join('');
     const g = d.lat == null ? '' : `<div class="links"><button class="btn pri" id="s2go" type="button">Sentinel‑2 timeline</button>
       <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/@${d.lat},${d.lon},${PROP ? 6000 : 2500}m/data=!3m1!1e3">Google satellite</a>
       <a class="btn" target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${d.lon}%2C${d.lat}%2C${PROP ? 13 : 15}">Esri Wayback</a>
       ${d.wiki ? `<a class="btn" target="_blank" rel="noopener" href="${esc(d.wiki)}">Wikipedia</a>` : ''}
-      ${!PROP && d.status === 'Proposed' && CFG.proposedPage ? `<a class="btn" href="${CFG.proposedPage}#${d.id}">Impact rings (tab 5)</a>` : ''}</div>`;
-    $('detail').innerHTML = `<h2>${esc(d.name)}</h2>${PROP ? (d.inner ? `<span class="tag al">Change inside the ${CFG.inner} km ring</span>` : d.sites.length ? `<span class="tag uc">Change inside the ${CFG.outer} km ring</span>` : '<span class="tag ok">No change detected in the rings</span>') : ''}
+</div>`;
+    const RG = PROP || d.status === 'Proposed';
+    $('detail').innerHTML = `<h2>${esc(d.name)}</h2>${RG ? (d.inner ? `<span class="tag al">Change inside the ${CFG.inner} km ring</span>` : d.sites.length ? `<span class="tag uc">Change inside the ${CFG.outer} km ring</span>` : '<span class="tag ok">No change detected in the rings</span>') : ''}
       <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v == null ? '–' : esc(v)}</dd>`).join('')}</dl>${g}
-      <h3>Change sites within ${NEAR} km (rivers tab)</h3>${sites ? `<ul class="list">${sites}</ul>` : `<p class="note" style="margin:2px 0">None${d.run || !PROP ? '' : ' – this site is outside the river runs, so it has not been scanned yet'}.</p>`}
-      <h3>${PROP ? `New water within ${CFG.outer} km` : 'New reservoir water (beyond its 1984–2021 extent)'} ${WRUN ? `(${WRUN.start} → ${WRUN.end})` : ''}</h3>${d.water && d.water.length ? `<ul class="list">${d.water.slice(0, 6).map(o => `<li><a href="#" data-s2w="${o.p.lat},${o.p.lon}">${o.p.id}</a> · ${fmt(o.p.area_ha)} ha · ${WCLS[o.p.class] || o.p.class}${PROP ? ` · ${o.d.toFixed(1)} km` : ''}${o.p.alert ? ' <span class="tag al">alert</span>' : ''}</li>`).join('')}</ul>` : '<p class="note" style="margin:2px 0">None.</p>'}
+      <h3>Change sites within ${d.nr} km (rivers tab)</h3>${sites ? `<ul class="list">${sites}</ul>` : `<p class="note" style="margin:2px 0">None${d.run || !RG ? '' : ' – this site is outside the river runs, so it has not been scanned yet'}.</p>`}
+      <h3>${RG ? `New water within ${CFG.outer} km` : 'New reservoir water (beyond its 1984–2021 extent)'} ${WRUN ? `(${WRUN.start} → ${WRUN.end})` : ''}</h3>${d.water && d.water.length ? `<ul class="list">${d.water.slice(0, 6).map(o => `<li><a href="#" data-s2w="${o.p.lat},${o.p.lon}">${o.p.id}</a> · ${fmt(o.p.area_ha)} ha · ${WCLS[o.p.class] || o.p.class}${RG ? ` · ${o.d.toFixed(1)} km` : ''}${o.p.alert ? ' <span class="tag al">alert</span>' : ''}</li>`).join('')}</ul>` : '<p class="note" style="margin:2px 0">None.</p>'}
       <h3>In the news within 30 km</h3>${news ? `<ul class="list">${news}</ul>` : '<p class="note" style="margin:2px 0">None.</p>'}`;
     if ($('s2go')) $('s2go').onclick = () => s2open(d.lat, d.lon);
     if (MK[d.id]) MK[d.id].bringToFront();

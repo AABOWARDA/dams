@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dams in Ethiopia: existing, under construction and proposed</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/damsview.css?v=202612202006">
+<link rel="stylesheet" href="assets/damsview.css?v=202612202021">
 </head>
 <body>
-<script src="tabs.js?v=202612202006" data-tab="dams"></script>
+<script src="tabs.js?v=202612202021" data-tab="dams"></script>
 <main class="wrap">
  <h1>Dams in Ethiopia: existing, under construction and proposed</h1>
- <p class="sub">Every dam in the ministry's lists, existing, under construction and proposed, with the change sites detected along the rivers within 15 km and the news within 30 km. Click a dam for its Sentinel‑2 images. Source: <span id="src"></span>.</p>
+ <p class="sub">Every dam in the ministry's lists, existing, under construction and proposed, with the change sites detected along the rivers within 15 km and the news within 30 km. Proposed dams also get two impact rings: 5 km around the dam axis, where construction starts (access roads, camps, quarries, cofferdams, river diversion), and 25 km (approach roads, reservoir clearing, resettlement, power lines); a change site inside the 5 km ring is an alert. Click a dam for its Sentinel‑2 images. Source: <span id="src"></span>.</p>
  <section class="kpis" id="kpis" aria-label="Summary"></section>
  <div class="bar">
   <label>Sub-basin<select id="fb"></select></label>
@@ -23,7 +23,7 @@
  <div class="grid">
   <div>
    <div id="map" role="region" aria-label="Map"></div>
-   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#7ee081;border:1.5px solid #fff"></i>Proposed</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span><span><i style="background:transparent;border:2px solid #ff3df2;border-radius:2px"></i>New water: alert</span><span><i style="background:transparent;border:2px solid #b48cff;border-radius:2px"></i>Other new water</span></div>
+   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#7ee081;border:1.5px solid #fff"></i>Proposed (rings 5 and 25 km)</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span><span><i style="background:transparent;border:2px solid #ff3df2;border-radius:2px"></i>New water: alert</span><span><i style="background:transparent;border:2px solid #b48cff;border-radius:2px"></i>Other new water</span></div>
    <div class="s2bar" id="s2bar" aria-live="polite">
     <button class="btn" id="s2prev" type="button">◀ Older</button>
     <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
@@ -40,7 +40,7 @@
   <aside class="panel" id="detail" aria-live="polite"><h2>Select a dam</h2><p class="note">Click a dam on the map or a row in the table to see its details, the change sites and news around it, and its Sentinel‑2 images.</p></aside>
  </div>
  <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
- <p class="note">Reservoir volumes, heights and years are as given in the list; blank means not given. Guder Fato has no coordinates in the list, so it is not on the map. Change sites come from the latest river runs (rivers tab) and cover only the river corridors.</p>
+ <p class="note">Reservoir volumes, heights and years are as given in the list; blank means not given. Guder Fato has no coordinates in the list, so it is not on the map. *Change sites nearby: within 15 km of an existing dam; for a proposed dam, within 5 km / within 25 km. Change sites come from the latest river runs (rivers tab) and cover only the river corridors, so a ring is only partly scanned. Anger is listed as proposed in the 16‑12 file and as under construction in the 17‑12 file; it is shown as under construction.</p>
  <section class="panel" style="margin-top:18px" id="water" aria-labelledby="wh">
   <h2 id="wh">New water detected (possible new reservoirs)</h2>
   <p class="note" style="margin-top:0">Water seen by Dynamic World in most clear Sentinel‑2 scenes of the last 3 months, where no water was ever mapped from 1984 to 2021 (JRC Global Surface Water). An <b>alert</b> is a water body of 2 ha or more in the Nile basin that was not water a year ago and is more than 2 km from every listed dam: a new reservoir filling, a pit or pond, or a false alarm to check by eye.</p>
@@ -49,7 +49,7 @@
  </section>
 </main>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",proposed:"data/dams/proposed.json",proposedPage:"proposed-83468688.html",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>
-<script src="assets/damsview.js?v=202612202008"></script>
+<script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",proposed:"data/dams/proposed.json",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>
+<script src="assets/damsview.js?v=202612202021"></script>
 </body>
 </html>

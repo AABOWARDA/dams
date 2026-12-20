@@ -9,27 +9,36 @@
   "min_ha": 2.0,
   "run": "2026-12-20"
  },
- "polygons": 5511,
+ "polygons": 5352,
+ "raw_polygons": 5511,
  "tile_errors": 0,
  "errors": [],
  "by_class": {
-  "isolated new water": {
-   "n": 3690,
-   "ha": 211334.8
+  "at a proposed dam site (Nile basin)": {
+   "n": 29,
+   "ha": 146.6
   },
-  "growth of known water": {
-   "n": 1530,
-   "ha": 20202.7
+  "growth of known water (Nile basin)": {
+   "n": 681,
+   "ha": 3294.4
   },
-  "known dam": {
-   "n": 134,
-   "ha": 2960.5
+  "growth of known water (outside the Nile basin)": {
+   "n": 833,
+   "ha": 14886.2
   },
-  "proposed dam site": {
-   "n": 157,
-   "ha": 691.3
+  "isolated new water (Nile basin)": {
+   "n": 1531,
+   "ha": 7883.1
+  },
+  "isolated new water (outside the Nile basin)": {
+   "n": 2182,
+   "ha": 89255.2
+  },
+  "reservoir of a listed dam (Nile basin)": {
+   "n": 96,
+   "ha": 119827.8
   }
  },
- "appeared": 789,
- "generated": "2026-12-20T17:15Z"
+ "alerts": 69,
+ "generated": "2026-12-20T17:29Z"
 }

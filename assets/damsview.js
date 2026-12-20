@@ -6,7 +6,7 @@
   const km = (lat1, lon1, lat2, lon2) => { const R = Math.PI / 180, x = Math.sin((lat2 - lat1) * R / 2), y = Math.sin((lon2 - lon1) * R / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(lat1 * R) * Math.cos(lat2 * R) * y * y)); };
   const fmt = v => v == null ? '–' : (typeof v === 'number' ? v.toLocaleString('en', { maximumFractionDigits: 1 }) : esc(v));
   const PROP = CFG.mode === 'proposed', NEAR = PROP ? CFG.outer : 15;
-  let DAMS = [], SITES = [], NEWS = [], TILES = {}, T2R = {}, RUNS = {}, MAP, MK = {}, sel = null, sortK = PROP ? 'act' : 'reservoir_mm3', sortD = -1;
+  let WATER = [], WRUN = null, DAMS = [], SITES = [], NEWS = [], TILES = {}, T2R = {}, RUNS = {}, MAP, MK = {}, sel = null, sortK = PROP ? 'act' : 'reservoir_mm3', sortD = -1;
 
   async function j(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
   function inTile(lat, lon) { // which run tile (10 km UTM square stored as 4 corners) holds the point
@@ -28,10 +28,14 @@
   async function init() {
     const [D, R, T, N] = await Promise.all([j(CFG.data), j('data/endisi/map/runs.json').catch(() => ({ runs: {} })), j('data/endisi/map/tiles.json').catch(() => ({})), j('data/news/sites.json').catch(() => ({ sites: [] }))]);
     DAMS = D.dams; RUNS = R.runs; TILES = T; NEWS = N.sites || [];
+    try { const ix = await j('data/water/index.json'); const r0 = (ix.runs || []).filter(r => !/test/.test(r.run))[0];
+      if (r0) { WATER = (await j(`data/water/${r0.run}/new_water.geojson`)).features; WRUN = r0; } } catch (e) { WATER = []; }
     Object.entries(RUNS).filter(([g]) => g.includes('_all_')).forEach(([g, r]) => { r.tiles.forEach(t => { T2R[t] ??= g }); r.sites.forEach(([id, n, la, lo, ha, rule]) => SITES.push({ g, id, n, lat: la, lon: lo, ha, rule })); });
     DAMS.forEach(enrich);
+    DAMS.forEach(d => { d.water = d.lat == null ? [] : WATER.map(f => ({ p: f.properties, d: km(d.lat, d.lon, f.properties.lat, f.properties.lon) }))
+      .filter(o => PROP ? o.d <= CFG.outer : (o.p.dam === d.name && o.p.dam_km <= 2)).sort((a, b) => a.d - b.d); });
     $('src').textContent = D.source;
-    kpis(); filters(); map(); table(); s2wire();
+    kpis(); filters(); map(); table(); s2wire(); waterTable();
     const h = decodeURIComponent(location.hash.slice(1)); if (h) { const d = DAMS.find(x => x.id === h); if (d) pick(d, true); }
   }
 
@@ -72,7 +76,14 @@
       .bindPopup(`<b>${esc(runName(s.g))} – change site ${s.n}</b><br>${(+s.ha).toFixed(1)} ha<br><a href="${CFG.rivers}?g=${encodeURIComponent(s.g)}#${encodeURIComponent(s.id)}">Open its card</a>`))).addTo(MAP);
     window._layers = { dark, sat, chg };
     window._dams = L.layerGroup().addTo(MAP); window._rings = L.layerGroup().addTo(MAP);
-    L.control.layers({ 'Dark map': dark, 'Satellite (Esri)': sat }, { 'Change sites (rivers tab)': chg, [PROP ? 'Impact rings' : 'Dams']: PROP ? window._rings : window._dams }).addTo(MAP);
+    MAP.createPane('wat'); MAP.getPane('wat').style.zIndex = 400;
+    const wcol = p => p.alert ? '#ff3df2' : p.class === 'reservoir of a listed dam' ? '#4cc3e6' : p.class === 'at a proposed dam site' ? '#ff3df2' : p.class === 'growth of known water' ? '#3a7bd5' : '#b48cff';
+    const wat = L.geoJSON({ type: 'FeatureCollection', features: WATER }, { pane: 'wat', filter: f => f.properties.nile,
+      style: f => ({ color: wcol(f.properties), weight: f.properties.alert ? 2 : 1, fillColor: wcol(f.properties), fillOpacity: f.properties.alert ? .45 : .25 }),
+      onEachFeature: (f, l) => l.bindPopup(waterPop(f.properties)) });
+    if (WATER.length) wat.addTo(MAP);
+    window._wat = wat;
+    L.control.layers({ 'Dark map': dark, 'Satellite (Esri)': sat }, { 'Change sites (rivers tab)': chg, [PROP ? 'Impact rings' : 'Dams']: PROP ? window._rings : window._dams, ['New water' + (WRUN ? ` (${WRUN.start} → ${WRUN.end})` : '')]: wat }).addTo(MAP);
     L.control.scale({ imperial: false }).addTo(MAP);
     redraw();
   }
@@ -117,6 +128,26 @@
     document.querySelectorAll('#tbody tr').forEach(tr => tr.onclick = () => pick(DAMS.find(d => d.id === tr.dataset.id), true));
   }
 
+  const WCLS = { 'isolated new water': 'Isolated new water', 'growth of known water': 'Known water body grew', 'reservoir of a listed dam': 'Reservoir of a listed dam', 'at a proposed dam site': 'At a proposed dam site' };
+  function waterPop(p) {
+    return `<b>New water ${p.id}</b>${p.alert ? ' <span class="tag al">alert</span>' : ''}<br>${fmt(p.area_ha)} ha · ${WCLS[p.class] || p.class}<br>` +
+      `Water in ${Math.round(p.now * 100)} % of clear scenes now, ${Math.round(p.prev * 100)} % a year earlier<br>` +
+      (p.dam ? `Nearest listed dam: ${esc(p.dam)} (${p.dam_km} km)<br>` : '') +
+      `<span class="num">${p.lat}, ${p.lon}</span><br><a href="#" data-s2w="${p.lat},${p.lon}">Sentinel‑2 timeline</a> · <a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lon}%2C${p.lat}%2C15">Esri Wayback</a>`;
+  }
+  document.addEventListener('click', e => { const a = e.target.closest('[data-s2w]'); if (!a) return; e.preventDefault(); const [la, lo] = a.dataset.s2w.split(',').map(Number); s2open(la, lo); });
+  function waterTable() {
+    const box = $('water'); if (!box) return;
+    if (!WATER.length) { box.innerHTML = '<p class="note">No new-water scan yet.</p>'; return; }
+    const mode = $('wf') ? $('wf').value : 'alert';
+    const rows = WATER.map(f => f.properties).filter(p => mode === 'all' ? true : mode === 'nile' ? p.nile : p.alert).slice(0, 400);
+    $('wsum').textContent = `Scan ${WRUN.start} → ${WRUN.end}: ${WATER.filter(f => f.properties.alert).length} alerts (new since last year, outside any water seen 1984–2021 and away from listed dams, Nile basin), ${WATER.length} water bodies in all.`;
+    $('wbody').innerHTML = rows.map(p => `<tr data-ll="${p.lat},${p.lon}"><td>${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td>${WCLS[p.class] || p.class}</td>
+      <td class="num">${Math.round(p.now * 100)} %</td><td class="num">${Math.round(p.prev * 100)} %</td><td>${p.dam ? esc(p.dam) + ' · ' + p.dam_km + ' km' : '–'}</td><td>${p.nile ? 'Nile' : 'other'}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('');
+    document.querySelectorAll('#wbody tr').forEach(tr => tr.onclick = () => { const [la, lo] = tr.dataset.ll.split(',').map(Number); MAP.setView([la, lo], 14); $('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window._wat.eachLayer(l => { const q = l.feature.properties; if (q.lat === la && q.lon === lo) l.openPopup(); }); });
+    if ($('wf')) $('wf').onchange = waterTable;
+  }
   function pick(d, fly) {
     sel = d; history.replaceState(null, '', '#' + d.id);
     document.querySelectorAll('#tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === d.id));
@@ -133,6 +164,7 @@
     $('detail').innerHTML = `<h2>${esc(d.name)}</h2>${PROP ? (d.inner ? `<span class="tag al">Change inside the ${CFG.inner} km ring</span>` : d.sites.length ? `<span class="tag uc">Change inside the ${CFG.outer} km ring</span>` : '<span class="tag ok">No change detected in the rings</span>') : ''}
       <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v == null ? '–' : esc(v)}</dd>`).join('')}</dl>${g}
       <h3>Change sites within ${NEAR} km (rivers tab)</h3>${sites ? `<ul class="list">${sites}</ul>` : `<p class="note" style="margin:2px 0">None${d.run || !PROP ? '' : ' – this site is outside the river runs, so it has not been scanned yet'}.</p>`}
+      <h3>${PROP ? `New water within ${CFG.outer} km` : 'New reservoir water (beyond its 1984–2021 extent)'} ${WRUN ? `(${WRUN.start} → ${WRUN.end})` : ''}</h3>${d.water && d.water.length ? `<ul class="list">${d.water.slice(0, 6).map(o => `<li><a href="#" data-s2w="${o.p.lat},${o.p.lon}">${o.p.id}</a> · ${fmt(o.p.area_ha)} ha · ${WCLS[o.p.class] || o.p.class}${PROP ? ` · ${o.d.toFixed(1)} km` : ''}${o.p.alert ? ' <span class="tag al">alert</span>' : ''}</li>`).join('')}</ul>` : '<p class="note" style="margin:2px 0">None.</p>'}
       <h3>In the news within 30 km</h3>${news ? `<ul class="list">${news}</ul>` : '<p class="note" style="margin:2px 0">None.</p>'}`;
     if ($('s2go')) $('s2go').onclick = () => s2open(d.lat, d.lon);
     if (MK[d.id]) MK[d.id].bringToFront();

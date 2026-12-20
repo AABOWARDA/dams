@@ -69,9 +69,15 @@ def tile_job(ee, t, R):
                                                      eightConnected=True, maxPixels=1e9, labelProperty="w")
     vec = vec.map(lambda f: f.set("area_ha", f.geometry().area(10).divide(1e4)))
     vec = vec.filter(ee.Filter.gte("area_ha", R["min_ha"]))
+    hyb = ee.FeatureCollection("WWF/HydroSHEDS/v1/Basins/hybas_5")
+    nile_id = ee.Number(hyb.filterBounds(ee.Geometry.Point(35.0936, 11.2157)).first().get("MAIN_BAS"))
     stack = ee.Image.cat([now.rename("now"), prev.rename("prev"), n_now.rename("n_now"), n_prev.rename("n_prev"), near.rename("near")])
     vec = stack.reduceRegions(collection=vec, reducer=ee.Reducer.mean(), scale=SCALE, tileScale=4)
-    vec = vec.map(lambda f: ee.Feature(f.geometry().simplify(30), f.toDictionary(["area_ha", "now", "prev", "n_now", "n_prev", "near"])))
+    def tag(f):
+        b = hyb.filterBounds(f.geometry().centroid(30)).first()
+        mb = ee.Algorithms.If(b, ee.Feature(b).get("MAIN_BAS"), -1)
+        return ee.Feature(f.geometry().simplify(30), f.toDictionary(["area_ha", "now", "prev", "n_now", "n_prev", "near"])).set("nile", ee.Number(mb).eq(nile_id))
+    vec = vec.map(tag)
     fc = retry(lambda: vec.limit(400).getInfo())
     out = []
     for f in fc.get("features", []):
@@ -118,50 +124,96 @@ def centroid(g):
 
 
 def merge():
+    from shapely.geometry import shape, mapping, Point
+    from shapely.ops import unary_union
     parts = sorted(glob.glob(os.path.join(DATA, "parts", "shard_*.json")))
     P = [json.load(open(p)) for p in parts]
     R = P[0]["request"]
-    feats = [f for p in P for f in p["features"]]
+    raw = [f for p in P for f in p["features"]]
     errors = [e for p in P for e in p["errors"]]
+    # polygons cut by tile edges: join those that touch (a 1e-5 degree buffer closes the seams)
+    geoms = [shape(f["geometry"]).buffer(1e-5) for f in raw]
+    groups = unary_union(geoms)
+    groups = list(groups.geoms) if groups.geom_type == "MultiPolygon" else [groups]
+    from shapely.strtree import STRtree
+    tree = STRtree(geoms)
     dams = []
     for fn, kind in [("existing.json", "existing"), ("proposed.json", "proposed")]:
         p = os.path.join(ROOT, "data", "dams", fn)
         if os.path.exists(p):
             dams += [dict(d, kind=kind) for d in json.load(open(p))["dams"] if d.get("lat") is not None]
     out = []
-    for k, f in enumerate(sorted(feats, key=lambda f: -f["properties"]["area_ha"]), 1):
-        p = f["properties"]
-        lat, lon = centroid(f["geometry"])
-        best = min(((km(lat, lon, d["lat"], d["lon"]), d) for d in dams), key=lambda x: x[0], default=(None, None))
+    for g in groups:
+        idx = [int(i) for i in tree.query(g, predicate="intersects")]
+        mem = [raw[i]["properties"] for i in idx]
+        A = sum(m["area_ha"] for m in mem)
+        wavg = lambda k: sum(m.get(k, 0) * m["area_ha"] for m in mem) / A
+        lat, lon = g.representative_point().y, g.centroid.x
+        c = math.cos(math.radians(g.centroid.y))
+        def dist_km(d):   # point to polygon, local flat-earth scaling
+            return g.distance(Point(d["lon"], d["lat"])) * 111.32 * (c if True else 1)
+        best = min(((dist_km(d), d) for d in dams), key=lambda x: x[0], default=(None, None))
+        p = dict(area_ha=round(A, 2), now=round(wavg("now"), 3), prev=round(wavg("prev"), 3), n_now=round(wavg("n_now"), 1),
+                 n_prev=round(wavg("n_prev"), 1), near=round(wavg("near"), 3), nile=any(m.get("nile") for m in mem),
+                 tiles=sorted({m["tile"] for m in mem}), lat=round(lat, 5), lon=round(g.representative_point().x, 5))
         dd, d = best
-        p.update(id=f"w{k:04d}", lat=round(lat, 5), lon=round(lon, 5))
         if d is not None:
-            p.update(dam=d["name"], dam_kind=d["kind"], dam_km=round(dd, 1))
-        if d is not None and dd <= 10:
-            cls = "known dam" if d["kind"] == "existing" else "proposed dam site"
-        elif p.get("near", 0) > 0.5:
-            cls = "growth of known water"
+            p.update(dam=d["name"], dam_kind=d["kind"], dam_km=round(dd, 2))
+        if d is not None and dd <= 2:
+            p["class"] = "reservoir of a listed dam" if d["kind"] == "existing" else "at a proposed dam site"
+        elif p["near"] > 0.5:
+            p["class"] = "growth of known water"
         else:
-            cls = "isolated new water"
-        p["class"] = cls
-        p["appeared"] = p.get("prev", 0) < 0.3 and p.get("n_prev", 0) >= 3   # not water a year ago
-        out.append(f)
+            p["class"] = "isolated new water"
+        p["appeared"] = p["prev"] < 0.3 and p["n_prev"] >= 3       # not water a year ago
+        p["alert"] = p["class"] in ("isolated new water", "at a proposed dam site") and p["appeared"] and p["nile"]
+        geom = g.buffer(-1e-5).simplify(0.0002)
+        out.append({"type": "Feature", "geometry": mapping(geom if not geom.is_empty else g), "properties": p})
+    # pieces of a listed dam's reservoir that clouds or narrow arms cut off: within 1 km of it, same reservoir
+    from shapely.geometry import shape as _shape
+    for _ in range(3):
+        res = [(_shape(f["geometry"]), f["properties"]) for f in out if f["properties"]["class"] == "reservoir of a listed dam"]
+        if not res:
+            break
+        rt = STRtree([g for g, _p in res])
+        changed = 0
+        for f in out:
+            q = f["properties"]
+            if q["class"] not in ("isolated new water", "growth of known water"):
+                continue
+            g = _shape(f["geometry"])
+            for i in rt.query(g.buffer(0.009)):
+                rg, rp = res[int(i)]
+                if g.distance(rg) * 111.32 * math.cos(math.radians(q["lat"])) <= 1:
+                    q.update(**{"class": "reservoir of a listed dam", "dam": rp["dam"], "dam_kind": "existing", "dam_km": rp["dam_km"], "alert": False})
+                    changed += 1
+                    break
+        if not changed:
+            break
+    out.sort(key=lambda f: (not f["properties"]["alert"], -f["properties"]["area_ha"]))
+    for k, f in enumerate(out, 1):
+        f["properties"]["id"] = f"w{k:04d}"
+        gj = f["geometry"]
+        def rnd(cs): return [round(cs[0], 5), round(cs[1], 5)] if isinstance(cs[0], float) else [rnd(x) for x in cs]
+        gj["coordinates"] = rnd(gj["coordinates"])
     run = R["run"]
     os.makedirs(os.path.join(DATA, run), exist_ok=True)
-    json.dump({"type": "FeatureCollection", "features": out}, open(os.path.join(DATA, run, "new_water.geojson"), "w"), separators=(",", ":"))
+    json.dump({"type": "FeatureCollection", "request": R, "features": out}, open(os.path.join(DATA, run, "new_water.geojson"), "w"), separators=(",", ":"))
     by = {}
     for f in out:
-        c = f["properties"]["class"]; by.setdefault(c, [0, 0.0]); by[c][0] += 1; by[c][1] += f["properties"]["area_ha"]
-    summ = dict(run=run, request=R, polygons=len(out), tile_errors=len(errors), errors=errors[:50],
-                by_class={c: {"n": v[0], "ha": round(v[1], 1)} for c, v in by.items()},
-                appeared=sum(f["properties"]["appeared"] for f in out), generated=dt.datetime.utcnow().isoformat(timespec="minutes") + "Z")
+        q = f["properties"]; key = q["class"] + (" (Nile basin)" if q["nile"] else " (outside the Nile basin)")
+        by.setdefault(key, [0, 0.0]); by[key][0] += 1; by[key][1] += q["area_ha"]
+    summ = dict(run=run, request=R, polygons=len(out), raw_polygons=len(raw), tile_errors=len(errors), errors=errors[:50],
+                by_class={c: {"n": v[0], "ha": round(v[1], 1)} for c, v in sorted(by.items())},
+                alerts=sum(f["properties"]["alert"] for f in out),
+                generated=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
     json.dump(summ, open(os.path.join(DATA, run, "summary.json"), "w"), indent=1)
     idx_p = os.path.join(DATA, "index.json")
     idx = json.load(open(idx_p)) if os.path.exists(idx_p) else {"runs": []}
-    idx["runs"] = [r for r in idx["runs"] if r["run"] != run] + [dict(run=run, start=R["start"], end=R["end"], polygons=len(out), generated=summ["generated"])]
+    idx["runs"] = [r for r in idx["runs"] if r["run"] != run] + [dict(run=run, start=R["start"], end=R["end"], polygons=len(out), alerts=summ["alerts"], generated=summ["generated"])]
     idx["runs"].sort(key=lambda r: r["run"], reverse=True)
     json.dump(idx, open(idx_p, "w"), indent=1)
-    print(json.dumps(summ, indent=1)[:2000])
+    print(json.dumps(summ, indent=1)[:2500])
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@
  <div class="grid">
   <div>
    <div id="map" role="region" aria-label="Map"></div>
-   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span></div>
+   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span><span><i style="background:#ff3df2;border-radius:2px"></i>New water: alert</span><span><i style="background:#b48cff;border-radius:2px"></i>Other new water</span></div>
    <div class="s2bar" id="s2bar" aria-live="polite">
     <button class="btn" id="s2prev" type="button">◀ Older</button>
     <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
@@ -41,6 +41,12 @@
  </div>
  <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
  <p class="note">Reservoir volumes, heights and years are as given in the list; blank means not given. Guder Fato has no coordinates in the list, so it is not on the map. Change sites come from the latest river runs (rivers tab) and cover only the river corridors.</p>
+ <section class="panel" style="margin-top:18px" id="water" aria-labelledby="wh">
+  <h2 id="wh">New water detected (possible new reservoirs)</h2>
+  <p class="note" style="margin-top:0">Water seen by Dynamic World in most clear Sentinel‑2 scenes of the last 3 months, where no water was ever mapped from 1984 to 2021 (JRC Global Surface Water). An <b>alert</b> is a water body of 2 ha or more in the Nile basin that was not water a year ago and is more than 2 km from every listed dam: a new reservoir filling, a pit or pond, or a false alarm to check by eye.</p>
+  <div class="bar"><label>Show<select id="wf"><option value="alert">Alerts only</option><option value="nile">All new water, Nile basin</option><option value="all">All new water, all Ethiopia</option></select></label><span class="note" id="wsum" style="margin:0 0 8px"></span></div>
+  <div class="tablewrap" style="margin-top:4px"><table><thead><tr><th scope="col">ID</th><th class="num" scope="col">Area (ha)</th><th scope="col">Kind</th><th class="num" scope="col">Water now</th><th class="num" scope="col">A year ago</th><th scope="col">Nearest listed dam</th><th scope="col">Basin</th><th class="num" scope="col">Lat, lon</th></tr></thead><tbody id="wbody"></tbody></table></div>
+ </section>
 </main>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>

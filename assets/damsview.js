@@ -1,0 +1,174 @@
+/* Existing / proposed dams pages: map, table, details, nearby change sites and news, Sentinel-2 timeline. */
+(function () {
+  const CFG = window.DAMS_CFG;            // {mode:'existing'|'proposed', data:'...json', rivers:'review-...html', news:'news-...html', inner:5, outer:25}
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const km = (lat1, lon1, lat2, lon2) => { const R = Math.PI / 180, x = Math.sin((lat2 - lat1) * R / 2), y = Math.sin((lon2 - lon1) * R / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(lat1 * R) * Math.cos(lat2 * R) * y * y)); };
+  const fmt = v => v == null ? '–' : (typeof v === 'number' ? v.toLocaleString('en', { maximumFractionDigits: 1 }) : esc(v));
+  const PROP = CFG.mode === 'proposed', NEAR = PROP ? CFG.outer : 15;
+  let DAMS = [], SITES = [], NEWS = [], TILES = {}, T2R = {}, RUNS = {}, MAP, MK = {}, sel = null, sortK = PROP ? 'act' : 'reservoir_mm3', sortD = -1;
+
+  async function j(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
+  function inTile(lat, lon) { // which run tile (10 km UTM square stored as 4 corners) holds the point
+    for (const [t, c] of Object.entries(TILES)) {
+      let ins = false; for (let i = 0, k = 3; i < 4; k = i++) { const [xi, yi] = c[i], [xk, yk] = c[k]; if ((yi > lat) !== (yk > lat) && lon < (xk - xi) * (lat - yi) / (yk - yi) + xi) ins = !ins; }
+      if (ins) return t;
+    } return null;
+  }
+  function enrich(d) {
+    if (d.lat == null) { d.sites = []; d.news = []; d.act = -1; return; }
+    d.sites = SITES.map(s => ({ ...s, d: km(d.lat, d.lon, s.lat, s.lon) })).filter(s => s.d <= NEAR).sort((a, b) => a.d - b.d);
+    d.news = NEWS.filter(n => n.lat != null).map(n => ({ n, d: km(d.lat, d.lon, n.lat, n.lon) })).filter(o => o.d <= 30).sort((a, b) => a.d - b.d);
+    d.inner = d.sites.filter(s => s.d <= (PROP ? CFG.inner : 5)).length;
+    d.act = PROP ? d.inner * 1000 + d.sites.length : d.sites.length;
+    const t = inTile(d.lat, d.lon); d.run = t ? T2R[t] : null;
+  }
+  const runName = g => g ? (RUNS[g].label || g).split(' – ')[0] : null;
+
+  async function init() {
+    const [D, R, T, N] = await Promise.all([j(CFG.data), j('data/endisi/map/runs.json').catch(() => ({ runs: {} })), j('data/endisi/map/tiles.json').catch(() => ({})), j('data/news/sites.json').catch(() => ({ sites: [] }))]);
+    DAMS = D.dams; RUNS = R.runs; TILES = T; NEWS = N.sites || [];
+    Object.entries(RUNS).filter(([g]) => g.includes('_all_')).forEach(([g, r]) => { r.tiles.forEach(t => { T2R[t] ??= g }); r.sites.forEach(([id, n, la, lo, ha, rule]) => SITES.push({ g, id, n, lat: la, lon: lo, ha, rule })); });
+    DAMS.forEach(enrich);
+    $('src').textContent = D.source;
+    kpis(); filters(); map(); table(); s2wire();
+    const h = decodeURIComponent(location.hash.slice(1)); if (h) { const d = DAMS.find(x => x.id === h); if (d) pick(d, true); }
+  }
+
+  function kpis() {
+    const k = PROP ? [
+      [DAMS.length, 'proposed dam sites'],
+      [DAMS.filter(d => d.inner > 0).length, `with a change site within ${CFG.inner} km`],
+      [DAMS.filter(d => d.sites.length > 0).length, `with a change site within ${CFG.outer} km`],
+      [DAMS.filter(d => !d.run).length, 'outside the river runs so far']
+    ] : [
+      [DAMS.filter(d => d.status === 'Existing').length, 'existing dams'],
+      [DAMS.filter(d => d.status !== 'Existing').length, 'under construction'],
+      [Math.round(DAMS.reduce((a, d) => a + (typeof d.reservoir_mm3 === 'number' ? d.reservoir_mm3 : 0), 0) / 1000).toLocaleString('en') + ' bcm', 'listed storage'],
+      [DAMS.filter(d => d.sites.length).length, 'with a change site within 15 km']
+    ];
+    $('kpis').innerHTML = k.map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join('');
+  }
+
+  function filters() {
+    const key = PROP ? 'basin' : 'sub_basin';
+    const opts = [...new Set(DAMS.map(d => d[key]).filter(Boolean))].sort();
+    $('fb').innerHTML = '<option value="">All</option>' + opts.map(o => `<option>${esc(o)}</option>`).join('');
+    ['fb', 'fs', 'fq'].forEach(id => $(id) && ($(id).oninput = () => { table(); redraw(); }));
+  }
+  function shown() {
+    const b = $('fb').value, s = $('fs') ? $('fs').value : '', q = $('fq').value.trim().toLowerCase(), key = PROP ? 'basin' : 'sub_basin';
+    return DAMS.filter(d => (!b || d[key] === b) && (!s || (s === 'near' ? d.sites.length : PROP ? s === 'out' ? !d.run : true : d.status === s)) &&
+      (!q || [d.name, d.river, d.district, d.purpose].join(' ').toLowerCase().includes(q)));
+  }
+
+  function map() {
+    MAP = L.map('map').setView([10.8, 37.5], 6);
+    const dark = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, attribution: 'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors' }).addTo(MAP);
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' });
+    [['s2', 380], ['ring', 410], ['chg', 620], ['dam', 640]].forEach(([n, z]) => { MAP.createPane(n); MAP.getPane(n).style.zIndex = z; });
+    MAP.getPane('ring').style.pointerEvents = 'none';
+    const chg = L.layerGroup(SITES.map(s => L.circleMarker([s.lat, s.lon], { pane: 'chg', radius: 4, color: '#fff', weight: 1, fillColor: '#ff2d2d', fillOpacity: .95 })
+      .bindPopup(`<b>${esc(runName(s.g))} – change site ${s.n}</b><br>${(+s.ha).toFixed(1)} ha<br><a href="${CFG.rivers}?g=${encodeURIComponent(s.g)}#${encodeURIComponent(s.id)}">Open its card</a>`))).addTo(MAP);
+    window._layers = { dark, sat, chg };
+    window._dams = L.layerGroup().addTo(MAP); window._rings = L.layerGroup().addTo(MAP);
+    L.control.layers({ 'Dark map': dark, 'Satellite (Esri)': sat }, { 'Change sites (rivers tab)': chg, [PROP ? 'Impact rings' : 'Dams']: PROP ? window._rings : window._dams }).addTo(MAP);
+    L.control.scale({ imperial: false }).addTo(MAP);
+    redraw();
+  }
+  function color(d) { return PROP ? (d.inner ? '#ff4d4d' : d.sites.length ? '#f6b443' : '#4cc3e6') : d.status === 'Existing' ? '#4cc3e6' : '#f6b443'; }
+  function redraw() {
+    window._dams.clearLayers(); window._rings.clearLayers(); MK = {};
+    shown().filter(d => d.lat != null).forEach(d => {
+      const r = PROP ? 7 : Math.max(4, Math.min(14, 3 + 1.6 * Math.log10(1 + (typeof d.reservoir_mm3 === 'number' ? d.reservoir_mm3 : 0))));
+      const m = L.circleMarker([d.lat, d.lon], { pane: 'dam', radius: r, color: '#0b141b', weight: 1.5, fillColor: color(d), fillOpacity: .95 })
+        .bindTooltip(esc(d.name)).on('click', () => pick(d)).addTo(window._dams);
+      if (PROP) m.setStyle({ color: '#fff', weight: 1.6 });
+      MK[d.id] = m;
+      if (PROP) {
+        L.circle([d.lat, d.lon], { pane: 'ring', radius: CFG.outer * 1000, color: color(d), weight: 1, opacity: .55, dashArray: '4 6', fill: false, interactive: false }).addTo(window._rings);
+        L.circle([d.lat, d.lon], { pane: 'ring', radius: CFG.inner * 1000, color: color(d), weight: 1.6, fillColor: color(d), fillOpacity: .12, interactive: false }).addTo(window._rings);
+      }
+    });
+    if (PROP && !MAP.hasLayer(window._dams)) window._dams.addTo(MAP);
+  }
+
+  function table() {
+    const cols = PROP ? [
+      ['name', 'Name'], ['basin', 'Basin'], ['purpose', 'Purpose'], ['volume_mm3', 'Volume (Mm³)', 1], ['hp_mw', 'Power (MW)', 1], ['area_ha', 'Irrigated (ha)', 1],
+      ['act', `Change sites ≤${CFG.inner} / ≤${CFG.outer} km`, 1], ['news', 'News ≤30 km', 1], ['run', 'River run']
+    ] : [
+      ['name', 'Name'], ['status', 'Status'], ['year', 'Year', 1], ['river', 'River'], ['sub_basin', 'Sub-basin'], ['type', 'Type'], ['height_m', 'Height (m)', 1],
+      ['reservoir_mm3', 'Reservoir (Mm³)', 1], ['purpose', 'Purpose'], ['act', 'Change sites ≤15 km', 1], ['news', 'News ≤30 km', 1]
+    ];
+    const val = (d, k) => k === 'news' ? d.news.length : k === 'run' ? runName(d.run) : d[k];
+    const rows = shown().sort((a, b) => { let x = val(a, sortK), y = val(b, sortK); x = typeof x === 'string' ? x.toLowerCase() : x ?? -1e15; y = typeof y === 'string' ? y.toLowerCase() : y ?? -1e15; return (x > y ? 1 : x < y ? -1 : 0) * sortD; });
+    $('thead').innerHTML = '<tr>' + cols.map(([k, t, n]) => `<th class="${n ? 'num' : ''}" data-k="${k}" ${sortK === k ? `aria-sort="${sortD > 0 ? 'ascending' : 'descending'}"` : ''} scope="col">${t}</th>`).join('') + '</tr>';
+    $('tbody').innerHTML = rows.map(d => '<tr data-id="' + d.id + '"' + (sel === d ? ' class="sel"' : '') + '>' + cols.map(([k, t, n]) => {
+      let v;
+      if (k === 'act') v = PROP ? (d.lat == null ? '–' : `${d.inner ? `<span class="tag al">${d.inner}</span>` : '0'} / ${d.sites.length}`) : d.sites.length;
+      else if (k === 'status') v = `<span class="tag ${d.status === 'Existing' ? 'ok' : 'uc'}">${esc(d.status)}</span>`;
+      else if (k === 'run') v = d.run ? esc(runName(d.run)) : '<span class="tag mu">not covered</span>';
+      else v = fmt(val(d, k));
+      return `<td class="${n ? 'num' : ''}">${v}</td>`;
+    }).join('') + '</tr>').join('');
+    $('count').textContent = `${rows.length} of ${DAMS.length} shown`;
+    document.querySelectorAll('#thead th').forEach(th => th.onclick = () => { const k = th.dataset.k; sortD = sortK === k ? -sortD : (k === 'name' ? 1 : -1); sortK = k; table(); });
+    document.querySelectorAll('#tbody tr').forEach(tr => tr.onclick = () => pick(DAMS.find(d => d.id === tr.dataset.id), true));
+  }
+
+  function pick(d, fly) {
+    sel = d; history.replaceState(null, '', '#' + d.id);
+    document.querySelectorAll('#tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === d.id));
+    if (d.lat != null && fly) MAP.setView([d.lat, d.lon], PROP ? 11 : 13);
+    const rows = PROP ? [['Basin', d.basin], ['Purpose', d.purpose], ['Volume (Mm³)', fmt(d.volume_mm3)], ['Installed power (MW)', fmt(d.hp_mw)], ['Irrigated area (ha)', fmt(d.area_ha)], ['River run', d.run ? runName(d.run) : 'Not covered yet']]
+      : [['Status', d.status + (d.year ? ` (${d.year})` : '')], ['River', d.river], ['Sub-basin', d.sub_basin], ['District', d.district], ['Type', d.type], ['Height (m)', fmt(d.height_m)], ['Crest length (m)', fmt(d.length_m)], ['Reservoir (Mm³)', fmt(d.reservoir_mm3)], ['Purpose', d.purpose]];
+    rows.push(['Coordinates', d.lat == null ? 'not given in the list' : `${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}`]);
+    const sites = d.sites.slice(0, 8).map(s => `<li><a href="${CFG.rivers}?g=${encodeURIComponent(s.g)}#${encodeURIComponent(s.id)}">${esc(runName(s.g))} site ${s.n}</a> · ${s.d.toFixed(1)} km · ${(+s.ha).toFixed(1)} ha${PROP && s.d <= CFG.inner ? ' <span class="tag al">inner ring</span>' : ''}</li>`).join('');
+    const news = d.news.slice(0, 5).map(({ n, d: dd }) => `<li><a href="${CFG.news}?site=${encodeURIComponent(n.id)}">${esc(n.en || n.ar)}</a> · ${dd.toFixed(0)} km · ${n.n} items</li>`).join('');
+    const g = d.lat == null ? '' : `<div class="links"><button class="btn pri" id="s2go" type="button">Sentinel‑2 timeline</button>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/@${d.lat},${d.lon},${PROP ? 6000 : 2500}m/data=!3m1!1e3">Google satellite</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${d.lon}%2C${d.lat}%2C${PROP ? 13 : 15}">Esri Wayback</a>
+      ${d.wiki ? `<a class="btn" target="_blank" rel="noopener" href="${esc(d.wiki)}">Wikipedia</a>` : ''}</div>`;
+    $('detail').innerHTML = `<h2>${esc(d.name)}</h2>${PROP ? (d.inner ? `<span class="tag al">Change inside the ${CFG.inner} km ring</span>` : d.sites.length ? `<span class="tag uc">Change inside the ${CFG.outer} km ring</span>` : '<span class="tag ok">No change detected in the rings</span>') : ''}
+      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v == null ? '–' : esc(v)}</dd>`).join('')}</dl>${g}
+      <h3>Change sites within ${NEAR} km (rivers tab)</h3>${sites ? `<ul class="list">${sites}</ul>` : `<p class="note" style="margin:2px 0">None${d.run || !PROP ? '' : ' – this site is outside the river runs, so it has not been scanned yet'}.</p>`}
+      <h3>In the news within 30 km</h3>${news ? `<ul class="list">${news}</ul>` : '<p class="note" style="margin:2px 0">None.</p>'}`;
+    if ($('s2go')) $('s2go').onclick = () => s2open(d.lat, d.lon);
+    if (MK[d.id]) MK[d.id].bringToFront();
+  }
+
+  // ---- Sentinel-2 timeline (Microsoft Planetary Computer STAC + tiler, no key)
+  const PC = 'https://planetarycomputer.microsoft.com/api', s2 = { items: [], i: -1, layer: null, pt: null, mk: null }; let tok = 0, deb = 0;
+  function s2wire() {
+    $('s2prev').onclick = () => show(s2.i - 1); $('s2next').onclick = () => show(s2.i + 1);
+    $('s2rng').oninput = e => { clearTimeout(deb); const v = +e.target.value; deb = setTimeout(() => show(v), 220); };
+    $('s2cc').onchange = $('s2per').onchange = () => search(); $('s2bd').onchange = () => show(s2.i);
+    $('s2op').oninput = e => s2.layer && s2.layer.setOpacity(e.target.value / 100);
+    $('s2x').onclick = () => { tok++; show(-1); s2.items = []; $('s2bar').classList.remove('on'); s2.mk && (s2.mk.remove(), s2.mk = null); };
+  }
+  function s2open(la, lo) { s2.pt = [la, lo]; s2.mk && s2.mk.remove(); s2.mk = L.circleMarker([la, lo], { pane: 'dam', radius: 11, color: '#ffe600', weight: 2.5, fill: false, interactive: false }).addTo(MAP); MAP.setView([la, lo], Math.max(MAP.getZoom(), 13)); $('map').scrollIntoView({ behavior: 'smooth', block: 'start' }); search(); }
+  async function search() {
+    if (!s2.pt) return; const t = ++tok, [la, lo] = s2.pt; $('s2bar').classList.add('on'); $('s2lbl').textContent = 'Searching Sentinel‑2 images…'; show(-1);
+    const months = +$('s2per').value, cc = +$('s2cc').value, end = new Date(), st = new Date(); st.setMonth(st.getMonth() - months);
+    let body = { collections: ['sentinel-2-l2a'], intersects: { type: 'Point', coordinates: [lo, la] }, datetime: st.toISOString().slice(0, 10) + 'T00:00:00Z/' + end.toISOString(), limit: 250, sortby: [{ field: 'datetime', direction: 'desc' }] };
+    if (cc <= 100) body.query = { 'eo:cloud_cover': { lte: cc } };
+    const items = []; let url = PC + '/stac/v1/search', method = 'POST', p = 0;
+    try { while (url && p < 12) { const r = await fetch(url, method === 'POST' ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}); if (!r.ok) throw new Error('HTTP ' + r.status); const js = await r.json(); items.push(...(js.features || [])); p++; const nx = (js.links || []).find(l => l.rel === 'next'); if (!nx) break; url = nx.href; method = (nx.method || 'GET').toUpperCase(); if (nx.body) body = nx.merge ? Object.assign(body, nx.body) : nx.body; } }
+    catch (e) { if (t === tok) $('s2lbl').textContent = 'Could not reach the Sentinel‑2 catalogue (' + e.message + ').'; return; }
+    if (t !== tok) return;
+    const by = {}; items.forEach(f => { const d = f.properties.datetime.slice(0, 10), c = f.properties['eo:cloud_cover']; if (!by[d] || c < by[d].properties['eo:cloud_cover']) by[d] = f; });
+    s2.items = Object.values(by).sort((a, b) => a.properties.datetime < b.properties.datetime ? -1 : 1); $('s2rng').max = Math.max(0, s2.items.length - 1);
+    if (!s2.items.length) { $('s2lbl').textContent = 'No images in this period under this cloud limit.'; return; } show(s2.items.length - 1);
+  }
+  function show(i) {
+    s2.layer && (s2.layer.remove(), s2.layer = null); const n = s2.items.length; $('s2prev').disabled = i <= 0; $('s2next').disabled = i < 0 || i >= n - 1; if (i < 0) return;
+    s2.i = i; $('s2rng').value = i; const f = s2.items[i], p = f.properties, d = p.datetime.slice(0, 10);
+    const a = $('s2bd').value === 'fc' ? 'assets=B08&assets=B04&assets=B03&rescale=0%2C4500&nodata=0' : 'assets=visual&asset_bidx=visual%7C1%2C2%2C3&nodata=0';
+    s2.layer = L.tileLayer(`${PC}/data/v1/item/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?collection=sentinel-2-l2a&item=${encodeURIComponent(f.id)}&${a}&format=png`, { pane: 's2', minZoom: 8, maxNativeZoom: 15, maxZoom: 19, opacity: $('s2op').value / 100, attribution: 'Contains modified Copernicus Sentinel‑2 data, via Microsoft Planetary Computer' }).addTo(MAP);
+    $('s2lbl').innerHTML = `<b>${d}</b> · ${String(p.platform || 'Sentinel-2').replace(/^s/, 'S').replace(/2([abc])$/i, (m, x) => '2' + x.toUpperCase())} · cloud ${Math.round(p['eo:cloud_cover'])} % · image ${i + 1} of ${n}`;
+    $('s2note').textContent = 'Cloud % is for the whole 110 km image, so a date can still be cloudy here: step to the next one.';
+  }
+
+  init().catch(e => { $('detail').innerHTML = '<p>Could not load the data: ' + esc(e.message) + '</p>'; console.error(e); });
+})();

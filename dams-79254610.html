@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Existing and under-construction dams in Ethiopia</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/damsview.css">
+</head>
+<body>
+<script src="tabs.js" data-tab="dams"></script>
+<main class="wrap">
+ <h1>Existing and under-construction dams in Ethiopia</h1>
+ <p class="sub">Every dam in the ministry's list, with the change sites detected along the rivers within 15 km and the news within 30 km. Click a dam for its Sentinel‑2 images. Source: <span id="src"></span>.</p>
+ <section class="kpis" id="kpis" aria-label="Summary"></section>
+ <div class="bar">
+  <label>Sub-basin<select id="fb"></select></label>
+  <label>Show<select id="fs"><option value="">All dams</option><option>Existing</option><option>Under construction</option><option value="near">With a change site ≤15 km</option></select></label>
+  <label>Search<input id="fq" type="search" placeholder="name, river, purpose…"></label>
+  <span class="note" id="count" style="margin:0 0 8px"></span>
+ </div>
+ <div class="grid">
+  <div>
+   <div id="map" role="region" aria-label="Map"></div>
+   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span></div>
+   <div class="s2bar" id="s2bar" aria-live="polite">
+    <button class="btn" id="s2prev" type="button">◀ Older</button>
+    <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
+    <button class="btn" id="s2next" type="button">Newer ▶</button>
+    <span id="s2lbl">–</span>
+    <label class="note" style="margin:0">Cloud ≤ <select id="s2cc"><option>10</option><option selected>30</option><option>60</option><option value="101">any</option></select> %</label>
+    <label class="note" style="margin:0">Period <select id="s2per"><option value="12">last 12 months</option><option value="24" selected>last 2 years</option><option value="60">last 5 years</option><option value="120">since 2017</option></select></label>
+    <label class="note" style="margin:0">Bands <select id="s2bd"><option value="tc">True colour</option><option value="fc">False colour (vegetation red)</option></select></label>
+    <label class="note" style="margin:0">Opacity <input type="range" id="s2op" min="0" max="100" value="100" style="width:90px"></label>
+    <button class="btn" id="s2x" type="button">Close</button>
+    <small id="s2note"></small>
+   </div>
+  </div>
+  <aside class="panel" id="detail" aria-live="polite"><h2>Select a dam</h2><p class="note">Click a dam on the map or a row in the table to see its details, the change sites and news around it, and its Sentinel‑2 images.</p></aside>
+ </div>
+ <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+ <p class="note">Reservoir volumes, heights and years are as given in the list; blank means not given. Guder Fato has no coordinates in the list, so it is not on the map. Change sites come from the latest river runs (rivers tab) and cover only the river corridors.</p>
+</main>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>
+<script src="assets/damsview.js"></script>
+</body>
+</html>

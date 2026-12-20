@@ -66,6 +66,12 @@ def run(r, ee):
     recent = [dw.filterDate(f"{y}-01-01", f"{y + 1}-01-01").map(lambda i: i.eq(0)).mean().unmask(0).gte(0.3).rename("w").toByte() for y in range(now.year - 3, now.year + 1)]
     wmax = ee.ImageCollection(recent + [jrc.gt(0).rename("w").toByte()]).max().selfMask()
     vec = wmax.reduceToVectors(geometry=bbox, scale=sc_out, geometryType="polygon", eightConnected=True, maxPixels=1e10, bestEffort=True)
+    if r.get("debug"):
+        dbg = ee.Dictionary({"vectors_in_bbox": vec.size(), "vectors_at_seed": vec.filterBounds(seed).size(),
+                             "water_at_seed": wmax.unmask(0).reduceRegion(ee.Reducer.max(), seed, 30, bestEffort=True).get("w"),
+                             "jrc_at_seed": jrc.reduceRegion(ee.Reducer.max(), seed, 30, bestEffort=True).get("max_extent"),
+                             "dw_images": dw.filterBounds(seed).size()})
+        print(f"{key}: debug {retry(lambda: dbg.getInfo())}", flush=True)
     outline = vec.filterBounds(seed).geometry(30).buffer(500, 60)
     if r.get("dam"):   # cut the water at the dam, keep the part with the seed (drops the river and any reservoir downstream)
         cut = ee.Geometry.Point([r["dam"][1], r["dam"][0]]).buffer(r.get("cut_m", 1000))

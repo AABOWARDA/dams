@@ -1,57 +1,15 @@
-  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-gerd: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 bands ([max_extent]).
-          Image ID: 4
-Some bands might require explicit casts.
-  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-tekeze: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 bands ([max_extent]).
-          Image ID: 4
-Some bands might require explicit casts.
-  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-gibe3: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 bands ([max_extent]).
-          Image ID: 4
-Some bands might require explicit casts.
-  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 band
-merowe: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
-  First image type: 1 bands ([label]).
-Current image type: 1 bands ([max_extent]).
-          Image ID: 4
-Some bands might require explicit casts.
-failed: ['gerd', 'tekeze', 'gibe3', 'merowe']
+gerd: outline 2714 km2
+gerd: table 478-1034 m, 96 of 120 months with a level
+tekeze: outline 447 km2
+tekeze: table 909-1495 m, 114 of 120 months with a level
+gibe3: outline 542 km2
+  retry 1: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 1: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 2: Image.gt: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 2: Image.gte: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 3: Image.gt: If one image has no bands, the other must also have no bands. Got 0 and 1.
+  retry 3: Image.gt: If one image has no bands, the other must also have no bands. Got 0 and 1.
+gibe3: table 609-1416 m, 92 of 120 months with a level
+merowe: outline 0 km2
+merowe: FAILED list index out of range
+failed: ['merowe']

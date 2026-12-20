@@ -63,8 +63,8 @@ def run(r, ee):
     # 1. outline
     jrc = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select("max_extent").unmask(0)
     now = dt.date.today()
-    recent = [dw.filterDate(f"{y}-01-01", f"{y + 1}-01-01").map(lambda i: i.eq(0)).mean().unmask(0).gte(0.3) for y in range(now.year - 3, now.year + 1)]
-    wmax = ee.ImageCollection(recent + [jrc.gt(0)]).max().selfMask()
+    recent = [dw.filterDate(f"{y}-01-01", f"{y + 1}-01-01").map(lambda i: i.eq(0)).mean().unmask(0).gte(0.3).rename("w").toByte() for y in range(now.year - 3, now.year + 1)]
+    wmax = ee.ImageCollection(recent + [jrc.gt(0).rename("w").toByte()]).max().selfMask()
     vec = wmax.reduceToVectors(geometry=bbox, scale=sc_out, geometryType="polygon", eightConnected=True, maxPixels=1e10, bestEffort=True)
     outline = vec.filterBounds(seed).geometry(30).buffer(500, 60)
     info = retry(lambda: ee.Dictionary({"area_km2": outline.area(100).divide(1e6), "geom": outline.simplify(120)}).getInfo())

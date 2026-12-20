@@ -109,7 +109,7 @@
       if (k === 'act') v = PROP ? (d.lat == null ? '–' : `${d.inner ? `<span class="tag al">${d.inner}</span>` : '0'} / ${d.sites.length}`) : d.sites.length;
       else if (k === 'status') v = `<span class="tag ${d.status === 'Existing' ? 'ok' : 'uc'}">${esc(d.status)}</span>`;
       else if (k === 'run') v = d.run ? esc(runName(d.run)) : '<span class="tag mu">not covered</span>';
-      else v = fmt(val(d, k));
+      else v = k === 'year' ? (d.year ?? '–') : fmt(val(d, k));
       return `<td class="${n ? 'num' : ''}">${v}</td>`;
     }).join('') + '</tr>').join('');
     $('count').textContent = `${rows.length} of ${DAMS.length} shown`;

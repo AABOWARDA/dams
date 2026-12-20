@@ -29,7 +29,7 @@
     const [D, R, T, N] = await Promise.all([j(CFG.data), j('data/endisi/map/runs.json').catch(() => ({ runs: {} })), j('data/endisi/map/tiles.json').catch(() => ({})), j('data/news/sites.json').catch(() => ({ sites: [] }))]);
     DAMS = D.dams; RUNS = R.runs; TILES = T; NEWS = N.sites || [];
     if (!PROP && CFG.proposed) { try { const Pp = await j(CFG.proposed);
-      DAMS = DAMS.concat(Pp.dams.map(d => ({ id: d.id, name: d.name, status: 'Proposed', year: null, sub_basin: d.basin, river: null, district: null, type: null, height_m: null, length_m: null,
+      DAMS = DAMS.concat(Pp.dams.map(d => ({ id: d.id, name: d.name, status: 'Proposed', year: null, sub_basin: ({ 'Blue Nile': 'Blue Nile (Abbay)', 'Tekezi-Atbara': 'Tekeze-Atbara', 'Baro-Akobo Sobat': 'Sobat (Baro-Akobo)' })[d.basin] || d.basin, river: null, district: null, type: null, height_m: null, length_m: null,
         reservoir_mm3: typeof d.volume_mm3 === 'number' ? d.volume_mm3 : null, purpose: d.purpose, lat: d.lat, lon: d.lon, hp_mw: d.hp_mw, area_ha: d.area_ha, volume_txt: typeof d.volume_mm3 === 'string' ? d.volume_mm3 : null })));
       D.source += ' · ' + Pp.source; } catch (e) { } }
     try { const ix = await j('data/water/index.json'); const r0 = (ix.runs || []).filter(r => !/test/.test(r.run))[0];

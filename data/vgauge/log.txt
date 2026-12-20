@@ -1,0 +1,57 @@
+  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+gerd: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 bands ([max_extent]).
+          Image ID: 4
+Some bands might require explicit casts.
+  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+tekeze: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 bands ([max_extent]).
+          Image ID: 4
+Some bands might require explicit casts.
+  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+gibe3: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 bands ([max_extent]).
+          Image ID: 4
+Some bands might require explicit casts.
+  retry 1: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 2: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+  retry 3: Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 band
+merowe: FAILED Expected a homogeneous image collection, but an image with incompatible bands was encountered:
+  First image type: 1 bands ([label]).
+Current image type: 1 bands ([max_extent]).
+          Image ID: 4
+Some bands might require explicit casts.
+failed: ['gerd', 'tekeze', 'gibe3', 'merowe']

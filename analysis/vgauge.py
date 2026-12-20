@@ -71,8 +71,10 @@ def run(r, ee):
         cut = ee.Geometry.Point([r["dam"][1], r["dam"][0]]).buffer(r.get("cut_m", 1000))
         parts = ee.FeatureCollection(outline.difference(cut, 30).geometries().map(lambda g: ee.Feature(ee.Geometry(g))))
         outline = parts.filterBounds(seed).geometry(30)
-    info = retry(lambda: ee.Dictionary({"area_km2": outline.area(100).divide(1e6), "geom": outline.simplify(120)}).getInfo())
+    info = retry(lambda: ee.Dictionary({"area_km2": outline.area(100).divide(1e6), "geom": outline.simplify(120), "fine": outline.simplify(30)}).getInfo())
     print(f"{key}: outline {info['area_km2']:.0f} km2", flush=True)
+    # use the outline as a fixed geometry from here on, so the vectorising and the dam cut are not redone for every month
+    outline = ee.Geometry(info.pop("fine"))
     # 2. area-elevation-volume table
     hist = retry(lambda: ee.Image.pixelArea().addBands(dem.toInt()).reduceRegion(
         ee.Reducer.sum().group(groupField=1, groupName="h"), outline, scale=30, maxPixels=1e11, tileScale=4).getInfo())

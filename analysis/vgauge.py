@@ -1,0 +1,152 @@
+"""
+Virtual gauges for reservoirs (Mekong Dam Monitor style), on Earth Engine.
+
+For each reservoir in data/vgauge/reservoirs.json:
+ 1. Outline: water ever seen (JRC 1984-2021 max extent) or water in >=30 % of Dynamic World
+    scenes in any of the last 3 years, inside the bbox; the polygons that touch the seed point
+    (2 km buffer), grown by 500 m so a rise above the highest water seen is still covered.
+ 2. Area-elevation-volume table, 1 m steps, from the DEM inside the outline:
+    A(h) = area with DEM <= h,  V(h) = sum of A over 1 m steps.
+    SRTM (Feb 2000) sees the valley floor of reservoirs filled after 2000 (GERD, Tekeze, Merowe,
+    Gibe III); for older ones it sees the 2000 water surface, so the table starts there.
+ 3. Monthly water from Dynamic World (water in >= 50 % of the month's clear scenes), only for
+    months whose scenes cover >= 90 % of the outline:
+      level_area  = h where A(h) equals the water area
+      level_shore = median DEM of the land pixels touching the water (shoreline method)
+      volume      = V(level_area)
+Output: data/vgauge/<key>.json
+"""
+import datetime as dt, json, os, sys, time
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data", "vgauge")
+
+
+def init():
+    import ee
+    sa, key, prj = os.environ.get("EE_SERVICE_ACCOUNT"), os.environ.get("EE_KEY_JSON"), os.environ.get("EE_PROJECT")
+    ee.Initialize(ee.ServiceAccountCredentials(sa, key_data=key), project=prj) if sa and key else ee.Initialize(project=prj)
+    return ee
+
+
+def retry(fn, tries=4):
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:
+            if k == tries - 1:
+                raise
+            print(f"  retry {k + 1}: {str(e)[:160]}", flush=True)
+            time.sleep(5 * 2 ** k)
+
+
+def months(start, end):
+    y, m = start
+    out = []
+    while (y, m) <= end:
+        out.append((y, m))
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    return out
+
+
+def run(r, ee):
+    key = r["key"]
+    bbox = ee.Geometry.Rectangle(r["bbox"])
+    seed = ee.Geometry.Point([r["seed"][1], r["seed"][0]]).buffer(2000)
+    sc_out = r.get("scale_outline", 60)
+    sc = r.get("scale", 30)
+    dem = ee.Image("USGS/SRTMGL1_003").select("elevation") if r.get("dem", "SRTM") == "SRTM" else ee.ImageCollection("COPERNICUS/DEM/GLO30").select("DEM").mosaic()
+    dw = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(bbox).select("label")
+    # 1. outline
+    jrc = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select("max_extent").unmask(0)
+    now = dt.date.today()
+    recent = [dw.filterDate(f"{y}-01-01", f"{y + 1}-01-01").map(lambda i: i.eq(0)).mean().unmask(0).gte(0.3) for y in range(now.year - 3, now.year + 1)]
+    wmax = ee.ImageCollection(recent + [jrc.gt(0)]).max().selfMask()
+    vec = wmax.reduceToVectors(geometry=bbox, scale=sc_out, geometryType="polygon", eightConnected=True, maxPixels=1e10, bestEffort=True)
+    outline = vec.filterBounds(seed).geometry(30).buffer(500, 60)
+    info = retry(lambda: ee.Dictionary({"area_km2": outline.area(100).divide(1e6), "geom": outline.simplify(120)}).getInfo())
+    print(f"{key}: outline {info['area_km2']:.0f} km2", flush=True)
+    # 2. area-elevation-volume table
+    hist = retry(lambda: ee.Image.pixelArea().addBands(dem.toInt()).reduceRegion(
+        ee.Reducer.sum().group(groupField=1, groupName="h"), outline, scale=30, maxPixels=1e11, tileScale=4).getInfo())
+    rows = sorted((int(g["h"]), g["sum"]) for g in hist["groups"])
+    h0, h1 = rows[0][0], rows[-1][0]
+    area = {h: a for h, a in rows}
+    A, V, cumA, cumV = [], [], 0.0, 0.0
+    for h in range(h0, h1 + 1):
+        cumA += area.get(h, 0.0)
+        cumV += cumA * 1.0          # one metre slab of the area at or below h
+        A.append(cumA / 1e6); V.append(cumV / 1e6)   # km2, million m3
+    aev = {"h0": h0, "step_m": 1, "area_km2": [round(x, 3) for x in A], "vol_mcm": [round(x, 2) for x in V]}
+    # 3. monthly water area and levels
+    land_dem = dem.rename("z")
+    def month(ym):
+        y, m = ym
+        a = ee.Date.fromYMD(y, m, 1)
+        col = dw.filterDate(a, a.advance(1, "month"))
+        share = col.map(lambda i: i.eq(0)).mean()
+        n = col.count()
+        water = share.gte(0.5).unmask(0).rename("w")
+        cover = n.gt(0).unmask(0).rename("c")
+        shore = water.Not().And(water.focalMax(1, "square", "pixels")).selfMask()   # land pixels next to water
+        img = ee.Image.cat([water.multiply(ee.Image.pixelArea()).rename("wa"), cover.multiply(ee.Image.pixelArea()).rename("ca"), ee.Image.pixelArea().rename("pa")])
+        s = img.reduceRegion(ee.Reducer.sum(), outline, scale=sc, maxPixels=1e11, tileScale=4)
+        z = land_dem.updateMask(shore).reduceRegion(ee.Reducer.percentile([25, 50, 75]), outline, scale=sc, maxPixels=1e11, tileScale=4)
+        return ee.Dictionary({"y": y, "m": m, "n": col.size()}).combine(s).combine(z)
+    start = tuple(r.get("start", [2017, 1]))
+    end = (now.year, now.month)
+    out = []
+    def one(ym):
+        try:
+            return retry(lambda: month(ym).getInfo())
+        except Exception as e:
+            return {"y": ym[0], "m": ym[1], "error": str(e)[:160]}
+    with ThreadPoolExecutor(6) as ex:
+        for d in ex.map(one, months(start, end)):
+            out.append(d)
+    series = []
+    for d in out:
+        if "error" in d or not d.get("pa"):
+            series.append({"date": f"{d['y']}-{d['m']:02d}", "skip": d.get("error", "no data")}); continue
+        cov = (d.get("ca") or 0) / d["pa"]
+        wa = (d.get("wa") or 0) / 1e6
+        rec = {"date": f"{d['y']}-{d['m']:02d}", "scenes": d.get("n"), "cover": round(cov, 3), "area_km2": round(wa, 2),
+               "shore_p25": d.get("z_p25"), "shore_p50": d.get("z_p50"), "shore_p75": d.get("z_p75")}
+        if cov >= 0.9 and wa > 0:
+            k = next((i for i, x in enumerate(A) if x >= wa), None)
+            if k is not None and k > 0:
+                f = (wa - A[k - 1]) / max(A[k] - A[k - 1], 1e-9)
+                lev = h0 + k - 1 + f
+                rec.update(level_area=round(lev, 2), vol_mcm=round(V[k - 1] + f * (V[k] - V[k - 1]), 1))
+            elif k is None:
+                rec["note"] = "area above the table (outline too small)"
+        series.append(rec)
+    res = dict(key=key, name=r["name"], country=r["country"], seed=r["seed"], dem=r.get("dem", "SRTM"), fsl=r.get("fsl"), capacity_mcm=r.get("capacity_mcm"),
+               outline_km2=round(info["area_km2"], 1), outline=info["geom"], aev=aev, series=series,
+               generated=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
+    if r.get("capacity_mcm"):
+        k = next((i for i, x in enumerate(V) if x >= r["capacity_mcm"]), None)
+        res["fsl_from_capacity"] = h0 + k if k is not None else None
+    if r.get("fsl") and h0 <= r["fsl"] <= h1:
+        res["vol_at_fsl_mcm"] = V[r["fsl"] - h0]; res["area_at_fsl_km2"] = A[r["fsl"] - h0]
+    json.dump(res, open(os.path.join(DATA, f"{key}.json"), "w"), separators=(",", ":"))
+    ok = [s for s in series if "level_area" in s]
+    print(f"{key}: table {h0}-{h1} m, {len(ok)} of {len(series)} months with a level", flush=True)
+
+
+if __name__ == "__main__":
+    ee = init()
+    req = json.load(open(os.path.join(DATA, "request.json")))
+    R = {r["key"]: r for r in json.load(open(os.path.join(DATA, "reservoirs.json")))["reservoirs"]}
+    keys = req.get("keys") or list(R)
+    errs = []
+    for k in keys:
+        try:
+            run(R[k], ee)
+        except Exception as e:
+            print(f"{k}: FAILED {str(e)[:300]}", flush=True); errs.append(k)
+    if errs:
+        print("failed:", errs)

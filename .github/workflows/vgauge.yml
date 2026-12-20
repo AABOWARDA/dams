@@ -1,0 +1,34 @@
+name: vgauge
+
+# Virtual gauges: reservoir outline, area-elevation-volume table and monthly level/volume from Earth Engine.
+# Runs when data/vgauge/request.json is pushed, or from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["data/vgauge/request.json", "data/vgauge/reservoirs.json"]
+
+concurrency: { group: vgauge, cancel-in-progress: false }
+permissions: { contents: write }
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q earthengine-api
+      - name: Earth Engine
+        env:
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+        run: python -u analysis/vgauge.py 2>&1 | tee data/vgauge/log.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/vgauge/*.json data/vgauge/log.txt
+          git commit -m "virtual gauges $(date -u +%F)" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

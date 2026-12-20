@@ -1,0 +1,7 @@
+{"note": "seed = a point on the reservoir water [lat, lon]; bbox = [west, south, east, north] large enough for the full reservoir; capacity_mcm and fsl from the ministry's dam list where given",
+ "reservoirs": [
+  {"key": "gerd", "name": "GERD Reservoir", "country": "Ethiopia", "seed": [11.18, 35.12], "bbox": [34.6, 9.7, 36.3, 11.5], "fsl": 640, "capacity_mcm": 74000, "scale_outline": 60},
+  {"key": "tekeze", "name": "Tekeze Reservoir", "country": "Ethiopia", "seed": [13.19, 38.71], "bbox": [38.4, 12.8, 39.4, 13.6], "fsl": 1140, "capacity_mcm": 9293, "scale_outline": 30},
+  {"key": "gibe3", "name": "Gilgel Gibe III Reservoir", "country": "Ethiopia", "seed": [6.87, 37.42], "bbox": [36.9, 6.6, 37.9, 8.3], "scale_outline": 60},
+  {"key": "merowe", "name": "Merowe Reservoir", "country": "Sudan", "seed": [18.75, 32.15], "bbox": [31.8, 18.4, 33.6, 19.8], "scale_outline": 60}
+ ]}

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dams in Ethiopia: existing, under construction and proposed</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/damsview.css?v=202612202021">
+<link rel="stylesheet" href="assets/damsview.css?v=202612211430">
 </head>
 <body>
 <script src="tabs.js?v=202612202021" data-tab="dams"></script>
@@ -44,12 +44,20 @@
  <section class="panel" style="margin-top:18px" id="water" aria-labelledby="wh">
   <h2 id="wh">New water detected (possible new reservoirs)</h2>
   <p class="note" style="margin-top:0">Water seen by Dynamic World in most clear Sentinel‑2 scenes of the last 3 months, where no water was ever mapped from 1984 to 2021 (JRC Global Surface Water). An <b>alert</b> is a water body of 2 ha or more in the Nile basin that was not water a year ago and is more than 2 km from every listed dam: a new reservoir filling, a pit or pond, or a false alarm to check by eye.</p>
-  <div class="bar"><label>Show<select id="wf"><option value="alert">Alerts only</option><option value="nile">All new water, Nile basin</option></select></label><span class="note" id="wsum" style="margin:0 0 8px"></span></div>
-  <div class="tablewrap" style="margin-top:4px"><table><thead><tr><th scope="col">ID</th><th class="num" scope="col">Area (ha)</th><th scope="col">Kind</th><th class="num" scope="col">Water now</th><th class="num" scope="col">A year ago</th><th scope="col">Nearest listed dam</th><th scope="col">Basin</th><th class="num" scope="col">Lat, lon</th></tr></thead><tbody id="wbody"></tbody></table></div>
+  <div class="bar">
+   <label>Show<select id="wf"><option value="alert">Alerts only</option><option value="nile">All new water, Nile basin</option></select></label>
+   <label>Kind<select id="wk"></select></label>
+   <label>Review<select id="wr"></select></label>
+   <button type="button" id="wkml" class="wbtn">Download KML (filtered)</button>
+   <button type="button" id="wsend" class="wbtn">Send reviews to GitHub</button>
+  </div>
+  <p class="note" id="wsum" style="margin:0 0 4px"></p>
+  <p class="note" id="wpend" style="margin:0 0 8px"></p>
+  <div class="tablewrap" style="margin-top:4px"><table><thead><tr><th scope="col">ID</th><th class="num" scope="col" data-wk="area_ha">Area (ha) ↕</th><th scope="col">Kind</th><th class="num" scope="col" data-wk="now">Water now ↕</th><th class="num" scope="col" data-wk="prev">A year ago ↕</th><th scope="col">Nearest listed dam</th><th scope="col">Review</th><th scope="col"><span class="sr">Open</span></th></tr></thead><tbody id="wbody"></tbody></table></div>
  </section>
 </main>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",proposed:"data/dams/proposed.json",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>
-<script src="assets/damsview.js?v=202612202021"></script>
+<script src="assets/damsview.js?v=202612211430"></script>
 </body>
 </html>

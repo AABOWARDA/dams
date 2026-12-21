@@ -47,3 +47,18 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#18303d}tbody tr.sel{backgroun
 .leaflet-control-attribution a{color:var(--mute)!important}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* new-water review */
+.wbtn,.wopen,.wd-form button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:7px 12px;min-height:40px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+.wbtn:disabled{opacity:.45;cursor:default}
+.wopen{min-height:32px;padding:4px 12px}
+tr.wdet td{background:var(--panel2);white-space:normal}
+.wd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;padding:6px 2px}
+@media (max-width:820px){.wd{grid-template-columns:1fr}}
+.wd-info{display:grid;gap:5px;font-size:14px}
+.wd-links{display:flex;gap:14px;flex-wrap:wrap}
+.wd-form{display:grid;gap:8px}
+.wd-form label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.wd-form select,.wd-form input,.wd-form textarea{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:7px 9px;border-radius:8px;font:inherit;font-size:14px}
+.wd-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

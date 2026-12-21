@@ -40,7 +40,7 @@
     DAMS.forEach(d => { d.water = d.lat == null ? [] : WATER.map(f => ({ p: f.properties, d: km(d.lat, d.lon, f.properties.lat, f.properties.lon) }))
       .filter(o => (PROP || d.status === 'Proposed') ? o.d <= CFG.outer : (o.p.dam === d.name && o.p.dam_km <= 2)).sort((a, b) => a.d - b.d); });
     $('src').textContent = D.source;
-    kpis(); filters(); map(); table(); s2wire(); waterTable();
+    kpis(); filters(); map(); table(); s2wire(); waterWire(); waterTable();
     const h = decodeURIComponent(location.hash.slice(1)); if (h) { const d = DAMS.find(x => x.id === h); if (d) pick(d, true); }
   }
 
@@ -143,17 +143,122 @@
       `<span class="num">${p.lat}, ${p.lon}</span><br><a href="#" data-s2w="${p.lat},${p.lon}">Sentinel‑2 timeline</a> · <a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lon}%2C${p.lat}%2C15">Esri Wayback</a>`;
   }
   document.addEventListener('click', e => { const a = e.target.closest('[data-s2w]'); if (!a) return; e.preventDefault(); const [la, lo] = a.dataset.s2w.split(',').map(Number); s2open(la, lo); });
+  // ---------- new-water review: filter by kind, sort by area, open a row, add a verdict and notes, send to GitHub, KML ----------
+  const REPO = 'AABOWARDA/dams';
+  const VERDICTS = ['New reservoir or dam', 'Farm pond or small reservoir', 'Mine, quarry or tailings water', 'Flooded or irrigated land', 'River or channel change', 'Cloud, shadow or false alarm', 'Needs a field check'];
+  let WNOTES = [], wSort = { k: 'area_ha', d: -1 }, wOpen = null;
+  const wkey = p => `${WRUN ? WRUN.run : ''}#${p.id}`;
+  const wLocal = () => { try { return JSON.parse(localStorage.getItem('water-notes-v1') || '{}'); } catch (e) { return {}; } };
+  const wLocalSave = o => { try { localStorage.setItem('water-notes-v1', JSON.stringify(o)); } catch (e) { } };
+  function noteFor(p) { // this scan's own note, else a note from an earlier scan within 0.5 km
+    const loc = wLocal()[wkey(p)]; if (loc) return { ...loc, pending: true };
+    const own = WNOTES.find(n => n.run === (WRUN && WRUN.run) && n.id === p.id); if (own) return own;
+    const near = WNOTES.filter(n => km(p.lat, p.lon, n.lat, n.lon) <= 0.5).sort((x, y) => (y.at || '').localeCompare(x.at || ''))[0];
+    return near ? { ...near, earlier: true } : null;
+  }
+  function wRows() {
+    const mode = $('wf') ? $('wf').value : 'alert', kind = $('wk') ? $('wk').value : '', rev = $('wr') ? $('wr').value : '';
+    let rows = WATER.map(f => f.properties).filter(p => mode === 'nile' ? true : p.alert);
+    if (kind) rows = rows.filter(p => p.class === kind);
+    if (rev) rows = rows.filter(p => { const n = noteFor(p); return rev === 'todo' ? !n || n.earlier : rev === 'done' ? n && !n.earlier : n && n.verdict === rev; });
+    const k = wSort.k, d = wSort.d;
+    return rows.sort((a, b) => ((a[k] ?? -1e9) > (b[k] ?? -1e9) ? 1 : (a[k] ?? -1e9) < (b[k] ?? -1e9) ? -1 : 0) * d);
+  }
+  function waterFilters() {
+    const all = WATER.map(f => f.properties), mode = $('wf').value, base = all.filter(p => mode === 'nile' ? true : p.alert);
+    const cur = $('wk').value, cnt = {}; base.forEach(p => cnt[p.class] = (cnt[p.class] || 0) + 1);
+    $('wk').innerHTML = `<option value="">All kinds (${base.length})</option>` + Object.keys(WCLS).filter(c => cnt[c]).map(c => `<option value="${esc(c)}">${WCLS[c]} (${cnt[c]})</option>`).join('');
+    if (cnt[cur]) $('wk').value = cur;
+    const rcur = $('wr').value;
+    $('wr').innerHTML = `<option value="">Any review state</option><option value="todo">Not reviewed yet</option><option value="done">Reviewed</option>` + VERDICTS.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    $('wr').value = rcur;
+  }
   function waterTable() {
     const box = $('water'); if (!box) return;
     if (!WATER.length) { box.innerHTML = '<p class="note">No new-water scan yet.</p>'; return; }
-    const mode = $('wf') ? $('wf').value : 'alert';
-    const rows = WATER.map(f => f.properties).filter(p => mode === 'nile' ? true : p.alert).slice(0, 400);
-    $('wsum').textContent = `Scan ${WRUN.start} → ${WRUN.end}: ${WATER.filter(f => f.properties.alert).length} alerts (new since last year, outside any water seen 1984–2021 and away from listed dams, Nile basin), ${WATER.length} water bodies in all.`;
-    $('wbody').innerHTML = rows.map(p => `<tr data-ll="${p.lat},${p.lon}"><td>${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td>${WCLS[p.class] || p.class}</td>
-      <td class="num">${Math.round(p.now * 100)} %</td><td class="num">${Math.round(p.prev * 100)} %</td><td>${p.dam ? esc(p.dam) + ' · ' + p.dam_km + ' km' : '–'}</td><td>${p.nile ? 'Nile' : 'other'}</td><td class="num">${p.lat}, ${p.lon}</td></tr>`).join('');
-    document.querySelectorAll('#wbody tr').forEach(tr => tr.onclick = () => { const [la, lo] = tr.dataset.ll.split(',').map(Number); MAP.setView([la, lo], 14); $('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window._wat.eachLayer(l => { const q = l.feature.properties; if (q.lat === la && q.lon === lo) l.openPopup(); }); });
-    if ($('wf')) $('wf').onchange = waterTable;
+    const rows = wRows(), shown = rows.slice(0, 500), pend = Object.keys(wLocal()).length;
+    $('wsum').textContent = `Scan ${WRUN.start} → ${WRUN.end}: ${WATER.filter(f => f.properties.alert).length} alerts, ${WATER.length} water bodies in all · showing ${rows.length}${rows.length > 500 ? ' (first 500 in the table)' : ''}.`;
+    $('wpend').innerHTML = pend ? `<b>${pend}</b> review${pend > 1 ? 's' : ''} saved on this computer, not yet in the GitHub database.` : 'All reviews are in the GitHub database.';
+    $('wsend').disabled = !pend;
+    document.querySelectorAll('#water th[data-wk]').forEach(th => th.setAttribute('aria-sort', th.dataset.wk === wSort.k ? (wSort.d > 0 ? 'ascending' : 'descending') : 'none'));
+    $('wbody').innerHTML = shown.map(p => {
+      const n = noteFor(p), open = wOpen === p.id;
+      const st = !n ? '<span class="tag mu">not reviewed</span>' : `<span class="tag ${n.earlier ? 'mu' : n.pending ? 'uc' : 'ok'}" title="${n.earlier ? 'note from an earlier scan, same place' : n.pending ? 'saved on this computer, not yet sent' : 'in the GitHub database'}">${esc(n.verdict || 'note')}${n.earlier ? ' (earlier scan)' : n.pending ? ' · not sent' : ''}</span>`;
+      return `<tr data-wid="${p.id}" class="${open ? 'sel' : ''}"><td>${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td>${WCLS[p.class] || esc(p.class)}</td>
+        <td class="num">${Math.round(p.now * 100)} %</td><td class="num">${Math.round(p.prev * 100)} %</td><td>${p.dam ? esc(p.dam) + ' · ' + p.dam_km + ' km' : '–'}</td><td>${st}</td>
+        <td><button type="button" class="wopen" aria-expanded="${open}" data-wid="${p.id}">${open ? 'Close' : 'Open'}</button></td></tr>` + (open ? `<tr class="wdet"><td colspan="8">${wDetail(p, n)}</td></tr>` : '');
+    }).join('');
+    const byId = id => WATER.find(f => String(f.properties.id) === String(id)).properties;
+    document.querySelectorAll('#wbody .wopen').forEach(b => b.onclick = e => { e.stopPropagation(); const p = byId(b.dataset.wid); wOpen = wOpen === p.id ? null : p.id; waterTable(); if (wOpen != null) zoomWater(p, false); });
+    document.querySelectorAll('#wbody tr[data-wid]').forEach(tr => tr.onclick = e => { if (e.target.closest('button,a,select,textarea,input')) return; zoomWater(byId(tr.dataset.wid), true); });
+    const f = $('wform'); if (f) f.onsubmit = e => { e.preventDefault(); wSave(byId(f.dataset.wid)); };
+    const c = $('wclear'); if (c) c.onclick = () => { const o = wLocal(); delete o[c.dataset.k]; wLocalSave(o); waterTable(); };
+  }
+  function wDetail(p, n) {
+    const own = n && !n.earlier ? n : null;
+    return `<div class="wd"><div class="wd-info">
+        <div><b>${fmt(p.area_ha)} ha</b> · ${WCLS[p.class] || esc(p.class)}${p.alert ? ' · <span class="tag al">alert</span>' : ''}</div>
+        <div>Water in ${Math.round(p.now * 100)} % of clear scenes now, ${Math.round(p.prev * 100)} % a year earlier</div>
+        <div>${p.dam ? `Nearest listed dam: ${esc(p.dam)} (${p.dam_km} km)` : 'No listed dam nearby'} · ${p.nile ? 'Nile basin' : 'outside the Nile basin'}</div>
+        <div class="num">${p.lat}, ${p.lon}</div>
+        <div class="wd-links"><a href="#" data-s2w="${p.lat},${p.lon}">Sentinel‑2 timeline</a><a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lon}%2C${p.lat}%2C15">Esri Wayback</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/@${p.lat},${p.lon},2500m/data=!3m1!1e3">Google satellite</a></div>
+        ${n && n.earlier ? `<div class="note">Earlier scan (${esc(n.run)}), same place: <b>${esc(n.verdict)}</b>${n.note ? ' — ' + esc(n.note) : ''}${n.by ? ' · ' + esc(n.by) : ''}</div>` : ''}
+      </div>
+      <form id="wform" class="wd-form" data-wid="${p.id}">
+        <label>What is it?<select name="verdict" required><option value="">Choose…</option>${VERDICTS.map(v => `<option${own && own.verdict === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+        <label>Notes<textarea name="note" rows="3" maxlength="1500" placeholder="What you saw, sources, follow-up">${esc(own ? own.note || '' : '')}</textarea></label>
+        <label>Reviewed by<input name="by" maxlength="60" value="${esc(own && own.by ? own.by : (localStorage.getItem('water-who') || ''))}" placeholder="Your name"></label>
+        <div class="wd-btns"><button type="submit">Save</button>${own && own.pending ? `<button type="button" id="wclear" data-k="${esc(wkey(p))}">Discard unsent change</button>` : ''}
+        <span class="note" style="margin:0">${own ? (own.pending ? 'Saved on this computer. Use “Send to GitHub” to add it to the database.' : `In the GitHub database${own.at ? ' since ' + esc(own.at.slice(0, 10)) : ''}.`) : ''}</span></div>
+      </form></div>`;
+  }
+  function wSave(p) {
+    const f = $('wform');
+    const by = f.by.value.trim(); try { localStorage.setItem('water-who', by); } catch (e) { }
+    const o = wLocal(); o[wkey(p)] = { run: WRUN.run, id: p.id, lat: p.lat, lon: p.lon, area_ha: p.area_ha, kind: p.class, verdict: f.verdict.value, note: f.note.value.trim(), by, at: new Date().toISOString().slice(0, 16) + 'Z' };
+    wLocalSave(o); waterTable();
+  }
+  function wSend() {
+    const o = wLocal(), notes = Object.values(o); if (!notes.length) return;
+    const body = `Reviews of new-water sites from the dams page (${notes.length}). Submitting this issue adds them to data/water/notes.json.\n\n\`\`\`json\n${JSON.stringify({ notes }, null, 1)}\n\`\`\`\n`;
+    const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent('[water-notes] ' + notes.length + ' review' + (notes.length > 1 ? 's' : ''))}&body=${encodeURIComponent(body)}`;
+    if (url.length > 7500) { alert('Too many reviews for one GitHub message. Send fewer at a time.'); return; }
+    window.open(url, '_blank', 'noopener');
+    $('wpend').innerHTML += ' After you submit the GitHub issue, the database updates in about a minute; reload this page then.';
+  }
+  function zoomWater(p, scroll) {
+    MAP.setView([p.lat, p.lon], 14); if (scroll) $('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window._wat.eachLayer(l => { const q = l.feature.properties; if (q.id === p.id) l.openPopup(); });
+  }
+  function wKml() {
+    const rows = wRows(), ids = new Set(rows.map(p => p.id));
+    const x = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const ring = r => '<LinearRing><coordinates>' + r.map(c => `${c[0]},${c[1]},0`).join(' ') + '</coordinates></LinearRing>';
+    const poly = c => `<Polygon><outerBoundaryIs>${ring(c[0])}</outerBoundaryIs>${c.slice(1).map(h => `<innerBoundaryIs>${ring(h)}</innerBoundaryIs>`).join('')}</Polygon>`;
+    const geom = g => !g ? '' : g.type === 'Polygon' ? poly(g.coordinates) : g.type === 'MultiPolygon' ? `<MultiGeometry>${g.coordinates.map(poly).join('')}</MultiGeometry>` : '';
+    const pm = WATER.filter(f => ids.has(f.properties.id)).map(f => {
+      const p = f.properties, n = noteFor(p);
+      const desc = [`Area: ${p.area_ha} ha`, `Kind: ${WCLS[p.class] || p.class}`, p.alert ? 'Alert: yes' : '', `Water now ${Math.round(p.now * 100)} %, a year earlier ${Math.round(p.prev * 100)} %`,
+        p.dam ? `Nearest listed dam: ${p.dam} (${p.dam_km} km)` : '', n ? `Review: ${n.verdict}${n.earlier ? ' (earlier scan)' : ''}` : 'Not reviewed', n && n.note ? `Notes: ${n.note}` : '', n && n.by ? `By: ${n.by}` : '',
+        `Scan ${WRUN.start} to ${WRUN.end}`].filter(Boolean).join('<br>');
+      return `<Placemark><name>New water ${p.id} · ${x(p.area_ha)} ha</name><styleUrl>#${p.alert ? 'al' : 'nw'}</styleUrl><description><![CDATA[${desc}]]></description>
+<MultiGeometry><Point><coordinates>${p.lon},${p.lat},0</coordinates></Point>${geom(f.geometry)}</MultiGeometry></Placemark>`;
+    });
+    const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>New water ${WRUN.start} to ${WRUN.end} (${pm.length})</name>
+<Style id="al"><LineStyle><color>fff23dff</color><width>2.5</width></LineStyle><PolyStyle><color>40f23dff</color></PolyStyle><IconStyle><color>fff23dff</color></IconStyle></Style>
+<Style id="nw"><LineStyle><color>ffe6c34c</color><width>1.5</width></LineStyle><PolyStyle><color>30e6c34c</color></PolyStyle><IconStyle><color>ffe6c34c</color></IconStyle></Style>
+${pm.join('\n')}</Document></kml>`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' }));
+    a.download = `new_water_${WRUN.run}_${pm.length}.kml`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  }
+  function waterWire() {
+    if (!$('wf')) return;
+    j('data/water/notes.json').then(d => { WNOTES = d.notes || []; waterTable(); }).catch(() => { });
+    waterFilters();
+    $('wf').onchange = () => { waterFilters(); waterTable(); };
+    $('wk').onchange = waterTable; $('wr').onchange = waterTable;
+    $('wkml').onclick = wKml; $('wsend').onclick = wSend;
+    document.querySelectorAll('#water th[data-wk]').forEach(th => th.onclick = () => { wSort = { k: th.dataset.wk, d: wSort.k === th.dataset.wk ? -wSort.d : -1 }; waterTable(); });
   }
   function pick(d, fly) {
     sel = d; history.replaceState(null, '', '#' + d.id);

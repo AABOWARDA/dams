@@ -1,0 +1,40 @@
+name: water-notes
+
+# Reviews of new-water sites sent from the dams page: the page opens a GitHub issue titled
+# "[water-notes] ..." with the reviews as JSON; this adds them to data/water/notes.json and closes the issue.
+# Only issues opened by the owner, a member or a collaborator are used (the repository is public).
+on:
+  issues:
+    types: [opened]
+
+concurrency: { group: water-notes, cancel-in-progress: false }
+permissions: { contents: write, issues: write }
+
+jobs:
+  add:
+    if: startsWith(github.event.issue.title, '[water-notes]') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - id: merge
+        run: python -I analysis/water_notes.py
+      - name: Commit
+        run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/water/notes.json
+          git commit -m "water notes from issue #${{ github.event.issue.number }}" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          echo "push failed"; exit 1
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          ADDED: ${{ steps.merge.outputs.added }}
+          SENT: ${{ steps.merge.outputs.sent }}
+          TOTAL: ${{ steps.merge.outputs.total }}
+        run: |
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "Added $ADDED of $SENT reviews to data/water/notes.json ($TOTAL in all). Reload the dams page to see them."
+          gh issue close "$NUM" --repo "$GITHUB_REPOSITORY"

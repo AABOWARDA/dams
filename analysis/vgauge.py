@@ -210,7 +210,7 @@ def run(r, ee):
         wa = (d.get("wa") or 0) / 1e6
         rec = {"date": f"{d['y']}-{d['m']:02d}", "scenes": d.get("n"), "cover": round(cov, 3), "area_km2": round(wa, 2),
                "shore_p25": d.get("z_p25"), "shore_p50": d.get("z_p50"), "shore_p75": d.get("z_p75")}
-        if cov >= min_cover and wa > 0:
+        if cov >= 0.9 and wa > 0:
             k = next((i for i, x in enumerate(A) if x >= wa), None)
             if k is not None and k > 0:
                 f = (wa - A[k - 1]) / max(A[k] - A[k - 1], 1e-9)

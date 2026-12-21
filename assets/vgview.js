@@ -114,7 +114,7 @@
     const r = S.data.reservoirs.find((x) => x.key === S.sel), it = info(r);
     const cap = r.capacity_bcm;
     const calib = r.has_altimetry && r.offset_n >= 6
-      ? `Level shifted by ${fmt(-r.offset_m, 1)} m to match satellite altimetry (DAHITI, ${r.offset_n} months; month-to-month agreement ±${fmt(r.offset_spread_m, 1)} m).`
+      ? `Levels are tied to satellite altimetry (DAHITI): over ${r.check ? r.check.n : r.offset_n} months they agree within ±${fmt(r.check ? r.check.spread_m : r.offset_spread_m, 1)} m.`
       : "No altimetry here to check the level against: level from the water area and the elevation table only.";
     const srcs = { both: 0, radar: 0, optical: 0 }; r.series.forEach((x) => srcs[x[4] || "optical"]++);
     const srcNote = `Monthly level is the average of Sentinel-1 radar (sees through cloud) and Sentinel-2 optical (Dynamic World) water area: ${srcs.both} months from both, ${srcs.radar} radar only, ${srcs.optical} optical only.`;

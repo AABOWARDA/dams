@@ -108,6 +108,8 @@ def main():
             "offset_m": off, "offset_spread_m": spread, "offset_n": len(diffs), "has_altimetry": bool(alt),
             "pct_full": round(100 * last[3] / (r["capacity_mcm"] / 1000)) if (last and r.get("capacity_mcm")) else None,
             "series": rows,
+            "check": (lambda e: {"n": len(e), "bias_m": round(st.mean(e), 2), "spread_m": round(st.pstdev(e), 2)} if len(e) >= 6 else None)(
+                [x[2] - alt[x[0]] for x in rows if x[0] in alt and x[0] >= since]),
             "radar_days": [[d, round(v - off1, 2)] for d, v in s1 if d[:7] >= r.get("show_from", "1900-01")],
             "radar_offset_m": off1,
             "optical_months": [[m, round(v[0], 2)] for m, v in sorted(opt.items())],

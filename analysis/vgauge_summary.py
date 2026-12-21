@@ -50,7 +50,7 @@ def main():
             continue
         g = json.load(open(p))
         a = g["aev"]; h0 = a["h0"]; A = a["area_km2"]; V = a["vol_mcm"]
-        ser = [s for s in g["series"] if "level_area" in s]
+        ser = [s for s in g["series"] if "level_area" in s and s["date"] >= r.get("show_from", "1900-01")]
         alt = dahiti_monthly(lakes, r.get("dahiti", r["key"]))
         since = r.get("calib_since", "2000-01")
         diffs = [s["level_area"] - alt[s["date"]] for s in ser if s["date"] in alt and s["date"] >= since]

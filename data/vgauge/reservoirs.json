@@ -27,7 +27,8 @@
    "river": "Blue Nile",
    "calib_since": "2021-01",
    "season_since": 2024,
-   "capacity_source": "ministry dam list"
+   "capacity_source": "ministry dam list",
+   "show_from": "2020-07"
   },
   {
    "key": "tekeze",

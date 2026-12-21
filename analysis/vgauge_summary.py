@@ -31,7 +31,7 @@ def dahiti_monthly(lakes, key):
 
 def s1_clean(days, off, win=22, tol=4.0):
     """Radar days with a level: shift by the optical offset, drop days > tol m from the median of +-win days."""
-    pts = sorted((d["date"], d["level_area"] - off) for d in days if d.get("level_area") is not None and d.get("cover", 0) >= 0.9)
+    pts = sorted((d["date"], d["level_area"] - off) for d in days if d.get("level_area") is not None and d.get("cover", 0) >= 0.8)
     out = []
     for i, (d, v) in enumerate(pts):
         t = date.fromisoformat(d)

@@ -63,7 +63,7 @@ def otsu(ee, hist):
     return means.slice(0, 1, size).sort(idx.map(bss)).get([-1])
 
 
-def s1_series(ee, outline, start, A, V, h0, sc=30, window=1):
+def s1_series(ee, outline, start, A, V, h0, sc=30, window=1, min_cover=0.9):
     """window > 1: mosaic the passes of each `window`-day bin, for reservoirs longer than one radar swath."""
     col = (ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(outline)
            .filter(ee.Filter.eq("instrumentMode", "IW"))
@@ -103,7 +103,7 @@ def s1_series(ee, outline, start, A, V, h0, sc=30, window=1):
             cov = (d.get("ca") or 0) / tot
             wa = d["wa"] / 1e6
             rec = {"date": day, "cover": round(cov, 3), "area_km2": round(wa, 2), "thr": round(d["thr"], 2)}
-            if cov >= 0.9 and wa > 0:
+            if cov >= min_cover and wa > 0:
                 k = next((i for i, x in enumerate(A) if x >= wa), None)
                 if k is not None and k > 0:
                     f = (wa - A[k - 1]) / max(A[k] - A[k - 1], 1e-9)
@@ -210,7 +210,7 @@ def run(r, ee):
         wa = (d.get("wa") or 0) / 1e6
         rec = {"date": f"{d['y']}-{d['m']:02d}", "scenes": d.get("n"), "cover": round(cov, 3), "area_km2": round(wa, 2),
                "shore_p25": d.get("z_p25"), "shore_p50": d.get("z_p50"), "shore_p75": d.get("z_p75")}
-        if cov >= 0.9 and wa > 0:
+        if cov >= min_cover and wa > 0:
             k = next((i for i, x in enumerate(A) if x >= wa), None)
             if k is not None and k > 0:
                 f = (wa - A[k - 1]) / max(A[k] - A[k - 1], 1e-9)
@@ -228,7 +228,7 @@ def run(r, ee):
     if r.get("fsl") and h0 <= r["fsl"] <= h1:
         res["vol_at_fsl_mcm"] = V[r["fsl"] - h0]; res["area_at_fsl_km2"] = A[r["fsl"] - h0]
     if r.get("s1", True):
-        res["s1"] = s1_series(ee, outline, start, A, V, h0, window=r.get("s1_window_days", 1))
+        res["s1"] = s1_series(ee, outline, start, A, V, h0, window=r.get("s1_window_days", 1), min_cover=r.get("s1_min_cover", 0.9))
         n1 = sum(1 for x in res["s1"] if "level_area" in x)
         print(f"{key}: Sentinel-1 {len(res['s1'])} days, {n1} with a level", flush=True)
     json.dump(res, open(os.path.join(DATA, f"{key}.json"), "w"), separators=(",", ":"))

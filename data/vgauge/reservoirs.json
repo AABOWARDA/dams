@@ -105,7 +105,8 @@
    "fsl": 300,
    "capacity_mcm": 12450,
    "capacity_source": "published design figure",
-   "s1_window_days": 6
+   "s1_window_days": 12,
+   "s1_min_cover": 0.8
   },
   {
    "key": "roseires",
@@ -229,17 +230,18 @@
     13.7383,
     37.8004
    ],
-   "near_m": 10000,
+   "near_m": 20000,
    "bbox": [
     37.45,
     13.35,
     38.15,
     14.0
    ],
-   "cut_m": 800,
+   "cut_m": 500,
    "capacity_mcm": 3800,
    "capacity_source": "ministry dam list",
-   "built": 2014
+   "built": 2014,
+   "open_m": 200
   },
   {
    "key": "arjo_didessa",
@@ -286,30 +288,6 @@
    "capacity_mcm": 940,
    "capacity_source": "ministry dam list",
    "built": 1973
-  },
-  {
-   "key": "neshe",
-   "name": "Neshe",
-   "label": "Neshe",
-   "country": "Ethiopia",
-   "river": "Neshe (Blue Nile)",
-   "seed": "auto",
-   "dam": [
-    9.76198,
-    37.2572
-   ],
-   "near_m": 8000,
-   "bbox": [
-    37.1,
-    9.62,
-    37.4,
-    9.92
-   ],
-   "cut_m": 600,
-   "open_m": 300,
-   "capacity_mcm": 150,
-   "capacity_source": "ministry dam list",
-   "built": 2011
   },
   {
    "key": "ribb",

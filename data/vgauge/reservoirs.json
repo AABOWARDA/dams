@@ -22,7 +22,12 @@
     11.2157,
     35.0936
    ],
-   "cut_m": 1200
+   "cut_m": 1200,
+   "label": "GERD",
+   "river": "Blue Nile",
+   "calib_since": "2021-01",
+   "season_since": 2024,
+   "capacity_source": "ministry dam list"
   },
   {
    "key": "tekeze",
@@ -45,7 +50,10 @@
     13.3468,
     38.7436
    ],
-   "cut_m": 800
+   "cut_m": 800,
+   "label": "Tekeze",
+   "river": "Tekeze",
+   "capacity_source": "ministry dam list"
   },
   {
    "key": "gibe3",
@@ -66,7 +74,12 @@
     6.844,
     37.301
    ],
-   "cut_m": 1000
+   "cut_m": 1000,
+   "label": "Gibe III",
+   "river": "Omo",
+   "fsl": 892,
+   "capacity_mcm": 14700,
+   "capacity_source": "published design figure"
   },
   {
    "key": "merowe",
@@ -85,7 +98,12 @@
     32.05
    ],
    "cut_m": 1500,
-   "near_m": 15000
+   "near_m": 15000,
+   "label": "Merowe",
+   "river": "Main Nile",
+   "fsl": 300,
+   "capacity_mcm": 12450,
+   "capacity_source": "published design figure"
   }
  ]
 }

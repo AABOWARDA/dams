@@ -1,0 +1,33 @@
+/* Reservoir storage section (virtual gauges) on the Lakes & reservoirs tab. Uses the page's theme variables. */
+.vg{margin-bottom:22px}
+.vg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 0 12px}
+.vg-head h2{font-size:19px;margin:0 0 2px;font-weight:700}
+.vg-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin-bottom:14px}
+@media (max-width:980px){.vg-row{grid-template-columns:1fr}}
+#vgmap{height:470px;border-radius:10px;border:1px solid var(--border)}
+.vg-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-secondary);margin-top:8px}
+.vg-legend span{display:inline-flex;align-items:center;gap:6px}
+.vg-legend i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.vg-sel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.vg-sel-head .nm{font-size:20px;font-weight:700}
+.vg-sel-head .en{font-size:12.5px;color:var(--text-muted)}
+.vg-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 8px}
+@media (max-width:620px){.vg-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vg-facts .k{font-size:12px;color:var(--text-secondary)}
+.vg-facts .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.vg-facts .s{font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.vg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.vg-tabs button{font:inherit;font-size:12.5px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-secondary);border-radius:999px;padding:4px 12px;cursor:pointer}
+.vg-tabs button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.vg-chart{width:100%;height:300px}
+.vg-chart.sm{height:230px}
+.vg-up{color:var(--st-good)} .vg-down{color:var(--st-critical)}
+.vg-bar{display:flex;align-items:center;gap:8px;min-width:150px}
+.vg-bar .b{flex:1;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.vg-bar .b i{display:block;height:100%}
+#vgtbl tbody tr.sel{background:var(--surface-2)}
+.vg-aev{max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.vg-aev table th{position:sticky;top:0;background:var(--surface-1);cursor:default}
+.vg-note{font-size:12.5px;color:var(--text-secondary);margin-top:8px}
+.vg-src{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-secondary);white-space:nowrap}
+.section-title{font-size:19px;font-weight:700;margin:26px 0 4px}

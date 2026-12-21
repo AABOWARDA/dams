@@ -25,6 +25,8 @@ jobs:
           EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
           EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
         run: python -u analysis/vgauge.py 2>&1 | tee data/vgauge/log.txt
+      - name: Summary for the Lakes tab
+        run: python -u analysis/vgauge_summary.py
       - name: Commit
         if: always()
         run: |

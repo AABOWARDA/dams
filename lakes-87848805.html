@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/vgview.css?v=202612211200">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-basic.min.js"></script>
 <style>
@@ -114,14 +115,37 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Lake & Reservoir Water Levels — Ethiopia and Egypt</h1>
-      <div class="sub">Water surface levels measured by satellite radar and laser altimetry · Source:
+      <h1>Lakes & Reservoirs — Ethiopia, Sudan and Egypt</h1>
+      <div class="sub">Reservoir storage from satellite water area · lake levels from satellite altimetry (source:
         <a href="https://dahiti.dgfi.tum.de" target="_blank" rel="noopener">DAHITI, DGFI-TUM</a> ·
-        Data downloaded: <span id="retrieved"></span></div>
+        altimetry downloaded <span id="retrieved"></span>)</div>
     </div>
     <button class="btn" id="themeBtn" type="button">Dark mode</button>
   </header>
 
+
+  <section class="vg" aria-labelledby="vgtitle">
+    <div class="vg-head">
+      <div>
+        <h2 id="vgtitle">Reservoir storage across the basin</h2>
+        <div class="sub">Monthly water level and stored volume from satellite water area (Sentinel-2, Dynamic World) and an elevation table (SRTM) · latest month: <span id="vgupd"></span></div>
+      </div>
+    </div>
+    <div class="vg-row">
+      <div class="panel">
+        <div id="vgmap" role="region" aria-label="Map of monitored reservoirs"></div>
+        <div class="vg-legend"><span><i style="background:#2b8fd6"></i>≥ 85% full</span><span><i style="background:#4cc3e6"></i>70–85%</span><span><i style="background:#f6b443"></i>50–70%</span><span><i style="background:#f97362"></i>&lt; 50%</span><span>circle size = design capacity</span></div>
+      </div>
+      <div class="panel" id="vgsel"></div>
+    </div>
+    <div class="panel">
+      <h2>All monitored reservoirs</h2>
+      <div class="tablewrap"><table id="vgtbl"></table></div>
+      <div class="note" style="margin-top:6px">Click a reservoir to see it above. Storage comes from the water area seen each month and the elevation table; % full compares it with the design capacity. 1 bcm = 1 billion m³.</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Lake levels from satellite altimetry</h2>
   <div class="controls" role="toolbar" aria-label="Filters">
     <span class="lbl">Show:</span>
     <button class="chip" data-group="all" aria-pressed="true">All</button>
@@ -537,5 +561,6 @@ document.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{
   state.range=+b.dataset.range; document.querySelectorAll("[data-range]").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderDetail(); });
 renderAll();
 </script>
+<script src="assets/vgview.js?v=202612211200"></script>
 </body>
 </html>

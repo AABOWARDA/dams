@@ -6,7 +6,7 @@
   const km = (lat1, lon1, lat2, lon2) => { const R = Math.PI / 180, x = Math.sin((lat2 - lat1) * R / 2), y = Math.sin((lon2 - lon1) * R / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(lat1 * R) * Math.cos(lat2 * R) * y * y)); };
   const fmt = v => v == null ? '–' : (typeof v === 'number' ? v.toLocaleString('en', { maximumFractionDigits: 1 }) : esc(v));
   const PROP = CFG.mode === 'proposed', NEAR = PROP ? CFG.outer : 15;
-  let WATER = [], WRUN = null, DAMS = [], SITES = [], NEWS = [], TILES = {}, T2R = {}, RUNS = {}, MAP, MK = {}, sel = null, sortK = PROP ? 'act' : 'reservoir_mm3', sortD = -1;
+  let WATER = [], WRUN = null, WRUNS = [], DAMS = [], SITES = [], NEWS = [], TILES = {}, T2R = {}, RUNS = {}, MAP, MK = {}, sel = null, sortK = PROP ? 'act' : 'reservoir_mm3', sortD = -1;
 
   async function j(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
   function inTile(lat, lon) { // which run tile (10 km UTM square stored as 4 corners) holds the point
@@ -33,7 +33,8 @@
       DAMS = DAMS.concat(Pp.dams.map(d => ({ id: d.id, name: d.name, status: 'Proposed', year: null, sub_basin: ({ 'Blue Nile': 'Blue Nile (Abbay)', 'Tekezi-Atbara': 'Tekeze-Atbara', 'Baro-Akobo Sobat': 'Sobat (Baro-Akobo)' })[d.basin] || d.basin, river: null, district: null, type: null, height_m: null, length_m: null,
         reservoir_mm3: typeof d.volume_mm3 === 'number' ? d.volume_mm3 : null, purpose: d.purpose, lat: d.lat, lon: d.lon, hp_mw: d.hp_mw, area_ha: d.area_ha, volume_txt: typeof d.volume_mm3 === 'string' ? d.volume_mm3 : null })));
       D.source += ' · ' + Pp.source; } catch (e) { } }
-    try { const ix = await j('data/water/index.json'); const r0 = (ix.runs || []).filter(r => !/test/.test(r.run))[0];
+    try { const ix = await j('data/water/index.json'); WRUNS = (ix.runs || []).filter(r => !/test/.test(r.run));
+      const r0 = WRUNS.find(r => r.season === 'dry') || WRUNS[0];
       if (r0) { WATER = (await j(`data/water/${r0.run}/new_water_nile.geojson`)).features; WRUN = r0; } } catch (e) { WATER = []; }
     Object.entries(RUNS).filter(([g]) => g.includes('_all_')).forEach(([g, r]) => { r.tiles.forEach(t => { T2R[t] ??= g }); r.sites.forEach(([id, n, la, lo, ha, rule]) => SITES.push({ g, id, n, lat: la, lon: lo, ha, rule })); });
     DAMS.forEach(enrich);
@@ -84,13 +85,10 @@
     window._layers = { dark, sat, chg };
     window._dams = L.layerGroup().addTo(MAP); window._rings = L.layerGroup().addTo(MAP);
     MAP.createPane('wat'); MAP.getPane('wat').style.zIndex = 400;
-    const wcol = p => p.alert ? '#ff3df2' : p.class === 'reservoir of a listed dam' ? '#4cc3e6' : p.class === 'at a proposed dam site' ? '#ff3df2' : p.class === 'growth of known water' ? '#3a7bd5' : '#b48cff';
-    const wat = L.geoJSON({ type: 'FeatureCollection', features: WATER }, { pane: 'wat', filter: f => f.properties.nile,
-      style: f => ({ color: wcol(f.properties), weight: f.properties.alert ? 2.5 : 1.5, opacity: 1, fill: true, fillOpacity: 0 }),
-      onEachFeature: (f, l) => l.bindPopup(waterPop(f.properties)) });
+    const wat = L.layerGroup();
     if (WATER.length) wat.addTo(MAP);
     window._wat = wat;
-    L.control.layers({ 'Dark map': dark, 'Satellite (Esri)': sat }, { 'Change sites (rivers tab)': chg, 'Dams': window._dams, 'Impact rings of proposed dams (5 and 25 km)': window._rings, ['New water' + (WRUN ? ` (${WRUN.start} → ${WRUN.end})` : '')]: wat }).addTo(MAP);
+    L.control.layers({ 'Dark map': dark, 'Satellite (Esri)': sat }, { 'Change sites (rivers tab)': chg, 'Dams': window._dams, 'Impact rings of proposed dams (5 and 25 km)': window._rings, 'New water (as filtered in its table)': wat }).addTo(MAP);
     L.control.scale({ imperial: false }).addTo(MAP);
     redraw();
   }
@@ -135,11 +133,17 @@
     document.querySelectorAll('#tbody tr').forEach(tr => tr.onclick = () => pick(DAMS.find(d => d.id === tr.dataset.id), true));
   }
 
-  const WCLS = { 'isolated new water': 'Isolated new water', 'growth of known water': 'Known water body grew', 'reservoir of a listed dam': 'Reservoir of a listed dam', 'at a proposed dam site': 'At a proposed dam site' };
+  const WCLS = { 'appeared this year': 'Appeared this year', 'new since 2021, full for over a year': 'New since 2021, full for over a year', 'at a proposed dam site': 'At a proposed dam site',
+    'reservoir of a listed dam': 'Reservoir of a listed dam', 'growth of known water': 'Known water body grew', 'other new water': 'Other new water', 'probably river channel': 'Probably river channel', 'isolated new water': 'Isolated new water' };
+  const WCOL = { 'appeared this year': '#ff3df2', 'new since 2021, full for over a year': '#ffb020', 'at a proposed dam site': '#ff7a7a', 'reservoir of a listed dam': '#4cc3e6',
+    'growth of known water': '#3a7bd5', 'other new water': '#b48cff', 'probably river channel': '#8a919c', 'isolated new water': '#b48cff' };
+  const wcol = p => WCOL[p.class] || '#b48cff';
+  const mcheck = p => p.mndwi == null ? '' : p.mndwi_ok ? '<span class="tag ok" title="MNDWI agrees: water in most clear scenes">MNDWI ✓</span>' : '<span class="tag uc" title="MNDWI does not agree: check by eye">MNDWI ?</span>';
+  const runLabel = r => `${r.season === 'dry' ? 'Dry season' : r.season === 'wet' ? 'After the rains' : 'Scan'} ${r.start} → ${r.end}`;
   function waterPop(p) {
     return `<b>New water ${p.id}</b>${p.alert ? ' <span class="tag al">alert</span>' : ''}<br>${fmt(p.area_ha)} ha · ${WCLS[p.class] || p.class}<br>` +
       `Water in ${Math.round(p.now * 100)} % of clear scenes now, ${Math.round(p.prev * 100)} % a year earlier<br>` +
-      (p.dam ? `Nearest listed dam: ${esc(p.dam)} (${p.dam_km} km)<br>` : '') +
+      (p.dam ? `Nearest listed dam: ${esc(p.dam)} (${p.dam_km} km)<br>` : '') + (p.mndwi != null ? `MNDWI: water in ${Math.round(p.mndwi * 100)} % of clear scenes ${mcheck(p)}<br>` : '') +
       `<span class="num">${p.lat}, ${p.lon}</span><br><a href="#" data-s2w="${p.lat},${p.lon}">Sentinel‑2 timeline</a> · <a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lon}%2C${p.lat}%2C15">Esri Wayback</a>`;
   }
   document.addEventListener('click', e => { const a = e.target.closest('[data-s2w]'); if (!a) return; e.preventDefault(); const [la, lo] = a.dataset.s2w.split(',').map(Number); s2open(la, lo); });
@@ -159,7 +163,7 @@
   function wRows() {
     const mode = $('wf') ? $('wf').value : 'alert', kind = $('wk') ? $('wk').value : '', rev = $('wr') ? $('wr').value : '';
     let rows = WATER.map(f => f.properties).filter(p => mode === 'nile' ? true : p.alert);
-    if (kind) rows = rows.filter(p => p.class === kind);
+    rows = kind ? rows.filter(p => p.class === kind) : rows.filter(p => p.class !== 'probably river channel');
     if (rev) rows = rows.filter(p => { const n = noteFor(p); return rev === 'todo' ? !n || n.earlier : rev === 'done' ? n && !n.earlier : n && n.verdict === rev; });
     const k = wSort.k, d = wSort.d;
     return rows.sort((a, b) => ((a[k] ?? -1e9) > (b[k] ?? -1e9) ? 1 : (a[k] ?? -1e9) < (b[k] ?? -1e9) ? -1 : 0) * d);
@@ -167,7 +171,8 @@
   function waterFilters() {
     const all = WATER.map(f => f.properties), mode = $('wf').value, base = all.filter(p => mode === 'nile' ? true : p.alert);
     const cur = $('wk').value, cnt = {}; base.forEach(p => cnt[p.class] = (cnt[p.class] || 0) + 1);
-    $('wk').innerHTML = `<option value="">All kinds (${base.length})</option>` + Object.keys(WCLS).filter(c => cnt[c]).map(c => `<option value="${esc(c)}">${WCLS[c]} (${cnt[c]})</option>`).join('');
+    const nch = cnt['probably river channel'] || 0;
+    $('wk').innerHTML = `<option value="">All kinds${nch ? ', river channels hidden' : ''} (${base.length - nch})</option>` + Object.keys(WCLS).filter(c => cnt[c]).map(c => `<option value="${esc(c)}">${WCLS[c]} (${cnt[c]})</option>`).join('');
     if (cnt[cur]) $('wk').value = cur;
     const rcur = $('wr').value;
     $('wr').innerHTML = `<option value="">Any review state</option><option value="todo">Not reviewed yet</option><option value="done">Reviewed</option>` + VERDICTS.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
@@ -177,14 +182,15 @@
     const box = $('water'); if (!box) return;
     if (!WATER.length) { box.innerHTML = '<p class="note">No new-water scan yet.</p>'; return; }
     const rows = wRows(), shown = rows.slice(0, 500), pend = Object.keys(wLocal()).length;
-    $('wsum').textContent = `Scan ${WRUN.start} → ${WRUN.end}: ${WATER.filter(f => f.properties.alert).length} alerts, ${WATER.length} water bodies in all · showing ${rows.length}${rows.length > 500 ? ' (first 500 in the table)' : ''}.`;
+    wMap(rows);
+    $('wsum').textContent = `${runLabel(WRUN)}, compared with the same months a year earlier: ${WATER.filter(f => f.properties.alert).length} alerts, ${WATER.length} water bodies in all · showing ${rows.length}${rows.length > 500 ? ' (first 500 in the table)' : ''}.`;
     $('wpend').innerHTML = pend ? `<b>${pend}</b> review${pend > 1 ? 's' : ''} saved on this computer, not yet in the GitHub database.` : 'All reviews are in the GitHub database.';
     $('wsend').disabled = !pend;
     document.querySelectorAll('#water th[data-wk]').forEach(th => th.setAttribute('aria-sort', th.dataset.wk === wSort.k ? (wSort.d > 0 ? 'ascending' : 'descending') : 'none'));
     $('wbody').innerHTML = shown.map(p => {
       const n = noteFor(p), open = wOpen === p.id;
       const st = !n ? '<span class="tag mu">not reviewed</span>' : `<span class="tag ${n.earlier ? 'mu' : n.pending ? 'uc' : 'ok'}" title="${n.earlier ? 'note from an earlier scan, same place' : n.pending ? 'saved on this computer, not yet sent' : 'in the GitHub database'}">${esc(n.verdict || 'note')}${n.earlier ? ' (earlier scan)' : n.pending ? ' · not sent' : ''}</span>`;
-      return `<tr data-wid="${p.id}" class="${open ? 'sel' : ''}" tabindex="0" aria-expanded="${open}"><td><span class="wcaret">${open ? '▾' : '▸'}</span> ${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td>${WCLS[p.class] || esc(p.class)}</td>
+      return `<tr data-wid="${p.id}" class="${open ? 'sel' : ''}" tabindex="0" aria-expanded="${open}"><td><span class="wcaret">${open ? '▾' : '▸'}</span> ${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td><span class="wdot" style="background:${wcol(p)}"></span>${WCLS[p.class] || esc(p.class)} ${mcheck(p)}</td>
         <td class="num">${Math.round(p.now * 100)} %</td><td class="num">${Math.round(p.prev * 100)} %</td><td>${p.dam ? esc(p.dam) + ' · ' + p.dam_km + ' km' : '–'}</td><td>${st}</td></tr>` + (open ? `<tr class="wdet"><td colspan="7">${wDetail(p, n)}</td></tr>` : '');
     }).join('');
     const byId = id => WATER.find(f => String(f.properties.id) === String(id)).properties;
@@ -200,6 +206,9 @@
         <div><b>${fmt(p.area_ha)} ha</b> · ${WCLS[p.class] || esc(p.class)}${p.alert ? ' · <span class="tag al">alert</span>' : ''}</div>
         <div>Water in ${Math.round(p.now * 100)} % of clear scenes now, ${Math.round(p.prev * 100)} % a year earlier</div>
         <div>${p.dam ? `Nearest listed dam: ${esc(p.dam)} (${p.dam_km} km)` : 'No listed dam nearby'} · ${p.nile ? 'Nile basin' : 'outside the Nile basin'}</div>
+        ${p.mndwi != null ? `<div>MNDWI: water in ${Math.round(p.mndwi * 100)} % of clear scenes ${mcheck(p)}</div>` : '<div class="note" style="margin:0">MNDWI not checked in this scan.</div>'}
+        ${p.widest_m != null ? `<div>Widest point ${p.widest_m} m, mean width ${p.mean_width_m} m${p.on_river ? ' · on a monitored river' : ''}</div>` : ''}
+        ${p.also_in && p.also_in.length ? `<div>Also water in: ${p.also_in.map(r => { const q = WRUNS.find(x => x.run === r); return esc(q ? runLabel(q) : r); }).join('; ')}</div>` : (WRUNS.length > 1 ? '<div>Not water in the other scan(s).</div>' : '')}
         <div class="num">${p.lat}, ${p.lon}</div>
         <div class="wd-links"><a href="#map" id="wshow" data-wid="${p.id}" onclick="return false">Show on the map</a><a href="#" data-s2w="${p.lat},${p.lon}">Sentinel‑2 timeline</a><a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lon}%2C${p.lat}%2C15">Esri Wayback</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/@${p.lat},${p.lon},2500m/data=!3m1!1e3">Google satellite</a></div>
         ${n && n.earlier ? `<div class="note">Earlier scan (${esc(n.run)}), same place: <b>${esc(n.verdict)}</b>${n.note ? ' — ' + esc(n.note) : ''}${n.by ? ' · ' + esc(n.by) : ''}</div>` : ''}
@@ -251,8 +260,22 @@ ${pm.join('\n')}</Document></kml>`;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' }));
     a.download = `new_water_${WRUN.run}_${pm.length}.kml`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
   }
+  function wMap(rows) {
+    if (!window._wat) return;
+    const ids = new Set(rows.map(p => p.id));
+    window._wat.clearLayers();
+    L.geoJSON({ type: 'FeatureCollection', features: WATER.filter(f => ids.has(f.properties.id)) }, { pane: 'wat',
+      style: f => ({ color: wcol(f.properties), weight: f.properties.alert ? 2.5 : 1.5, opacity: 1, fill: true, fillOpacity: 0 }),
+      onEachFeature: (f, l) => { l.feature = f; l.bindPopup(waterPop(f.properties)); } }).eachLayer(l => window._wat.addLayer(l));
+  }
+  async function wScan(run) {
+    const r = WRUNS.find(x => x.run === run); if (!r) return;
+    WATER = (await j(`data/water/${r.run}/new_water_nile.geojson`)).features; WRUN = r; wOpen = null;
+    waterFilters(); waterTable();
+  }
   function waterWire() {
     if (!$('wf')) return;
+    if ($('wscan')) { $('wscan').innerHTML = WRUNS.map(r => `<option value="${esc(r.run)}"${WRUN && r.run === WRUN.run ? ' selected' : ''}>${esc(runLabel(r))}</option>`).join(''); $('wscan').onchange = e => wScan(e.target.value); }
     j('data/water/notes.json').then(d => { WNOTES = d.notes || []; waterTable(); }).catch(() => { });
     waterFilters();
     $('wf').onchange = () => { waterFilters(); waterTable(); };

@@ -14,6 +14,14 @@
  "tile_errors": 0,
  "errors": [],
  "by_class": {
+  "appeared this year (Nile basin)": {
+   "n": 68,
+   "ha": 392.2
+  },
+  "appeared this year (outside the Nile basin)": {
+   "n": 481,
+   "ha": 4675.8
+  },
   "at a proposed dam site (Nile basin)": {
    "n": 29,
    "ha": 146.6
@@ -26,19 +34,32 @@
    "n": 833,
    "ha": 14886.2
   },
-  "isolated new water (Nile basin)": {
-   "n": 1531,
-   "ha": 7883.1
+  "new since 2021, full for over a year (Nile basin)": {
+   "n": 228,
+   "ha": 1423.6
   },
-  "isolated new water (outside the Nile basin)": {
-   "n": 2182,
-   "ha": 89255.2
+  "new since 2021, full for over a year (outside the Nile basin)": {
+   "n": 675,
+   "ha": 22180.0
+  },
+  "other new water (Nile basin)": {
+   "n": 246,
+   "ha": 1637.9
+  },
+  "other new water (outside the Nile basin)": {
+   "n": 1026,
+   "ha": 62399.4
+  },
+  "probably river channel (Nile basin)": {
+   "n": 989,
+   "ha": 4429.3
   },
   "reservoir of a listed dam (Nile basin)": {
    "n": 96,
    "ha": 119827.8
   }
  },
- "alerts": 69,
- "generated": "2026-12-20T17:29Z"
+ "alerts": 310,
+ "generated": "2026-12-20T17:29Z",
+ "reclassified": "2026-12-21T16:40Z"
 }

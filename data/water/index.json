@@ -4,8 +4,9 @@
    "run": "2026-12-20",
    "start": "2026-09-20",
    "end": "2026-12-20",
+   "season": "wet",
    "polygons": 5352,
-   "alerts": 69,
+   "alerts": 310,
    "generated": "2026-12-20T17:29Z"
   }
  ]

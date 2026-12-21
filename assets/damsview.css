@@ -64,3 +64,5 @@ tr.wdet td{background:var(--panel2);white-space:normal}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #wbody tr[data-wid]{cursor:pointer}
 .wcaret{display:inline-block;width:12px;color:var(--mute)}
+.wdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.wlegend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:4px 0 10px}.wlegend span{display:inline-flex;align-items:center;gap:6px}.wlegend i{display:inline-block;width:11px;height:11px;border-radius:50%}

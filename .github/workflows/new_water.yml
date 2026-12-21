@@ -66,7 +66,7 @@ jobs:
           import json
           json.dump({"end": "${{ inputs.end }}", "months": int("${{ inputs.months }}" or 3), "min_ha": 2}, open("data/water/request.json", "w"))
           PY
-      - run: pip install -q shapely && python -u analysis/new_water.py merge | tee /tmp/merge.log
+      - run: pip install -q 'shapely>=2.1' numpy && python -u analysis/new_water.py merge | tee /tmp/merge.log
       - name: Commit
         run: |
           git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"

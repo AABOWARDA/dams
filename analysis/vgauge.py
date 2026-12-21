@@ -14,6 +14,10 @@ For each reservoir in data/vgauge/reservoirs.json:
       level_area  = h where A(h) equals the water area
       level_shore = median DEM of the land pixels touching the water (shoreline method)
       volume      = V(level_area)
+ 4. Sentinel-1 radar (every 6-12 days, sees through cloud): each day's VV mosaic over the outline,
+    smoothed (50 m median), water = VV below an Otsu threshold found inside the outline (kept
+    between -24 and -12 dB, else -18 dB); only days covering >= 90 % of the outline.
+    level and volume from the same table as above -> "s1" list in the output.
 Output: data/vgauge/<key>.json
 """
 import datetime as dt, json, os, sys, time
@@ -39,6 +43,68 @@ def retry(fn, tries=4):
                 raise
             print(f"  retry {k + 1}: {str(e)[:160]}", flush=True)
             time.sleep(5 * 2 ** k)
+
+
+def otsu(ee, hist):
+    """Otsu threshold from an ee histogram dictionary (bucketMeans, histogram), server side."""
+    h = ee.Dictionary(hist)
+    counts = ee.Array(h.get("histogram")); means = ee.Array(h.get("bucketMeans"))
+    size = means.length().get([0])
+    total = counts.reduce(ee.Reducer.sum(), [0]).get([0])
+    tsum = means.multiply(counts).reduce(ee.Reducer.sum(), [0]).get([0])
+    mean = tsum.divide(total)
+
+    def bss(i):
+        ac = counts.slice(0, 0, i); a_n = ac.reduce(ee.Reducer.sum(), [0]).get([0])
+        a_mean = means.slice(0, 0, i).multiply(ac).reduce(ee.Reducer.sum(), [0]).get([0]).divide(a_n)
+        b_n = total.subtract(a_n); b_mean = tsum.subtract(a_n.multiply(a_mean)).divide(b_n)
+        return a_n.multiply(a_mean.subtract(mean).pow(2)).add(b_n.multiply(b_mean.subtract(mean).pow(2)))
+    idx = ee.List.sequence(1, size.subtract(1))
+    return means.slice(0, 1, size).sort(idx.map(bss)).get([-1])
+
+
+def s1_series(ee, outline, start, A, V, h0, sc=30):
+    col = (ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(outline)
+           .filter(ee.Filter.eq("instrumentMode", "IW"))
+           .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VV"))
+           .filterDate(f"{start[0]}-{start[1]:02d}-01", dt.date.today().isoformat()).select("VV"))
+    ts = retry(lambda: col.aggregate_array("system:time_start").getInfo())
+    days = sorted({dt.datetime.utcfromtimestamp(t / 1000).date().isoformat() for t in ts})
+    tot = retry(lambda: outline.area(100).getInfo())
+
+    def one(day):
+        d = ee.Date(day)
+        img = col.filterDate(d, d.advance(1, "day")).mosaic()
+        vv = img.focalMedian(50, "circle", "meters").rename("vv")
+        hist = vv.reduceRegion(ee.Reducer.histogram(255, 0.1), outline, scale=60, maxPixels=1e10, tileScale=4, bestEffort=True).get("vv")
+        thr = ee.Number(ee.Algorithms.If(hist, otsu(ee, hist), -18))
+        thr = ee.Number(ee.Algorithms.If(thr.gt(-24).And(thr.lt(-12)), thr, -18))
+        water = vv.lt(thr).rename("w")
+        pa = ee.Image.pixelArea()
+        out = ee.Image.cat([water.multiply(pa).rename("wa"), vv.mask().reduce(ee.Reducer.min()).multiply(pa).rename("ca")])
+        s = out.reduceRegion(ee.Reducer.sum(), outline, scale=sc, maxPixels=1e11, tileScale=4)
+        return ee.Dictionary({"thr": thr}).combine(s)
+
+    def run(day):
+        try:
+            return day, retry(lambda: one(day).getInfo())
+        except Exception as e:
+            return day, {"error": str(e)[:120]}
+    out = []
+    with ThreadPoolExecutor(8) as ex:
+        for day, d in ex.map(run, days):
+            if "error" in d or d.get("wa") is None:
+                continue
+            cov = (d.get("ca") or 0) / tot
+            wa = d["wa"] / 1e6
+            rec = {"date": day, "cover": round(cov, 3), "area_km2": round(wa, 2), "thr": round(d["thr"], 2)}
+            if cov >= 0.9 and wa > 0:
+                k = next((i for i, x in enumerate(A) if x >= wa), None)
+                if k is not None and k > 0:
+                    f = (wa - A[k - 1]) / max(A[k] - A[k - 1], 1e-9)
+                    rec.update(level_area=round(h0 + k - 1 + f, 2), vol_mcm=round(V[k - 1] + f * (V[k] - V[k - 1]), 1))
+            out.append(rec)
+    return out
 
 
 def months(start, end):
@@ -156,6 +222,10 @@ def run(r, ee):
         res["fsl_from_capacity"] = h0 + k if k is not None else None
     if r.get("fsl") and h0 <= r["fsl"] <= h1:
         res["vol_at_fsl_mcm"] = V[r["fsl"] - h0]; res["area_at_fsl_km2"] = A[r["fsl"] - h0]
+    if r.get("s1", True):
+        res["s1"] = s1_series(ee, outline, start, A, V, h0)
+        n1 = sum(1 for x in res["s1"] if "level_area" in x)
+        print(f"{key}: Sentinel-1 {len(res['s1'])} days, {n1} with a level", flush=True)
     json.dump(res, open(os.path.join(DATA, f"{key}.json"), "w"), separators=(",", ":"))
     ok = [s for s in series if "level_area" in s]
     print(f"{key}: table {h0}-{h1} m, {len(ok)} of {len(series)} months with a level", flush=True)

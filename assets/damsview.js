@@ -184,13 +184,13 @@
     $('wbody').innerHTML = shown.map(p => {
       const n = noteFor(p), open = wOpen === p.id;
       const st = !n ? '<span class="tag mu">not reviewed</span>' : `<span class="tag ${n.earlier ? 'mu' : n.pending ? 'uc' : 'ok'}" title="${n.earlier ? 'note from an earlier scan, same place' : n.pending ? 'saved on this computer, not yet sent' : 'in the GitHub database'}">${esc(n.verdict || 'note')}${n.earlier ? ' (earlier scan)' : n.pending ? ' · not sent' : ''}</span>`;
-      return `<tr data-wid="${p.id}" class="${open ? 'sel' : ''}"><td>${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td>${WCLS[p.class] || esc(p.class)}</td>
-        <td class="num">${Math.round(p.now * 100)} %</td><td class="num">${Math.round(p.prev * 100)} %</td><td>${p.dam ? esc(p.dam) + ' · ' + p.dam_km + ' km' : '–'}</td><td>${st}</td>
-        <td><button type="button" class="wopen" aria-expanded="${open}" data-wid="${p.id}">${open ? 'Close' : 'Open'}</button></td></tr>` + (open ? `<tr class="wdet"><td colspan="8">${wDetail(p, n)}</td></tr>` : '');
+      return `<tr data-wid="${p.id}" class="${open ? 'sel' : ''}" tabindex="0" aria-expanded="${open}"><td><span class="wcaret">${open ? '▾' : '▸'}</span> ${p.id}${p.alert ? ' <span class="tag al">alert</span>' : ''}</td><td class="num">${fmt(p.area_ha)}</td><td>${WCLS[p.class] || esc(p.class)}</td>
+        <td class="num">${Math.round(p.now * 100)} %</td><td class="num">${Math.round(p.prev * 100)} %</td><td>${p.dam ? esc(p.dam) + ' · ' + p.dam_km + ' km' : '–'}</td><td>${st}</td></tr>` + (open ? `<tr class="wdet"><td colspan="7">${wDetail(p, n)}</td></tr>` : '');
     }).join('');
     const byId = id => WATER.find(f => String(f.properties.id) === String(id)).properties;
-    document.querySelectorAll('#wbody .wopen').forEach(b => b.onclick = e => { e.stopPropagation(); const p = byId(b.dataset.wid); wOpen = wOpen === p.id ? null : p.id; waterTable(); if (wOpen != null) zoomWater(p, false); });
-    document.querySelectorAll('#wbody tr[data-wid]').forEach(tr => tr.onclick = e => { if (e.target.closest('button,a,select,textarea,input')) return; zoomWater(byId(tr.dataset.wid), true); });
+    const toggle = id => { const p = byId(id); wOpen = wOpen === p.id ? null : p.id; waterTable(); if (wOpen != null) zoomWater(p, false); };
+    document.querySelectorAll('#wbody tr[data-wid]').forEach(tr => { tr.onclick = () => toggle(tr.dataset.wid); tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(tr.dataset.wid); } }; });
+    const sm = $('wshow'); if (sm) sm.onclick = () => zoomWater(byId(sm.dataset.wid), true);
     const f = $('wform'); if (f) f.onsubmit = e => { e.preventDefault(); wSave(byId(f.dataset.wid)); };
     const c = $('wclear'); if (c) c.onclick = () => { const o = wLocal(); delete o[c.dataset.k]; wLocalSave(o); waterTable(); };
   }
@@ -201,7 +201,7 @@
         <div>Water in ${Math.round(p.now * 100)} % of clear scenes now, ${Math.round(p.prev * 100)} % a year earlier</div>
         <div>${p.dam ? `Nearest listed dam: ${esc(p.dam)} (${p.dam_km} km)` : 'No listed dam nearby'} · ${p.nile ? 'Nile basin' : 'outside the Nile basin'}</div>
         <div class="num">${p.lat}, ${p.lon}</div>
-        <div class="wd-links"><a href="#" data-s2w="${p.lat},${p.lon}">Sentinel‑2 timeline</a><a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lon}%2C${p.lat}%2C15">Esri Wayback</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/@${p.lat},${p.lon},2500m/data=!3m1!1e3">Google satellite</a></div>
+        <div class="wd-links"><a href="#map" id="wshow" data-wid="${p.id}" onclick="return false">Show on the map</a><a href="#" data-s2w="${p.lat},${p.lon}">Sentinel‑2 timeline</a><a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lon}%2C${p.lat}%2C15">Esri Wayback</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/@${p.lat},${p.lon},2500m/data=!3m1!1e3">Google satellite</a></div>
         ${n && n.earlier ? `<div class="note">Earlier scan (${esc(n.run)}), same place: <b>${esc(n.verdict)}</b>${n.note ? ' — ' + esc(n.note) : ''}${n.by ? ' · ' + esc(n.by) : ''}</div>` : ''}
       </div>
       <form id="wform" class="wd-form" data-wid="${p.id}">

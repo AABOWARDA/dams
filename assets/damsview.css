@@ -62,3 +62,5 @@ tr.wdet td{background:var(--panel2);white-space:normal}
 .wd-form select,.wd-form input,.wd-form textarea{border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:7px 9px;border-radius:8px;font:inherit;font-size:14px}
 .wd-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#wbody tr[data-wid]{cursor:pointer}
+.wcaret{display:inline-block;width:12px;color:var(--mute)}

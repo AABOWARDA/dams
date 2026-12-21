@@ -57,7 +57,7 @@ def main():
         lakes = json.load(open(os.path.join(ROOT, "data", "dahiti_lakes.json")))["lakes"]
     except FileNotFoundError:
         lakes = {}
-    out = []
+    out, skipped = [], []
     for r in cfg:
         p = os.path.join(VG, r["key"] + ".json")
         if not os.path.exists(p):
@@ -133,8 +133,12 @@ def main():
             "season_since": r.get("season_since", 2017),
             "generated": g.get("generated"),
         }
+        if len(known) < 12:   # too few months above the table's floor: show it as waiting for another method
+            skipped.append({"key": r["key"], "name": res["name"], "country": r["country"], "river": res["river"], "built": r.get("built"),
+                            "reason": "the lake stayed below the water level the elevation model saw in 2000; needs altimetry or a survey table"})
+            continue
         out.append(res)
-    json.dump({"built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "reservoirs": out},
+    json.dump({"built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "reservoirs": out, "not_shown": skipped},
               open(os.path.join(VG, "summary.json"), "w"), separators=(",", ":"))
     for x in out:
         print(x["key"], "offset", x["offset_m"], "radar offset", x["radar_offset_m"], "months", len(x["series"]), "radar days", len(x["radar_days"]), "last", x["series"][-1], "pct", x["pct_full"])

@@ -192,6 +192,8 @@
           <td><span class="vg-src">${r.has_altimetry && r.offset_n >= 6 ? "Altimetry" : "Not checked"}</span></td></tr>`;
       }).join("")}</tbody>`;
     $("vgtbl").querySelectorAll("tbody tr").forEach((tr) => (tr.onclick = () => select(tr.dataset.k)));
+    const ns = S.data.not_shown || [];
+    $("vgns").innerHTML = ns.length ? `Not shown yet: ${ns.map((x) => `<b>${esc(x.name)}</b> (${esc(x.country)}, built ${x.built})`).join(", ")}: the lake stayed below the water level the elevation model saw in 2000, so it needs altimetry or a survey table.` : "";
   }
 
   function select(k) { S.sel = k; renderSel(); renderTable(); renderMap(false); }

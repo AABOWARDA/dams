@@ -141,7 +141,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
     <div class="panel">
       <h2>All monitored reservoirs</h2>
       <div class="tablewrap"><table id="vgtbl"></table></div>
-      <div class="note" style="margin-top:6px">Click a reservoir to see it above. Storage comes from the water area seen each month and the elevation table; % full compares it with the design capacity. 1 bcm = 1 billion m³.</div>
+      <div class="note" style="margin-top:6px">Click a reservoir to see it above.<span id="vgns" style="display:block;margin-top:4px"></span> Storage comes from the water area seen each month and the elevation table; % full compares it with the design capacity. 1 bcm = 1 billion m³.</div>
     </div>
   </section>
 
@@ -561,6 +561,6 @@ document.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{
   state.range=+b.dataset.range; document.querySelectorAll("[data-range]").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderDetail(); });
 renderAll();
 </script>
-<script src="assets/vgview.js?v=202612212100"></script>
+<script src="assets/vgview.js?v=202612212245"></script>
 </body>
 </html>

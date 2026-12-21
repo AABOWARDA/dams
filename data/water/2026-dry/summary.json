@@ -1,0 +1,65 @@
+{
+ "run": "2026-dry",
+ "request": {
+  "end": "2026-04-30",
+  "start": "2026-02-01",
+  "pend": "2025-04-30",
+  "pstart": "2025-02-01",
+  "months": 3,
+  "min_ha": 2.0,
+  "season": "dry",
+  "run": "2026-dry"
+ },
+ "polygons": 4434,
+ "raw_polygons": 4572,
+ "tile_errors": 0,
+ "errors": [],
+ "by_class": {
+  "appeared this year (Nile basin)": {
+   "n": 92,
+   "ha": 822.0
+  },
+  "appeared this year (outside the Nile basin)": {
+   "n": 572,
+   "ha": 14190.6
+  },
+  "at a proposed dam site (Nile basin)": {
+   "n": 18,
+   "ha": 81.8
+  },
+  "growth of known water (Nile basin)": {
+   "n": 461,
+   "ha": 1830.3
+  },
+  "growth of known water (outside the Nile basin)": {
+   "n": 868,
+   "ha": 13622.5
+  },
+  "new since 2021, full for over a year (Nile basin)": {
+   "n": 100,
+   "ha": 573.7
+  },
+  "new since 2021, full for over a year (outside the Nile basin)": {
+   "n": 496,
+   "ha": 35858.2
+  },
+  "other new water (Nile basin)": {
+   "n": 151,
+   "ha": 843.8
+  },
+  "other new water (outside the Nile basin)": {
+   "n": 1134,
+   "ha": 49112.0
+  },
+  "probably river channel (Nile basin)": {
+   "n": 445,
+   "ha": 1762.6
+  },
+  "reservoir of a listed dam (Nile basin)": {
+   "n": 97,
+   "ha": 108780.7
+  }
+ },
+ "alerts": 196,
+ "generated": "2026-12-21T16:50Z"
+}

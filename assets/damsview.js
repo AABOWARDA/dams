@@ -138,7 +138,7 @@
   const WCOL = { 'appeared this year': '#ff3df2', 'new since 2021, full for over a year': '#ffb020', 'at a proposed dam site': '#ff7a7a', 'reservoir of a listed dam': '#4cc3e6',
     'growth of known water': '#3a7bd5', 'other new water': '#b48cff', 'probably river channel': '#8a919c', 'isolated new water': '#b48cff' };
   const wcol = p => WCOL[p.class] || '#b48cff';
-  const mcheck = p => p.mndwi == null ? '' : p.mndwi_ok ? '<span class="tag ok" title="MNDWI agrees: water in most clear scenes">MNDWI ✓</span>' : '<span class="tag uc" title="MNDWI does not agree: check by eye">MNDWI ?</span>';
+  const mcheck = p => p.mndwi == null || p.mndwi_ok == null ? '' : p.mndwi_ok ? '<span class="tag ok" title="MNDWI agrees: water in most clear scenes">MNDWI ✓</span>' : '<span class="tag uc" title="MNDWI does not agree: check by eye">MNDWI ?</span>';
   const runLabel = r => `${r.season === 'dry' ? 'Dry season' : r.season === 'wet' ? 'After the rains' : 'Scan'} ${r.start} → ${r.end}`;
   function waterPop(p) {
     return `<b>New water ${p.id}</b>${p.alert ? ' <span class="tag al">alert</span>' : ''}<br>${fmt(p.area_ha)} ha · ${WCLS[p.class] || p.class}<br>` +
@@ -206,7 +206,7 @@
         <div><b>${fmt(p.area_ha)} ha</b> · ${WCLS[p.class] || esc(p.class)}${p.alert ? ' · <span class="tag al">alert</span>' : ''}</div>
         <div>Water in ${Math.round(p.now * 100)} % of clear scenes now, ${Math.round(p.prev * 100)} % a year earlier</div>
         <div>${p.dam ? `Nearest listed dam: ${esc(p.dam)} (${p.dam_km} km)` : 'No listed dam nearby'} · ${p.nile ? 'Nile basin' : 'outside the Nile basin'}</div>
-        ${p.mndwi != null ? `<div>MNDWI: water in ${Math.round(p.mndwi * 100)} % of clear scenes ${mcheck(p)}</div>` : '<div class="note" style="margin:0">MNDWI not checked in this scan.</div>'}
+        ${p.mndwi != null ? `<div>MNDWI: water in ${Math.round(p.mndwi * 100)} % of clear scenes ${p.mndwi_ok == null ? '(no verdict under 5 ha: the 20 m band mixes water and shore)' : mcheck(p)}</div>` : '<div class="note" style="margin:0">MNDWI not checked in this scan.</div>'}
         ${p.widest_m != null ? `<div>Widest point ${p.widest_m} m, mean width ${p.mean_width_m} m${p.on_river ? ' · on a monitored river' : ''}</div>` : ''}
         ${p.also_in && p.also_in.length ? `<div>Also water in: ${p.also_in.map(r => { const q = WRUNS.find(x => x.run === r); return esc(q ? runLabel(q) : r); }).join('; ')}</div>` : (WRUNS.length > 1 ? '<div>Not water in the other scan(s).</div>' : '')}
         <div class="num">${p.lat}, ${p.lon}</div>

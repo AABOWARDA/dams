@@ -36,20 +36,20 @@
    "ha": 13622.5
   },
   "new since 2021, full for over a year (Nile basin)": {
-   "n": 100,
-   "ha": 573.7
+   "n": 99,
+   "ha": 571.6
   },
   "new since 2021, full for over a year (outside the Nile basin)": {
    "n": 496,
-   "ha": 35858.2
+   "ha": 35858.1
   },
   "other new water (Nile basin)": {
-   "n": 151,
-   "ha": 843.8
+   "n": 152,
+   "ha": 845.9
   },
   "other new water (outside the Nile basin)": {
    "n": 1134,
-   "ha": 49112.0
+   "ha": 49112.2
   },
   "probably river channel (Nile basin)": {
    "n": 445,
@@ -60,6 +60,7 @@
    "ha": 108780.7
   }
  },
- "alerts": 196,
- "generated": "2026-12-21T16:50Z"
+ "alerts": 195,
+ "generated": "2026-12-21T16:50Z",
+ "reclassified": "2026-12-21T17:24Z"
 }

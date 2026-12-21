@@ -25,7 +25,8 @@ Classes (merge / reclass):
   new since 2021, full for over a year   water a year earlier too, compact shape: reservoirs built 2022-2025
   other new water             the rest (small, patchy or seasonal)
 MNDWI check: share of clear Sentinel-2 scenes (Cloud Score+ >= 0.6) with MNDWI > 0 over the polygon;
-  >= 0.5 confirms Dynamic World ("mndwi_ok"), lower means "check by eye".
+  for bodies of 5 ha or more, >= 0.5 confirms Dynamic World ("mndwi_ok"), lower means "check by eye";
+  under 5 ha no verdict (the 20 m SWIR band mixes water and shore).
 Alert (Nile basin): appeared this year, new since 2021 full for over a year, or at a proposed dam site
   (the last only if it appeared this year or is compact and full for over a year).
 """
@@ -301,8 +302,8 @@ def classify(out, other_runs=True):
         if q["class"] in ("isolated new water", APPEARED, SINCE2021, CHANNEL, OTHER):
             q["class"] = (CHANNEL if channel else APPEARED if q["appeared"]
                           else SINCE2021 if (q["prev"] >= 0.6 and not thin) else OTHER)
-        if "mndwi" in q:
-            q["mndwi_ok"] = q["mndwi"] >= 0.5
+        if "mndwi" in q:   # MNDWI uses the 20 m SWIR band: on bodies under 5 ha edge pixels dominate, so no verdict there
+            q["mndwi_ok"] = (q["mndwi"] >= 0.5) if q["area_ha"] >= 5 else None
         prop_ok = q["class"] == "at a proposed dam site" and (q["appeared"] or (q["prev"] >= 0.6 and not thin))
         q["alert"] = bool(q["nile"] and (q["class"] in (APPEARED, SINCE2021) or prop_ok))
     if other_runs:

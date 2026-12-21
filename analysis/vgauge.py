@@ -63,18 +63,23 @@ def otsu(ee, hist):
     return means.slice(0, 1, size).sort(idx.map(bss)).get([-1])
 
 
-def s1_series(ee, outline, start, A, V, h0, sc=30):
+def s1_series(ee, outline, start, A, V, h0, sc=30, window=1):
+    """window > 1: mosaic the passes of each `window`-day bin, for reservoirs longer than one radar swath."""
     col = (ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(outline)
            .filter(ee.Filter.eq("instrumentMode", "IW"))
            .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VV"))
            .filterDate(f"{start[0]}-{start[1]:02d}-01", dt.date.today().isoformat()).select("VV"))
     ts = retry(lambda: col.aggregate_array("system:time_start").getInfo())
     days = sorted({dt.datetime.utcfromtimestamp(t / 1000).date().isoformat() for t in ts})
+    if window > 1:
+        t0 = dt.date(2014, 10, 3)
+        bins = sorted({(dt.date.fromisoformat(d) - t0).days // window for d in days})
+        days = [(t0 + dt.timedelta(days=b * window)).isoformat() for b in bins]
     tot = retry(lambda: outline.area(100).getInfo())
 
     def one(day):
         d = ee.Date(day)
-        img = col.filterDate(d, d.advance(1, "day")).mosaic()
+        img = col.filterDate(d, d.advance(window, "day")).sort("system:time_start", False).mosaic()
         vv = img.focalMedian(50, "circle", "meters").rename("vv")
         hist = vv.reduceRegion(ee.Reducer.histogram(255, 0.1), outline, scale=60, maxPixels=1e10, tileScale=4, bestEffort=True).get("vv")
         thr = ee.Number(ee.Algorithms.If(hist, otsu(ee, hist), -18))
@@ -223,7 +228,7 @@ def run(r, ee):
     if r.get("fsl") and h0 <= r["fsl"] <= h1:
         res["vol_at_fsl_mcm"] = V[r["fsl"] - h0]; res["area_at_fsl_km2"] = A[r["fsl"] - h0]
     if r.get("s1", True):
-        res["s1"] = s1_series(ee, outline, start, A, V, h0)
+        res["s1"] = s1_series(ee, outline, start, A, V, h0, window=r.get("s1_window_days", 1))
         n1 = sum(1 for x in res["s1"] if "level_area" in x)
         print(f"{key}: Sentinel-1 {len(res['s1'])} days, {n1} with a level", flush=True)
     json.dump(res, open(os.path.join(DATA, f"{key}.json"), "w"), separators=(",", ":"))

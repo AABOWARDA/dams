@@ -104,7 +104,284 @@
    "river": "Main Nile",
    "fsl": 300,
    "capacity_mcm": 12450,
-   "capacity_source": "published design figure"
+   "capacity_source": "published design figure",
+   "s1_window_days": 6
+  },
+  {
+   "key": "roseires",
+   "name": "Roseires",
+   "label": "Roseires",
+   "country": "Sudan",
+   "river": "Blue Nile",
+   "seed": "auto",
+   "dam": [
+    11.799,
+    34.388
+   ],
+   "near_m": 20000,
+   "bbox": [
+    33.9,
+    11.15,
+    35.1,
+    12.05
+   ],
+   "cut_m": 1500,
+   "scale_outline": 60,
+   "built": 1966
+  },
+  {
+   "key": "sennar",
+   "name": "Sennar",
+   "label": "Sennar",
+   "country": "Sudan",
+   "river": "Blue Nile",
+   "seed": "auto",
+   "dam": [
+    13.549,
+    33.618
+   ],
+   "near_m": 15000,
+   "bbox": [
+    33.2,
+    12.8,
+    34.0,
+    13.75
+   ],
+   "cut_m": 800,
+   "open_m": 250,
+   "built": 1925
+  },
+  {
+   "key": "khashm",
+   "name": "Khashm el Girba",
+   "label": "Khashm el Girba",
+   "country": "Sudan",
+   "river": "Atbara",
+   "seed": "auto",
+   "dam": [
+    14.926,
+    35.897
+   ],
+   "near_m": 15000,
+   "bbox": [
+    35.6,
+    14.3,
+    36.3,
+    15.15
+   ],
+   "cut_m": 800,
+   "open_m": 300,
+   "built": 1964
+  },
+  {
+   "key": "atbara_setit",
+   "name": "Upper Atbara and Setit",
+   "label": "Upper Atbara & Setit",
+   "country": "Sudan",
+   "river": "Atbara / Setit",
+   "seed": "auto",
+   "dam": [
+    14.27,
+    36.17
+   ],
+   "near_m": 25000,
+   "bbox": [
+    35.7,
+    13.6,
+    36.9,
+    14.7
+   ],
+   "cut_m": 1500,
+   "open_m": 300,
+   "built": 2017
+  },
+  {
+   "key": "jebel_aulia",
+   "name": "Jebel Aulia",
+   "label": "Jebel Aulia",
+   "country": "Sudan",
+   "river": "White Nile",
+   "seed": "auto",
+   "dam": [
+    15.239,
+    32.493
+   ],
+   "near_m": 15000,
+   "bbox": [
+    32.1,
+    12.9,
+    32.95,
+    15.4
+   ],
+   "cut_m": 1000,
+   "open_m": 300,
+   "scale_outline": 60,
+   "built": 1937
+  },
+  {
+   "key": "zarema",
+   "name": "Zarema May Day",
+   "label": "Zarema May Day",
+   "country": "Ethiopia",
+   "river": "Zarema (Tekeze)",
+   "seed": "auto",
+   "dam": [
+    13.7383,
+    37.8004
+   ],
+   "near_m": 10000,
+   "bbox": [
+    37.45,
+    13.35,
+    38.15,
+    14.0
+   ],
+   "cut_m": 800,
+   "capacity_mcm": 3800,
+   "capacity_source": "ministry dam list",
+   "built": 2014
+  },
+  {
+   "key": "arjo_didessa",
+   "name": "Arjo Didessa",
+   "label": "Arjo Didessa",
+   "country": "Ethiopia",
+   "river": "Didessa (Blue Nile)",
+   "seed": "auto",
+   "dam": [
+    8.52203,
+    36.6674
+   ],
+   "near_m": 10000,
+   "bbox": [
+    36.35,
+    8.15,
+    36.95,
+    8.9
+   ],
+   "cut_m": 800,
+   "capacity_mcm": 2300,
+   "capacity_source": "ministry dam list",
+   "built": 2020
+  },
+  {
+   "key": "fincha",
+   "name": "Fincha",
+   "label": "Fincha",
+   "country": "Ethiopia",
+   "river": "Fincha (Blue Nile)",
+   "seed": "auto",
+   "dam": [
+    9.55785,
+    37.366
+   ],
+   "near_m": 15000,
+   "bbox": [
+    37.1,
+    9.35,
+    37.6,
+    9.95
+   ],
+   "cut_m": 800,
+   "capacity_mcm": 940,
+   "capacity_source": "ministry dam list",
+   "built": 1973
+  },
+  {
+   "key": "neshe",
+   "name": "Neshe",
+   "label": "Neshe",
+   "country": "Ethiopia",
+   "river": "Neshe (Blue Nile)",
+   "seed": "auto",
+   "dam": [
+    9.76198,
+    37.2572
+   ],
+   "near_m": 8000,
+   "bbox": [
+    37.1,
+    9.62,
+    37.4,
+    9.92
+   ],
+   "cut_m": 600,
+   "open_m": 300,
+   "capacity_mcm": 150,
+   "capacity_source": "ministry dam list",
+   "built": 2011
+  },
+  {
+   "key": "ribb",
+   "name": "Ribb",
+   "label": "Ribb",
+   "country": "Ethiopia",
+   "river": "Ribb (Lake Tana)",
+   "seed": "auto",
+   "dam": [
+    12.0336,
+    38.0062
+   ],
+   "near_m": 8000,
+   "bbox": [
+    37.85,
+    11.9,
+    38.2,
+    12.2
+   ],
+   "cut_m": 600,
+   "open_m": 300,
+   "capacity_mcm": 234,
+   "capacity_source": "ministry dam list",
+   "built": 2020
+  },
+  {
+   "key": "megech",
+   "name": "Megech",
+   "label": "Megech",
+   "country": "Ethiopia",
+   "river": "Megech (Lake Tana)",
+   "seed": "auto",
+   "dam": [
+    12.5045,
+    37.4611
+   ],
+   "near_m": 8000,
+   "bbox": [
+    37.3,
+    12.38,
+    37.6,
+    12.65
+   ],
+   "cut_m": 600,
+   "open_m": 300,
+   "capacity_mcm": 185,
+   "capacity_source": "ministry dam list",
+   "built": null
+  },
+  {
+   "key": "koga",
+   "name": "Koga",
+   "label": "Koga",
+   "country": "Ethiopia",
+   "river": "Koga (Lake Tana)",
+   "seed": "auto",
+   "dam": [
+    11.3451,
+    37.142
+   ],
+   "near_m": 6000,
+   "bbox": [
+    37.0,
+    11.22,
+    37.3,
+    11.45
+   ],
+   "cut_m": 500,
+   "open_m": 250,
+   "capacity_mcm": 77,
+   "capacity_source": "ministry dam list",
+   "built": 2012
   }
  ]
 }

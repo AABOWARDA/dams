@@ -99,17 +99,31 @@ def main():
                 continue
             src = "both" if (m in opt and m in s1_month) else ("optical" if m in opt else "radar")
             rows.append([m, round(va[1], 1), round(lev, 2), round(va[0], 3), src])
-        last = rows[-1] if rows else None
+        # reservoirs filled before Feb 2000: SRTM shows the lake surface, so the table starts there (a jump in area)
+        floor = None
+        if r.get("built") and r["built"] < 2000 and len(A) > 2:
+            jumps = [A[i + 1] - A[i] for i in range(len(A) - 1)]
+            i = max(range(len(jumps)), key=lambda k: jumps[k])
+            if jumps[i] > 0.15 * A[-1]:
+                floor = h0 + i + 1 - off
+                for x in rows:
+                    if x[2] <= floor + 0.5:
+                        x[2] = None; x[3] = None
+        rows = [x for x in rows if x[2] is not None] + [x for x in rows if x[2] is None]
+        rows.sort(key=lambda x: x[0])
+        known = [x for x in rows if x[2] is not None]
+        last = known[-1] if known else None
         res = {
             "key": r["key"], "name": r.get("label", r["name"]), "country": r["country"], "river": r.get("river", ""),
             "dam": r.get("dam"), "fsl": fsl, "capacity_bcm": round(r["capacity_mcm"] / 1000, 2) if r.get("capacity_mcm") else None,
             "capacity_source": r.get("capacity_source", ""),
             "table_bcm_at_fsl": round(v_fsl / 1000, 2) if v_fsl else None,
             "offset_m": off, "offset_spread_m": spread, "offset_n": len(diffs), "has_altimetry": bool(alt),
-            "pct_full": round(100 * last[3] / (r["capacity_mcm"] / 1000)) if (last and r.get("capacity_mcm")) else None,
+            "pct_full": round(100 * last[3] / (r["capacity_mcm"] / 1000)) if (last and r.get("capacity_mcm") and floor is None) else None,
+            "built": r.get("built"), "table_floor_m": round(floor, 1) if floor is not None else None,
             "series": rows,
             "check": (lambda e: {"n": len(e), "bias_m": round(st.mean(e), 2), "spread_m": round(st.pstdev(e), 2)} if len(e) >= 6 else None)(
-                [x[2] - alt[x[0]] for x in rows if x[0] in alt and x[0] >= since]),
+                [x[2] - alt[x[0]] for x in rows if x[2] is not None and x[0] in alt and x[0] >= since]),
             "radar_days": [[d, round(v - off1, 2)] for d, v in s1 if d[:7] >= r.get("show_from", "1900-01")],
             "radar_offset_m": off1,
             "optical_months": [[m, round(v[0], 2)] for m, v in sorted(opt.items())],

@@ -29,7 +29,7 @@
 
   // ---------- derived numbers ----------
   function info(r) {
-    const s = r.series, last = s[s.length - 1], prev = s[s.length - 2];
+    const s = r.series.filter((x) => x[2] != null), last = s[s.length - 1], prev = s[s.length - 2];
     const { y, m } = ym(last[0]);
     const yago = s.find((x) => x[0] === `${y - 1}-${String(m).padStart(2, "0")}`);
     const pm = prev ? ym(prev[0]) : null;
@@ -104,7 +104,7 @@
     // the table is in the DEM's heights; shift it to the levels shown on the page (level = DEM height - offset)
     const off = r.offset_m || 0, a = r.aev;
     const h0 = a[0][0], at = (h) => { const i = h - h0, k = Math.floor(i), f = i - k; if (k < 0 || k + 1 >= a.length) return null; return [a[k][1] + f * (a[k + 1][1] - a[k][1]), a[k][2] + f * (a[k + 1][2] - a[k][2])]; };
-    const lev = r.series.map((s) => s[2]);
+    const lev = r.series.map((s) => s[2]).filter((v) => v != null);
     const lo = Math.floor(Math.min(...lev) - 15), hi = Math.ceil(Math.max(Math.max(...lev), r.fsl || 0) + 5);
     const rows = [];
     for (let h = lo; h <= hi; h++) { const v = at(h + off); if (v) rows.push([h, v[0], v[1]]); }
@@ -116,7 +116,8 @@
     const calib = r.has_altimetry && r.offset_n >= 6
       ? `Levels are tied to satellite altimetry (DAHITI): over ${r.check ? r.check.n : r.offset_n} months they agree within ±${fmt(r.check ? r.check.spread_m : r.offset_spread_m, 1)} m.`
       : "No altimetry here to check the level against: level from the water area and the elevation table only.";
-    const srcs = { both: 0, radar: 0, optical: 0 }; r.series.forEach((x) => srcs[x[4] || "optical"]++);
+    const srcs = { both: 0, radar: 0, optical: 0 }; r.series.filter((x) => x[2] != null).forEach((x) => srcs[x[4] || "optical"]++);
+    const floorNote = r.table_floor_m != null ? ` Built in ${r.built}, before the elevation model was flown (Feb 2000): it shows the lake surface at about ${fmt(r.table_floor_m, 0)} m, not the bed, so storage counts only the water above that level and months with the water below it are left blank.` : "";
     const srcNote = `Monthly level is the average of Sentinel-1 radar (sees through cloud) and Sentinel-2 optical (Dynamic World) water area: ${srcs.both} months from both, ${srcs.radar} radar only, ${srcs.optical} optical only.`;
     $("vgsel").innerHTML = `
       <div class="vg-sel-head">
@@ -126,7 +127,7 @@
       <div class="vg-facts">
         <div><div class="k">Water level</div><div class="v">${fmt(it.level, 1)} m</div><div class="s">${r.fsl ? `${fmt(it.level - r.fsl, 1)} m from full supply` : "&nbsp;"}</div></div>
         <div><div class="k">Storage</div><div class="v">${fmt(it.vol, 1)} bcm</div><div class="s">${fmt(it.area, 0)} km² of water</div></div>
-        <div><div class="k">Percent full</div><div class="v" style="color:${pctCol(it.pct)}">${it.pct == null ? "–" : it.pct + "%"}</div><div class="s">of design capacity</div></div>
+        <div><div class="k">Percent full</div><div class="v" style="color:${pctCol(it.pct)}">${it.pct == null ? "–" : it.pct + "%"}</div><div class="s">${r.table_floor_m != null ? "not known (built before 2000)" : r.capacity_bcm ? "of design capacity" : "design capacity not given"}</div></div>
         <div><div class="k">${it.consecutive ? "Since last month" : "Since " + (it.prev ? monthName(it.prev[0]) : "–")}</div><div class="v" style="font-size:20px">${arrow(it.dvol, "bcm", 2)}</div><div class="s">${arrow(it.dlev, "m", 1)}</div></div>
       </div>
       <div class="vg-tabs" role="tablist" aria-label="Charts">
@@ -135,7 +136,7 @@
         <button type="button" data-t="table" aria-pressed="${S.tab === "table"}">Level–storage table</button>
       </div>
       <div id="vgtab"></div>
-      <div class="vg-note">${calib} ${srcNote}</div>`;
+      <div class="vg-note">${calib} ${srcNote}${floorNote}</div>`;
     $("vgsel").querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { S.tab = b.dataset.t; renderSel(); }));
     const box = $("vgtab");
     if (S.tab === "season") {

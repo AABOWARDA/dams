@@ -116,6 +116,8 @@
     const calib = r.has_altimetry && r.offset_n >= 6
       ? `Level shifted by ${fmt(-r.offset_m, 1)} m to match satellite altimetry (DAHITI, ${r.offset_n} months; month-to-month agreement ±${fmt(r.offset_spread_m, 1)} m).`
       : "No altimetry here to check the level against: level from the water area and the elevation table only.";
+    const srcs = { both: 0, radar: 0, optical: 0 }; r.series.forEach((x) => srcs[x[4] || "optical"]++);
+    const srcNote = `Monthly level is the average of Sentinel-1 radar (sees through cloud) and Sentinel-2 optical (Dynamic World) water area: ${srcs.both} months from both, ${srcs.radar} radar only, ${srcs.optical} optical only.`;
     $("vgsel").innerHTML = `
       <div class="vg-sel-head">
         <div><div class="nm">${esc(r.name)}</div><div class="en">${esc(r.country)} · ${esc(r.river)}${r.fsl ? ` · full supply level ${r.fsl} m` : ""}${cap ? ` · capacity ${fmt(cap, cap >= 20 ? 0 : 1)} bcm (${esc(r.capacity_source)})` : ""}</div></div>
@@ -133,7 +135,7 @@
         <button type="button" data-t="table" aria-pressed="${S.tab === "table"}">Level–storage table</button>
       </div>
       <div id="vgtab"></div>
-      <div class="vg-note">${calib}</div>`;
+      <div class="vg-note">${calib} ${srcNote}</div>`;
     $("vgsel").querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { S.tab = b.dataset.t; renderSel(); }));
     const box = $("vgtab");
     if (S.tab === "season") {
@@ -142,7 +144,9 @@
     } else if (S.tab === "history") {
       box.innerHTML = '<div id="vgch1" class="vg-chart sm"></div><div id="vgch2" class="vg-chart sm"></div>';
       const d = r.series.map((s) => s[0] + "-15");
-      const t1 = [{ x: d, y: r.series.map((s) => s[2]), mode: "lines+markers", marker: { size: 3 }, line: { color: "#4cc3e6", width: 1.8 }, name: "Virtual gauge (water area)", hovertemplate: "%{y:.1f} m<extra>gauge</extra>" }];
+      const t1 = [];
+      if (r.radar_days && r.radar_days.length) t1.push({ x: r.radar_days.map((x) => x[0]), y: r.radar_days.map((x) => x[1]), mode: "markers", marker: { size: 4, color: "rgba(120,140,170,0.55)" }, name: "Radar pass (Sentinel-1)", hovertemplate: "%{x|%d %b %Y}: %{y:.1f} m<extra>radar</extra>" });
+      t1.push({ x: d, y: r.series.map((s) => s[2]), mode: "lines+markers", marker: { size: 3 }, line: { color: "#4cc3e6", width: 2 }, name: "Monthly level (radar + optical)", customdata: r.series.map((s) => s[4] || "optical"), hovertemplate: "%{y:.1f} m<extra>%{customdata}</extra>" });
       if (r.altimetry.length) {
         const first = r.series[0][0];
         const al = r.altimetry.filter((a) => a[0] >= first);

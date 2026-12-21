@@ -9,6 +9,7 @@ For each reservoir in data/vgauge/reservoirs.json that has a gauge file:
 Pure standard library, so it runs in GitHub Actions without extra packages.
 """
 import json, os, statistics as st
+from datetime import date, timedelta
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +27,19 @@ def dahiti_monthly(lakes, key):
             continue
         by.setdefault(t[:7], []).append(float(wse))
     return {m: st.median(v) for m, v in by.items()}
+
+
+def s1_clean(days, off, win=22, tol=4.0):
+    """Radar days with a level: shift by the optical offset, drop days > tol m from the median of +-win days."""
+    pts = sorted((d["date"], d["level_area"] - off) for d in days if d.get("level_area") is not None and d.get("cover", 0) >= 0.9)
+    out = []
+    for i, (d, v) in enumerate(pts):
+        t = date.fromisoformat(d)
+        near = [w for e, w in pts if abs((date.fromisoformat(e) - t).days) <= win]
+        if len(near) >= 3 and abs(v - st.median(near)) > tol:
+            continue
+        out.append((d, v))
+    return out
 
 
 def round_geom(g, nd=4):
@@ -58,10 +72,33 @@ def main():
         spread = round(st.pstdev(diffs), 2) if len(diffs) >= 6 else None
         fsl = r.get("fsl")
         v_fsl = V[fsl - h0] if fsl and h0 <= fsl < h0 + len(V) else None
+        # radar: own offset to the altimetry datum (else to the optical levels), then monthly median
+        s1 = s1_clean(g.get("s1", []), off)
+        s1_month = {}
+        for d, v in s1:
+            if d[:7] >= r.get("show_from", "1900-01"):
+                s1_month.setdefault(d[:7], []).append(v)
+        s1_month = {m: st.median(v) for m, v in s1_month.items()}
+        ref = {m: a for m, a in alt.items() if m >= since} if len(diffs) >= 6 else {s["date"]: s["level_area"] - off for s in ser}
+        d1 = [s1_month[m] - ref[m] for m in s1_month if m in ref]
+        off1 = round(st.median(d1), 2) if len(d1) >= 6 else 0.0
+        s1_month = {m: v - off1 for m, v in s1_month.items()}
+        opt = {s["date"]: (s["level_area"] - off, s["area_km2"]) for s in ser}
+
+        def vol_at(lev):   # table volume at a level on the page's datum
+            x = lev + off - h0; k = int(x // 1); f = x - k
+            if k < 0 or k + 1 >= len(V):
+                return None
+            return (V[k] + f * (V[k + 1] - V[k])) / 1000, A[k] + f * (A[k + 1] - A[k])
         rows = []
-        for s in ser:
-            lev = s["level_area"] - off
-            rows.append([s["date"], round(s["area_km2"], 1), round(lev, 2), round(s["vol_mcm"] / 1000, 3)])
+        for m in sorted(set(opt) | set(s1_month)):
+            vs = [x for x in (opt.get(m, (None,))[0], s1_month.get(m)) if x is not None]
+            lev = sum(vs) / len(vs)
+            va = vol_at(lev)
+            if not va:
+                continue
+            src = "both" if (m in opt and m in s1_month) else ("optical" if m in opt else "radar")
+            rows.append([m, round(va[1], 1), round(lev, 2), round(va[0], 3), src])
         last = rows[-1] if rows else None
         res = {
             "key": r["key"], "name": r.get("label", r["name"]), "country": r["country"], "river": r.get("river", ""),
@@ -71,6 +108,9 @@ def main():
             "offset_m": off, "offset_spread_m": spread, "offset_n": len(diffs), "has_altimetry": bool(alt),
             "pct_full": round(100 * last[3] / (r["capacity_mcm"] / 1000)) if (last and r.get("capacity_mcm")) else None,
             "series": rows,
+            "radar_days": [[d, round(v - off1, 2)] for d, v in s1 if d[:7] >= r.get("show_from", "1900-01")],
+            "radar_offset_m": off1,
+            "optical_months": [[m, round(v[0], 2)] for m, v in sorted(opt.items())],
             "altimetry": sorted([m, round(v, 2)] for m, v in alt.items()),
             "aev": [[h0 + i, round(A[i], 1), round(V[i] / 1000, 3)] for i in range(len(A))],
             "outline": round_geom(g["outline"]),
@@ -81,7 +121,7 @@ def main():
     json.dump({"built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "reservoirs": out},
               open(os.path.join(VG, "summary.json"), "w"), separators=(",", ":"))
     for x in out:
-        print(x["key"], "offset", x["offset_m"], "±", x["offset_spread_m"], "n", x["offset_n"], "last", x["series"][-1], "pct", x["pct_full"])
+        print(x["key"], "offset", x["offset_m"], "radar offset", x["radar_offset_m"], "months", len(x["series"]), "radar days", len(x["radar_days"]), "last", x["series"][-1], "pct", x["pct_full"])
 
 
 if __name__ == "__main__":

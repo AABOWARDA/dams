@@ -1,5 +1,5 @@
-OK   GDELT GKG (65 لغة) 2 80/80 ملف، 146503 خبر مفحوص
-OK   GDELT DOC API 0 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / تعذر: HTTPError HTTP Error 429: Too Many Requests / 0
+OK   GDELT GKG (65 لغة) 0 70/70 ملف، 115301 خبر مفحوص
+OK   GDELT DOC API 0 نتائج الاستعلامات: تعذر: HTTPError HTTP Error 429: Too Many Requests / 3 / 0
 FAIL The Reporter Ethiopia 0 HTTPError: HTTP Error 520: <none>
 FAIL Ethiopian Reporter (አማርኛ) 0 HTTPError: HTTP Error 520: <none>
 OK   Fana (አማርኛ) 0 10 خبر في الخلاصة
@@ -26,8 +26,8 @@ OK   فرانس 24 عربي 0 24 خبر في الخلاصة
 FAIL DW አማርኛ 0 ParseError: syntax error: line 1, column 0
 FAIL The Reporter Ethiopia – بحث الموقع 0 HTTPError 520; feed: HTTPError 520
 FAIL Ethiopian Reporter (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: HTTPError 520
-OK   Fana English – بحث الموقع 1 16 نتيجة بحث في آخر 10 يوم
-OK   Fana (አማርኛ) – بحث الموقع 2 22 نتيجة بحث في آخر 10 يوم
+OK   Fana English – بحث الموقع 1 15 نتيجة بحث في آخر 10 يوم
+OK   Fana (አማርኛ) – بحث الموقع 2 20 نتيجة بحث في آخر 10 يوم
 OK   Fana عربي – بحث الموقع 1 9 نتيجة بحث في آخر 10 يوم
 OK   Capital Ethiopia – بحث الموقع 0 13 نتيجة بحث في آخر 10 يوم
 FAIL Borkena – بحث الموقع 0 HTTPError 502; feed: HTTPError 502
@@ -40,4 +40,4 @@ OK   Ethiopia Observer – بحث الموقع 0 2 نتيجة بحث في آخر
 OK   Ethiopian Monitor – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
 FAIL EBC – بحث الموقع 0 HTTPError 404; feed: ParseError: not well-formed (invalid token): line 38, column 18
 OK   صفحات الأخبار الأساسية 0 قُرئ 0 من 0، رفض الموقع 0، تعذر 0
-added 2, stored 1153 items (1078 main), 52 sites
+added 0, stored 1152 items (1078 main), 52 sites

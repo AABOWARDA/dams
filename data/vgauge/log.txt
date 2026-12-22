@@ -2,5 +2,5 @@ zarema: outline 110 km2
 zarema: Sentinel-1 642 days, 288 with a level
 zarema: table 734-1130 m, 115 of 120 months with a level
 merowe: outline 1233 km2
-merowe: Sentinel-1 205 days, 191 with a level
+merowe: Sentinel-1 205 days, 192 with a level
 merowe: table 244-376 m, 120 of 120 months with a level

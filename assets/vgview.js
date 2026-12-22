@@ -111,8 +111,13 @@
     return rows;
   }
 
+  function hyQuality(h) {   // same rule as analysis/hypsometry.py, for summaries written before the flag existed
+    if (!h) return null; if (h.quality) return h.quality;
+    const lv = h.curve.level_m, span = lv[lv.length - 1] - lv[0];
+    h.level_span_m = span; return span > 0 && h.level_rmse_m / span <= 0.15 ? "good" : "poor";
+  }
   function hyBlock(r) {
-    const h = r.hyps; if (!h || !h.series.length) return "";
+    const h = r.hyps; if (!h || !h.series.length) return ""; h.quality = hyQuality(h);
     if (h.quality === "poor") return `<div class="vg-hy"><div class="k">Altimetry method: not reliable here. Sentinel-3 levels span only ${fmt(h.level_span_m, 1)} m while the water area seen at the same level scatters widely (level from area ±${fmt(h.level_rmse_m, 1)} m), so storage change is not shown. The Sentinel-3 levels are on the History chart.</div></div>`;
     const s = h.series, last = s[s.length - 1], prev = s[s.length - 2];
     const ym1 = `${+last[0].slice(0, 4) - 1}${last[0].slice(4)}`, y = s.find((x) => x[0] === ym1);
@@ -156,7 +161,7 @@
       box.innerHTML = '<div id="vgch1" class="vg-chart"></div>';
       Plotly.newPlot("vgch1", seasonTraces(r), layout({ yaxis: { title: { text: "Level (m)" }, gridcolor: css("--grid"), linecolor: css("--axis"), tickformat: ",.0f" }, xaxis: { type: "category", gridcolor: css("--grid"), linecolor: css("--axis") } }), PCONF);
     } else if (S.tab === "history") {
-      const hyOk = r.hyps && r.hyps.quality !== "poor";
+      const hyOk = r.hyps && hyQuality(r.hyps) !== "poor";
       box.innerHTML = '<div id="vgch1" class="vg-chart sm"></div><div id="vgch2" class="vg-chart sm"></div>' + (hyOk ? '<div id="vgch3" class="vg-chart sm"></div>' : '');
       const d = r.series.map((s) => s[0] + "-15");
       const t1 = [];

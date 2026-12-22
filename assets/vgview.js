@@ -113,6 +113,7 @@
 
   function hyBlock(r) {
     const h = r.hyps; if (!h || !h.series.length) return "";
+    if (h.quality === "poor") return `<div class="vg-hy"><div class="k">Altimetry method: not reliable here. Sentinel-3 levels span only ${fmt(h.level_span_m, 1)} m while the water area seen at the same level scatters widely (level from area ±${fmt(h.level_rmse_m, 1)} m), so storage change is not shown. The Sentinel-3 levels are on the History chart.</div></div>`;
     const s = h.series, last = s[s.length - 1], prev = s[s.length - 2];
     const ym1 = `${+last[0].slice(0, 4) - 1}${last[0].slice(4)}`, y = s.find((x) => x[0] === ym1);
     const top = h.curve.storage_above_min_bcm[h.curve.storage_above_min_bcm.length - 1];
@@ -155,7 +156,8 @@
       box.innerHTML = '<div id="vgch1" class="vg-chart"></div>';
       Plotly.newPlot("vgch1", seasonTraces(r), layout({ yaxis: { title: { text: "Level (m)" }, gridcolor: css("--grid"), linecolor: css("--axis"), tickformat: ",.0f" }, xaxis: { type: "category", gridcolor: css("--grid"), linecolor: css("--axis") } }), PCONF);
     } else if (S.tab === "history") {
-      box.innerHTML = '<div id="vgch1" class="vg-chart sm"></div><div id="vgch2" class="vg-chart sm"></div>' + (r.hyps ? '<div id="vgch3" class="vg-chart sm"></div>' : '');
+      const hyOk = r.hyps && r.hyps.quality !== "poor";
+      box.innerHTML = '<div id="vgch1" class="vg-chart sm"></div><div id="vgch2" class="vg-chart sm"></div>' + (hyOk ? '<div id="vgch3" class="vg-chart sm"></div>' : '');
       const d = r.series.map((s) => s[0] + "-15");
       const t1 = [];
       if (r.radar_days && r.radar_days.length) t1.push({ x: r.radar_days.map((x) => x[0]), y: r.radar_days.map((x) => x[1]), mode: "markers", marker: { size: 4, color: "rgba(120,140,170,0.55)" }, name: "Radar pass (Sentinel-1)", hovertemplate: "%{x|%d %b %Y}: %{y:.1f} m<extra>radar</extra>" });
@@ -174,7 +176,7 @@
       const sh = cap ? [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: cap, y1: cap, line: { color: css("--band-line"), width: 1, dash: "dash" } }] : [];
       const an = cap ? [{ xref: "paper", x: 0.01, y: cap, yanchor: "bottom", xanchor: "left", text: "design capacity", showarrow: false, font: { size: 11, color: css("--text-secondary") } }] : [];
       Plotly.newPlot("vgch2", t2, layout({ showlegend: false, shapes: sh, annotations: an, yaxis: { title: { text: "Storage (bcm)" }, gridcolor: css("--grid"), linecolor: css("--axis"), rangemode: "tozero" }, xaxis: { type: "date", gridcolor: css("--grid"), linecolor: css("--axis") } }), PCONF);
-      if (r.hyps) {
+      if (hyOk) {
         const hs = r.hyps.series;
         Plotly.newPlot("vgch3", [{ x: hs.map((x) => x[0] + "-15"), y: hs.map((x) => x[2]), mode: "lines", line: { color: "#e45756", width: 1.8 }, fill: "tozeroy", fillcolor: "rgba(228,87,86,0.10)", name: "Storage above the lowest level seen", hovertemplate: "%{y:.2f} bcm<extra>altimetry method</extra>" }],
           layout({ showlegend: false, yaxis: { title: { text: "Storage change (bcm)" }, gridcolor: css("--grid"), linecolor: css("--axis"), rangemode: "tozero" }, xaxis: { type: "date", gridcolor: css("--grid"), linecolor: css("--axis") },

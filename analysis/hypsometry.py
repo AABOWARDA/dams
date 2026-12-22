@@ -6,6 +6,8 @@ For a reservoir with public Sentinel-3 altimetry (NASA GSFC Global Water Monitor
 2. fit a level-area curve that only rises (isotonic regression), drop pairs far from it, smooth it on 15 knots;
 3. storage above the smallest area seen = integral of area over level along that curve (trapezoids);
 4. each month's area -> level and storage change on the curve.
+Quality: "good" when the level-from-area error is at most 15 % of the level range seen, else "poor"
+(e.g. a shallow, vegetated reservoir whose area scatters at the same level).
 This gives storage changes (and their rates) but not the water below the lowest level seen
 (Schwatke et al. 2020, doi:10.3390/rs12101606, use the same idea).
 """
@@ -101,7 +103,9 @@ def storage_change(files, s1_days, opt_months, months):
             continue
         a = min(max(a, Ak[0]), Ak[-1])              # stay inside the range the curve has seen
         rows.append([m, round(float(np.interp(a, Ak, hk)), 2), round(float(np.interp(a, Ak, Vk)), 3), "radar" if ar else "optical"])
-    return {"curve": {"area_km2": [round(float(x), 1) for x in Ak], "level_m": [round(float(x), 2) for x in hk],
+    span = float(hk[-1] - hk[0])
+    quality = "good" if span > 0 and rmse / span <= 0.15 else "poor"   # scatter small against the level range seen
+    return {"quality": quality, "level_span_m": round(span, 2), "curve": {"area_km2": [round(float(x), 1) for x in Ak], "level_m": [round(float(x), 2) for x in hk],
                       "storage_above_min_bcm": [round(float(x), 3) for x in Vk]},
             "pairs": n, "level_rmse_m": round(rmse, 2), "altimetry": [[d, round(h, 2)] for d, h in alt],
             "series": rows, "source": "Sentinel-3 altimetry from NASA GSFC Global Water Monitor (G-REALM, NASA and USDA/FAS)"}

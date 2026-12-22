@@ -110,6 +110,17 @@
     for (let h = lo; h <= hi; h++) { const v = at(h + off); if (v) rows.push([h, v[0], v[1]]); }
     return rows;
   }
+
+  function hyBlock(r) {
+    const h = r.hyps; if (!h || !h.series.length) return "";
+    const s = h.series, last = s[s.length - 1], prev = s[s.length - 2];
+    const ym1 = `${+last[0].slice(0, 4) - 1}${last[0].slice(4)}`, y = s.find((x) => x[0] === ym1);
+    const top = h.curve.storage_above_min_bcm[h.curve.storage_above_min_bcm.length - 1];
+    return `<div class="vg-hy"><div class="k">Altimetry method (no elevation model needed): storage above the lowest level seen since ${esc(h.altimetry[0][0].slice(0, 4))}</div>
+      <div class="vg-hy-row"><span><b>${fmt(last[2], 2)} bcm</b> of a ${fmt(top, 2)} bcm range seen</span>
+      <span>last month ${arrow(prev ? last[2] - prev[2] : null, "bcm", 2)}</span><span>12 months ${arrow(y ? last[2] - y[2] : null, "bcm", 2)}</span>
+      <span>level ${fmt(last[1], 1)} m</span></div></div>`;
+  }
   function renderSel() {
     const r = S.data.reservoirs.find((x) => x.key === S.sel), it = info(r);
     const cap = r.capacity_bcm;
@@ -130,6 +141,7 @@
         <div><div class="k">Percent full</div><div class="v" style="color:${pctCol(it.pct)}">${it.pct == null ? "–" : it.pct + "%"}</div><div class="s">${r.table_floor_m != null ? "not known (built before 2000)" : r.capacity_bcm ? "of design capacity" : "design capacity not given"}</div></div>
         <div><div class="k">${it.consecutive ? "Since last month" : "Since " + (it.prev ? monthName(it.prev[0]) : "–")}</div><div class="v" style="font-size:20px">${arrow(it.dvol, "bcm", 2)}</div><div class="s">${arrow(it.dlev, "m", 1)}</div></div>
       </div>
+      ${hyBlock(r)}
       <div class="vg-tabs" role="tablist" aria-label="Charts">
         <button type="button" data-t="season" aria-pressed="${S.tab === "season"}">Level through the year</button>
         <button type="button" data-t="history" aria-pressed="${S.tab === "history"}">History</button>
@@ -143,7 +155,7 @@
       box.innerHTML = '<div id="vgch1" class="vg-chart"></div>';
       Plotly.newPlot("vgch1", seasonTraces(r), layout({ yaxis: { title: { text: "Level (m)" }, gridcolor: css("--grid"), linecolor: css("--axis"), tickformat: ",.0f" }, xaxis: { type: "category", gridcolor: css("--grid"), linecolor: css("--axis") } }), PCONF);
     } else if (S.tab === "history") {
-      box.innerHTML = '<div id="vgch1" class="vg-chart sm"></div><div id="vgch2" class="vg-chart sm"></div>';
+      box.innerHTML = '<div id="vgch1" class="vg-chart sm"></div><div id="vgch2" class="vg-chart sm"></div>' + (r.hyps ? '<div id="vgch3" class="vg-chart sm"></div>' : '');
       const d = r.series.map((s) => s[0] + "-15");
       const t1 = [];
       if (r.radar_days && r.radar_days.length) t1.push({ x: r.radar_days.map((x) => x[0]), y: r.radar_days.map((x) => x[1]), mode: "markers", marker: { size: 4, color: "rgba(120,140,170,0.55)" }, name: "Radar pass (Sentinel-1)", hovertemplate: "%{x|%d %b %Y}: %{y:.1f} m<extra>radar</extra>" });
@@ -153,11 +165,21 @@
         const al = r.altimetry.filter((a) => a[0] >= first);
         t1.push({ x: al.map((a) => a[0] + "-15"), y: al.map((a) => a[1]), mode: "markers", marker: { size: 6, symbol: "square-open", color: "#f59e42" }, name: "Satellite altimetry (DAHITI)", hovertemplate: "%{y:.1f} m<extra>altimetry</extra>" });
       }
+      if (r.hyps && r.hyps.altimetry.length) {
+        const first = r.series[0][0], al2 = r.hyps.altimetry.filter((a) => a[0] >= first);
+        t1.push({ x: al2.map((a) => a[0]), y: al2.map((a) => a[1]), mode: "markers", marker: { size: 6, symbol: "diamond-open", color: "#e45756" }, name: "Sentinel-3 altimetry (NASA GWM)", hovertemplate: "%{x|%d %b %Y}: %{y:.1f} m<extra>Sentinel-3</extra>" });
+      }
       Plotly.newPlot("vgch1", t1, layout({ yaxis: { title: { text: "Level (m)" }, gridcolor: css("--grid"), linecolor: css("--axis"), tickformat: ",.0f" }, xaxis: { type: "date", gridcolor: css("--grid"), linecolor: css("--axis") }, legend: { orientation: "h", y: 1.12, x: 0 } }), PCONF);
       const t2 = [{ x: d, y: r.series.map((s) => s[3]), mode: "lines", line: { color: "#4cc3e6", width: 1.8 }, fill: "tozeroy", fillcolor: "rgba(76,195,230,0.12)", name: "Storage", hovertemplate: "%{y:.2f} bcm<extra></extra>" }];
       const sh = cap ? [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: cap, y1: cap, line: { color: css("--band-line"), width: 1, dash: "dash" } }] : [];
       const an = cap ? [{ xref: "paper", x: 0.01, y: cap, yanchor: "bottom", xanchor: "left", text: "design capacity", showarrow: false, font: { size: 11, color: css("--text-secondary") } }] : [];
       Plotly.newPlot("vgch2", t2, layout({ showlegend: false, shapes: sh, annotations: an, yaxis: { title: { text: "Storage (bcm)" }, gridcolor: css("--grid"), linecolor: css("--axis"), rangemode: "tozero" }, xaxis: { type: "date", gridcolor: css("--grid"), linecolor: css("--axis") } }), PCONF);
+      if (r.hyps) {
+        const hs = r.hyps.series;
+        Plotly.newPlot("vgch3", [{ x: hs.map((x) => x[0] + "-15"), y: hs.map((x) => x[2]), mode: "lines", line: { color: "#e45756", width: 1.8 }, fill: "tozeroy", fillcolor: "rgba(228,87,86,0.10)", name: "Storage above the lowest level seen", hovertemplate: "%{y:.2f} bcm<extra>altimetry method</extra>" }],
+          layout({ showlegend: false, yaxis: { title: { text: "Storage change (bcm)" }, gridcolor: css("--grid"), linecolor: css("--axis"), rangemode: "tozero" }, xaxis: { type: "date", gridcolor: css("--grid"), linecolor: css("--axis") },
+            annotations: [{ xref: "paper", yref: "paper", x: 0.01, y: 1.02, yanchor: "bottom", xanchor: "left", showarrow: false, text: `Altimetry method: ${r.hyps.pairs} level–area pairs, level from area within ±${fmt(r.hyps.level_rmse_m, 1)} m`, font: { size: 11, color: css("--text-secondary") } }] }), PCONF);
+      }
     } else {
       const rows = aevCalibrated(r);
       box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0">

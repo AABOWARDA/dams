@@ -54,7 +54,10 @@
    "cut_m": 800,
    "label": "Tekeze",
    "river": "Tekeze",
-   "capacity_source": "ministry dam list"
+   "capacity_source": "ministry dam list",
+   "gwm": [
+    "lake.30__lake001597.27b.2.txt"
+   ]
   },
   {
    "key": "gibe3",
@@ -106,7 +109,10 @@
    "capacity_mcm": 12450,
    "capacity_source": "published design figure",
    "s1_window_days": 12,
-   "s1_min_cover": 0.8
+   "s1_min_cover": 0.8,
+   "gwm": [
+    "lake.30__lake001456.27a.2.txt"
+   ]
   },
   {
    "key": "roseires",
@@ -128,7 +134,10 @@
    ],
    "cut_m": 1500,
    "scale_outline": 60,
-   "built": 1966
+   "built": 1966,
+   "gwm": [
+    "lake.30__lake100403.27a.2.txt"
+   ]
   },
   {
    "key": "sennar",
@@ -194,7 +203,10 @@
    ],
    "cut_m": 1500,
    "open_m": 300,
-   "built": 2017
+   "built": 2017,
+   "gwm": [
+    "lake.30__lake006165.27b.2.txt"
+   ]
   },
   {
    "key": "jebel_aulia",
@@ -217,7 +229,11 @@
    "cut_m": 1000,
    "open_m": 300,
    "scale_outline": 60,
-   "built": 1937
+   "built": 1937,
+   "gwm": [
+    "lake.30__lake201437.27a.2.txt",
+    "lake.30__lake301437.27b.2.txt"
+   ]
   },
   {
    "key": "zarema",

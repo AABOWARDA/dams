@@ -8,7 +8,9 @@ For each reservoir in data/vgauge/reservoirs.json that has a gauge file:
   the gauge's own table volume at the full supply level is kept beside it for comparison
 Pure standard library, so it runs in GitHub Actions without extra packages.
 """
-import json, os, statistics as st
+import json, os, sys, statistics as st
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hypsometry import storage_change
 from datetime import date, timedelta
 from datetime import datetime, timezone
 
@@ -133,7 +135,19 @@ def main():
             "season_since": r.get("season_since", 2017),
             "generated": g.get("generated"),
         }
-        if len(known) < 12:   # too few months above the table's floor: show it as waiting for another method
+        # storage change from altimetry + water area, where public Sentinel-3 levels exist (no elevation model needed)
+        hy = None
+        if r.get("gwm"):
+            s1d = [(d["date"], d["area_km2"]) for d in g.get("s1", []) if d.get("cover", 0) >= 0.8 and d.get("area_km2")]
+            optm = {x["date"]: x["area_km2"] for x in g["series"] if x.get("area_km2")}
+            rmon = {}
+            for d, a in s1d:
+                rmon.setdefault(d[:7], []).append(a)
+            mons = sorted(set(optm) | set(rmon))
+            mons = [m for m in mons if m >= r.get("show_from", "1900-01")]
+            hy = storage_change(r["gwm"], s1d, optm, [(m, st.median(rmon[m]) if m in rmon else None, optm.get(m)) for m in mons])
+        res["hyps"] = hy
+        if len(known) < 12 and not hy:   # too few months above the table's floor: show it as waiting for another method
             skipped.append({"key": r["key"], "name": res["name"], "country": r["country"], "river": res["river"], "built": r.get("built"),
                             "reason": "the lake stayed below the water level the elevation model saw in 2000; needs altimetry or a survey table"})
             continue

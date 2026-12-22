@@ -1,0 +1,175 @@
+S3B.3.1                    : Data Processing Version ID
+101296 Millennium          : Target database id number and name
+  10.544   35.198          : Latitude and longitude (degrees East) of target mid-point
+  10.538   10.550          : Latitude range of pass traversing target at which data is accepted
+ 711      356              : Satellite pass and revolution number designation
+           41              : Reference pass derived from Sentinel-3B cycle #
+            1              : Reference pass retracker selection (ocean=0, ice=1)
+  N/A                      : N/A Bias
+  N/A                      : N/A Bias
+  N/A                      : N/A Bias
+c
+c   Mean target height along the Reference Profile:
+c     (i.e. geodetic height wrt Topex ellipsoid)
+c     mean  = 560.72 m  std  = 0.03 m
+c
+c
+c   Shift from Topex ellipsoid to WGS84 ellipsoid:
+c     mean  = 0.70 m
+c
+c
+c   Geoid height along the Reference Profile:
+c     EGM96    mean  = -5.33 m  std  = 0.00 m
+c     EGM2008  mean  = -6.35 m  std  = 0.00 m
+c     EIGEN6C4 mean  = -6.27 m  std  = 0.00 m
+c
+c
+c   !! CONVERSION FACTORS !!
+c     (to shift from satellite product datum to an orthometric/mean sea level datum)
+c     (ADD this value to each elevation in the target product)
+c     EGM96     = 565.35 m  std  = 0.04 m
+c     EGM2008   = 566.37 m  std  = 0.03 m
+c     EIGEN6C4  = 566.29 m  std  = 0.03 m
+c
+Column 1: Satellite mission name
+Column 2: Satellite repeat cycle
+Column 3: Calendar year/month/day of along track observations traversing target
+Column 4: Hour of day at mid point of along track pass traversing target
+Column 5: Minutes of hour at mid point of along track pass traversing target
+Column 6: Target height variation with respect to Sen-3B reference pass mean level (meters, default=999.99)
+Column 7: Estimated error of target height variation with respect to reference mean level (meters, default=99.999)
+Column 8: Mean along track Ku-band backscatter coefficient (decibels, default=999.99)
+Column 9: Wet tropospheric correction applied to range observation (RAD=Sen-3B radiometer, ECM=ECMWF Operational model, MIX=combination, U/A=unavailable, N/A=not applicable)
+Column 10: Ionosphere correction applied to range observation (GIM=GPS model, U/A=unavailable, N/A=not applicable)
+Column 11: Dry tropospheric correction applied to range observation (ECM=ECMWF Operational model, U/A=unavailable, N/A=not applicable)
+Column 12: Instrument operating mode 1 (default=9)
+Column 13: Instrument operating mode 2 (default=9)
+Column 14: Flag for potential frozen surface (ice-on=1, ice-off or unknown=0)
+Column 15: Target height variation in EGM2008 datum (meters above mean sea level, default=9999.99)
+Column 16: Flag for Sen-3B data source (NTC=0, STC=1)
+S3B     1 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     2 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     3 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     4 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     5 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     6 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     7 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     8 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B     9 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    10 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    11 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    12 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    13 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    14 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    15 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    16 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    17 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    18 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    19 20181214  19 32   -5.29  0.073  29.77 ECM GIM ECM 1 1 0   561.08   0
+S3B    20 20190110  19 32   -5.49  0.065  29.65 ECM GIM ECM 1 1 0   560.88   0
+S3B    21 20190206  19 32   -5.50  0.045  30.71 ECM GIM ECM 1 1 0   560.87   0
+S3B    22 20190305  19 32   -5.28  0.045  32.06 ECM GIM ECM 1 1 0   561.09   0
+S3B    23 20190401  19 32   -5.03  0.047  32.78 ECM GIM ECM 1 1 0   561.34   0
+S3B    24 20190428  19 32   -4.69  0.043  33.36 ECM GIM ECM 1 1 0   561.68   0
+S3B    25 20190525  19 32   -5.35  0.049  29.18 ECM GIM ECM 1 1 0   561.02   0
+S3B    26 20190621  19 32   -2.68  0.049  46.57 ECM GIM ECM 1 1 0   563.69   0
+S3B    27 20190718  19 32   -1.50  0.045  47.84 ECM GIM ECM 1 1 0   564.87   0
+S3B    28 20190814  19 32    0.94  0.073  40.07 ECM GIM ECM 1 1 0   567.31   0
+S3B    29 20190910  19 32   -1.68  0.044  41.47 ECM GIM ECM 1 1 0   564.69   0
+S3B    30 20191007  19 32   -1.43  0.044  45.46 ECM GIM ECM 1 1 0   564.94   0
+S3B    31 20191103  19 32   -3.64  0.043  38.60 ECM GIM ECM 1 1 0   562.73   0
+S3B    32 20191130  19 32  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    33 20191227  19 32   -5.34  0.070  28.30 ECM GIM ECM 1 1 0   561.03   0
+S3B    34 20200123  19 32   -5.54  0.042  29.46 ECM GIM ECM 1 1 0   560.83   0
+S3B    35 20200219  19 32   -5.52  0.048  31.63 ECM GIM ECM 1 1 0   560.85   0
+S3B    36 20200317  19 32   -5.25  0.051  35.33 ECM GIM ECM 1 1 0   561.12   0
+S3B    37 20200413  19 32   -4.95  0.044  57.50 ECM GIM ECM 1 1 0   561.42   0
+S3B    38 20200510  19 32   -4.92  0.048  33.62 ECM GIM ECM 1 1 0   561.45   0
+S3B    39 20200606  19 32   -4.47  0.056  32.89 ECM GIM ECM 1 1 0   561.90   0
+S3B    40 20200703  19 32   -2.49  0.043  44.46 ECM GIM ECM 1 1 0   563.88   0
+S3B    41 20200730  19 32    0.00  0.042  41.42 ECM GIM ECM 1 1 0   566.37   0
+S3B    42 20200826  19 32    4.01  0.047  42.91 ECM GIM ECM 1 1 0   570.38   0
+S3B    43 20200922  19 32    1.12  0.045  43.07 ECM GIM ECM 1 1 0   567.49   0
+S3B    44 20201019  19 32   -0.12  0.042  45.16 ECM GIM ECM 1 1 0   566.25   0
+S3B    45 20201115  19 32   -2.29  0.052  38.94 ECM GIM ECM 1 1 0   564.08   0
+S3B    46 20201212  19 32   -4.59  0.078  27.35 ECM GIM ECM 1 1 0   561.78   0
+S3B    47 20210108  19 32   -3.92  0.052  34.67 ECM GIM ECM 1 1 0   562.45   0
+S3B    48 20210204  19 32   -4.74  0.094  24.37 ECM GIM ECM 1 1 0   561.63   0
+S3B    49 20210303  19 32   -4.70  0.043  32.87 ECM GIM ECM 1 1 0   561.67   0
+S3B    50 20210330  19 32   -4.60  0.043  35.57 ECM GIM ECM 1 1 0   561.77   0
+S3B    51 20210426  19 32   -4.67  0.050  33.33 ECM GIM ECM 1 1 0   561.70   0
+S3B    52 20210523  19 32   -4.20  0.059  30.52 ECM GIM ECM 1 1 0   562.17   0
+S3B    53 20210619  19 32   -3.39  0.053  35.01 ECM GIM ECM 1 1 0   562.98   0
+S3B    54 20210716  19 32    5.74  0.057  37.78 ECM GIM ECM 1 1 0   572.11   0
+S3B    55 20210812  19 32   15.68  0.066  37.79 ECM GIM ECM 1 1 0   582.05   0
+S3B    56 20210908  19 32   15.01  0.155  37.62 ECM GIM ECM 1 1 0   581.38   0
+S3B    57 20211005  19 32   14.64  0.168  36.75 ECM GIM ECM 1 1 0   581.01   0
+S3B    58 20211101  19 32   12.77  0.050  45.95 ECM GIM ECM 1 1 0   579.14   0
+S3B    59 20211128  19 32   11.06  0.268  33.90 ECM GIM ECM 1 1 0   577.43   0
+S3B    60 20211225  19 32   11.00  0.069  44.33 ECM GIM ECM 1 1 0   577.37   0
+S3B    61 20220121  19 32   10.58  0.044  37.95 ECM GIM ECM 1 1 0   576.95   0
+S3B    62 20220217  19 32   10.20  0.163  45.67 ECM GIM ECM 1 1 0   576.57   0
+S3B    63 20220316  19 32    8.22  0.261  29.48 ECM GIM ECM 1 1 0   574.59   0
+S3B    64 20220412  19 32    8.77  0.063  48.92 ECM GIM ECM 1 1 0   575.14   0
+S3B    65 20220509  19 32    8.63  0.062  46.85 ECM GIM ECM 1 1 0   575.00   0
+S3B    66 20220605  19 33    7.86  0.055  47.37 ECM GIM ECM 1 1 0   574.23   0
+S3B    67 20220702  19 33    6.89  0.299  37.41 ECM GIM ECM 1 1 0   573.26   0
+S3B    68 20220729  19 33   19.13 99.999  29.34 ECM GIM ECM 1 1 0   585.50   0
+S3B    69 20220825  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    70 20220921  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    71 20221018  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    72 20221114  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    73 20221211  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    74 20230107  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    75 20230203  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    76 20230302  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    77 20230329  19 33  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B    78 20230425  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    79 20230522  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    80 20230618  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    81 20230715  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    82 20230811  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    83 20230907  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    84 20231004  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    85 20231031  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    86 20231127  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    87 20231224  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    88 20240120  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    89 20240216  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    90 20240314  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    91 20240410  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    92 20240507  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    93 20240603  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    94 20240630  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    95 20240727  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    96 20240823  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    97 20240919  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    98 20241016  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B    99 20241112  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   100 20241209  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   101 20250105  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   102 20250201  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   103 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B   104 20250327  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   105 20250423  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   106 20250520  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   107 20250616  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   108 20250713  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   109 20250809  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   110 20250905  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   111 20251002  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   112 20251029  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   113 20251125  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   114 20251222  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   115 20260118  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   116 20260214  19 33    9.04 99.999  22.64 ECM GIM ECM 1 1 0   575.41   0
+S3B   117 20260313  19 33    6.31  0.310  19.63 ECM GIM ECM 1 1 0   572.68   0
+S3B   118 20260409  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   119 20260506  19 33   14.86  0.044  16.47 ECM GIM ECM 1 1 0   581.23   0
+S3B   120 20260602  19 33   -0.65  0.537  17.32 ECM GIM ECM 1 1 0   565.72   0
+S3B   121 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+S3B   122 20260726  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   123 20260822  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   124 20260918  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   125 20261015  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0
+S3B   126 20261111  19 33  999.99 99.999 999.99 N/A N/A N/A 1 1 0  9999.99   0

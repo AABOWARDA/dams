@@ -1,0 +1,142 @@
+ENV.2.1                    : Data Processing Version ID
+101437 Jebel Aulia         : Target database id number and name
+  13.446   32.599          : Latitude and longitude (degrees East) of target mid-point
+  13.515   13.376          : Latitude range of pass traversing target at which data is accepted
+ 242      121              : Satellite pass and revolution number designation
+           51              : Reference pass derived from Envisat cycle #
+            1              : Reference pass retracker selection (ocean=0, ice=1)
+  N/A                      : N/A Bias
+  N/A                      : N/A Bias
+  N/A                      : N/A Bias
+c
+c   Mean target height along the Reference Profile:
+c     (i.e. geodetic height wrt Topex ellipsoid)
+c     mean  = 381.20 m  std  = 0.04 m
+c
+c
+c   Shift from Topex ellipsoid to WGS84 ellipsoid:
+c     mean  = 0.70 m
+c
+c
+c   Geoid height along the Reference Profile:
+c     EGM96    mean  = -1.39 m  std  = 0.05 m
+c     EGM2008  mean  = -0.92 m  std  = 0.03 m
+c     EIGEN6C4 mean  = -0.97 m  std  = 0.04 m
+c
+c
+c   !! CONVERSION FACTORS !!
+c     (to shift from satellite product datum to an orthometric/mean sea level datum)
+c     (ADD this value to each elevation in the target product)
+c     EGM96     = 381.89 m  std  = 0.02 m
+c     EGM2008   = 381.42 m  std  = 0.02 m
+c     EIGEN6C4  = 381.47 m  std  = 0.02 m
+c
+Column 1: Satellite mission name
+Column 2: Satellite repeat cycle
+Column 3: Calendar year/month/day of along track observations traversing target
+Column 4: Hour of day at mid point of along track pass traversing target
+Column 5: Minutes of hour at mid point of along track pass traversing target
+Column 6: Target height variation with respect to ENVISAT reference pass mean level (meters, default=999.99)
+Column 7: Estimated error of target height variation with respect to reference mean level (meters, default=99.999)
+Column 8: Mean along track Ku-band backscatter coefficient (decibels, default=999.99)
+Column 9: Wet tropospheric correction applied to range observation (RAD=ENVISAT radiometer, ECM=ECMWF Operational model, MIX=combination, U/A=unavailable, N/A=not applicable)
+Column 10: Ionosphere correction applied to range observation (GIM=GPS model, U/A=unavailable, N/A=not applicable)
+Column 11: Dry tropospheric correction applied to range observation (ECM=ECMWF Operational model, U/A=unavailable, N/A=not applicable)
+Column 12: Instrument operating mode 1 (default=9)
+Column 13: Instrument operating mode 2 (default=9)
+Column 14: Flag for potential frozen surface (ice-on=1, ice-off or unknown=0)
+Column 15: Target height variation in EGM2008 datum (meters above mean sea level, default=9999.99)
+Column 16: Flag for ENVISAT data source (GDR=0)
+ENVI    1 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI    2 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI    3 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI    4 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI    5 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI    6 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI    7 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI    8 20020731   7 57   -1.38  0.043  32.43 RAD GIM ECM 9 9 0   380.04   0
+ENVI    9 20020904   7 57   -0.79  0.043  40.68 RAD GIM ECM 9 9 0   380.63   0
+ENVI   10 20021009   8 22   -0.31  0.043  43.41 ECM GIM ECM 9 9 0   381.11   0
+ENVI   11 20021113   7 57    0.28  0.045  32.10 RAD GIM ECM 9 9 0   381.70   0
+ENVI   12 20021218   8 17    0.23  0.043  38.56 RAD GIM ECM 9 9 0   381.65   0
+ENVI   13 20030122   7 57   -0.12  0.044  38.41 RAD GIM ECM 9 9 0   381.30   0
+ENVI   14 20030226   7 57   -0.31  0.043  38.87 RAD GIM ECM 9 9 0   381.11   0
+ENVI   15 20030402   7 57   -1.37  0.043  39.69 ECM GIM ECM 9 9 0   380.05   0
+ENVI   16 20030507   7 57   -3.38  0.062  22.95 ECM GIM ECM 9 9 0   378.04   0
+ENVI   17 20030611   7 57  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI   18 20030716   7 57   -2.20  0.045  31.02 ECM GIM ECM 9 9 0   379.22   0
+ENVI   19 20030820   7 58   -0.84  0.043  40.16 RAD GIM ECM 9 9 0   380.58   0
+ENVI   20 20030924   7 58   -0.19  0.043  38.17 RAD GIM ECM 9 9 0   381.23   0
+ENVI   21 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI   22 99999999  99 99  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI   23 20040107   7 58    0.01  0.049  32.55 RAD GIM ECM 9 9 0   381.43   0
+ENVI   24 20040211   7 57   -0.10  0.045  36.35 RAD GIM ECM 9 9 0   381.32   0
+ENVI   25 20040317   7 58   -0.54  0.052  27.60 RAD GIM ECM 9 9 0   380.88   0
+ENVI   26 20040421   7 57   -2.35  0.049  27.34 ECM GIM ECM 9 9 0   379.07   0
+ENVI   27 20040526   7 58   -3.62  0.054  21.80 ECM GIM ECM 9 9 0   377.80   0
+ENVI   28 20040630   7 58  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI   29 20040804   7 58   -1.11  0.046  35.86 RAD GIM ECM 9 9 0   380.31   0
+ENVI   30 20040908   7 58   -0.58  0.047  32.31 RAD GIM ECM 9 9 0   380.84   0
+ENVI   31 20041013   7 58   -0.01  0.053  34.03 RAD GIM ECM 9 9 0   381.41   0
+ENVI   32 20041117   7 58    0.13  0.045  43.82 RAD GIM ECM 9 9 0   381.55   0
+ENVI   33 20041222   7 57    0.06  0.042  42.79 RAD GIM ECM 9 9 0   381.48   0
+ENVI   34 20050126   7 57   -0.10  0.043  38.93 RAD GIM ECM 9 9 0   381.32   0
+ENVI   35 20050302   7 57   -0.45  0.053  38.28 RAD GIM ECM 9 9 0   380.97   0
+ENVI   36 20050406   7 58   -1.01  0.043  35.96 ECM GIM ECM 9 9 0   380.41   0
+ENVI   37 20050511   7 58   -2.85  0.044  23.27 ECM GIM ECM 9 9 0   378.57   0
+ENVI   38 20050615   7 58   -2.86  0.142  17.96 ECM GIM ECM 9 9 0   378.56   0
+ENVI   39 20050720   7 58   -2.23  0.043  27.16 ECM GIM ECM 9 9 0   379.19   0
+ENVI   40 20050824   7 58   -0.86  0.044  38.08 RAD GIM ECM 9 9 0   380.56   0
+ENVI   41 20050928   7 58   -0.28  0.044  38.92 RAD GIM ECM 9 9 0   381.14   0
+ENVI   42 20051102   7 58    0.09  0.049  34.07 RAD GIM ECM 9 9 0   381.51   0
+ENVI   43 20051207   7 57    0.13  0.043  39.71 RAD GIM ECM 9 9 0   381.55   0
+ENVI   44 20060111   7 57    0.21  0.042  39.71 RAD GIM ECM 9 9 0   381.63   0
+ENVI   45 20060215   7 57   -0.15  0.043  37.55 RAD GIM ECM 9 9 0   381.27   0
+ENVI   46 20060322   7 57   -0.55  0.044  35.69 RAD GIM ECM 9 9 0   380.87   0
+ENVI   47 20060426   7 57   -1.75  0.045  27.74 ECM GIM ECM 9 9 0   379.67   0
+ENVI   48 20060531   7 57  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI   49 20060705   7 58   -3.10  0.049  25.70 ECM GIM ECM 9 9 0   378.32   0
+ENVI   50 20060809   7 58   -1.16  0.051  27.52 RAD GIM ECM 9 9 0   380.26   0
+ENVI   51 20060913   7 57    0.00  0.042  44.80 RAD GIM ECM 9 9 0   381.42   0
+ENVI   52 20061018   7 57   -0.38  0.043  41.47 ECM GIM ECM 9 9 0   381.04   0
+ENVI   53 20061122   7 57    0.32  0.043  44.54 RAD GIM ECM 9 9 0   381.74   0
+ENVI   54 20061227   7 57    0.21  0.045  37.88 RAD GIM ECM 9 9 0   381.63   0
+ENVI   55 20070131   7 57  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+ENVI   56 20070307   7 57   -0.20  0.045  36.93 RAD GIM ECM 9 9 0   381.22   0
+ENVI   57 20070411   7 57   -1.23  0.043  35.74 ECM GIM ECM 9 9 0   380.19   0
+ENVI   58 20070516   7 57   -2.38  0.044  36.18 ECM GIM ECM 9 9 0   379.04   0
+ENVI   59 20070620   7 57   -3.23  0.091  21.64 ECM GIM ECM 9 9 0   378.19   0
+ENVI   60 20070725   7 57   -1.74  0.043  35.16 RAD GIM ECM 9 9 0   379.68   0
+ENVI   61 20070829   7 57   -0.79  0.043  36.57 RAD GIM ECM 9 9 0   380.63   0
+ENVI   62 20071003   7 57   -0.27  0.042  37.46 RAD GIM ECM 9 9 0   381.15   0
+ENVI   63 20071107   7 57   -0.14  0.043  39.57 ECM GIM ECM 9 9 0   381.28   0
+ENVI   64 20071212   7 57    0.20  0.043  37.22 RAD GIM ECM 9 9 0   381.62   0
+ENVI   65 20080116   7 57    0.28  0.043  36.86 RAD GIM ECM 9 9 0   381.70   0
+ENVI   66 20080220   7 57    0.22  0.043  36.85 RAD GIM ECM 9 9 0   381.64   0
+ENVI   67 20080326   7 57   -0.92  0.043  38.03 ECM GIM ECM 9 9 0   380.50   0
+ENVI   68 20080430   7 57   -2.43  0.059  28.92 ECM GIM ECM 9 9 0   378.99   0
+ENVI   69 20080604   7 57   -3.43  0.063  20.50 ECM GIM ECM 9 9 0   377.99   0
+ENVI   70 20080709   7 57   -2.71  0.049  25.91 ECM GIM ECM 9 9 0   378.71   0
+ENVI   71 20080813   7 57   -0.81  0.043  39.15 RAD GIM ECM 9 9 0   380.61   0
+ENVI   72 20080917   7 57   -0.39  0.043  41.27 RAD GIM ECM 9 9 0   381.03   0
+ENVI   73 20081022   7 57   -0.21  0.043  44.75 ECM GIM ECM 9 9 0   381.21   0
+ENVI   74 20081126   7 57    0.07  0.052  41.32 RAD GIM ECM 9 9 0   381.49   0
+ENVI   75 20081231   7 57    0.08  0.044  41.62 RAD GIM ECM 9 9 0   381.50   0
+ENVI   76 20090204   7 57    0.21  0.043  37.70 RAD GIM ECM 9 9 0   381.63   0
+ENVI   77 20090311   7 57    0.05  0.046  36.45 RAD GIM ECM 9 9 0   381.47   0
+ENVI   78 20090415   7 57   -1.45  0.043  37.41 ECM GIM ECM 9 9 0   379.97   0
+ENVI   79 20090520   7 57   -2.74  0.053  37.24 ECM GIM ECM 9 9 0   378.68   0
+ENVI   80 20090624   7 57   -3.41  0.049  20.62 ECM GIM ECM 9 9 0   378.01   0
+ENVI   81 20090729   7 57   -1.36  0.043  36.27 RAD GIM ECM 9 9 0   380.06   0
+ENVI   82 20090902   7 57   -0.54  0.043  45.13 RAD GIM ECM 9 9 0   380.88   0
+ENVI   83 20091007   7 57   -0.28  0.046  44.08 RAD GIM ECM 9 9 0   381.14   0
+ENVI   84 20091111   7 57    0.03  0.054  42.06 RAD GIM ECM 9 9 0   381.45   0
+ENVI   85 20091216   7 57    0.25  0.043  36.82 RAD GIM ECM 9 9 0   381.67   0
+ENVI   86 20100120   7 57   -0.15  0.043  36.39 RAD GIM ECM 9 9 0   381.27   0
+ENVI   87 20100224   7 57   -0.96  0.043  34.06 ECM GIM ECM 9 9 0   380.46   0
+ENVI   88 20100331   7 57   -1.78  0.044  28.82 ECM GIM ECM 9 9 0   379.64   0
+ENVI   89 20100505   7 57   -3.07  0.048  26.05 ECM GIM ECM 9 9 0   378.35   0
+ENVI   90 20100609   7 57   -3.66  0.076  19.68 ECM GIM ECM 9 9 0   377.76   0
+ENVI   91 20100714   7 57   -2.47  0.050  29.72 ECM GIM ECM 9 9 0   378.95   0
+ENVI   92 20100818   7 57   -0.75  0.043  34.24 RAD GIM ECM 9 9 0   380.67   0
+ENVI   93 20100922   7 57   -0.23  0.043  38.04 RAD GIM ECM 9 9 0   381.19   0

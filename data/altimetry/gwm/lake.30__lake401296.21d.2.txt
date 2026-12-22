@@ -1,0 +1,108 @@
+SWOT-NA.21d.2.0            : Data Processing Version ID
+401296 Millennium          : Target database id number and name
+  11.040   35.097          : Latitude and longitude (degrees East) of target mid-point
+  11.023   11.057          : Latitude range of pass traversing target at which data is accepted
+ 499      250              : Satellite pass and revolution number designation
+           10              : Reference pass derived from SWOT cycle #
+            1              : Reference pass retracker selection (ocean=0, ice=1)
+  N/A                      : N/A Bias
+  N/A                      : N/A Bias
+  N/A                      : N/A Bias
+c
+c   Mean target height along the Reference Profile:
+c     (i.e. geodetic height wrt Topex ellipsoid)
+c     mean  = 610.36 m  std  = 0.03 m
+c
+c
+c   Shift from Topex ellipsoid to WGS84 ellipsoid:
+c     mean  = 0.70 m
+c
+c
+c   Geoid height along the Reference Profile:
+c     EGM96    mean  = -5.21 m  std  = 0.01 m
+c     EGM2008  mean  = -5.93 m  std  = 0.01 m
+c     EIGEN6C4 mean  = -6.06 m  std  = 0.01 m
+c
+c
+c   !! CONVERSION FACTORS !!
+c     (to shift from satellite product datum to an orthometric/mean sea level datum)
+c     (ADD this value to each elevation in the target product)
+c     EGM96     = 614.86 m  std  = 0.02 m
+c     EGM2008   = 615.58 m  std  = 0.04 m
+c     EIGEN6C4  = 615.72 m  std  = 0.04 m
+c
+Column 1: Satellite mission name
+Column 2: Satellite repeat cycle
+Column 3: Calendar year/month/day of along track observations traversing target
+Column 4: Hour of day at mid point of along track pass traversing target
+Column 5: Minutes of hour at mid point of along track pass traversing target
+Column 6: Target height variation with respect to SWOT reference pass mean level (meters, default=999.99)
+Column 7: Estimated error of target height variation with respect to reference mean level (meters, default=99.999)
+Column 8: Mean along track Ku-band backscatter coefficient (decibels, default=999.99)
+Column 9: Wet tropospheric correction applied to range observation (RAD=SWOT radiometer, ECM=ECMWF Operational model, MIX=combination, U/A=unavailable, N/A=not applicable)
+Column 10: Ionosphere correction applied to range observation (GIM=GPS model, U/A=unavailable, N/A=not applicable)
+Column 11: Dry tropospheric correction applied to range observation (ECM=ECMWF Operational model, U/A=unavailable, N/A=not applicable)
+Column 12: Instrument operating mode 1 (default=9)
+Column 13: Instrument operating mode 2 (default=9)
+Column 14: Flag for potential frozen surface (ice-on=1, ice-off or unknown=0)
+Column 15: Target height variation in EGM2008 datum (meters above mean sea level, default=9999.99)
+Column 16: Flag for SWOT data source (GDR=0, IGDR=1)
+SWOT    1 20230808   1  3  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+SWOT    2 20230828  21 48  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+SWOT    3 20230918  18 33  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+SWOT    4 20231009  15 18    7.86  0.051  28.67 ECM GIM ECM 9 9 0   623.44   0
+SWOT    5 20231030  12  3    7.35  0.043  33.37 ECM GIM ECM 9 9 0   622.93   0
+SWOT    6 20231120   8 48    6.26  0.096  43.37 ECM GIM ECM 9 9 0   621.84   0
+SWOT    7 20231211   5 33    4.74  0.046  30.42 ECM GIM ECM 9 9 0   620.32   0
+SWOT    8 20240101   2 18    3.14  0.044  37.42 ECM GIM ECM 9 9 0   618.72   0
+SWOT    9 20240121  23  4    0.49  0.047  36.26 ECM GIM ECM 9 9 0   616.07   0
+SWOT   10 20240211  19 49    0.00  0.042  37.75 ECM GIM ECM 9 9 0   615.58   0
+SWOT   11 20240303  16 34   -0.52  0.043  36.02 ECM GIM ECM 9 9 0   615.06   0
+SWOT   12 20240324  13 19   -0.67  0.051  33.99 ECM GIM ECM 9 9 0   614.91   0
+SWOT   13 20240414  10  4   -1.18  0.081  25.43 ECM GIM ECM 9 9 0   614.40   0
+SWOT   14 20240505   6 49   -1.52  0.045  34.42 ECM GIM ECM 9 9 0   614.06   0
+SWOT   15 20240526   3 34   -1.56  0.043  33.88 ECM GIM ECM 9 9 0   614.02   0
+SWOT   16 20240616   0 19   -0.75  0.055  33.61 ECM GIM ECM 9 9 0   614.83   0
+SWOT   17 20240706  21  4    1.53  0.057  34.75 ECM GIM ECM 9 9 0   617.11   0
+SWOT   18 20240727  17 49    7.82  0.045  41.81 ECM GIM ECM 9 9 0   623.40   0
+SWOT   19 20240817  14 34   15.05  0.046  32.14 ECM GIM ECM 9 9 0   630.63   0
+SWOT   20 20240907  11 19  999.99 99.999 999.99 N/A N/A N/A 9 9 0  9999.99   0
+SWOT   21 20240928   8  5   19.83  0.043  19.03 ECM GIM ECM 9 9 0   635.41   0
+SWOT   22 20241019   4 50   20.01  0.043  25.57 ECM GIM ECM 9 9 0   635.59   0
+SWOT   23 20241109   1 35   19.68  0.043  26.05 ECM GIM ECM 9 9 0   635.26   0
+SWOT   24 20241129  22 20   19.61  0.042  28.75 ECM GIM ECM 9 9 0   635.19   0
+SWOT   25 20241220  19  5   19.73  0.042  33.04 ECM GIM ECM 9 9 0   635.31   0
+SWOT   26 20250110  15 50   19.63  0.060  27.98 ECM GIM ECM 9 9 0   635.21   0
+SWOT   27 20250131  12 35   19.67  0.043  25.79 ECM GIM ECM 9 9 0   635.25   0
+SWOT   28 20250221   9 20   18.84  0.073  24.53 ECM GIM ECM 9 9 0   634.42   0
+SWOT   29 20250314   6  5   18.11  0.089  33.06 ECM GIM ECM 9 9 0   633.69   0
+SWOT   30 20250404   2 50   16.25  0.106  30.93 ECM GIM ECM 9 9 0   631.83   0
+SWOT   31 20250424  23 35   16.62  0.042  47.79 ECM GIM ECM 9 9 0   632.20   0
+SWOT   32 20250515  20 20   14.71  0.046  19.31 ECM GIM ECM 9 9 0   630.29   0
+SWOT   33 20250605  17  5   13.68  0.057  32.75 ECM GIM ECM 9 9 0   629.26   0
+SWOT   34 20250626  13 51   13.27  0.044  19.49 ECM GIM ECM 9 9 0   628.85   0
+SWOT   35 20250717  10 36   13.88  0.043  23.61 ECM GIM ECM 9 9 0   629.46   0
+SWOT   36 20250807   7 21   15.76  0.170  24.10 ECM GIM ECM 9 9 0   631.34   0
+SWOT   37 20250828   4  6   19.92  0.042  23.87 ECM GIM ECM 9 9 0   635.50   0
+SWOT   38 20250918   0 51   19.93  0.043  20.74 ECM GIM ECM 9 9 0   635.51   0
+SWOT   39 20251008  21 36   19.63  0.042  26.19 ECM GIM ECM 9 9 0   635.21   0
+SWOT   40 20251029  18 21   19.70  0.046  22.69 ECM GIM ECM 9 9 0   635.28   0
+SWOT   41 20251119  15  6   20.05  0.042  23.64 ECM GIM ECM 9 9 0   635.63   0
+SWOT   42 20251210  11 51   19.75  0.044  22.70 ECM GIM ECM 9 9 0   635.33   0
+SWOT   43 20251231   8 36   19.70  0.044  26.39 ECM GIM ECM 9 9 0   635.28   0
+SWOT   44 20260121   5 21   19.30  0.062  33.85 ECM GIM ECM 9 9 0   634.88   0
+SWOT   45 20260211   2  6   17.61  0.052  33.11 ECM GIM ECM 9 9 0   633.19   0
+SWOT   46 20260303  22 51   16.15  0.053  32.86 ECM GIM ECM 9 9 0   631.73   0
+SWOT   47 20260324  19 37   14.55  0.060  29.85 ECM GIM ECM 9 9 0   630.13   0
+SWOT   48 20260414  16 22   13.18  0.042  53.48 ECM GIM ECM 9 9 0   628.76   0
+SWOT   49 20260505  13  7   11.32  0.043  27.52 ECM GIM ECM 9 9 0   626.90   0
+SWOT   50 20260526   9 52    9.28  0.057  19.54 ECM GIM ECM 9 9 0   624.86   0
+SWOT   51 20260616   6 37    7.86  0.055  22.29 ECM GIM ECM 9 9 0   623.44   0
+SWOT   52 20260707   3 22    6.63  0.043  31.19 ECM GIM ECM 9 9 0   622.21   0
+SWOT   53 20260728   0  7    7.36  0.066  31.31 ECM GIM ECM 9 9 0   622.94   0
+SWOT   54 20260817  20 52   10.79  0.049  19.55 ECM GIM ECM 9 9 0   626.37   0
+SWOT   55 20260907  17 37   14.17  0.087  27.15 ECM GIM ECM 9 9 0   629.75   0
+SWOT   56 20260928  14 22   16.46  0.073  24.13 ECM GIM ECM 9 9 0   632.04   0
+SWOT   57 20261019  11  7   16.77  0.057  21.15 ECM GIM ECM 9 9 0   632.35   0
+SWOT   58 20261109   7 52   16.39  0.080  35.02 ECM GIM ECM 9 9 0   631.97   1
+SWOT   59 20261130   4 37   15.93  0.046  33.30 ECM GIM ECM 9 9 0   631.51   1

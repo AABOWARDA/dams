@@ -1,53 +1,42 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1361, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1351, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1397, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1346, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1106, in _send_output
-    self.send(msg)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1044, in send
-    self.connect()
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1516, in connect
-    super().connect()
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py", line 1010, in connect
-    self.sock = self._create_connection(
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/socket.py", line 863, in create_connection
-    raise exceptions[0]
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/socket.py", line 848, in create_connection
-    sock.connect(sa)
-ConnectionRefusedError: [Errno 111] Connection refused
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/dams/dams/analysis/altimetry_fetch.py", line 44, in <module>
-    main()
-  File "/home/runner/work/dams/dams/analysis/altimetry_fetch.py", line 22, in main
-    txt = get(BASE + "LakesReservoirsCSV.txt")
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/dams/dams/analysis/altimetry_fetch.py", line 16, in get
-    with urllib.request.urlopen(req, timeout=60) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 519, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 536, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1404, in https_open
-    return self.do_open(http.client.HTTPSConnection, req,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 1364, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+got https://earth.gsfc.nasa.gov/gwm/zip/lake.10.tar.gz 320328354 bytes
+got https://earth.gsfc.nasa.gov/gwm/zip/lake.30.tar.gz 126631363 bytes
+kept lake.30__lake003924.27a.2.txt 14349
+kept lake.30__lake101437.35d.2.txt 10068
+kept lake.30__lake003924.27a.2.jpg 333663
+kept lake.30__lake101437.35d.2.jpg 271448
+kept lake.30__lake101296.27b.2.txt 12683
+kept lake.30__lake101296.27b.2.jpg 272381
+kept lake.30__lake001456.27a.2.txt 14260
+kept lake.30__lake004701.27a.2.txt 14346
+kept lake.30__lake001456.27a.2.jpg 323865
+kept lake.30__lake004701.27a.2.jpg 302745
+kept lake.30__lake001597.27b.2.txt 12766
+kept lake.30__lake000404.27b.2.txt 12766
+kept lake.30__lake001597.27b.2.jpg 297519
+kept lake.30__lake000404.27b.2.jpg 328078
+kept lake.30__lake006165.27b.2.txt 12683
+kept lake.30__lake006165.27b.2.jpg 316217
+kept lake.30__lake201437.27a.2.txt 14342
+kept lake.30__lake100403.27a.2.txt 14263
+kept lake.30__lake201437.27a.2.jpg 318902
+kept lake.30__lake100403.27a.2.jpg 339812
+kept lake.30__lake301437.27b.2.txt 12680
+kept lake.30__lake301437.27b.2.jpg 323039
+kept lake.30__lake301296.27a.2.txt 14342
+kept lake.30__lake301296.27a.2.jpg 308423
+kept lake.30__lake201296.27b.2.txt 12683
+kept lake.30__lake201296.27b.2.jpg 266731
+kept lake.30__lake401296.21d.2.txt 7378
+kept lake.30__lake401296.21d.2.jpg 274191
+kept lake.30__lake000544.21d.2.txt 7385
+kept lake.30__lake000544.21d.2.jpg 282751
+failed https://earth.gsfc.nasa.gov/gwm/zip/lake.27.tar.gz HTTP Error 400: Bad Request
+failed https://earth.gsfc.nasa.gov/gwm/zip/lake.21.tar.gz HTTP Error 400: Bad Request
+failed https://earth.gsfc.nasa.gov/gwm/zip/lake.35.tar.gz HTTP Error 400: Bad Request
+got https://har.gsfc.nasa.gov/pub/danu/power/Reservoir_data/GWM_HEP_reservoirs.tgz 4896147 bytes
+kept GWM_HEP_reservoirs__lake000404.27b.2.txt 12766
+kept GWM_HEP_reservoirs__lake001456.27a.2.txt 14260
+kept GWM_HEP_reservoirs__lake001597.27b.2.txt 12766
+kept GWM_HEP_reservoirs__lake004701.27a.2.txt 14346
+kept GWM_HEP_reservoirs__lake006165.27b.2.txt 12683
+2346 members listed

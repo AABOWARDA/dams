@@ -1,0 +1,38 @@
+name: basin
+
+# Abay (Blue Nile) sub-basins: monthly rain and potential evaporation from Earth Engine, then the natural-flow model.
+# Runs when data/basin/request.json is pushed, or from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["data/basin/request.json"]
+
+concurrency: { group: basin, cancel-in-progress: true }
+permissions: { contents: write }
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q earthengine-api numpy
+      - name: Earth Engine
+        env:
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+        run: python -u analysis/basin_forcing.py 2>&1 | tee data/basin/log.txt
+      - name: Natural-flow model
+        if: hashFiles('analysis/basin_model.py') != ''
+        run: python -u analysis/basin_model.py 2>&1 | tee -a data/basin/log.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/basin/*.json data/basin/log.txt
+          git commit -m "basin forcing $(date -u +%F)" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          echo "push failed"; exit 1

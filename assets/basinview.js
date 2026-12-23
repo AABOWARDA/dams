@@ -7,7 +7,7 @@
   const PCONF = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
   const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const NEW = [["karadobi", "p04", "Karadobi"], ["beko", "p03", "Beko Abo"], ["mandaya", "p11", "Upper Mandaya"]];
-  const LBL = { tana: "top", gerd: "left", karadobi: "right", beko: "top", mandaya: "bottom", fincha: "right", arjo: "right" };
+  const LBL = { tana: "top", gerd: "bottom", karadobi: "right", beko: "top", mandaya: "bottom", fincha: "right", arjo: "right" };
   const OFF = { top: [0, -8], bottom: [0, 8], left: [-8, 0], right: [8, 0] };
   const G = { map: null, tiles: null, zoneLayer: null, saved: [] };
   const $ = (id) => document.getElementById(id);
@@ -16,7 +16,7 @@
   const f2 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(2));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lab = (m) => MN[+m.slice(5) - 1] + " " + m.slice(0, 4);
-  const V = "202612231345";
+  const V = "202612231350";
 
   function layout(extra) {
     return Object.assign({

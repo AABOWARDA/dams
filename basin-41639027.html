@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/basinview.css?v=202612231300">
+<link rel="stylesheet" href="assets/basinview.css?v=202612231330">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-basic.min.js"></script>
 <style>
@@ -132,8 +132,9 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
   <div class="kpis" id="bsKpis"></div>
   <div class="row">
     <div class="panel">
-      <div class="bs-head"><h2>Rain this month compared with normal</h2>
-        <label class="note">Month <select id="bsMonth" class="bs-sel"></select></label></div>
+      <div class="bs-head"><h2>River network now</h2>
+        <div class="bs-ctl"><label class="note"><input type="checkbox" id="bsShade" checked> Shade areas by rain vs normal</label>
+        <label class="note">Month <select id="bsMonth" class="bs-sel"></select></label></div></div>
       <div id="bsMap"></div>
       <div class="legend-inline" id="bsMapLeg"></div>
     </div>
@@ -237,6 +238,6 @@ function setTheme(t, rerender=true){
 document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
-<script src="assets/basinview.js?v=202612231300"></script>
+<script src="assets/basinview.js?v=202612231330"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   const f2 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(2));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lab = (m) => MN[+m.slice(5) - 1] + " " + m.slice(0, 4);
-  const V = "202612231300";
+  const V = "202612231330";
 
   function layout(extra) {
     return Object.assign({
@@ -96,15 +96,22 @@
     }
     if (G.zoneLayer) G.map.removeLayer(G.zoneLayer);
     const i = +$("bsMonth").value, mo = +D.months[i].slice(5) - 1;
-    const grp = L.layerGroup();
+    const grp = L.layerGroup(), shade = $("bsShade").checked;
     D.F.zones.forEach((z) => {
       const p = (100 * z.rain_mm[i]) / (z.rainNorm[mo] || 1), low = z.rainNorm[mo] < 10;
       z.outline.forEach((poly) => {
         L.polygon(poly.map((ring) => ring.map((c) => [c[1], c[0]])), {
-          color: css("--text-secondary"), weight: 1, fillColor: low ? "#888" : anomColor(p), fillOpacity: 0.55
+          color: css("--text-muted"), weight: 1, dashArray: "3 3", fillColor: low ? "#888" : anomColor(p), fillOpacity: shade ? 0.45 : 0
         }).bindTooltip(`<b>${esc(z.name)}</b> area<br>Rain ${f1(z.rain_mm[i])} mm · normal ${f1(z.rainNorm[mo])} mm` + (low ? "<br>(dry month: % not shown)" : `<br>${Math.round(p)}% of normal`), { className: "bs-tip", sticky: true }).addTo(grp);
       });
     });
+    if (G.rivers) {
+      const qmax = Math.max(...G.rivers.lines.map((l) => l.q)), rc = document.documentElement.getAttribute("data-theme") === "dark" ? "#4cc3e6" : "#1f6fb2";
+      G.rivers.lines.slice().sort((a, b) => a.q - b.q).forEach((l) => {
+        L.polyline(l.c.map((c) => [c[1], c[0]]), { color: rc, weight: 0.8 + 7 * Math.sqrt(l.q / qmax), opacity: 0.9, lineCap: "round", interactive: l.q > 30 })
+          .bindTooltip(`Mean flow ${Math.round(l.q).toLocaleString("en")} m³/s · upstream ${l.up.toLocaleString("en")} km²`, { className: "bs-tip", sticky: true }).addTo(grp);
+      });
+    }
     D.M.nodes.forEach((x) => {
       const prop = x.kind === "proposed";
       const r = D.S[x.key === "arjo" ? "arjo_didessa" : x.key];
@@ -112,12 +119,15 @@
       L.circleMarker([x.lat, x.lon], {
         radius: x.key === "gerd" ? 10 : 7, weight: 2, color: prop ? "#f59e42" : "#fff", dashArray: prop ? "4 3" : null,
         fillColor: prop ? "transparent" : x.kind === "lake" ? "#4cc3e6" : css("--series-1"), fillOpacity: prop ? 0 : 0.9
-      }).bindTooltip(`<b>${esc(x.name)}</b>${prop ? " (proposed)" : ""}<br>Natural flow ${lab(D.months[i])}: ${f2(x.flow_bcm[i])} bcm` + (pct ? "<br>" + pct : ""), { className: "bs-tip" }).addTo(grp);
+      }).bindTooltip(`<b>${esc(x.name)}</b>${prop ? " (proposed)" : ""}${pct ? " · " + pct : ""}<br><span class="bs-tq">${f2(x.flow_bcm[i])} bcm in ${lab(D.months[i])}</span>`,
+        { className: "bs-tip bs-lbl", permanent: true, direction: x.key === "gerd" || x.key === "tana" ? "left" : "right", offset: [x.key === "gerd" || x.key === "tana" ? -8 : 8, 0] }).addTo(grp);
     });
     G.zoneLayer = grp.addTo(G.map);
     $("bsMapLeg").innerHTML = [["< 50%", "#b35806"], ["50–75", "#f1a340"], ["75–90", "#fee0b6"], ["90–110", "#d8daeb"], ["110–125", "#998ec3"], ["> 125%", "#542788"]]
       .map((c) => `<span><i class="sw band" style="background:${c[1]}"></i>${c[0]}</span>`).join("") +
-      `<span><i class="sw dot" style="border:2px dashed #f59e42"></i>Proposed dam</span>`;
+      `<span><i class="sw dot" style="border:2px dashed #f59e42"></i>Proposed dam</span>` +
+      (G.rivers ? `<span><i class="sw" style="background:var(--series-1);height:5px"></i>Line width = long-term mean flow</span>` : "");
+    $("bsMapLeg").querySelectorAll("span").forEach((e, k) => { if (k < 6) e.style.display = shade ? "" : "none"; });
   }
 
   function flowChart(D) {
@@ -365,13 +375,16 @@
   window.setTiles = setTiles;
   window.renderAll = renderAll;
 
+  const opt = (u) => fetch(u + "?v=" + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   Promise.all(["data/basin/abay_flow.json", "data/basin/abay_forcing.json", "data/vgauge/summary.json", "data/dams/proposed.json"]
-    .map((u) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); })))
-    .then(([M, F, Sm, P]) => {
+    .map((u) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); })).concat([opt("data/basin/abay_rivers.json")]))
+    .then(([M, F, Sm, P, Rv]) => {
+      G.rivers = Rv;
       const S = {}; Sm.reservoirs.forEach((r) => (S[r.key] = r));
       const D = (G.D = prep(M, F, S, P));
       $("bsMonth").innerHTML = D.months.slice(-24).map((m, k) => `<option value="${D.n - 24 + k}">${lab(m)}</option>`).reverse().join("");
       $("bsMonth").onchange = () => drawMap(D);
+      $("bsShade").onchange = () => drawMap(D);
       kpis(D); drawMap(D); flowChart(D); nodeTable(D); storeBars(D); scenSetup(D); methods(D); views();
     })
     .catch((e) => { $("bsKpis").innerHTML = `<div class="kpi">Could not load data: ${esc(e.message)}</div>`; });

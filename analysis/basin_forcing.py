@@ -43,6 +43,8 @@ def retry(fn, tries=5):
 def main():
     ee = init()
     req = json.load(open(os.path.join(OUT, "request.json")))
+    if req.get("skip_forcing"):
+        print("skip_forcing set: keeping abay_forcing.json"); return 0
     start = req.get("start", "1981-01")
     region = ee.Geometry.Rectangle(BBOX)
     hb = ee.FeatureCollection("WWF/HydroSHEDS/v1/Basins/hybas_12").filterBounds(region)

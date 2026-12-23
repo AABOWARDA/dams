@@ -25,6 +25,12 @@ jobs:
           EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
           EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
         run: python -u analysis/basin_forcing.py 2>&1 | tee data/basin/log.txt
+      - name: River network
+        env:
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+        run: cd analysis && python -u basin_rivers.py 2>&1 | tee -a ../data/basin/log.txt
       - name: Natural-flow model
         if: hashFiles('analysis/basin_model.py') != ''
         run: python -u analysis/basin_model.py 2>&1 | tee -a data/basin/log.txt

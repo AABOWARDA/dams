@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basin & scenarios — Abay (Blue Nile)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/basinview.css?v=202612231300">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-basic.min.js"></script>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9; --surface-1:#ffffff; --surface-2:#f0f2f5; --border:#e3e6eb;
+  --text-primary:#191919; --text-secondary:#5f6368; --text-muted:#8a8f98;
+  --grid:#eceef1; --axis:#c9cdd3;
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --band:#d9dde3; --band-line:#9aa1ab;
+  --accent:#1757ac;
+  --st-good:#0aac23; --st-warning:#fbb315; --st-serious:#f18a59; --st-critical:#dc3c3d; --st-stale:#9aa1ab;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#111214; --surface-1:#191919; --surface-2:#222326; --border:#2e3034;
+  --text-primary:#efefef; --text-secondary:#a3a3a3; --text-muted:#7d828a;
+  --grid:#2a2c30; --axis:#43464c;
+  --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --band:#34373c; --band-line:#6d737c;
+  --accent:#84b9f3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.5}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 18px 40px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font-size:23px;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--text-secondary);font-size:13px}
+.sub a,.methods a{color:var(--accent)}
+.btn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--surface-2)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
+.controls .lbl{color:var(--text-secondary);font-size:13px;margin-right:2px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:5px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.sep{width:1px;height:22px;background:var(--border);margin:0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:12.5px;color:var(--text-secondary)}
+.kpi .v{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:12px;color:var(--text-muted)}
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.panel h2{font-size:16px;margin:0 0 10px;font-weight:600}
+.panel h3{font-size:13.5px;margin:14px 0 4px;font-weight:600;color:var(--text-secondary)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.charts2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media (max-width:980px){.row,.charts2{grid-template-columns:1fr}}
+#map{height:380px;border-radius:10px;border:1px solid var(--border)}
+.alerts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.alerts li{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--surface-2);cursor:pointer;font-size:13.5px}
+.alerts li:hover{outline:1px solid var(--border)}
+.alerts .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:700}
+.alerts .grp{color:var(--text-secondary)}
+.alerts a{color:var(--text-primary)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 13px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .15s}
+.card:hover{border-color:var(--band-line)}
+.card.sel{border-color:var(--series-1);box-shadow:0 0 0 1px var(--series-1) inset}
+.card .t{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.card .nm{font-weight:600;font-size:15px}
+.card .gp{font-size:11.5px;color:var(--text-muted)}
+.card .lv{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.card .lv small{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.card .meta{font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;gap:6px}
+.card .say{font-size:12.5px;color:var(--text-primary)}
+.card .vol{font-size:12.5px;color:var(--text-secondary);border-top:1px dashed var(--border);padding-top:5px;margin-top:3px}
+.card .vol b{color:var(--text-primary);font-weight:600}
+.card svg{display:block;width:100%;height:40px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 9px 2px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-primary);white-space:nowrap}
+.badge .dot{width:9px;height:9px;border-radius:50%}
+.num{font-variant-numeric:tabular-nums}
+.detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start}
+.detail-head .nm{font-size:20px;font-weight:700}
+.detail-head .en{font-size:12.5px;color:var(--text-muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 6px}
+.fact{background:var(--surface-2);border-radius:9px;padding:7px 10px}
+.fact .k{font-size:11.5px;color:var(--text-secondary)}
+.fact .v{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.fact .s{font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.plain{font-size:14px;margin:6px 0 2px;padding:9px 12px;border-left:3px solid var(--series-1);background:var(--surface-2);border-radius:6px}
+.note{font-size:12.5px;color:var(--text-secondary)}
+.chart{width:100%;height:320px}
+.chart.sm{height:260px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{color:var(--text-secondary);font-weight:600;font-size:12px;cursor:pointer;user-select:none}
+td.r,th.r{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+.tablewrap{overflow-x:auto}
+.legend-inline{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-secondary);margin:4px 0 0}
+.legend-inline span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:3px;border-radius:2px}
+.sw.band{height:10px;width:14px;border-radius:3px}
+.sw.dot{height:10px;width:10px;border-radius:50%}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;font-size:13.5px;color:var(--text-secondary)}
+.glossary b{color:var(--text-primary)}
+.methods{font-size:13px;color:var(--text-secondary)}
+.methods li{margin-bottom:6px}
+footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
+.leaflet-container{font-family:inherit}
+</style>
+</head>
+<body>
+<script src="tabs.js?v=202612231300" data-tab="basin"></script>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Abay (Blue Nile) basin: natural flow, storage and scenarios</h1>
+    <div class="sub">Natural flow from a rain model, storage from satellites, and what the dams keep. Model calibration is <b>provisional</b> (see Methods).</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span class="note" id="bsUpd"></span>
+    <button class="btn" id="themeBtn" type="button">Dark mode</button>
+  </div>
+</header>
+<div class="bs-views" role="tablist" aria-label="Views">
+  <button class="chip" role="tab" id="vNow" aria-pressed="true" aria-selected="true">Basin now</button>
+  <button class="chip" role="tab" id="vScen" aria-pressed="false" aria-selected="false">Scenarios</button>
+</div>
+
+<section id="pNow">
+  <div class="kpis" id="bsKpis"></div>
+  <div class="row">
+    <div class="panel">
+      <div class="bs-head"><h2>Rain this month compared with normal</h2>
+        <label class="note">Month <select id="bsMonth" class="bs-sel"></select></label></div>
+      <div id="bsMap"></div>
+      <div class="legend-inline" id="bsMapLeg"></div>
+    </div>
+    <div class="panel">
+      <h2>GERD: natural inflow and what was let through</h2>
+      <div class="note">Monthly. Release = natural inflow − net evaporation from the lake − change in storage (satellites).</div>
+      <div id="bsFlow" class="chart"></div>
+      <div class="legend-inline">
+        <span><i class="sw" style="background:var(--band-line)"></i>Natural inflow (rain model)</span>
+        <span><i class="sw" style="background:var(--series-1)"></i>Released (computed)</span>
+        <span><i class="sw band" style="background:var(--series-2);opacity:.45"></i>Stored in the lake</span>
+      </div>
+      <div class="plain" id="bsHeld"></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="panel">
+      <h2>Natural flow at each point</h2>
+      <div class="tablewrap"><table id="bsNodes"><thead><tr>
+        <th>Point</th><th>Status</th><th class="r">Catchment km²</th><th class="r">Last month (bcm)</th><th class="r">% of normal</th><th class="r">Last 12 months</th><th class="r">Normal year</th>
+      </tr></thead><tbody></tbody></table></div>
+      <div class="note">Normal = 1991–2020 mean of the model. Flow without any dam, so it is what would reach each point naturally.</div>
+    </div>
+    <div class="panel">
+      <h2>Storage in the basin's reservoirs</h2>
+      <div id="bsStore"></div>
+      <div class="note">From tab 2 (virtual gauges). Proposed dams are shown on the map with dashed circles.</div>
+    </div>
+  </div>
+</section>
+
+<section id="pScen" hidden>
+  <div class="bs-scen">
+    <aside class="panel bs-build">
+      <h2>Build a scenario</h2>
+      <div class="note">Like the USBR 24-Month Study (dry / most probable / wet runs) and the Nile Basin DSS scenario manager.</div>
+      <fieldset><legend>1 · Rain and inflow</legend>
+        <label><input type="radio" name="hy" value="dry" checked> <span id="lbDry">Dry year</span></label>
+        <label><input type="radio" name="hy" value="median"> <span id="lbMed">Median year</span></label>
+        <label><input type="radio" name="hy" value="wet"> <span id="lbWet">Wet year</span></label>
+        <label><input type="radio" name="hy" value="year"> Repeat a past year <select id="hyYear" class="bs-sel"></select></label>
+        <label><input type="radio" name="hy" value="dry5"> <span id="lbDry5">Driest 5 years in a row</span></label>
+      </fieldset>
+      <fieldset><legend>2 · How GERD is run</legend>
+        <select id="rule" class="bs-sel bs-wide">
+          <option value="observed">Repeat what we observed (last 2 years)</option>
+          <option value="fixed">Release a fixed volume each year</option>
+          <option value="fill">Fill first, then pass the inflow</option>
+        </select>
+        <label class="bs-sub" id="fixWrap">Yearly release <input id="fixBcm" type="number" min="5" max="80" step="0.5" class="bs-num"> bcm</label>
+        <label class="bs-sub" id="minWrap" hidden>Lowest monthly release <input id="minBcm" type="number" min="0" max="8" step="0.1" class="bs-num"> bcm</label>
+      </fieldset>
+      <fieldset><legend>3 · New dams upstream filling</legend>
+        <div id="newDams"></div>
+        <label class="bs-sub">Each fills over <select id="fillYrs" class="bs-sel"><option>3</option><option selected>5</option><option>7</option></select> years</label>
+      </fieldset>
+      <div class="bs-actions">
+        <button class="btn bs-run" id="runBtn" type="button">Run</button>
+        <button class="btn" id="saveBtn" type="button">Save to table</button>
+      </div>
+    </aside>
+    <div class="bs-out">
+      <div class="row">
+        <div class="panel"><h2 id="lvTitle">GERD level</h2>
+          <div class="note">Band = dry to wet year with the same rule and dams. Line = your scenario.</div>
+          <div id="scLevel" class="chart sm"></div></div>
+        <div class="panel"><h2>Flow reaching Sudan, by year</h2>
+          <div class="note">GERD release, compared with the natural flow of the same years.</div>
+          <div id="scYear" class="chart sm"></div></div>
+      </div>
+      <div class="panel">
+        <div class="bs-head"><h2>Saved scenarios side by side</h2><button class="btn" id="clrBtn" type="button">Clear</button></div>
+        <div class="tablewrap"><table id="scTab"><thead><tr>
+          <th>Scenario</th><th class="r">GERD level at end (m)</th><th class="r">Flow to Sudan (bcm/yr)</th><th class="r">Natural (bcm/yr)</th><th class="r">Change</th><th class="r">Lowest month (bcm)</th><th class="r">Held in new dams (bcm)</th>
+        </tr></thead><tbody></tbody></table></div>
+        <div class="note" id="scNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:14px">
+  <h2>Methods and limits</h2>
+  <ul class="methods" id="bsMethods"></ul>
+</section>
+<footer>Data: CHIRPS rain, TerraClimate evaporation, HydroBASINS, Sentinel-1/Sentinel-2 storage (tab 2). Planned dam capacities from the ministry list.</footer>
+</div>
+<script>
+// theme
+(function(){
+  let t = null; try{ t = localStorage.getItem("lakes-theme-v2"); }catch(e){}
+  if(!t) t = "dark";
+  setTheme(t, false);
+})();
+function setTheme(t, rerender=true){
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("themeBtn").textContent = t==="dark" ? "Light mode" : "Dark mode";
+  try{ localStorage.setItem("lakes-theme-v2", t); }catch(e){}
+  if(rerender){ setTiles(); renderAll(); }
+}
+document.getElementById("themeBtn").onclick = () =>
+  setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
+</script>
+<script src="assets/basinview.js?v=202612231300"></script>
+</body>
+</html>

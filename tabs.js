@@ -1,10 +1,11 @@
-/* Shared tab bar for the five pages. Edit the list here only. */
+/* Shared tab bar for the platform pages. Edit the list here only. */
 (function(){
   var T=[
     ["news","news-65723439.html","الأخبار","News"],
     ["lakes","lakes-87848805.html","البحيرات والخزانات","Lakes & reservoirs"],
     ["rivers","review-35972177.html","التغيرات حول الأنهار","River change sites"],
-    ["dams","dams-79254610.html","كل السدود","All dams"]];
+    ["dams","dams-79254610.html","كل السدود","All dams"],
+    ["basin","basin-41639027.html","الحوض والسيناريوهات","Basin & scenarios"]];
   var me=document.currentScript.getAttribute("data-tab"), ar=(document.documentElement.lang||"").slice(0,2)==="ar";
   var css=document.createElement("style");
   css.textContent=".tabbar{position:sticky;top:0;z-index:2000;background:#070b10;border-bottom:1px solid #26323d;font:600 15px/1.2 system-ui,'Segoe UI',Cairo,Tahoma,sans-serif}"+

@@ -1,0 +1,24 @@
+/* Tab 5: basin & scenarios. Uses the page's theme variables. */
+.bs-views{display:flex;gap:8px;margin:0 0 14px}
+.bs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bs-head h2{margin:0}
+.bs-sel{font:inherit;font-size:13px;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:7px;padding:4px 6px}
+.bs-wide{width:100%;padding:7px}
+.bs-num{font:inherit;font-size:13px;width:72px;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:7px;padding:4px 6px}
+#bsMap{height:420px;border-radius:10px;border:1px solid var(--border)}
+.bs-scen{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}
+@media (max-width:980px){.bs-scen{grid-template-columns:1fr}}
+.bs-build{display:flex;flex-direction:column;gap:12px;font-size:13.5px;align-self:start}
+.bs-build fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bs-build legend{font-size:12px;color:var(--text-secondary);margin-bottom:4px;font-weight:600}
+.bs-build label{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bs-sub{color:var(--text-secondary);font-size:13px}
+.bs-actions{display:flex;gap:8px}
+.bs-run{background:var(--series-1);color:#fff;border-color:var(--series-1);font-weight:600;flex:1}
+.bs-run:hover{background:var(--series-1);filter:brightness(1.08)}
+.bs-out{min-width:0}
+.bs-bar{display:grid;grid-template-columns:120px minmax(0,1fr) 130px;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.bs-bar .tr{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.bs-bar .tr i{display:block;height:100%;background:var(--series-1);border-radius:5px}
+.bs-bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.bs-tip{font:12px/1.4 Inter,system-ui,sans-serif}

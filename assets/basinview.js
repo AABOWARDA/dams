@@ -7,6 +7,8 @@
   const PCONF = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
   const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const NEW = [["karadobi", "p04", "Karadobi"], ["beko", "p03", "Beko Abo"], ["mandaya", "p11", "Upper Mandaya"]];
+  const LBL = { tana: "top", gerd: "left", karadobi: "right", beko: "top", mandaya: "bottom", fincha: "right", arjo: "right" };
+  const OFF = { top: [0, -8], bottom: [0, 8], left: [-8, 0], right: [8, 0] };
   const G = { map: null, tiles: null, zoneLayer: null, saved: [] };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -14,7 +16,7 @@
   const f2 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(2));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lab = (m) => MN[+m.slice(5) - 1] + " " + m.slice(0, 4);
-  const V = "202612231330";
+  const V = "202612231345";
 
   function layout(extra) {
     return Object.assign({
@@ -91,7 +93,9 @@
 
   function drawMap(D) {
     if (!G.map) {
-      G.map = L.map("bsMap", { scrollWheelZoom: false }).setView([10.2, 36.8], 6);
+      G.map = L.map("bsMap", { scrollWheelZoom: false, zoomSnap: 0.25 });
+      const pts = []; D.F.zones.forEach((z) => z.outline.forEach((p) => p[0].forEach((c) => pts.push([c[1], c[0]]))));
+      G.map.fitBounds(L.latLngBounds(pts).pad(0.04));
       setTiles();
     }
     if (G.zoneLayer) G.map.removeLayer(G.zoneLayer);
@@ -119,8 +123,8 @@
       L.circleMarker([x.lat, x.lon], {
         radius: x.key === "gerd" ? 10 : 7, weight: 2, color: prop ? "#f59e42" : "#fff", dashArray: prop ? "4 3" : null,
         fillColor: prop ? "transparent" : x.kind === "lake" ? "#4cc3e6" : css("--series-1"), fillOpacity: prop ? 0 : 0.9
-      }).bindTooltip(`<b>${esc(x.name)}</b>${prop ? " (proposed)" : ""}${pct ? " · " + pct : ""}<br><span class="bs-tq">${f2(x.flow_bcm[i])} bcm in ${lab(D.months[i])}</span>`,
-        { className: "bs-tip bs-lbl", permanent: true, direction: x.key === "gerd" || x.key === "tana" ? "left" : "right", offset: [x.key === "gerd" || x.key === "tana" ? -8 : 8, 0] }).addTo(grp);
+      }).bindTooltip(`<b>${esc(x.name)}</b>${prop ? " (proposed)" : ""}${pct ? " · " + pct : ""}<br><span class="bs-tq">${f2(x.flow_bcm[i])} bcm natural flow</span>`,
+        { className: "bs-tip bs-lbl", permanent: true, direction: LBL[x.key] || "right", offset: OFF[LBL[x.key] || "right"] }).addTo(grp);
     });
     G.zoneLayer = grp.addTo(G.map);
     $("bsMapLeg").innerHTML = [["< 50%", "#b35806"], ["50–75", "#f1a340"], ["75–90", "#fee0b6"], ["90–110", "#d8daeb"], ["110–125", "#998ec3"], ["> 125%", "#542788"]]

@@ -1,0 +1,37 @@
+group MerebGash_v2gaps_2024-12_2026-11: 4 tiles
+  pass1: 4/4 tiles, 14 s
+pass1 errors: 0 []
+alpha = 0.1096 from 109932 pixel-observations
+  pass2: 4/4 tiles, 16 s
+pass2 errors: 0
+Otsu = -0.320; threshold used = 0.000
+  pass3: 4/4 tiles, 5 s
+{
+ "group": "MerebGash_v2gaps_2024-12_2026-11",
+ "tiles": 4,
+ "tiles_ok": 4,
+ "errors": [],
+ "alpha": 0.1096352810911179,
+ "otsu": -0.31999999999999995,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 109932,
+ "corridor_km2": 21.1,
+ "built_base_ha": 35.4,
+ "built_comp_ha": 40.2,
+ "new_ha": 2.8,
+ "polygons": 3,
+ "minutes": 0.6
+}
+MerebGash_v2gaps_2024-12_2026-11: 3 polygons, 0 kept

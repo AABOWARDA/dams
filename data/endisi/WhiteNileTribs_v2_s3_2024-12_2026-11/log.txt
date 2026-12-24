@@ -1,0 +1,53 @@
+group WhiteNileTribs_v2_s3_2024-12_2026-11: 44 tiles
+  pass1: 10/44 tiles, 16 s
+  pass1: 20/44 tiles, 24 s
+  pass1: 30/44 tiles, 24 s
+  pass1: 40/44 tiles, 39 s
+  pass1: 44/44 tiles, 39 s
+pass1 errors: 0 []
+alpha = 0.0550 from 1259784 pixel-observations
+  pass2: 10/44 tiles, 7 s
+  pass2: 20/44 tiles, 9 s
+  pass2: 30/44 tiles, 13 s
+  pass2: 40/44 tiles, 15 s
+  pass2: 44/44 tiles, 20 s
+pass2 errors: 0
+Otsu = -0.340; threshold used = 0.000
+  pass3: 10/44 tiles, 5 s
+  pass3: 20/44 tiles, 14 s
+  pass3: 30/44 tiles, 21 s
+  pass3: 40/44 tiles, 22 s
+  pass3: 44/44 tiles, 22 s
+{
+ "group": "WhiteNileTribs_v2_s3_2024-12_2026-11",
+ "tiles": 44,
+ "tiles_ok": 44,
+ "errors": [],
+ "alpha": 0.05495982907699123,
+ "otsu": -0.33999999999999997,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 1259784,
+ "corridor_km2": 248.3,
+ "built_base_ha": 142.8,
+ "built_comp_ha": 202.6,
+ "new_ha": 31.0,
+ "polygons": 12,
+ "minutes": 1.4
+}
+WhiteNileTribs_v2_s3_2024-12_2026-11: 12 polygons, 4 kept
+  site 1: 9.6435, 34.3841, 2.20 ha, bare/built rise
+  site 2: 10.3875, 34.2962, 1.73 ha, trees cleared, stays bare in rains
+  site 3: 9.6833, 34.4332, 1.38 ha, bare/built rise
+  site 4: 9.6779, 34.4202, 0.59 ha, bare/built rise

@@ -211,7 +211,8 @@ def run_all(fn, tiles, *a):
 def main():
     req = json.load(open(os.environ.get("REQUEST") or os.path.join(DATA, "request.json")))
     group = req["group"]
-    allt = json.load(open(os.path.join(DATA, "tiles_corridor.geojson")))["features"]
+    # corridor file: the first network by default; "tiles_corridor_v2.geojson" for the v2 additions
+    allt = json.load(open(os.path.join(DATA, os.path.basename(req.get("corridor") or "tiles_corridor.geojson"))))["features"]
     want = set(req["tiles"])
     tiles = [dict(f, id=f["properties"]["tile_id"]) for f in allt if f["properties"]["tile_id"] in want]
     print(f"group {group}: {len(tiles)} tiles", flush=True)

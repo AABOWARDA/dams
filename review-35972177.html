@@ -248,6 +248,7 @@ function render(){
     c.innerHTML=`<header><h2>Site <span class="num">${x.n}</span></h2>
       <span class="meta num">${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</span>
       <span class="meta">${x.area_ha.toFixed(1)} ha · ${RULE[x.rule]||x.rule}</span>
+      ${x.river_conf?`<span class="meta">${x.river?x.river+' · ':''}${x.river_conf==='Low'?'<b style="color:#e8a23a">river course uncertain (v2, flat terrain): check the channel on the image</b>':'river course: '+x.river_conf+' confidence (v2)'}</span>`:''}
       <span class="meta"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wb}" target="_blank" rel="noopener">Esri Wayback</a> · <a href="#" class="s2l">Sentinel‑2 timeline</a></span>
       ${(()=>{const o=newsNear(x);return o.length?`<span class="meta" style="flex-basis:100%">In the news within 30 km: ${o.map(({n,d})=>`<a href="news-65723439.html?site=${encodeURIComponent(n.id)}">${n.en||n.ar}</a> ${Math.round(d)} km (${n.n} items)`).join(' · ')}</span>`:''})()}</header>
       <div class="imgs">${x.images.map((im,i)=>`<figure><div class="pic" role="button" tabindex="0" aria-label="Enlarge ${im.label}"><span class="tag ${i<2?'b':'a'}">${i<2?'Before':'After'}</span>
@@ -300,7 +301,7 @@ async function initMap(){
   try{[R,T,V]=await Promise.all(['map/runs.json','map/tiles.json','map/rivers.geojson'].map(u=>fetch(BASE+u,{cache:'no-store'}).then(r=>r.json())))}
   catch(e){$('legend').innerHTML='<li style="color:var(--mute)">Map layers could not be loaded.</li>';return}
   RUNS=R.runs;TILES=T;
-  const main=Object.keys(RUNS).filter(g=>g.includes('_all_')).sort((a,b)=>short(a).localeCompare(short(b)));
+  const main=Object.keys(RUNS).filter(g=>g.includes('_all_')||g.includes('_v2')).sort((a,b)=>short(a).localeCompare(short(b)));
   main.forEach((g,i)=>{COL[g]=PAL[i%PAL.length];RUNS[g].tiles.forEach(t=>{if(!T2R[t])T2R[t]=g})});
   const ext=L.layerGroup(main.map(g=>L.polygon(RUNS[g].tiles.filter(t=>TILES[t]).map(t=>TILES[t].map(ll)),{pane:'ext',stroke:false,fillColor:COL[g],fillOpacity:.17,interactive:false}))).addTo(MAP);
   const riv=L.geoJSON(V,{pane:'riv',interactive:false,style:f=>({color:COL[T2R[f.properties.t]]||'#8aa0aa',weight:1.6,opacity:.95})}).addTo(MAP);
@@ -324,7 +325,7 @@ function highlightRun(g){
   hiLayer=L.featureGroup().addTo(MAP);
   const rings=RUNS[g].tiles.filter(t=>TILES[t]).map(t=>TILES[t].map(ll));
   if(rings.length)L.polygon(rings,{pane:'hi',stroke:false,fillColor:'#ffffff',fillOpacity:.22,interactive:false}).addTo(hiLayer);
-  if(!g.includes('_all_'))RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:6,color:'#fff',weight:1.2,fillColor:'#ffb000',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(hiLayer));
+  if(!g.includes('_all_')&&!g.includes('_v2'))RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:6,color:'#fff',weight:1.2,fillColor:'#ffb000',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(hiLayer));
   document.querySelectorAll('#legend button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
   if(fitNext&&rings.length){MAP.fitBounds(hiLayer.getBounds(),{padding:[24,24],maxZoom:11});fitNext=false;$('map').scrollIntoView({behavior:'smooth',block:'center'})}
 }

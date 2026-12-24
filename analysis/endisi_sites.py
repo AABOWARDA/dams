@@ -148,6 +148,19 @@ def main():
                       "area_ha": round(s["area_ha"], 2), "tile_id": s["tile_id"], "rule": s["rule"],
                       "metrics": s["m"], "images": imgs, "window_m": 2 * HALF_M})
         print(f"  site {n}: {lat:.4f}, {lon:.4f}, {s['area_ha']:.2f} ha, {s['rule']}", flush=True)
+    if req.get("rivers_file"):   # v2 runs: name and confidence of the nearest river course
+        from shapely.strtree import STRtree
+        from shapely.geometry import Point
+        rf = json.load(open(os.path.join(DATA, os.path.normpath(req["rivers_file"]).lstrip("./"))))["features"]
+        rg = [shape(f["geometry"]) for f in rf]
+        rt = STRtree(rg)
+        for st in sites:
+            pt = Point(st["lon"], st["lat"])
+            near = [int(i) for i in rt.query(pt.buffer(0.01))]
+            if near:
+                j = min(near, key=lambda i: rg[i].distance(pt))
+                st["river"] = rf[j]["properties"].get("name")
+                st["river_conf"] = rf[j]["properties"].get("conf")
     json.dump({"group": group, "label": req.get("label", group), "base": summ["base"], "comp": summ["comp"], "thr": summ["thr_used"],
                "tiles": summ["tiles"], "polygons": len(polys), "kept_polygons": len(kept),
                "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "sites": sites},

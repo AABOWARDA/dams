@@ -1,0 +1,43 @@
+group MerebGash_v2gaps_s3_2024-12_2026-11: 27 tiles
+  pass1: 10/27 tiles, 25 s
+  pass1: 20/27 tiles, 25 s
+  pass1: 27/27 tiles, 26 s
+pass1 errors: 0 []
+alpha = 0.1202 from 1053088 pixel-observations
+  pass2: 10/27 tiles, 10 s
+  pass2: 20/27 tiles, 13 s
+  pass2: 27/27 tiles, 13 s
+pass2 errors: 0
+Otsu = -0.340; threshold used = 0.000
+  pass3: 10/27 tiles, 4 s
+  pass3: 20/27 tiles, 11 s
+  pass3: 27/27 tiles, 18 s
+{
+ "group": "MerebGash_v2gaps_s3_2024-12_2026-11",
+ "tiles": 27,
+ "tiles_ok": 27,
+ "errors": [],
+ "alpha": 0.12015943708464766,
+ "otsu": -0.33999999999999997,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 1053088,
+ "corridor_km2": 202.4,
+ "built_base_ha": 261.5,
+ "built_comp_ha": 263.1,
+ "new_ha": 5.5,
+ "polygons": 0,
+ "minutes": 1.0
+}
+MerebGash_v2gaps_s3_2024-12_2026-11: 0 polygons, 0 kept

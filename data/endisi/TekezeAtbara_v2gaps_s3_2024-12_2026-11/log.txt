@@ -1,0 +1,55 @@
+group TekezeAtbara_v2gaps_s3_2024-12_2026-11: 61 tiles
+  pass1: 10/61 tiles, 21 s
+  pass1: 20/61 tiles, 25 s
+  pass1: 30/61 tiles, 39 s
+  pass1: 40/61 tiles, 55 s
+  pass1: 50/61 tiles, 56 s
+  pass1: 60/61 tiles, 94 s
+  pass1: 61/61 tiles, 94 s
+pass1 errors: 0 []
+alpha = 0.0851 from 1454126 pixel-observations
+  pass2: 10/61 tiles, 74 s
+  pass2: 20/61 tiles, 74 s
+  pass2: 30/61 tiles, 74 s
+  pass2: 40/61 tiles, 74 s
+  pass2: 50/61 tiles, 74 s
+  pass2: 60/61 tiles, 74 s
+  pass2: 61/61 tiles, 74 s
+pass2 errors: 0
+Otsu = -0.330; threshold used = 0.000
+  pass3: 10/61 tiles, 29 s
+  pass3: 20/61 tiles, 29 s
+  pass3: 30/61 tiles, 29 s
+  pass3: 40/61 tiles, 42 s
+  pass3: 50/61 tiles, 48 s
+  pass3: 60/61 tiles, 50 s
+  pass3: 61/61 tiles, 50 s
+{
+ "group": "TekezeAtbara_v2gaps_s3_2024-12_2026-11",
+ "tiles": 61,
+ "tiles_ok": 61,
+ "errors": [],
+ "alpha": 0.08506350974618088,
+ "otsu": -0.32999999999999996,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 1454126,
+ "corridor_km2": 281.4,
+ "built_base_ha": 456.4,
+ "built_comp_ha": 527.3,
+ "new_ha": 9.2,
+ "polygons": 1,
+ "minutes": 3.6
+}
+TekezeAtbara_v2gaps_s3_2024-12_2026-11: 1 polygons, 0 kept

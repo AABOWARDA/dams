@@ -1,0 +1,220 @@
+group Abay_v2gaps_s3_2024-12_2026-11: 375 tiles
+  pass1: 10/375 tiles, 16 s
+  pass1: 20/375 tiles, 17 s
+  pass1: 30/375 tiles, 24 s
+  pass1: 40/375 tiles, 40 s
+  pass1: 50/375 tiles, 45 s
+  pass1: 60/375 tiles, 45 s
+  pass1: 70/375 tiles, 64 s
+  pass1: 80/375 tiles, 73 s
+  pass1: 90/375 tiles, 105 s
+  pass1: 100/375 tiles, 107 s
+  pass1: 110/375 tiles, 107 s
+  pass1: 120/375 tiles, 116 s
+  pass1: 130/375 tiles, 127 s
+  pass1: 140/375 tiles, 127 s
+  pass1: 150/375 tiles, 172 s
+  pass1: 160/375 tiles, 172 s
+  pass1: 170/375 tiles, 172 s
+  pass1: 180/375 tiles, 172 s
+  pass1: 190/375 tiles, 172 s
+  pass1: 200/375 tiles, 184 s
+  pass1: 210/375 tiles, 192 s
+  pass1: 220/375 tiles, 192 s
+  pass1: 230/375 tiles, 197 s
+  pass1: 240/375 tiles, 216 s
+  pass1: 250/375 tiles, 216 s
+  pass1: 260/375 tiles, 226 s
+  pass1: 270/375 tiles, 232 s
+  pass1: 280/375 tiles, 239 s
+  pass1: 290/375 tiles, 241 s
+  pass1: 300/375 tiles, 255 s
+  pass1: 310/375 tiles, 287 s
+  pass1: 320/375 tiles, 287 s
+  pass1: 330/375 tiles, 287 s
+  pass1: 340/375 tiles, 287 s
+  pass1: 350/375 tiles, 287 s
+  pass1: 360/375 tiles, 295 s
+  pass1: 370/375 tiles, 308 s
+  pass1: 375/375 tiles, 329 s
+pass1 errors: 0 []
+alpha = 0.0569 from 10691306 pixel-observations
+  pass2: 10/375 tiles, 17 s
+  pass2: 20/375 tiles, 23 s
+  pass2: 30/375 tiles, 32 s
+  pass2: 40/375 tiles, 42 s
+  pass2: 50/375 tiles, 49 s
+  pass2: 60/375 tiles, 71 s
+  pass2: 70/375 tiles, 71 s
+  pass2: 80/375 tiles, 77 s
+  pass2: 90/375 tiles, 82 s
+  pass2: 100/375 tiles, 88 s
+  pass2: 110/375 tiles, 94 s
+  pass2: 120/375 tiles, 105 s
+  pass2: 130/375 tiles, 112 s
+  pass2: 140/375 tiles, 114 s
+  pass2: 150/375 tiles, 134 s
+  pass2: 160/375 tiles, 137 s
+  pass2: 170/375 tiles, 139 s
+  pass2: 180/375 tiles, 145 s
+  pass2: 190/375 tiles, 149 s
+  pass2: 200/375 tiles, 155 s
+  pass2: 210/375 tiles, 171 s
+  pass2: 220/375 tiles, 171 s
+  pass2: 230/375 tiles, 175 s
+  pass2: 240/375 tiles, 184 s
+  pass2: 250/375 tiles, 185 s
+  pass2: 260/375 tiles, 193 s
+  pass2: 270/375 tiles, 203 s
+  pass2: 280/375 tiles, 207 s
+  pass2: 290/375 tiles, 230 s
+  pass2: 300/375 tiles, 230 s
+  pass2: 310/375 tiles, 254 s
+  pass2: 320/375 tiles, 254 s
+  pass2: 330/375 tiles, 254 s
+  pass2: 340/375 tiles, 254 s
+  pass2: 350/375 tiles, 258 s
+  pass2: 360/375 tiles, 260 s
+  pass2: 370/375 tiles, 266 s
+  pass2: 375/375 tiles, 270 s
+pass2 errors: 0
+Otsu = -0.320; threshold used = 0.000
+  pass3: 10/375 tiles, 25 s
+  pass3: 20/375 tiles, 25 s
+  pass3: 30/375 tiles, 35 s
+  pass3: 40/375 tiles, 47 s
+  pass3: 50/375 tiles, 52 s
+  pass3: 60/375 tiles, 62 s
+  pass3: 70/375 tiles, 75 s
+  pass3: 80/375 tiles, 91 s
+  pass3: 90/375 tiles, 100 s
+  pass3: 100/375 tiles, 111 s
+  pass3: 110/375 tiles, 116 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py:335: UserWarning: Your project has exceeded its noncommercial compute quota and is now in restricted mode. Visit https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode to learn more.
+  warnings.warn(
+  pass3: 120/375 tiles, 131 s
+  pass3: 130/375 tiles, 145 s
+  pass3: 140/375 tiles, 147 s
+  pass3: 150/375 tiles, 163 s
+  pass3: 160/375 tiles, 186 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 170/375 tiles, 255 s
+  pass3: 180/375 tiles, 255 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 3: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 190/375 tiles, 344 s
+  pass3: 200/375 tiles, 344 s
+  retry 3: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 210/375 tiles, 377 s
+  pass3: 220/375 tiles, 377 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 230/375 tiles, 444 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 240/375 tiles, 499 s
+  pass3: 250/375 tiles, 499 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 3: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 260/375 tiles, 629 s
+  pass3: 270/375 tiles, 629 s
+  pass3: 280/375 tiles, 629 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 290/375 tiles, 651 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 300/375 tiles, 666 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 2: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 310/375 tiles, 702 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 320/375 tiles, 728 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 330/375 tiles, 757 s
+  pass3: 340/375 tiles, 763 s
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  retry 1: Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://de
+  pass3: 350/375 tiles, 797 s
+  pass3: 360/375 tiles, 842 s
+  pass3: 370/375 tiles, 842 s
+  pass3: 375/375 tiles, 842 s
+{
+ "group": "Abay_v2gaps_s3_2024-12_2026-11",
+ "tiles": 375,
+ "tiles_ok": 374,
+ "errors": [
+  {
+   "tile": "W127_134",
+   "error": "Too Many Requests: Exceeded Earth Engine concurrency limit. Your project is in Restricted Mode. Learn more at https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode"
+  }
+ ],
+ "alpha": 0.05688289662942636,
+ "otsu": -0.31999999999999995,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 10691306,
+ "corridor_km2": 2091.7,
+ "built_base_ha": 7747.2,
+ "built_comp_ha": 5894.1,
+ "new_ha": 286.9,
+ "polygons": 79,
+ "minutes": 24.0
+}
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py:335: UserWarning: Your project has exceeded its noncommercial compute quota and is now in restricted mode. Visit https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode to learn more.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py:335: UserWarning: Your project has exceeded its noncommercial compute quota and is now in restricted mode. Visit https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode to learn more.
+  warnings.warn(
+Abay_v2gaps_s3_2024-12_2026-11: 79 polygons, 19 kept
+  site 1: 11.2007, 34.9655, 38.37 ha, bare/built rise
+  site 2: 11.1771, 34.9761, 33.67 ha, bare/built rise
+  site 3: 9.9776, 34.7212, 1.26 ha, bare/built rise
+  site 4: 11.2221, 34.9626, 1.10 ha, trees cleared, stays bare in rains
+  site 5: 11.2282, 34.9687, 0.70 ha, bare/built rise
+  site 6: 8.4067, 36.8959, 0.59 ha, bare/built rise

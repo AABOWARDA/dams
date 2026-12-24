@@ -1,0 +1,55 @@
+group Abay_v2gaps_2024-12_2026-11: 61 tiles
+  pass1: 10/61 tiles, 11 s
+  pass1: 20/61 tiles, 16 s
+  pass1: 30/61 tiles, 23 s
+  pass1: 40/61 tiles, 27 s
+  pass1: 50/61 tiles, 36 s
+  pass1: 60/61 tiles, 47 s
+  pass1: 61/61 tiles, 47 s
+pass1 errors: 0 []
+alpha = 0.0542 from 1578420 pixel-observations
+  pass2: 10/61 tiles, 10 s
+  pass2: 20/61 tiles, 10 s
+  pass2: 30/61 tiles, 11 s
+  pass2: 40/61 tiles, 16 s
+  pass2: 50/61 tiles, 22 s
+  pass2: 60/61 tiles, 36 s
+  pass2: 61/61 tiles, 36 s
+pass2 errors: 0
+Otsu = -0.340; threshold used = 0.000
+  pass3: 10/61 tiles, 8 s
+  pass3: 20/61 tiles, 14 s
+  pass3: 30/61 tiles, 15 s
+  pass3: 40/61 tiles, 17 s
+  pass3: 50/61 tiles, 23 s
+  pass3: 60/61 tiles, 25 s
+  pass3: 61/61 tiles, 25 s
+{
+ "group": "Abay_v2gaps_2024-12_2026-11",
+ "tiles": 61,
+ "tiles_ok": 61,
+ "errors": [],
+ "alpha": 0.054184651813037686,
+ "otsu": -0.33999999999999997,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 1578420,
+ "corridor_km2": 308.8,
+ "built_base_ha": 471.7,
+ "built_comp_ha": 419.0,
+ "new_ha": 11.7,
+ "polygons": 1,
+ "minutes": 1.8
+}
+Abay_v2gaps_2024-12_2026-11: 1 polygons, 0 kept

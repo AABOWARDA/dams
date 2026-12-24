@@ -9,7 +9,9 @@ Writes (the first files are left as they are):
   data/endisi/tiles_corridor_v2.geojson  one feature per new tile (corridor polygon)
   data/endisi/river_tiles_v2.json         group -> tile ids
   data/endisi/map/rivers_v2.geojson       the v2 reaches used, for maps and the river-channel rule
-Usage: python3 -I analysis/v2_corridors.py /path/to/unpacked_kmz
+Usage: python3 -I analysis/v2_corridors.py /path/to/unpacked_kmz [s3]
+  s3: Strahler 3 reaches (the KMZ's "minor" files), minus the first AND the v2 Strahler 4+ corridors;
+      tiles W<row+100>_<col+100>, files *_s3, groups <name>_s3.
 """
 import json, os, re, sys, collections
 from shapely.geometry import LineString, box, mapping, shape
@@ -39,21 +41,28 @@ def sysname(a):
     return "Other"
 
 
-def main(kdir):
-    doc = open(os.path.join(kdir, "doc.kml"), encoding="utf-8").read()
+def main(kdir, mode="s4"):
+    s3 = mode == "s3"
+    PRE, SUF = ("W", "_s3") if s3 else ("V", "")
+    import glob as _g
+    texts = ([open(f, encoding="utf-8").read() for f in sorted(_g.glob(os.path.join(kdir, "files", "n_*_min_*.kml")))]
+             if s3 else [open(os.path.join(kdir, "doc.kml"), encoding="utf-8").read()])
     reaches = []
-    for p in re.findall(r"<Placemark>(.*?)</Placemark>", doc, re.S):
+    for p in (q for doc in texts for q in re.findall(r"<Placemark>(.*?)</Placemark>", doc, re.S)):
         a = dict(re.findall(r'<SimpleData name="([^"]+)">([^<]*)</SimpleData>', p))
         if "SEG_ID" not in a or "lake or reservoir" in a.get("CONF_NOTE", ""):
+            continue
+        if s3 and int(a.get("ORD_STRA") or 0) != 3:
             continue
         for c in re.findall(r"<coordinates>(.*?)</coordinates>", p, re.S):
             xy = [tuple(map(float, s.split(",")[:2])) for s in c.split()]
             if len(xy) > 1:
                 reaches.append((a, transform(fwd, LineString(xy))))
-    print("v2 Strahler 4+ reaches:", len(reaches))
+    print("v2 Strahler", "3" if s3 else "4+", "reaches:", len(reaches))
 
-    oldp = [transform(fwd, shape(f["geometry"])).buffer(0) for f in
-            json.load(open(os.path.join(DATA, "tiles_corridor.geojson")))["features"]]
+    oldp = [transform(fwd, shape(f["geometry"])).buffer(0)
+            for fn in (["tiles_corridor.geojson", "tiles_corridor_v2.geojson"] if s3 else ["tiles_corridor.geojson"])
+            for f in json.load(open(os.path.join(DATA, fn)))["features"]]
     otree = STRtree(oldp)
     old = unary_union(oldp)
     tiles = collections.defaultdict(lambda: {"polys": [], "km": collections.Counter(), "names": collections.Counter(), "low": 0.0})
@@ -92,29 +101,29 @@ def main(kdir):
         if geom.area < 5e4:           # under 5 ha of corridor: not worth a tile
             continue
         g = t["km"].most_common(1)[0][0]
-        tid = f"V{r + 100:03d}_{c + 100:03d}"
+        tid = f"{PRE}{r + 100:03d}_{c + 100:03d}"
         km = sum(t["km"].values())
         feats.append({"type": "Feature", "geometry": mapping(transform(inv, geom).simplify(1e-5)),
-                      "properties": {"tile_id": tid, "network": "v2", "group": GROUPS[g][0],
+                      "properties": {"tile_id": tid, "network": "v2" + SUF, "group": GROUPS[g][0] + SUF,
                                      "rivers": ", ".join(n for n, _ in t["names"].most_common(3)) or None,
                                      "river_km": round(km, 1), "corr_km2": round(geom.area / 1e6, 2),
                                      "low_conf_share": round(t["low"] / km, 2) if km else 0,
                                      "lon": round(LON0 + c * DLON, 4), "lat": round(LAT0 + r * DLAT, 4)}})
-        groups[GROUPS[g][0]].append(tid)
-    json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(DATA, "tiles_corridor_v2.geojson"), "w"), separators=(",", ":"))
-    labels = {v[0]: {"en": v[1], "ar": v[2]} for v in GROUPS.values()}
-    json.dump({k: {"all": sorted(v), "label": labels[k]} for k, v in groups.items()}, open(os.path.join(DATA, "river_tiles_v2.json"), "w"), ensure_ascii=False, indent=1)
+        groups[GROUPS[g][0] + SUF].append(tid)
+    json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(DATA, f"tiles_corridor_v2{SUF}.geojson"), "w"), separators=(",", ":"))
+    labels = {v[0] + SUF: {"en": v[1] + (", Strahler 3" if s3 else ""), "ar": v[2] + (" (درجة 3)" if s3 else "")} for v in GROUPS.values()}
+    json.dump({k: {"all": sorted(v), "label": labels[k]} for k, v in groups.items()}, open(os.path.join(DATA, f"river_tiles_v2{SUF}.json"), "w"), ensure_ascii=False, indent=1)
     lines = [{"type": "Feature", "geometry": mapping(transform(inv, ln).simplify(1e-4)),
               "properties": {"name": a.get("RIVER_NAME") or None, "sys": sysname(a), "conf": a.get("CONFIDENCE"),
                              "ord": int(a.get("ORD_STRA") or 0), "seg": int(a["SEG_ID"])}} for a, ln in used]
     os.makedirs(os.path.join(DATA, "map"), exist_ok=True)
-    json.dump({"type": "FeatureCollection", "source": "Ethiopia Nile Basin Rivers v2 (corrected), Strahler 4+, outside the first corridors",
-               "features": lines}, open(os.path.join(DATA, "map", "rivers_v2.geojson"), "w"), separators=(",", ":"))
+    json.dump({"type": "FeatureCollection", "source": "Ethiopia Nile Basin Rivers v2 (corrected), " + ("Strahler 3, outside the first and the v2 Strahler 4+ corridors" if s3 else "Strahler 4+, outside the first corridors"),
+               "features": lines}, open(os.path.join(DATA, "map", f"rivers_v2{SUF}.geojson"), "w"), separators=(",", ":"))
     # tab 3 map layers: V tiles and v2 river lines are added beside the first ones (T entries untouched)
     tp, rp = os.path.join(DATA, "map", "tiles.json"), os.path.join(DATA, "map", "rivers.geojson")
-    tj = {k: v for k, v in json.load(open(tp)).items() if not k.startswith("V")}
+    tj = {k: v for k, v in json.load(open(tp)).items() if not k.startswith(PRE)}
     rj = json.load(open(rp))
-    rj["features"] = [f for f in rj["features"] if not str(f["properties"].get("t", "")).startswith("V")]
+    rj["features"] = [f for f in rj["features"] if not str(f["properties"].get("t", "")).startswith(PRE)]
     for f in feats:
         g = shape(f["geometry"])
         ring = list(g.minimum_rotated_rectangle.exterior.coords)[:4]
@@ -135,4 +144,4 @@ def main(kdir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "s4")

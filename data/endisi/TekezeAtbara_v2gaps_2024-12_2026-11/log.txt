@@ -1,0 +1,37 @@
+group TekezeAtbara_v2gaps_2024-12_2026-11: 7 tiles
+  pass1: 7/7 tiles, 18 s
+pass1 errors: 0 []
+alpha = 0.0962 from 172182 pixel-observations
+  pass2: 7/7 tiles, 10 s
+pass2 errors: 0
+Otsu = -0.280; threshold used = 0.000
+  pass3: 7/7 tiles, 20 s
+{
+ "group": "TekezeAtbara_v2gaps_2024-12_2026-11",
+ "tiles": 7,
+ "tiles_ok": 7,
+ "errors": [],
+ "alpha": 0.09621879480641443,
+ "otsu": -0.28,
+ "thr_used": 0.0,
+ "thr_mode": "0.0",
+ "base": [
+  "2024-12-01",
+  "2025-11-30"
+ ],
+ "comp": [
+  "2025-12-01",
+  "2026-11-30"
+ ],
+ "dmin": 0.15,
+ "mask": "SCL",
+ "min_area_m2": 5000,
+ "pixel_obs": 172182,
+ "corridor_km2": 33.2,
+ "built_base_ha": 69.3,
+ "built_comp_ha": 145.9,
+ "new_ha": 3.1,
+ "polygons": 2,
+ "minutes": 0.8
+}
+TekezeAtbara_v2gaps_2024-12_2026-11: 2 polygons, 0 kept

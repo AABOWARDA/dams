@@ -1,20 +1,20 @@
-OK   GDELT GKG (65 لغة) 5 96/96 ملف، 115755 خبر مفحوص
+OK   GDELT GKG (65 لغة) 2 94/94 ملف، 62839 خبر مفحوص
 OK   GDELT DOC API 0 نتائج الاستعلامات: 0 / تعذر: HTTPError HTTP Error 429: Too Many Requests / 0
-FAIL The Reporter Ethiopia 0 ParseError: not well-formed (invalid token): line 1, column 119
-FAIL Ethiopian Reporter (አማርኛ) 0 ParseError: not well-formed (invalid token): line 1, column 119
+FAIL The Reporter Ethiopia 0 HTTPError: HTTP Error 520: <none>
+FAIL Ethiopian Reporter (አማርኛ) 0 HTTPError: HTTP Error 520: <none>
 OK   Fana (አማርኛ) 0 10 خبر في الخلاصة
 OK   Fana English 0 10 خبر في الخلاصة
 OK   Fana عربي 0 10 خبر في الخلاصة
 OK   Addis Fortune 0 12 خبر في الخلاصة
 OK   Capital Ethiopia 0 4 خبر في الخلاصة
 FAIL Borkena 0 HTTPError: HTTP Error 502: Bad Gateway
-FAIL Addis Insight 0 URLError: <urlopen error [Errno 101] Network is unreachable>
-OK   BBC News አማርኛ 0 43 خبر في الخلاصة
-OK   BBC Afaan Oromoo 0 44 خبر في الخلاصة
+OK   Addis Insight 0 10 خبر في الخلاصة
+OK   BBC News አማርኛ 0 44 خبر في الخلاصة
+OK   BBC Afaan Oromoo 0 37 خبر في الخلاصة
 OK   BBC ትግርኛ 0 63 خبر في الخلاصة
 OK   BBC عربي 0 24 خبر في الخلاصة
 OK   Dabanga 0 12 خبر في الخلاصة
-OK   International Rivers 0 10 خبر في الخلاصة
+FAIL International Rivers 0 URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
 OK   Construction Review 0 6 خبر في الخلاصة
 OK   ESI Africa 0 30 خبر في الخلاصة
 FAIL Afrik21 0 URLError: <urlopen error timed out>
@@ -24,20 +24,20 @@ OK   Daily News Egypt 0 10 خبر في الخلاصة
 OK   Al Jazeera English 0 25 خبر في الخلاصة
 OK   فرانس 24 عربي 0 24 خبر في الخلاصة
 FAIL DW አማርኛ 0 ParseError: syntax error: line 1, column 0
-FAIL The Reporter Ethiopia – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: not well-formed (invalid token): line 1, column 148
-FAIL Ethiopian Reporter (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: ParseError: not well-formed (invalid token): line 1, column 172
-OK   Fana English – بحث الموقع 1 13 نتيجة بحث في آخر 10 يوم
-OK   Fana (አማርኛ) – بحث الموقع 2 34 نتيجة بحث في آخر 10 يوم
-OK   Fana عربي – بحث الموقع 2 12 نتيجة بحث في آخر 10 يوم
-FAIL Capital Ethiopia – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: mismatched tag: line 93, column 2
+FAIL The Reporter Ethiopia – بحث الموقع 0 HTTPError 520; feed: HTTPError 520
+FAIL Ethiopian Reporter (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: HTTPError 520
+OK   Fana English – بحث الموقع 1 10 نتيجة بحث في آخر 10 يوم (URLError: <urlopen error timed out>)
+OK   Fana (አማርኛ) – بحث الموقع 1 14 نتيجة بحث في آخر 10 يوم (URLError: <urlopen error timed out>)
+OK   Fana عربي – بحث الموقع 2 11 نتيجة بحث في آخر 10 يوم
+OK   Capital Ethiopia – بحث الموقع 0 8 نتيجة بحث في آخر 10 يوم
 FAIL Borkena – بحث الموقع 0 HTTPError 502; feed: HTTPError 502
-FAIL Addis Insight – بحث الموقع 0 URLError: <urlopen error [Errno 101] Network is unreachable>; feed: URLError: <urlopen error [Errno 101] Network is unreachable>
+OK   Addis Insight – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
 FAIL Addis Standard – بحث الموقع 0 HTTPError 403; feed: HTTPError 403
 FAIL Addis Standard (አማርኛ) – بحث الموقع 0 HTTPError 403; feed: HTTPError 403
-FAIL Walta – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: not well-formed (invalid token): line 1, column 148
+FAIL Walta – بحث الموقع 0 HTTPError 520; feed: HTTPError 520
 FAIL The Ethiopian Herald – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: not well-formed (invalid token): line 23, column 52
 OK   Ethiopia Observer – بحث الموقع 0 1 نتيجة بحث في آخر 10 يوم
-FAIL Ethiopian Monitor – بحث الموقع 0 JSONDecodeError: Expecting value: line 1 column 1 (char 0); feed: ParseError: syntax error: line 1, column 0
+OK   Ethiopian Monitor – بحث الموقع 0 0 نتيجة بحث في آخر 10 يوم
 FAIL EBC – بحث الموقع 0 HTTPError 404; feed: ParseError: not well-formed (invalid token): line 38, column 18
 OK   صفحات الأخبار الأساسية 0 قُرئ 1 من 1، رفض الموقع 0، تعذر 0
-added 5, stored 1171 items (1083 main), 52 sites
+added 2, stored 1172 items (1084 main), 52 sites

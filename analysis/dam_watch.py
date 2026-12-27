@@ -79,7 +79,7 @@ def s2_new(ee, circ, after, before, done):
         v = i.select("cs_cdf").gte(0.6).unmask(0).reduceRegion(ee.Reducer.mean(), circ, 60, maxPixels=1e8).get("cs_cdf")
         return ee.Feature(None, {"id": i.get("system:index"), "t": i.get("system:time_start"), "clear": v})
     rows = retry(lambda: col.map(clear).getInfo()["features"])
-    out = [{"id": r["properties"]["id"], "date": dt.datetime.utcfromtimestamp(r["properties"]["t"] / 1000).strftime("%Y-%m-%d"),
+    out = [{"id": r["properties"]["id"], "date": dt.datetime.fromtimestamp(r["properties"]["t"] / 1000, dt.timezone.utc).strftime("%Y-%m-%d"),
             "clear": round(r["properties"]["clear"] or 0, 2)} for r in rows]
     return sorted([r for r in out if r["id"] not in done], key=lambda r: r["date"])
 
@@ -111,17 +111,20 @@ def s1_new(ee, circ, after, before, done):
     rows = retry(lambda: col.map(lambda i: ee.Feature(None, {"id": i.get("system:index"), "t": i.get("system:time_start"),
                                                              "orb": i.get("relativeOrbitNumber_start")})).getInfo()["features"])
     out = [{"id": r["properties"]["id"], "orb": r["properties"]["orb"],
-            "date": dt.datetime.utcfromtimestamp(r["properties"]["t"] / 1000).strftime("%Y-%m-%d")} for r in rows]
+            "date": dt.datetime.fromtimestamp(r["properties"]["t"] / 1000, dt.timezone.utc).strftime("%Y-%m-%d")} for r in rows]
     return sorted([r for r in out if r["id"] not in done], key=lambda r: r["date"])
 
 
-def s1_change(ee, circ, img_id, orb, b0, b1):
+def s1_change(ee, circ, img_id, orb, b0, b1, date):
     col = ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(circ).filter(ee.Filter.eq("relativeOrbitNumber_start", orb))
     base = col.filterDate(b0, b1).select(["VV", "VH"]).median()
+    t = dt.date.fromisoformat(date)       # same orbit, same season a year earlier: drying fields are not change
+    ly = col.filterDate(str(t - dt.timedelta(days=395)), str(t - dt.timedelta(days=335))).select(["VV", "VH"]).median()
     new = col.filter(ee.Filter.eq("system:index", img_id)).first().select(["VV", "VH"])
     dd = new.subtract(base).focalMedian(30, "circle", "meters")
-    up = dd.select("VV").gte(3).And(dd.select("VH").gte(3))
-    down = dd.select("VV").lte(-3).And(dd.select("VH").lte(-3))
+    dl = new.subtract(ly).focalMedian(30, "circle", "meters")
+    up = dd.select("VV").gte(3).And(dd.select("VH").gte(3)).And(dl.select("VV").gte(3)).And(dl.select("VH").gte(3))
+    down = dd.select("VV").lte(-3).And(dd.select("VH").lte(-3)).And(dl.select("VV").lte(-3)).And(dl.select("VH").lte(-3))
     cls = up.Or(down).selfMask().multiply(4).clip(circ).toInt()
     cls = cls.updateMask(cls.connectedPixelCount(200, True).gte(100))
     return vectors(ee, cls, circ, 10, 1.0)
@@ -200,10 +203,13 @@ def match(state, dam_id, ring_geom, cls, date):
     for ch in state["changes"]:
         if ch["dam"] != dam_id or ch["status"] == "expired":
             continue
-        g = shape({"type": "Polygon", "coordinates": ch["rings"]})
-        if g.buffer(0.0015).intersects(ring_geom):
-            if best is None or g.intersection(ring_geom.buffer(0.0015)).area > best[1]:
-                best = (ch, g.intersection(ring_geom.buffer(0.0015)).area)
+        try:
+            g = shape({"type": "Polygon", "coordinates": ch["rings"]}).buffer(0)
+            ov = g.buffer(0.0015).intersection(ring_geom.buffer(0.0015)).area
+        except Exception:
+            continue
+        if ov > 0 and (best is None or ov > best[1]):
+            best = (ch, ov)
     return best[0] if best else None
 
 
@@ -258,7 +264,7 @@ def main():
         s1_from = max(b1, today - dt.timedelta(days=FIRST_S1_DAYS)) if first_run else b1
         for im in s1_new(ee, circ, str(s1_from), str(today + dt.timedelta(days=1)), set(ds["s1_done"])):
             try:
-                feats = s1_change(ee, circ, im["id"], im["orb"], str(b0), str(b1))
+                feats = s1_change(ee, circ, im["id"], im["orb"], str(b0), str(b1), im["date"])
             except Exception as e:
                 print("   S1", im["id"], "failed:", str(e)[:150]); n_err += 1; continue
             ds["s1_done"].append(im["id"]); n_s1 += 1
@@ -294,8 +300,8 @@ def main():
                 if area > ch["area_ha"]:
                     ch["area_ha"] = round(area, 2)
                     ch["rings"] = [[[round(x, 5), round(y, 5)] for x, y in g.exterior.coords]]
-                days = {s[0] for s in ch["seen"]}
-                ok = len(days) >= 2 and (dt.date.fromisoformat(max(days)) - dt.date.fromisoformat(ch["first_seen"])).days <= CONFIRM_DAYS
+                days = sorted({dt.date.fromisoformat(s[0]) for s in ch["seen"]})
+                ok = any((b - a).days <= CONFIRM_DAYS for a, b in zip(days, days[1:]))   # two sightings within 30 days
                 grown = ch["status"] == "alerted" and ch["area_ha"] >= 2 * ch.get("alerted_ha", 1e9)
                 if (ch["status"] == "first" and ok) or grown:
                     ch["status"] = "alerted"; ch["alerted_ha"] = ch["area_ha"]; ch["confirmed"] = date
@@ -315,7 +321,7 @@ def main():
         print(f"{dam['id']} {dam['name']}: S2 {sum(1 for o in obs if o[1]=='S2')} · S1 {sum(1 for o in obs if o[1]=='S1')} · alerts so far {len(new_alerts)}", flush=True)
         json.dump(state, open(os.path.join(OUT, "state.json"), "w"), separators=(",", ":"))   # keep work if the job is stopped
     for ch in state["changes"]:
-        if ch["status"] == "first" and (today - dt.date.fromisoformat(ch["first_seen"])).days > CONFIRM_DAYS:
+        if ch["status"] == "first" and (today - dt.date.fromisoformat(ch["last_seen"])).days > CONFIRM_DAYS:
             ch["status"] = "expired"
     if left:
         print(f"time budget reached; {len(left)} dams wait for the next run: {','.join(left)}")
@@ -324,7 +330,7 @@ def main():
         send_alerts([x for x in new_alerts if x["initial"]], True, PAGE)
         send_alerts([x for x in new_alerts if not x["initial"]], False, PAGE)
     alerts["alerts"] = new_alerts + alerts["alerts"]
-    alerts["updated"] = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
+    alerts["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     alerts["first_sightings"] = [{k: c[k] for k in ("id", "dam", "cls", "first_seen", "last_seen", "area_ha", "lat", "lon", "dist_km", "status")}
                                  for c in state["changes"] if c["status"] in ("first", "expired")][-300:]
     state["runs"] = (state["runs"] + [{"date": str(today), "s2": n_img, "s1": n_s1, "alerts": len(new_alerts),

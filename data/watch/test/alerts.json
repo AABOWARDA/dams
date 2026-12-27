@@ -1,0 +1,675 @@
+{
+ "alerts": [
+  {
+   "id": "p04-20261007-2",
+   "change": "p04-20261007-2",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 2.41,
+   "lat": 9.91497,
+   "lon": 37.86129,
+   "dist_km": 3.37,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-12-11",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-11",
+     "S2"
+    ],
+    [
+     "2026-12-13",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ],
+    [
+     "2026-12-23",
+     "S2"
+    ],
+    [
+     "2026-12-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p04-20261007-2.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p04-20261007-1",
+   "change": "p04-20261007-1",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.27,
+   "lat": 9.90844,
+   "lon": 37.86128,
+   "dist_km": 2.92,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-12-13",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-12-11",
+     "S2"
+    ],
+    [
+     "2026-12-13",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-23",
+     "S2"
+    ],
+    [
+     "2026-12-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p04-20261007-1.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p04-20261207-3",
+   "change": "p04-20261207-3",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "radar change",
+   "area_ha": 1.27,
+   "lat": 9.8904,
+   "lon": 37.88268,
+   "dist_km": 4.8,
+   "first_seen": "2026-12-07",
+   "confirmed": "2026-12-19",
+   "seen": [
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p04-20261207-3.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p27-20261004-6",
+   "change": "p27-20261004-6",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.67,
+   "lat": 11.78923,
+   "lon": 37.80069,
+   "dist_km": 3.63,
+   "first_seen": "2026-10-04",
+   "confirmed": "2026-10-07",
+   "seen": [
+    [
+     "2026-10-04",
+     "S2"
+    ],
+    [
+     "2026-10-07",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p27-20261004-6.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p27-20261007-7",
+   "change": "p27-20261007-7",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.6,
+   "lat": 11.73887,
+   "lon": 37.78314,
+   "dist_km": 3.42,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-11-01",
+     "S2"
+    ],
+    [
+     "2026-11-03",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-23",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-12-03",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-23",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p27-20261007-7.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p27-20261106-11",
+   "change": "p27-20261106-11",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 4.4,
+   "lat": 11.7518,
+   "lon": 37.82227,
+   "dist_km": 1.64,
+   "first_seen": "2026-11-06",
+   "confirmed": "2026-11-13",
+   "seen": [
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-11-23",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p27-20261106-11.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p27-20261123-21",
+   "change": "p27-20261123-21",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.66,
+   "lat": 11.77275,
+   "lon": 37.84563,
+   "dist_km": 4.41,
+   "first_seen": "2026-11-23",
+   "confirmed": "2026-12-01",
+   "seen": [
+    [
+     "2026-11-23",
+     "S2"
+    ],
+    [
+     "2026-12-01",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-13",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-21",
+     "S2"
+    ],
+    [
+     "2026-12-23",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p27-20261123-21.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p27-20261126-22",
+   "change": "p27-20261126-22",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.85,
+   "lat": 11.77079,
+   "lon": 37.79038,
+   "dist_km": 2.46,
+   "first_seen": "2026-11-26",
+   "confirmed": "2026-12-03",
+   "seen": [
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-12-03",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p27-20261126-22.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p27-20261123-20",
+   "change": "p27-20261123-20",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.84,
+   "lat": 11.72242,
+   "lon": 37.811,
+   "dist_km": 3.86,
+   "first_seen": "2026-11-23",
+   "confirmed": "2026-12-06",
+   "seen": [
+    [
+     "2026-11-23",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-21",
+     "S2"
+    ],
+    [
+     "2026-12-23",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p27-20261123-20.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  },
+  {
+   "id": "p27-20261203-23",
+   "change": "p27-20261203-23",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.13,
+   "lat": 11.74048,
+   "lon": 37.83186,
+   "dist_km": 3.17,
+   "first_seen": "2026-12-03",
+   "confirmed": "2026-12-16",
+   "seen": [
+    [
+     "2026-12-03",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-23",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-06-30",
+    "2026-09-28"
+   ],
+   "img": "data/watch/test/alerts/p27-20261203-23.png",
+   "grown": false,
+   "initial": true,
+   "sent": false
+  }
+ ],
+ "updated": "2026-12-27T21:48Z",
+ "first_sightings": [
+  {
+   "id": "p04-20261213-4",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-12-13",
+   "last_seen": "2026-12-13",
+   "area_ha": 0.89,
+   "lat": 9.8776,
+   "lon": 37.84131,
+   "dist_km": 1.83,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261004-5",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-10-04",
+   "last_seen": "2026-10-04",
+   "area_ha": 0.84,
+   "lat": 11.78349,
+   "lon": 37.7831,
+   "dist_km": 3.99,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-8",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-11-21",
+   "area_ha": 0.8,
+   "lat": 11.76957,
+   "lon": 37.81554,
+   "dist_km": 1.57,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261024-9",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-24",
+   "area_ha": 0.98,
+   "lat": 11.78435,
+   "lon": 37.78791,
+   "dist_km": 3.73,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261027-10",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-10-27",
+   "last_seen": "2026-10-27",
+   "area_ha": 0.97,
+   "lat": 11.71983,
+   "lon": 37.82661,
+   "dist_km": 4.6,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261111-12",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-11",
+   "last_seen": "2026-11-11",
+   "area_ha": 2.19,
+   "lat": 11.73726,
+   "lon": 37.79875,
+   "dist_km": 2.45,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261111-13",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-11",
+   "last_seen": "2026-11-11",
+   "area_ha": 0.86,
+   "lat": 11.76321,
+   "lon": 37.8265,
+   "dist_km": 2.09,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261113-14",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 1.01,
+   "lat": 11.73946,
+   "lon": 37.82398,
+   "dist_km": 2.61,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261116-15",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-16",
+   "area_ha": 1.08,
+   "lat": 11.74595,
+   "lon": 37.79044,
+   "dist_km": 2.32,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261121-16",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-21",
+   "last_seen": "2026-11-21",
+   "area_ha": 1.15,
+   "lat": 11.73541,
+   "lon": 37.84756,
+   "dist_km": 4.91,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261121-17",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-21",
+   "last_seen": "2026-11-21",
+   "area_ha": 0.92,
+   "lat": 11.75148,
+   "lon": 37.77438,
+   "dist_km": 3.75,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261121-18",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-21",
+   "last_seen": "2026-11-21",
+   "area_ha": 0.53,
+   "lat": 11.73031,
+   "lon": 37.81221,
+   "dist_km": 3.01,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261121-19",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-11-21",
+   "last_seen": "2026-11-21",
+   "area_ha": 0.66,
+   "lat": 11.75859,
+   "lon": 37.79457,
+   "dist_km": 1.51,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261207-24",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-07",
+   "last_seen": "2026-12-07",
+   "area_ha": 1.03,
+   "lat": 11.76776,
+   "lon": 37.82836,
+   "dist_km": 2.47,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261207-25",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-07",
+   "last_seen": "2026-12-07",
+   "area_ha": 1.0,
+   "lat": 11.71826,
+   "lon": 37.79959,
+   "dist_km": 4.42,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261219-26",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 2.15,
+   "lat": 11.78367,
+   "lon": 37.7945,
+   "dist_km": 3.28,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261219-27",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 1.21,
+   "lat": 11.762,
+   "lon": 37.79727,
+   "dist_km": 1.31,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261219-28",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 1.1,
+   "lat": 11.76646,
+   "lon": 37.7737,
+   "dist_km": 3.91,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261223-29",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "area_ha": 0.6,
+   "lat": 11.73039,
+   "lon": 37.83865,
+   "dist_km": 4.45,
+   "status": "first"
+  }
+ ]
+}

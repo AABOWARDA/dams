@@ -118,7 +118,7 @@ def s1_new(ee, circ, after, before, done):
     return sorted([r for r in out if r["id"] not in done], key=lambda r: r["date"])
 
 
-def s1_change(ee, circ, img_id, orb, b0, b1, date):
+def s1_change(ee, circ, img_id, orb, b0, b1, date, base_dw):
     col = ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(circ).filter(ee.Filter.eq("relativeOrbitNumber_start", orb))
     base = col.filterDate(b0, b1).select(["VV", "VH"]).median()
     t = dt.date.fromisoformat(date)       # same orbit, same season a year earlier: drying fields are not change
@@ -128,7 +128,10 @@ def s1_change(ee, circ, img_id, orb, b0, b1, date):
     dl = new.subtract(ly).focalMedian(30, "circle", "meters")
     up = dd.select("VV").gte(3).And(dd.select("VH").gte(3)).And(dl.select("VV").gte(3)).And(dl.select("VH").gte(3))
     down = dd.select("VV").lte(-3).And(dd.select("VH").lte(-3)).And(dl.select("VV").lte(-3)).And(dl.select("VH").lte(-3))
-    cls = up.Or(down).selfMask().multiply(4).clip(circ).toInt()
+    t1 = dt.date.fromisoformat(date)
+    ly_dw = baseline(ee, circ, str(t1 - dt.timedelta(days=410)), str(t1 - dt.timedelta(days=320)))
+    river = base_dw.select("water").max(ly_dw.select("water")).gte(0.3)     # a river that rises and falls is not change
+    cls = up.Or(down).And(river.Not()).selfMask().multiply(4).clip(circ).toInt()
     cls = cls.updateMask(cls.connectedPixelCount(200, True).gte(100))
     return vectors(ee, cls, circ, 10, 1.0)
 
@@ -267,7 +270,7 @@ def main():
         s1_from = max(b1, today - dt.timedelta(days=FIRST_S1_DAYS)) if first_run else b1
         for im in s1_new(ee, circ, str(s1_from), str(today + dt.timedelta(days=1)), set(ds["s1_done"])):
             try:
-                feats = s1_change(ee, circ, im["id"], im["orb"], str(b0), str(b1), im["date"])
+                feats = s1_change(ee, circ, im["id"], im["orb"], str(b0), str(b1), im["date"], base)
             except Exception as e:
                 print("   S1", im["id"], "failed:", str(e)[:150]); n_err += 1; continue
             ds["s1_done"].append(im["id"]); n_s1 += 1

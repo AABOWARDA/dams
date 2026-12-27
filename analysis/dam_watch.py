@@ -68,7 +68,7 @@ def km_between(lat1, lon1, lat2, lon2):
 # ---------------- Earth Engine pieces ----------------
 def baseline(ee, circ, b0, b1):
     dw = ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(circ).filterDate(b0, b1)
-    return dw.select(["trees", "built", "bare", "water"]).mean()
+    return dw.select(["trees", "crops", "built", "bare", "water"]).mean()
 
 
 def s2_new(ee, circ, after, before, done):
@@ -96,7 +96,10 @@ def s2_change(ee, circ, base, img_id, date):
     ly = baseline(ee, circ, str(t - dt.timedelta(days=410)), str(t - dt.timedelta(days=320)))
     bb = lambda i: i.select("built").add(i.select("bare"))
     bb_new = bb(d)
-    c_bare = bb_new.subtract(bb(base).max(bb(ly))).gte(0.35).And(bb_new.gte(0.5))
+    # bare/built that was not cropland (harvest) or water (a falling river's sandbars) before
+    was_crop = base.select("crops").max(ly.select("crops")).gte(0.4)
+    was_water = base.select("water").max(ly.select("water")).gte(0.3)
+    c_bare = bb_new.subtract(bb(base).max(bb(ly))).gte(0.35).And(bb_new.gte(0.5)).And(was_crop.Not()).And(was_water.Not())
     c_trees = base.select("trees").gte(0.5).And(ly.select("trees").gte(0.5)).And(d.select("trees").lte(0.2)).And(c_bare.Not())
     c_water = base.select("water").max(ly.select("water")).lte(0.2).And(d.select("water").gte(0.6))
     cls = ee.Image(0).where(c_trees, 2).where(c_bare, 1).where(c_water, 3).updateMask(clear).selfMask().clip(circ).toInt()

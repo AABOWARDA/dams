@@ -1,0 +1,98 @@
+name: dam-watch
+
+# Nightly watch around the 41 proposed dams (tab 6), with Telegram alerts.
+# TO STOP THE NIGHTLY RUNS: delete or comment out the two "schedule" lines below (or disable the
+# workflow under Actions > dam-watch > "..." > Disable workflow). Manual runs keep working.
+on:
+  schedule:
+    - cron: "7 21 * * *"          # 23:07 Cairo (winter time); the script does nothing before 2027-01-01
+  push:
+    paths: ["data/watch/request.json"]   # a manual run from here: same fields as the inputs below
+  workflow_dispatch:
+    inputs:
+      dams:
+        description: "Only these dam ids, comma separated (empty = all 41)"
+        required: false
+      force:
+        description: "Run even before the start date"
+        type: boolean
+        default: false
+      no_send:
+        description: "Do not send to Telegram"
+        type: boolean
+        default: false
+      test:
+        description: "Test run: write to data/watch/test/, never send"
+        type: boolean
+        default: false
+      telegram_test:
+        description: "Only send a Telegram test message"
+        type: boolean
+        default: false
+
+permissions: { contents: write }
+concurrency: { group: dam-watch, cancel-in-progress: false }
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q earthengine-api shapely pillow requests
+      - name: Settings
+        env:
+          IN_DAMS: ${{ inputs.dams }}
+          IN_FORCE: ${{ inputs.force }}
+          IN_NO_SEND: ${{ inputs.no_send }}
+          IN_TEST: ${{ inputs.test }}
+          IN_TG: ${{ inputs.telegram_test }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python - <<'PY' >> "$GITHUB_ENV"
+          import json, re
+          r = json.load(open("data/watch/request.json"))
+          d = str(r.get("dams", ""))
+          print("DAMS=" + (d if re.fullmatch(r"[A-Za-z0-9,]*", d) else "BAD"))
+          for k in ("force", "no_send", "test", "telegram_test"):
+              print(k.upper() + "=" + ("true" if r.get(k) else "false"))
+          PY
+          else
+            case "$IN_DAMS" in *[!A-Za-z0-9,]*) IN_DAMS=BAD;; esac
+            { echo "DAMS=$IN_DAMS"; echo "FORCE=$IN_FORCE"; echo "NO_SEND=$IN_NO_SEND"
+              echo "TEST=$IN_TEST"; echo "TELEGRAM_TEST=$IN_TG"; } >> "$GITHUB_ENV"
+          fi
+      - name: Telegram test
+        if: env.TELEGRAM_TEST == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -u analysis/telegram_notify.py --test
+      - name: Watch
+        if: env.TELEGRAM_TEST != 'true'
+        env:
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ARGS=""
+          if [ -n "$DAMS" ]; then
+            echo "$DAMS" | grep -Eq '^[A-Za-z0-9,]+$' || { echo "dams: letters, digits and commas only"; exit 1; }
+            ARGS="$ARGS --dams $DAMS"
+          fi
+          [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
+          [ "$NO_SEND" = "true" ] && ARGS="$ARGS --no-send"
+          [ "$TEST" = "true" ] && ARGS="$ARGS --test" && mkdir -p data/watch/test
+          cd analysis && python -u dam_watch.py $ARGS 2>&1 | tee ../data/watch/$([ "$TEST" = "true" ] && echo test/)log.txt; exit ${PIPESTATUS[0]}
+      - name: Commit
+        if: always() && env.TELEGRAM_TEST != 'true'
+        run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/watch
+          git commit -qm "dam watch $(date -u +%F)" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          echo "push failed"; exit 1

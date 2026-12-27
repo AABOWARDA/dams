@@ -1,0 +1,127 @@
+/* Tab 6: proposed dams watch. Data: data/watch/dams.json, data/watch/alerts.json, data/watch/state.json (runs). */
+(function () {
+  "use strict";
+  const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+  const V = "202612272300";
+  const G = { map: null, tiles: null, layer: null, dam: "" };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const f1 = (x) => (x == null || isNaN(x) ? "–" : (+x).toFixed(1));
+  const daysAgo = (d) => (Date.now() - new Date(d + "T00:00:00Z").getTime()) / 864e5;
+  const TYPES = { 1: "bare ground or built", 2: "trees cleared", 3: "new water", 4: "radar change" };
+
+  function setTiles() {
+    if (!G.map) return;
+    if (G.tiles) G.map.removeLayer(G.tiles);
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    G.tiles = L.layerGroup([
+      L.tileLayer(ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics", maxZoom: 18 }),
+      L.tileLayer(ESRI + `Canvas/World_${dark ? "Dark" : "Light"}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, opacity: 0.8 })]).addTo(G.map);
+    G.tiles.eachLayer((l) => l.bringToBack());
+  }
+
+  function status(D, d) {
+    const al = D.alerts.filter((a) => a.dam_id === d.id);
+    const recent = al.some((a) => daysAgo(a.confirmed) <= 30);
+    const wait = D.first.filter((c) => c.dam === d.id && c.status === "first").length;
+    return { al, recent, wait, last: al.map((a) => a.confirmed).sort().pop() || "" };
+  }
+
+  function drawMap(D) {
+    if (!G.map) {
+      G.map = L.map("wMap", { scrollWheelZoom: false, zoomSnap: 0.25 });
+      G.map.fitBounds(L.latLngBounds(D.dams.map((d) => [d.lat, d.lon])).pad(0.08));
+      setTiles();
+    }
+    if (G.layer) G.map.removeLayer(G.layer);
+    const grp = L.layerGroup();
+    D.dams.forEach((d) => {
+      const s = status(D, d);
+      const col = s.recent ? "#e5484d" : s.wait ? "#f59e42" : "#6b7f9c";
+      L.circle([d.lat, d.lon], { radius: d.radius_m, color: col, weight: d.id === G.dam ? 4 : 2, fillColor: col, fillOpacity: 0.12 })
+        .bindTooltip(`<b>${esc(d.name)}</b> (${esc(d.basin)})<br>${s.al.length} alert(s)${s.last ? ", last " + s.last : ""}${s.wait ? " · " + s.wait + " waiting" : ""}`)
+        .on("click", () => pick(D, d.id)).addTo(grp);
+    });
+    D.alerts.filter((a) => !G.dam || a.dam_id === G.dam).forEach((a) => {
+      L.circleMarker([a.lat, a.lon], { radius: 5, color: "#fff", weight: 1.5, fillColor: "#e5484d", fillOpacity: 1 })
+        .bindTooltip(`${esc(a.dam)} · ${esc(a.type)} · ${f1(a.area_ha)} ha · ${a.confirmed}`)
+        .on("click", () => { location.hash = a.id; const el = $(a.id); if (el) el.scrollIntoView({ behavior: "smooth" }); }).addTo(grp);
+    });
+    G.layer = grp.addTo(G.map);
+  }
+
+  function damTable(D) {
+    $("wDams").querySelector("tbody").innerHTML = D.dams.map((d) => {
+      const s = status(D, d);
+      return `<tr data-id="${esc(d.id)}" class="${d.id === G.dam ? "on" : ""}"><td>${esc(d.name)}</td><td>${esc(d.basin)}</td>` +
+        `<td class="r">${s.al.length || ""}</td><td>${s.last}</td><td class="r">${s.wait || ""}</td></tr>`;
+    }).join("");
+    $("wDams").querySelectorAll("tbody tr").forEach((tr) => (tr.onclick = () => pick(D, tr.dataset.id === G.dam ? "" : tr.dataset.id)));
+  }
+
+  function damPanel(D) {
+    const box = $("wDam");
+    const d = D.dams.find((x) => x.id === G.dam);
+    if (!d) { box.hidden = true; return; }
+    const s = status(D, d);
+    const fs = D.first.filter((c) => c.dam === d.id);
+    box.hidden = false;
+    box.innerHTML = `<div class="w-head"><h2>${esc(d.name)}</h2><button class="btn" type="button" id="wClose">Show all dams</button></div>
+      <div class="note">${esc(d.basin)}${d.purpose ? " · " + esc(d.purpose) : ""}${d.volume_mm3 ? " · " + f1(d.volume_mm3 / 1000) + " bcm planned" : ""}${d.hp_mw ? " · " + d.hp_mw + " MW" : ""} · point ${d.lat.toFixed(4)}, ${d.lon.toFixed(4)}</div>
+      <div class="w-tl">${s.al.map((a) => `<span>${a.confirmed}: ${esc(a.type)}, ${f1(a.area_ha)} ha</span>`).join("") || '<span>No alerts yet</span>'}</div>
+      <div class="note">${fs.length ? fs.length + " sighting(s) not confirmed: " + fs.map((c) => `${c.first_seen} ${TYPES[c.cls]} ${f1(c.area_ha)} ha (${c.status === "first" ? "waiting" : "not seen again"})`).join("; ") : ""}</div>`;
+    $("wClose").onclick = () => pick(D, "");
+  }
+
+  function list(D) {
+    const fd = $("fDam").value, ft = $("fType").value, ff = $("fFrom").value;
+    const L2 = D.alerts.filter((a) => (!fd || a.dam_id === fd) && (!ft || a.type === ft) && (!ff || a.confirmed >= ff));
+    $("wListTitle").textContent = `Alerts (${L2.length})`;
+    if (!D.alerts.length) {
+      $("wList").innerHTML = `<div class="w-empty">${D.runs.length ? "No confirmed change yet." : "No run yet. The nightly watch starts on 1 January 2027 (Earth Engine quota)."}</div>`;
+      return;
+    }
+    $("wList").innerHTML = L2.map((a) => `<article class="w-card" id="${esc(a.id)}">
+      <div>${a.img ? `<a href="${esc(a.img)}?v=${V}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(a.img)}?v=${V}" alt="Before and after Sentinel-2 images of ${esc(a.type)} near ${esc(a.dam)}"></a>` : '<div class="w-noimg">No picture</div>'}</div>
+      <div><h3>${esc(a.dam)}<span class="w-tag">${esc(a.type)}</span>${a.grown ? '<span class="w-tag">grew 2×</span>' : ""}${a.initial ? '<span class="w-tag">first run</span>' : ""}</h3>
+        <dl><dt>Area</dt><dd>${f1(a.area_ha)} ha</dd><dt>From dam point</dt><dd>${f1(a.dist_km)} km</dd>
+        <dt>First seen</dt><dd>${a.first_seen}</dd><dt>Confirmed</dt><dd>${a.confirmed}</dd>
+        <dt>Seen by</dt><dd>${(a.seen || []).map((s) => s[0] + " " + s[1]).join(", ")}</dd>
+        <dt>Baseline</dt><dd>${a.baseline ? a.baseline[0] + " to " + a.baseline[1] : ""}</dd>
+        <dt>Telegram</dt><dd>${a.sent ? "sent" : "not sent"}</dd></dl>
+        <div style="margin-top:8px;font-size:13px"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lon}">Google Maps</a> ·
+        <a target="_blank" rel="noopener" href="https://livingatlas.arcgis.com/wayback/#mapCenter=${a.lon}%2C${a.lat}%2C16">Esri Wayback</a></div></div>
+    </article>`).join("") || `<div class="w-empty">No alert matches the filters.</div>`;
+  }
+
+  function pick(D, id) {
+    G.dam = id; $("fDam").value = id;
+    drawMap(D); damTable(D); damPanel(D); list(D);
+    if (id) { const d = D.dams.find((x) => x.id === id); G.map.setView([d.lat, d.lon], 12); }
+  }
+
+  function kpis(D) {
+    const r = D.runs[D.runs.length - 1];
+    const recent = D.alerts.filter((a) => daysAgo(a.confirmed) <= 30).length;
+    const wait = D.first.filter((c) => c.status === "first").length;
+    $("wKpis").innerHTML = [
+      ["Dams watched", D.dams.length, "5 km circle each"],
+      ["Last run", r ? r.date : "–", r ? `${r.s2} optical, ${r.s1} radar images` : "starts 1 Jan 2027"],
+      ["Alerts, last 30 days", recent, `${D.alerts.length} in all`],
+      ["Waiting for a 2nd image", wait, "first sightings"],
+    ].map((k) => `<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
+    $("wUpd").textContent = D.updated ? "Updated " + D.updated.replace("T", " ") : "";
+  }
+
+  window.setTiles = setTiles;
+  window.renderAll = () => setTiles();
+  const get = (u) => fetch(u + "?v=" + Date.now()).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([get("data/watch/dams.json"), get("data/watch/alerts.json"), get("data/watch/state.json")]).then(([dm, al, st]) => {
+    const D = { dams: dm ? dm.dams : [], alerts: (al && al.alerts) || [], first: (al && al.first_sightings) || [],
+                runs: (st && st.runs) || [], updated: al && al.updated };
+    $("fDam").innerHTML = '<option value="">All</option>' + D.dams.map((d) => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
+    ["fDam", "fType", "fFrom"].forEach((k) => ($(k).onchange = () => (k === "fDam" ? pick(D, $("fDam").value) : list(D))));
+    kpis(D); drawMap(D); damTable(D); list(D);
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 300); }
+  });
+})();

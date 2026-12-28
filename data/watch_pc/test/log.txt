@@ -1,5 +1,0 @@
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/rasterio/warp.py:390: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
-  dest = _reproject(
-p04 Karadobi dam: S2 23 · S1 2 · alerts so far 28 · 869 s
-p27 Gumara A dam: S2 24 · S1 2 · alerts so far 53 · 888 s
-done: 47 S2 images, 4 S1 images, 53 new alerts, 0 errors, 29.3 min

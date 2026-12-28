@@ -4,7 +4,8 @@ Same circles, confirmation, alerts and Telegram as dam_watch.py (Earth Engine), 
 No Earth Engine and no Dynamic World: Sentinel-2 L2A (cloud mask from SCL) and Sentinel-1 RTC are read
 straight from Planetary Computer's STAC catalogue (no account, no key) at 20 m.
 
-Optical change, against BOTH the 90-day baseline median and the same month one year earlier:
+Optical change, against BOTH the 90-day baseline and the same month one year earlier (+-30 days), each
+summarised as its 20th-percentile NDVI (its driest state) and its highest MNDWI:
   bare ground or built  NDVI dropped by >= 0.25 below both, bare-soil index > 0.1,
                         not cropland or water in ESA WorldCover / either baseline
   trees cleared         NDVI >= 0.6 in both baselines, now <= 0.3
@@ -47,7 +48,10 @@ class PC:
     name, label = "pc", "Microsoft Planetary Computer"
 
     def __init__(self):
-        import pystac_client, planetary_computer
+        import pystac_client, planetary_computer, dask
+        from odc.stac import configure_rio
+        configure_rio(cloud_defaults=True)                      # GDAL settings for reading COGs over HTTP
+        dask.config.set(scheduler="threads", num_workers=16)    # reads are I/O bound
         self.cat = pystac_client.Client.open(STAC, modifier=planetary_computer.sign_inplace)
         os.makedirs(CACHE, exist_ok=True)
 
@@ -82,20 +86,22 @@ class PC:
         return out
 
     def composite(self, ctx, t0, t1):
-        """Median NDVI, MNDWI, BSI of the clear Sentinel-2 days in [t0, t1); cached on disk."""
-        f = os.path.join(CACHE, f"{ctx['dam']}_s2_{t0}_{t1}.npz")
+        """Of the clear Sentinel-2 days in [t0, t1): 20th-percentile NDVI (its driest-looking state: a field
+        harvested or grass dried in that window counts as already bare) and the highest MNDWI (water there at
+        any time). Cached on disk."""
+        f = os.path.join(CACHE, f"{ctx['dam']}_s2v2_{t0}_{t1}.npz")
         if os.path.exists(f):
-            z = np.load(f); return z["ndvi"], z["mndwi"], z["bsi"]
+            z = np.load(f); return z["ndvi_lo"], z["mndwi_hi"]
         st = self.s2_stack(ctx, t0, t1)
         if not st:
-            nan = np.full(ctx["shape"], np.nan, "float32"); return nan, nan, nan
-        med = []
-        for j in range(3):
-            arr = np.stack([np.where(v[3], v[j], np.nan) for v in st.values()])
-            with np.errstate(all="ignore"):
-                med.append(np.nanmedian(arr, axis=0).astype("float32"))
-        np.savez_compressed(f, ndvi=med[0], mndwi=med[1], bsi=med[2])
-        return med
+            nan = np.full(ctx["shape"], np.nan, "float32"); return nan, nan
+        ndvi = np.stack([np.where(v[3], v[0], np.nan) for v in st.values()])
+        mndwi = np.stack([np.where(v[3], v[1], np.nan) for v in st.values()])
+        with np.errstate(all="ignore"):
+            lo = np.nanpercentile(ndvi, 20, axis=0).astype("float32")
+            hi = np.nanmax(mndwi, axis=0).astype("float32")
+        np.savez_compressed(f, ndvi_lo=lo, mndwi_hi=hi)
+        return lo, hi
 
     def s1_items(self, ctx, t0, t1):
         its = self.search("sentinel-1-rtc", ctx["bbox_ll"], t0, t1)
@@ -178,16 +184,16 @@ class PC:
 
     def water_before(self, ctx, ly):
         with np.errstate(invalid="ignore"):
-            return ctx["wc_water"] | (ctx["base"][1] > 0) | (ly[1] > 0)
+            return ctx["wc_water"] | (ctx["base"][1] > 0) | (ly[1] > 0)    # water at any time in either window
 
     def s2_change(self, ctx, im):
         ndvi, mndwi, bsi, clear = ctx["s2"].pop(im["id"])
-        bn, bm, _ = ctx["base"]; ly = self.ly_for(ctx, im["date"]); ln, lm, _ = ly
+        bn, bm = ctx["base"]; ly = self.ly_for(ctx, im["date"]); ln, lm = ly
         with np.errstate(invalid="ignore"):
             valid = clear & ctx["circle"] & np.isfinite(bn) & np.isfinite(ln)
-            ref = np.fmin(bn, ln)
+            ref = np.fmin(bn, ln)              # the driest state seen in either window
             bare = (ndvi <= ref - 0.25) & (bsi > 0.1) & ~ctx["crop"] & ~self.water_before(ctx, ly)
-            trees = (bn >= 0.6) & (ln >= 0.6) & (ndvi <= 0.3) & ~bare
+            trees = (bn >= 0.6) & (ln >= 0.6) & (ndvi <= 0.3) & ~bare     # green all through both windows
             water = (bm < 0) & (lm < 0) & (mndwi > 0.2) & (ndvi < 0.1)
         cls = np.zeros(ctx["shape"], "uint8")
         cls[trees] = 2; cls[bare] = 1; cls[water] = 3
@@ -260,12 +266,12 @@ class PC:
         gb = GeoBox.from_bbox((ch["lon"] - dx, ch["lat"] - dy, ch["lon"] + dx, ch["lat"] + dy), crs="epsg:4326", shape=(512, 512))
         bb = [ch["lon"] - dx, ch["lat"] - dy, ch["lon"] + dx, ch["lat"] + dy]
 
-        def rgb(t0, t1, only=None):
+        def rgb(t0, t1, only=None, mask=True):
             its = self.search("sentinel-2-l2a", bb, t0, t1, {"eo:cloud_cover": {"lt": MAX_CLOUD}})
             if only:
                 its = [i for i in its if i.datetime.date().isoformat() == only]
             ds = self.load(its, ["B02", "B03", "B04", "SCL"], gb)
-            clear = np.isin(ds["SCL"].values, CLEAR_SCL)
+            clear = np.isin(ds["SCL"].values, CLEAR_SCL) if mask else (ds["B04"].values > 0)
             ch_ = []
             for b in ("B04", "B03", "B02"):
                 v = np.where(clear, ds[b].values.astype("float32") - 1000, np.nan)
@@ -277,7 +283,7 @@ class PC:
         before = rgb(b0, b1)
         if after_id:
             d = after_id.replace("S2_", "")
-            after = rgb(d, str(dt.date.fromisoformat(d) + dt.timedelta(days=1)), only=d); lab = "After: " + d
+            after = rgb(d, str(dt.date.fromisoformat(d) + dt.timedelta(days=1)), only=d, mask=False); lab = "After: " + d
         else:
             t = dt.date.fromisoformat(ch["last_seen"])
             after = rgb(str(t - dt.timedelta(days=30)), str(t + dt.timedelta(days=1))); lab = "After: 30 days to " + ch["last_seen"]

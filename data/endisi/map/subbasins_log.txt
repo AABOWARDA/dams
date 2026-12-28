@@ -1,0 +1,10 @@
+network bounds [33.0, 5.66, 39.8, 15.2] branches 8856
+Traceback (most recent call last):
+  File "/home/runner/work/dams/dams/analysis/subbasins.py", line 100, in <module>
+    main()
+  File "/home/runner/work/dams/dams/analysis/subbasins.py", line 44, in main
+    r = requests.get(URL, timeout=600); r.raise_for_status()
+                                        ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://data.hydrosheds.org/file/hydrobasins/standard/hybas_af_lev01-12_v1c.zip

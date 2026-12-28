@@ -1,0 +1,2719 @@
+{
+ "alerts": [
+  {
+   "id": "pc-p04-20261007-2",
+   "change": "p04-20261007-2",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 6.28,
+   "lat": 9.87926,
+   "lon": 37.81573,
+   "dist_km": 3.03,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-14",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261007-2.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261007-3",
+   "change": "p04-20261007-3",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 3.76,
+   "lat": 9.89779,
+   "lon": 37.83331,
+   "dist_km": 0.75,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-14",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261007-3.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261007-1",
+   "change": "p04-20261007-1",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 3.0,
+   "lat": 9.89509,
+   "lon": 37.826,
+   "dist_km": 1.43,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-14",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261007-1.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261007-5",
+   "change": "p04-20261007-5",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.6,
+   "lat": 9.92442,
+   "lon": 37.8373,
+   "dist_km": 3.37,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-14",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261007-5.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261007-3-g20261017",
+   "change": "p04-20261007-3",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 8.6,
+   "lat": 9.89779,
+   "lon": 37.83331,
+   "dist_km": 0.75,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-17",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261007-3-g20261017.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261014-6",
+   "change": "p04-20261014-6",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 3.2,
+   "lat": 9.90009,
+   "lon": 37.79437,
+   "dist_km": 4.94,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-17",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261014-6.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261014-9",
+   "change": "p04-20261014-9",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.72,
+   "lat": 9.89119,
+   "lon": 37.79844,
+   "dist_km": 4.46,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-17",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261014-9.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261014-8",
+   "change": "p04-20261014-8",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.68,
+   "lat": 9.93471,
+   "lon": 37.82785,
+   "dist_km": 4.66,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-17",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-01",
+     "S2"
+    ],
+    [
+     "2026-11-03",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261014-8.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261014-7",
+   "change": "p04-20261014-7",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.44,
+   "lat": 9.8857,
+   "lon": 37.79657,
+   "dist_km": 4.74,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-17",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261014-7.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261014-11",
+   "change": "p04-20261014-11",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.96,
+   "lat": 9.93641,
+   "lon": 37.84809,
+   "dist_km": 4.79,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-17",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261014-11.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261014-10",
+   "change": "p04-20261014-10",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.88,
+   "lat": 9.92488,
+   "lon": 37.842,
+   "dist_km": 3.43,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-17",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261014-10.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261007-2-g20261022",
+   "change": "p04-20261007-2",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 15.4,
+   "lat": 9.87926,
+   "lon": 37.81573,
+   "dist_km": 3.03,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261007-2-g20261022.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261017-12",
+   "change": "p04-20261017-12",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.12,
+   "lat": 9.87654,
+   "lon": 37.85285,
+   "dist_km": 2.45,
+   "first_seen": "2026-10-17",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261017-12.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261017-13",
+   "change": "p04-20261017-13",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.68,
+   "lat": 9.92812,
+   "lon": 37.81149,
+   "dist_km": 4.83,
+   "first_seen": "2026-10-17",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261017-13.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261017-14",
+   "change": "p04-20261017-14",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.64,
+   "lat": 9.9279,
+   "lon": 37.83439,
+   "dist_km": 3.78,
+   "first_seen": "2026-10-17",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261017-14.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261017-15",
+   "change": "p04-20261017-15",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.52,
+   "lat": 9.91488,
+   "lon": 37.85801,
+   "dist_km": 3.11,
+   "first_seen": "2026-10-17",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261017-15.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261022-18",
+   "change": "p04-20261022-18",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.8,
+   "lat": 9.92508,
+   "lon": 37.85511,
+   "dist_km": 3.86,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261022-18.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261022-19",
+   "change": "p04-20261022-19",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.72,
+   "lat": 9.91431,
+   "lon": 37.84153,
+   "dist_km": 2.26,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261022-19.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261022-17",
+   "change": "p04-20261022-17",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.72,
+   "lat": 9.93351,
+   "lon": 37.82291,
+   "dist_km": 4.71,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261022-17.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261022-19-g20261113",
+   "change": "p04-20261022-19",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.52,
+   "lat": 9.91431,
+   "lon": 37.84153,
+   "dist_km": 2.26,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-11-13",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261022-19-g20261113.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261024-20",
+   "change": "p04-20261024-20",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.0,
+   "lat": 9.93023,
+   "lon": 37.84194,
+   "dist_km": 4.02,
+   "first_seen": "2026-10-24",
+   "confirmed": "2026-11-13",
+   "seen": [
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261024-20.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261017-14-g20261126",
+   "change": "p04-20261017-14",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 1.36,
+   "lat": 9.9279,
+   "lon": 37.83439,
+   "dist_km": 3.78,
+   "first_seen": "2026-10-17",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-11",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261017-14-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261121-33",
+   "change": "p04-20261121-33",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.72,
+   "lat": 9.91612,
+   "lon": 37.84521,
+   "dist_km": 2.54,
+   "first_seen": "2026-11-21",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-21",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-12-03",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-11",
+     "S2"
+    ],
+    [
+     "2026-12-13",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-23",
+     "S2"
+    ],
+    [
+     "2026-12-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261121-33.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261017-15-g20261207",
+   "change": "p04-20261017-15",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 5.72,
+   "lat": 9.91488,
+   "lon": 37.85801,
+   "dist_km": 3.11,
+   "first_seen": "2026-10-17",
+   "confirmed": "2026-12-07",
+   "seen": [
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261017-15-g20261207.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261014-10-g20261207",
+   "change": "p04-20261014-10",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 4.72,
+   "lat": 9.92488,
+   "lon": 37.842,
+   "dist_km": 3.43,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-12-07",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261014-10-g20261207.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261024-20-g20261207",
+   "change": "p04-20261024-20",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 2.6,
+   "lat": 9.93023,
+   "lon": 37.84194,
+   "dist_km": 4.02,
+   "first_seen": "2026-10-24",
+   "confirmed": "2026-12-07",
+   "seen": [
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-13",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261024-20-g20261207.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261007-5-g20261207",
+   "change": "p04-20261007-5",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 1.92,
+   "lat": 9.92442,
+   "lon": 37.8373,
+   "dist_km": 3.37,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-12-07",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-17",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261007-5-g20261207.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p04-20261207-34",
+   "change": "p04-20261207-34",
+   "dam_id": "p04",
+   "dam": "Karadobi dam",
+   "basin": "Blue Nile",
+   "type": "radar change",
+   "area_ha": 1.92,
+   "lat": 9.92482,
+   "lon": 37.84932,
+   "dist_km": 3.59,
+   "first_seen": "2026-12-07",
+   "confirmed": "2026-12-19",
+   "seen": [
+    [
+     "2026-12-07",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p04-20261207-34.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261007-40",
+   "change": "p27-20261007-40",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.68,
+   "lat": 11.77758,
+   "lon": 37.78689,
+   "dist_km": 3.24,
+   "first_seen": "2026-10-07",
+   "confirmed": "2026-10-14",
+   "seen": [
+    [
+     "2026-10-07",
+     "S2"
+    ],
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261007-40.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261014-55",
+   "change": "p27-20261014-55",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 2.2,
+   "lat": 11.75135,
+   "lon": 37.76545,
+   "dist_km": 4.72,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261014-55.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261014-51",
+   "change": "p27-20261014-51",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 1.8,
+   "lat": 11.75933,
+   "lon": 37.80696,
+   "dist_km": 0.27,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261014-51.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261014-54",
+   "change": "p27-20261014-54",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.16,
+   "lat": 11.75972,
+   "lon": 37.78364,
+   "dist_km": 2.7,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261014-54.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261014-43",
+   "change": "p27-20261014-43",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 3.36,
+   "lat": 11.73088,
+   "lon": 37.79416,
+   "dist_km": 3.3,
+   "first_seen": "2026-10-14",
+   "confirmed": "2026-10-22",
+   "seen": [
+    [
+     "2026-10-14",
+     "S2"
+    ],
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ],
+    [
+     "2026-11-21",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261014-43.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-56",
+   "change": "p27-20261022-56",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 3.72,
+   "lat": 11.77615,
+   "lon": 37.79404,
+   "dist_km": 2.6,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-56.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-60",
+   "change": "p27-20261022-60",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 3.16,
+   "lat": 11.73801,
+   "lon": 37.80297,
+   "dist_km": 2.21,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-60.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-57",
+   "change": "p27-20261022-57",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 2.96,
+   "lat": 11.75433,
+   "lon": 37.82532,
+   "dist_km": 1.88,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-57.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-69",
+   "change": "p27-20261022-69",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 2.6,
+   "lat": 11.73691,
+   "lon": 37.79819,
+   "dist_km": 2.51,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-69.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-58",
+   "change": "p27-20261022-58",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 2.52,
+   "lat": 11.75605,
+   "lon": 37.81473,
+   "dist_km": 0.71,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-58.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-59",
+   "change": "p27-20261022-59",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 1.68,
+   "lat": 11.75523,
+   "lon": 37.82028,
+   "dist_km": 1.32,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-59.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-61",
+   "change": "p27-20261022-61",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 1.44,
+   "lat": 11.76781,
+   "lon": 37.78648,
+   "dist_km": 2.65,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-61.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-63",
+   "change": "p27-20261022-63",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 1.4,
+   "lat": 11.75517,
+   "lon": 37.83061,
+   "dist_km": 2.44,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-63.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-62",
+   "change": "p27-20261022-62",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.16,
+   "lat": 11.74888,
+   "lon": 37.77624,
+   "dist_km": 3.62,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-62.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-73",
+   "change": "p27-20261022-73",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.96,
+   "lat": 11.77517,
+   "lon": 37.80063,
+   "dist_km": 2.15,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-73.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-66",
+   "change": "p27-20261022-66",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.96,
+   "lat": 11.73394,
+   "lon": 37.80822,
+   "dist_km": 2.58,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-66.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-67",
+   "change": "p27-20261022-67",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.92,
+   "lat": 11.74409,
+   "lon": 37.79027,
+   "dist_km": 2.45,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-67.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-77",
+   "change": "p27-20261022-77",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.92,
+   "lat": 11.73475,
+   "lon": 37.77125,
+   "dist_km": 4.75,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-77.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-64",
+   "change": "p27-20261022-64",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 1.04,
+   "lat": 11.74568,
+   "lon": 37.77258,
+   "dist_km": 4.1,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-64.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-70",
+   "change": "p27-20261022-70",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.88,
+   "lat": 11.7377,
+   "lon": 37.80785,
+   "dist_km": 2.16,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-70.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-68",
+   "change": "p27-20261022-68",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.76,
+   "lat": 11.75759,
+   "lon": 37.80011,
+   "dist_km": 0.9,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-68.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-65",
+   "change": "p27-20261022-65",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.96,
+   "lat": 11.72452,
+   "lon": 37.7955,
+   "dist_km": 3.88,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-65.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-71",
+   "change": "p27-20261022-71",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.68,
+   "lat": 11.75311,
+   "lon": 37.76987,
+   "dist_km": 4.21,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-71.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-76",
+   "change": "p27-20261022-76",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.6,
+   "lat": 11.76344,
+   "lon": 37.76855,
+   "dist_km": 4.39,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-76.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p27-20261022-74",
+   "change": "p27-20261022-74",
+   "dam_id": "p27",
+   "dam": "Gumara A dam",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 0.6,
+   "lat": 11.75954,
+   "lon": 37.77846,
+   "dist_km": 3.26,
+   "first_seen": "2026-10-22",
+   "confirmed": "2026-10-24",
+   "seen": [
+    [
+     "2026-10-22",
+     "S2"
+    ],
+    [
+     "2026-10-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-p27-20261022-74.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  }
+ ],
+ "engine": "pc",
+ "source": "Microsoft Planetary Computer",
+ "updated": "2026-12-28T06:33Z",
+ "first_sightings": [
+  {
+   "id": "p04-20261007-4",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-10-07",
+   "last_seen": "2026-11-13",
+   "area_ha": 0.72,
+   "lat": 9.86592,
+   "lon": 37.84577,
+   "dist_km": 3.19,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261017-16",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-10-17",
+   "last_seen": "2026-10-17",
+   "area_ha": 0.52,
+   "lat": 9.87102,
+   "lon": 37.8599,
+   "dist_km": 3.42,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261024-21",
+   "dam": "p04",
+   "cls": 1,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-24",
+   "area_ha": 0.72,
+   "lat": 9.87447,
+   "lon": 37.8671,
+   "dist_km": 3.76,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261024-22",
+   "dam": "p04",
+   "cls": 1,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-24",
+   "area_ha": 0.56,
+   "lat": 9.87628,
+   "lon": 37.84443,
+   "dist_km": 2.05,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-23",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 2.24,
+   "lat": 9.85551,
+   "lon": 37.8164,
+   "dist_km": 4.93,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-24",
+   "dam": "p04",
+   "cls": 1,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 1.8,
+   "lat": 9.88832,
+   "lon": 37.82456,
+   "dist_km": 1.71,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-25",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 1.76,
+   "lat": 9.88528,
+   "lon": 37.8598,
+   "dist_km": 2.47,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-26",
+   "dam": "p04",
+   "cls": 1,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 1.52,
+   "lat": 9.88307,
+   "lon": 37.86477,
+   "dist_km": 3.07,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-27",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 1.32,
+   "lat": 9.86388,
+   "lon": 37.82214,
+   "dist_km": 3.81,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-28",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 1.04,
+   "lat": 9.86891,
+   "lon": 37.87285,
+   "dist_km": 4.63,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-29",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 1.0,
+   "lat": 9.87695,
+   "lon": 37.87948,
+   "dist_km": 4.82,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-30",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 0.96,
+   "lat": 9.8664,
+   "lon": 37.86669,
+   "dist_km": 4.3,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-31",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 0.88,
+   "lat": 9.86237,
+   "lon": 37.81692,
+   "dist_km": 4.25,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261113-32",
+   "dam": "p04",
+   "cls": 2,
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-13",
+   "area_ha": 0.56,
+   "lat": 9.86684,
+   "lon": 37.84789,
+   "dist_km": 3.16,
+   "status": "expired"
+  },
+  {
+   "id": "p04-20261207-35",
+   "dam": "p04",
+   "cls": 4,
+   "first_seen": "2026-12-07",
+   "last_seen": "2026-12-07",
+   "area_ha": 1.4,
+   "lat": 9.90548,
+   "lon": 37.83677,
+   "dist_km": 1.29,
+   "status": "first"
+  },
+  {
+   "id": "p04-20261219-36",
+   "dam": "p04",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 1.32,
+   "lat": 9.92293,
+   "lon": 37.86018,
+   "dist_km": 3.95,
+   "status": "first"
+  },
+  {
+   "id": "p04-20261219-37",
+   "dam": "p04",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 1.24,
+   "lat": 9.89078,
+   "lon": 37.88404,
+   "dist_km": 4.95,
+   "status": "first"
+  },
+  {
+   "id": "p04-20261219-38",
+   "dam": "p04",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 1.04,
+   "lat": 9.91957,
+   "lon": 37.84952,
+   "dist_km": 3.05,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261002-39",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-02",
+   "last_seen": "2026-10-02",
+   "area_ha": 1.56,
+   "lat": 11.75379,
+   "lon": 37.84381,
+   "dist_km": 3.89,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-41",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 6.68,
+   "lat": 11.73128,
+   "lon": 37.80279,
+   "dist_km": 2.94,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-42",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 6.32,
+   "lat": 11.71724,
+   "lon": 37.79366,
+   "dist_km": 4.71,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-44",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 2.76,
+   "lat": 11.72906,
+   "lon": 37.80866,
+   "dist_km": 3.12,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-45",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 2.56,
+   "lat": 11.72718,
+   "lon": 37.84155,
+   "dist_km": 4.92,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-46",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 2.28,
+   "lat": 11.72441,
+   "lon": 37.78147,
+   "dist_km": 4.67,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-47",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 2.0,
+   "lat": 11.72112,
+   "lon": 37.78862,
+   "dist_km": 4.54,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-48",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-12-11",
+   "area_ha": 1.96,
+   "lat": 11.74392,
+   "lon": 37.81708,
+   "dist_km": 1.76,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261014-49",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 1.76,
+   "lat": 11.73926,
+   "lon": 37.76718,
+   "dist_km": 4.91,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-50",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 1.76,
+   "lat": 11.72945,
+   "lon": 37.78493,
+   "dist_km": 4.0,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-52",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-10-14",
+   "area_ha": 1.36,
+   "lat": 11.72099,
+   "lon": 37.81229,
+   "dist_km": 4.04,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261014-53",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-14",
+   "last_seen": "2026-11-21",
+   "area_ha": 7.76,
+   "lat": 11.71603,
+   "lon": 37.80631,
+   "dist_km": 4.57,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261022-72",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22",
+   "area_ha": 0.6,
+   "lat": 11.75663,
+   "lon": 37.76756,
+   "dist_km": 4.44,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261022-75",
+   "dam": "p27",
+   "cls": 1,
+   "first_seen": "2026-10-22",
+   "last_seen": "2026-10-22",
+   "area_ha": 0.52,
+   "lat": 11.74831,
+   "lon": 37.82351,
+   "dist_km": 1.93,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261024-78",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-12-19",
+   "area_ha": 3.64,
+   "lat": 11.76937,
+   "lon": 37.77521,
+   "dist_km": 3.85,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261024-79",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-24",
+   "area_ha": 0.52,
+   "lat": 11.76604,
+   "lon": 37.80187,
+   "dist_km": 1.2,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261024-80",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-10-24",
+   "last_seen": "2026-10-24",
+   "area_ha": 0.52,
+   "lat": 11.73706,
+   "lon": 37.77783,
+   "dist_km": 4.0,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261121-81",
+   "dam": "p27",
+   "cls": 2,
+   "first_seen": "2026-11-21",
+   "last_seen": "2026-11-21",
+   "area_ha": 0.52,
+   "lat": 11.72005,
+   "lon": 37.82395,
+   "dist_km": 4.46,
+   "status": "expired"
+  },
+  {
+   "id": "p27-20261219-82",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 3.24,
+   "lat": 11.78815,
+   "lon": 37.79551,
+   "dist_km": 3.69,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261219-83",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 2.52,
+   "lat": 11.79206,
+   "lon": 37.80872,
+   "dist_km": 3.85,
+   "status": "first"
+  },
+  {
+   "id": "p27-20261219-84",
+   "dam": "p27",
+   "cls": 4,
+   "first_seen": "2026-12-19",
+   "last_seen": "2026-12-19",
+   "area_ha": 1.84,
+   "lat": 11.76214,
+   "lon": 37.79619,
+   "dist_km": 1.43,
+   "status": "first"
+  }
+ ]
+}

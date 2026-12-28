@@ -2,7 +2,7 @@
 
 Each sub-basin is named after the longest analysed river branch inside it and given its river system
 (Blue Nile, Baro-Akobo-Sobat, Tekeze-Atbara, Mereb-Gash, Other) by the length of branches it holds.
-Writes data/endisi/map/subbasins.geojson and data/endisi/map/basins_major.geojson (the systems, dissolved).
+Writes data/endisi/map/subbasins.geojson (the ministry's three sub-basins are in subbasins_ministry.geojson).
 Run in GitHub Actions (reads HydroBASINS from the Earth Engine catalogue).
 """
 import json, os
@@ -92,14 +92,7 @@ def main():
     src = "HydroBASINS level 6 (Lehner & Grill 2013, www.hydrosheds.org)"
     json.dump({"type": "FeatureCollection", "source": src, "features": out},
               open(os.path.join(MAP, "subbasins.geojson"), "w"), separators=(",", ":"))
-    major = []
-    for s in sorted({f["properties"]["sys"] for f in out if f["properties"]["sys"]}):
-        u = unary_union([shape(f["geometry"]).buffer(0) for f in out if f["properties"]["sys"] == s]).simplify(0.01)
-        major.append({"type": "Feature", "geometry": rnd(u, 3), "properties": {"sys": s, "system": SYS_NAME.get(s, s),
-                      "area_km2": sum(f["properties"]["area_km2"] for f in out if f["properties"]["sys"] == s)}})
-    json.dump({"type": "FeatureCollection", "source": src, "features": major},
-              open(os.path.join(MAP, "basins_major.geojson"), "w"), separators=(",", ":"))
-    print("sub-basins", len(out), "systems", [(m["properties"]["sys"], m["properties"]["area_km2"]) for m in major])
+    print("sub-basins", len(out))
 
 
 if __name__ == "__main__":

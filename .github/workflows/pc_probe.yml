@@ -1,0 +1,19 @@
+name: pc-probe
+on:
+  push:
+    paths: ["data/watch_pc/probe_request.json"]
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pystac-client planetary-computer rasterio
+      - run: python -u analysis/pc_probe.py
+      - run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/watch_pc; git commit -qm "pc probe" || exit 0
+          for k in 1 2 3; do git pull --rebase -X theirs -q && git push -q && exit 0; sleep 5; done

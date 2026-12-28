@@ -75,4 +75,18 @@ if __name__ == "__main__":
         if not token:
             print("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set"); sys.exit(1)
         ok = _post("sendMessage", {"chat_id": chat, "text": HEAD + "\n\nرسالة تجريبية: البوت متوصل والرصد الليلي هيبعت هنا."})
-        print("test message sent" if ok else "test message failed"); sys.exit(0 if ok else 1)
+        print("test message sent" if ok else "test message failed")
+        if not ok:   # show which chats have messaged this bot, so the right TELEGRAM_CHAT_ID can be set
+            import requests
+            r = requests.get(API.format(token=token, method="getMe"), timeout=30).json()
+            print("bot:", "@" + r.get("result", {}).get("username", "?"))
+            u = requests.get(API.format(token=token, method="getUpdates"), timeout=30).json()
+            seen = {}
+            for x in u.get("result", []):
+                m = x.get("message") or x.get("my_chat_member") or {}
+                c = m.get("chat") or {}
+                if c.get("id") is not None:
+                    seen[c["id"]] = c.get("type")
+            print("chats that wrote to this bot:", seen or "none yet (press Start in the bot and send a message)")
+            print("TELEGRAM_CHAT_ID length:", len(chat.strip()), "digits ok:", chat.strip().lstrip("-").isdigit())
+        sys.exit(0 if ok else 1)

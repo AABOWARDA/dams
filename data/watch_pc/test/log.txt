@@ -1,0 +1,9 @@
+   retry: Can't load empty sequence
+   retry: Can't load empty sequence
+   retry: Can't load empty sequence
+p04: baseline failed: Can't load empty sequence
+   retry: Can't load empty sequence
+   retry: Can't load empty sequence
+   retry: Can't load empty sequence
+p27: baseline failed: Can't load empty sequence
+done: 0 S2 images, 0 S1 images, 0 new alerts, 2 errors, 3.0 min

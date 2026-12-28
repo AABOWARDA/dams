@@ -1,0 +1,6883 @@
+{
+ "alerts": [
+  {
+   "id": "pc-x1-20261010-1",
+   "change": "x1-20261010-1",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.0,
+   "lat": 11.22807,
+   "lon": 34.99644,
+   "dist_km": 4.72,
+   "first_seen": "2026-10-10",
+   "confirmed": "2026-10-15",
+   "seen": [
+    [
+     "2026-10-10",
+     "S2"
+    ],
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261010-1.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261010-4",
+   "change": "x1-20261010-4",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.68,
+   "lat": 11.20297,
+   "lon": 34.96729,
+   "dist_km": 0.57,
+   "first_seen": "2026-10-10",
+   "confirmed": "2026-10-15",
+   "seen": [
+    [
+     "2026-10-10",
+     "S2"
+    ],
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261010-4.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261010-4-g20261020",
+   "change": "x1-20261010-4",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 3.08,
+   "lat": 11.20297,
+   "lon": 34.96729,
+   "dist_km": 0.57,
+   "first_seen": "2026-10-10",
+   "confirmed": "2026-10-20",
+   "seen": [
+    [
+     "2026-10-10",
+     "S2"
+    ],
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261010-4-g20261020.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261015-5",
+   "change": "x1-20261015-5",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.0,
+   "lat": 11.17974,
+   "lon": 34.97609,
+   "dist_km": 2.31,
+   "first_seen": "2026-10-15",
+   "confirmed": "2026-10-20",
+   "seen": [
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261015-5.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261015-7",
+   "change": "x1-20261015-7",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.2,
+   "lat": 11.16913,
+   "lon": 34.97981,
+   "dist_km": 3.54,
+   "first_seen": "2026-10-15",
+   "confirmed": "2026-10-20",
+   "seen": [
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261015-7.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261015-6",
+   "change": "x1-20261015-6",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.88,
+   "lat": 11.20096,
+   "lon": 34.96763,
+   "dist_km": 0.38,
+   "first_seen": "2026-10-15",
+   "confirmed": "2026-10-20",
+   "seen": [
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261015-6.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261010-3",
+   "change": "x1-20261010-3",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.72,
+   "lat": 11.1709,
+   "lon": 34.97026,
+   "dist_km": 3.04,
+   "first_seen": "2026-10-10",
+   "confirmed": "2026-10-20",
+   "seen": [
+    [
+     "2026-10-10",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261010-3.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-25",
+   "change": "x1-20261020-25",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 93.8,
+   "lat": 11.17629,
+   "lon": 34.95491,
+   "dist_km": 2.68,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S1"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-12",
+     "S1"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-17",
+     "S1"
+    ],
+    [
+     "2026-12-18",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-25.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-21",
+   "change": "x1-20261020-21",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 28.76,
+   "lat": 11.1764,
+   "lon": 35.00161,
+   "dist_km": 4.58,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-21.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-18",
+   "change": "x1-20261020-18",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 10.6,
+   "lat": 11.17985,
+   "lon": 35.00436,
+   "dist_km": 4.66,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-18.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-24",
+   "change": "x1-20261020-24",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 7.12,
+   "lat": 11.17282,
+   "lon": 34.9939,
+   "dist_km": 4.14,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-24.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261010-3-g20261025",
+   "change": "x1-20261010-3",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 6.48,
+   "lat": 11.1709,
+   "lon": 34.97026,
+   "dist_km": 3.04,
+   "first_seen": "2026-10-10",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-10",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261010-3-g20261025.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-9",
+   "change": "x1-20261020-9",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.52,
+   "lat": 11.16256,
+   "lon": 34.97639,
+   "dist_km": 4.09,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-9.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-19",
+   "change": "x1-20261020-19",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.16,
+   "lat": 11.16344,
+   "lon": 34.99084,
+   "dist_km": 4.7,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-19.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-14",
+   "change": "x1-20261020-14",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.88,
+   "lat": 11.16507,
+   "lon": 34.99504,
+   "dist_km": 4.84,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-14.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-11",
+   "change": "x1-20261020-11",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.28,
+   "lat": 11.17356,
+   "lon": 34.98097,
+   "dist_km": 3.17,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-11.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-10",
+   "change": "x1-20261020-10",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.44,
+   "lat": 11.16065,
+   "lon": 34.9806,
+   "dist_km": 4.43,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-10.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-12",
+   "change": "x1-20261020-12",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.16,
+   "lat": 11.24044,
+   "lon": 34.96873,
+   "dist_km": 4.7,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-12.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-8",
+   "change": "x1-20261020-8",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "new water",
+   "area_ha": 35.36,
+   "lat": 11.23498,
+   "lon": 34.97148,
+   "dist_km": 4.14,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-8.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-15",
+   "change": "x1-20261020-15",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.16,
+   "lat": 11.18266,
+   "lon": 34.94012,
+   "dist_km": 3.28,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-15.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-27",
+   "change": "x1-20261020-27",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.6,
+   "lat": 11.16188,
+   "lon": 34.96979,
+   "dist_km": 4.02,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-27.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-22",
+   "change": "x1-20261020-22",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.84,
+   "lat": 11.1765,
+   "lon": 34.97583,
+   "dist_km": 2.62,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-25",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-22.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-30",
+   "change": "x1-20261025-30",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 532.8,
+   "lat": 11.1884,
+   "lon": 35.00215,
+   "dist_km": 4.11,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-30.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-25-g20261030",
+   "change": "x1-20261020-25",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 393.28,
+   "lat": 11.17629,
+   "lon": 34.95491,
+   "dist_km": 2.68,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S1"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-12",
+     "S1"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-17",
+     "S1"
+    ],
+    [
+     "2026-12-18",
+     "S1"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-25-g20261030.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-31",
+   "change": "x1-20261025-31",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 140.56,
+   "lat": 11.2196,
+   "lon": 34.97686,
+   "dist_km": 2.68,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-31.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-49",
+   "change": "x1-20261025-49",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 119.92,
+   "lat": 11.22644,
+   "lon": 34.95803,
+   "dist_km": 3.26,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-49.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-41",
+   "change": "x1-20261025-41",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 30.48,
+   "lat": 11.21492,
+   "lon": 35.00691,
+   "dist_km": 4.86,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-41.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-50",
+   "change": "x1-20261025-50",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 11.28,
+   "lat": 11.18334,
+   "lon": 34.92791,
+   "dist_km": 4.44,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-50.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-35",
+   "change": "x1-20261025-35",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 11.04,
+   "lat": 11.1991,
+   "lon": 34.97447,
+   "dist_km": 0.95,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ],
+    [
+     "2026-12-06",
+     "S1"
+    ],
+    [
+     "2026-12-18",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-35.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-46",
+   "change": "x1-20261025-46",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 9.64,
+   "lat": 11.1921,
+   "lon": 34.97512,
+   "dist_km": 1.21,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-46.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-34",
+   "change": "x1-20261025-34",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 9.32,
+   "lat": 11.20539,
+   "lon": 34.98861,
+   "dist_km": 2.62,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-34.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-10-g20261030",
+   "change": "x1-20261020-10",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 6.76,
+   "lat": 11.16065,
+   "lon": 34.9806,
+   "dist_km": 4.43,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-10-g20261030.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-39",
+   "change": "x1-20261025-39",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 5.04,
+   "lat": 11.22684,
+   "lon": 34.98446,
+   "dist_km": 3.78,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-39.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261010-1-g20261030",
+   "change": "x1-20261010-1",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 3.08,
+   "lat": 11.22807,
+   "lon": 34.99644,
+   "dist_km": 4.72,
+   "first_seen": "2026-10-10",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-10",
+     "S2"
+    ],
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261010-1-g20261030.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-45",
+   "change": "x1-20261025-45",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 3.08,
+   "lat": 11.18081,
+   "lon": 34.97835,
+   "dist_km": 2.34,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-45.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-27-g20261030",
+   "change": "x1-20261020-27",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.32,
+   "lat": 11.16188,
+   "lon": 34.96979,
+   "dist_km": 4.02,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-27-g20261030.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-56",
+   "change": "x1-20261025-56",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.68,
+   "lat": 11.1761,
+   "lon": 34.96711,
+   "dist_km": 2.43,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-56.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-26",
+   "change": "x1-20261020-26",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.36,
+   "lat": 11.22778,
+   "lon": 34.96672,
+   "dist_km": 3.29,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-26.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-51",
+   "change": "x1-20261025-51",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.16,
+   "lat": 11.21571,
+   "lon": 34.99888,
+   "dist_km": 4.11,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-51.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-55",
+   "change": "x1-20261025-55",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.08,
+   "lat": 11.15333,
+   "lon": 34.97066,
+   "dist_km": 4.97,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-55.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-13",
+   "change": "x1-20261020-13",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.04,
+   "lat": 11.1868,
+   "lon": 34.97138,
+   "dist_km": 1.38,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-13.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-43",
+   "change": "x1-20261025-43",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.32,
+   "lat": 11.15629,
+   "lon": 34.96473,
+   "dist_km": 4.61,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-43.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-58",
+   "change": "x1-20261025-58",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.64,
+   "lat": 11.22229,
+   "lon": 34.98558,
+   "dist_km": 3.45,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-58.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-23",
+   "change": "x1-20261020-23",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.72,
+   "lat": 11.15928,
+   "lon": 34.98882,
+   "dist_km": 4.96,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-23.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-44",
+   "change": "x1-20261025-44",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.24,
+   "lat": 11.21834,
+   "lon": 35.00264,
+   "dist_km": 4.61,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-44.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-36",
+   "change": "x1-20261025-36",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.12,
+   "lat": 11.21589,
+   "lon": 34.9717,
+   "dist_km": 2.08,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-36.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-17",
+   "change": "x1-20261020-17",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.04,
+   "lat": 11.19533,
+   "lon": 34.96597,
+   "dist_km": 0.3,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-17.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-20",
+   "change": "x1-20261020-20",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.92,
+   "lat": 11.16574,
+   "lon": 34.98082,
+   "dist_km": 3.93,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-10-30",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-20.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-60",
+   "change": "x1-20261030-60",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 7.16,
+   "lat": 11.1783,
+   "lon": 34.92553,
+   "dist_km": 4.91,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-04",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-60.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-65",
+   "change": "x1-20261030-65",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.64,
+   "lat": 11.24159,
+   "lon": 34.96313,
+   "dist_km": 4.83,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-04",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-65.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-73",
+   "change": "x1-20261030-73",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.0,
+   "lat": 11.15841,
+   "lon": 34.96906,
+   "dist_km": 4.39,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-04",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-73.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-75",
+   "change": "x1-20261030-75",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.92,
+   "lat": 11.24033,
+   "lon": 34.95817,
+   "dist_km": 4.75,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-04",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-75.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-59",
+   "change": "x1-20261030-59",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 8.28,
+   "lat": 11.20918,
+   "lon": 34.99804,
+   "dist_km": 3.73,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-04",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-59.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-29",
+   "change": "x1-20261025-29",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 74.28,
+   "lat": 11.16425,
+   "lon": 34.94484,
+   "dist_km": 4.38,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-11-04",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-29.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-77",
+   "change": "x1-20261030-77",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.0,
+   "lat": 11.19042,
+   "lon": 34.95645,
+   "dist_km": 1.32,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-04",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-77.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-14-g20261106",
+   "change": "x1-20261020-14",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 7.92,
+   "lat": 11.16507,
+   "lon": 34.99504,
+   "dist_km": 4.84,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-11-06",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-14-g20261106.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261104-79",
+   "change": "x1-20261104-79",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.04,
+   "lat": 11.1718,
+   "lon": 34.92907,
+   "dist_km": 4.95,
+   "first_seen": "2026-11-04",
+   "confirmed": "2026-11-06",
+   "seen": [
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261104-79.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261104-80",
+   "change": "x1-20261104-80",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.96,
+   "lat": 11.18713,
+   "lon": 34.95504,
+   "dist_km": 1.68,
+   "first_seen": "2026-11-04",
+   "confirmed": "2026-11-06",
+   "seen": [
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261104-80.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-77-g20261109",
+   "change": "x1-20261030-77",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 3.36,
+   "lat": 11.19042,
+   "lon": 34.95645,
+   "dist_km": 1.32,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-09",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-77-g20261109.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-63",
+   "change": "x1-20261030-63",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.56,
+   "lat": 11.19957,
+   "lon": 34.94369,
+   "dist_km": 2.42,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-09",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-63.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-62",
+   "change": "x1-20261030-62",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.72,
+   "lat": 11.2188,
+   "lon": 34.95345,
+   "dist_km": 2.67,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-14",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-62.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-82",
+   "change": "x1-20261114-82",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.32,
+   "lat": 11.20914,
+   "lon": 34.94857,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-16",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-82.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-64",
+   "change": "x1-20261030-64",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.96,
+   "lat": 11.19608,
+   "lon": 34.95465,
+   "dist_km": 1.24,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-16",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-64.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-85",
+   "change": "x1-20261114-85",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.72,
+   "lat": 11.20382,
+   "lon": 34.9461,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-16",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-85.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-56-g20261119",
+   "change": "x1-20261025-56",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 8.12,
+   "lat": 11.1761,
+   "lon": 34.96711,
+   "dist_km": 2.43,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-56-g20261119.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-82-g20261119",
+   "change": "x1-20261114-82",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 7.68,
+   "lat": 11.20914,
+   "lon": 34.94857,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-82-g20261119.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-77-g20261119",
+   "change": "x1-20261030-77",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 6.76,
+   "lat": 11.19042,
+   "lon": 34.95645,
+   "dist_km": 1.32,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-77-g20261119.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-65-g20261119",
+   "change": "x1-20261030-65",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 6.12,
+   "lat": 11.24159,
+   "lon": 34.96313,
+   "dist_km": 4.83,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-65-g20261119.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261104-80-g20261119",
+   "change": "x1-20261104-80",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 3.48,
+   "lat": 11.18713,
+   "lon": 34.95504,
+   "dist_km": 1.68,
+   "first_seen": "2026-11-04",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261104-80-g20261119.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-85-g20261119",
+   "change": "x1-20261114-85",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 3.0,
+   "lat": 11.20382,
+   "lon": 34.9461,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-85-g20261119.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-70",
+   "change": "x1-20261030-70",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.96,
+   "lat": 11.19333,
+   "lon": 34.94129,
+   "dist_km": 2.73,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-70.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-74",
+   "change": "x1-20261030-74",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.84,
+   "lat": 11.18847,
+   "lon": 34.93197,
+   "dist_km": 3.84,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-74.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-16",
+   "change": "x1-20261020-16",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.08,
+   "lat": 11.21308,
+   "lon": 34.96252,
+   "dist_km": 1.71,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-16.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-84",
+   "change": "x1-20261114-84",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.72,
+   "lat": 11.15699,
+   "lon": 34.98439,
+   "dist_km": 4.97,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-19",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-84.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-27-g20261124",
+   "change": "x1-20261020-27",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 6.64,
+   "lat": 11.16188,
+   "lon": 34.96979,
+   "dist_km": 4.02,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-27-g20261124.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-92",
+   "change": "x1-20261119-92",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.92,
+   "lat": 11.20347,
+   "lon": 34.93445,
+   "dist_km": 3.48,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-92.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-86",
+   "change": "x1-20261119-86",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.08,
+   "lat": 11.21159,
+   "lon": 34.95532,
+   "dist_km": 1.89,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-86.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-89",
+   "change": "x1-20261119-89",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.32,
+   "lat": 11.20289,
+   "lon": 34.93842,
+   "dist_km": 3.04,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-89.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-87",
+   "change": "x1-20261119-87",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.28,
+   "lat": 11.18936,
+   "lon": 34.96385,
+   "dist_km": 0.98,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-87.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-61",
+   "change": "x1-20261030-61",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 5.56,
+   "lat": 11.21164,
+   "lon": 34.988,
+   "dist_km": 2.86,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-61.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-78",
+   "change": "x1-20261030-78",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.12,
+   "lat": 11.15547,
+   "lon": 34.97909,
+   "dist_km": 4.92,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-78.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-91",
+   "change": "x1-20261119-91",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.08,
+   "lat": 11.21218,
+   "lon": 34.95099,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-91.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261109-81",
+   "change": "x1-20261109-81",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.96,
+   "lat": 11.18257,
+   "lon": 34.92334,
+   "dist_km": 4.94,
+   "first_seen": "2026-11-09",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261109-81.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-88",
+   "change": "x1-20261119-88",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.76,
+   "lat": 11.18663,
+   "lon": 34.94965,
+   "dist_km": 2.17,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-88.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-90",
+   "change": "x1-20261119-90",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.68,
+   "lat": 11.19456,
+   "lon": 34.95806,
+   "dist_km": 0.93,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-24",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-90.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-39-g20261126",
+   "change": "x1-20261025-39",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 24.36,
+   "lat": 11.22684,
+   "lon": 34.98446,
+   "dist_km": 3.78,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-39-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-82-g20261126",
+   "change": "x1-20261114-82",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 22.88,
+   "lat": 11.20914,
+   "lon": 34.94857,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-82-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261025-56-g20261126",
+   "change": "x1-20261025-56",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 17.0,
+   "lat": 11.1761,
+   "lon": 34.96711,
+   "dist_km": 2.43,
+   "first_seen": "2026-10-25",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261025-56-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261010-1-g20261126",
+   "change": "x1-20261010-1",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 7.24,
+   "lat": 11.22807,
+   "lon": 34.99644,
+   "dist_km": 4.72,
+   "first_seen": "2026-10-10",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-10",
+     "S2"
+    ],
+    [
+     "2026-10-15",
+     "S2"
+    ],
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261010-1-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261124-94",
+   "change": "x1-20261124-94",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 5.92,
+   "lat": 11.20301,
+   "lon": 34.92481,
+   "dist_km": 4.51,
+   "first_seen": "2026-11-24",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261124-94.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-16-g20261126",
+   "change": "x1-20261020-16",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.76,
+   "lat": 11.21308,
+   "lon": 34.96252,
+   "dist_km": 1.71,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-16-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-73-g20261126",
+   "change": "x1-20261030-73",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.16,
+   "lat": 11.15841,
+   "lon": 34.96906,
+   "dist_km": 4.39,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-73-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261124-95",
+   "change": "x1-20261124-95",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.08,
+   "lat": 11.20128,
+   "lon": 34.92977,
+   "dist_km": 3.95,
+   "first_seen": "2026-11-24",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261124-95.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261124-93",
+   "change": "x1-20261124-93",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 7.44,
+   "lat": 11.19468,
+   "lon": 34.93415,
+   "dist_km": 3.48,
+   "first_seen": "2026-11-24",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261124-93.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-87-g20261126",
+   "change": "x1-20261119-87",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.68,
+   "lat": 11.18936,
+   "lon": 34.96385,
+   "dist_km": 0.98,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-87-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-70-g20261126",
+   "change": "x1-20261030-70",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.28,
+   "lat": 11.19333,
+   "lon": 34.94129,
+   "dist_km": 2.73,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-70-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261124-97",
+   "change": "x1-20261124-97",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.28,
+   "lat": 11.19602,
+   "lon": 34.92482,
+   "dist_km": 4.48,
+   "first_seen": "2026-11-24",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261124-97.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-84-g20261126",
+   "change": "x1-20261114-84",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.64,
+   "lat": 11.15699,
+   "lon": 34.98439,
+   "dist_km": 4.97,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-84-g20261126.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261124-96",
+   "change": "x1-20261124-96",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.04,
+   "lat": 11.22091,
+   "lon": 34.96057,
+   "dist_km": 2.6,
+   "first_seen": "2026-11-24",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261124-96.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261124-98",
+   "change": "x1-20261124-98",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.84,
+   "lat": 11.19593,
+   "lon": 34.92891,
+   "dist_km": 4.04,
+   "first_seen": "2026-11-24",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261124-98.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-68",
+   "change": "x1-20261030-68",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.04,
+   "lat": 11.20104,
+   "lon": 34.99396,
+   "dist_km": 3.09,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-26",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-68.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261020-14-g20261129",
+   "change": "x1-20261020-14",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 16.12,
+   "lat": 11.16507,
+   "lon": 34.99504,
+   "dist_km": 4.84,
+   "first_seen": "2026-10-20",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-10-20",
+     "S2"
+    ],
+    [
+     "2026-10-25",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261020-14-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-77-g20261129",
+   "change": "x1-20261030-77",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 14.6,
+   "lat": 11.19042,
+   "lon": 34.95645,
+   "dist_km": 1.32,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-77-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-92-g20261129",
+   "change": "x1-20261119-92",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 10.92,
+   "lat": 11.20347,
+   "lon": 34.93445,
+   "dist_km": 3.48,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-92-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261114-85-g20261129",
+   "change": "x1-20261114-85",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 6.36,
+   "lat": 11.20382,
+   "lon": 34.9461,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-14",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261114-85-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-91-g20261129",
+   "change": "x1-20261119-91",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.72,
+   "lat": 11.21218,
+   "lon": 34.95099,
+   "dist_km": 2.25,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-91-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261119-86-g20261129",
+   "change": "x1-20261119-86",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.64,
+   "lat": 11.21159,
+   "lon": 34.95532,
+   "dist_km": 1.89,
+   "first_seen": "2026-11-19",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261119-86-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-75-g20261129",
+   "change": "x1-20261030-75",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.6,
+   "lat": 11.24033,
+   "lon": 34.95817,
+   "dist_km": 4.75,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-04",
+     "S2"
+    ],
+    [
+     "2026-11-06",
+     "S2"
+    ],
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-14",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-75-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-64-g20261129",
+   "change": "x1-20261030-64",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 4.28,
+   "lat": 11.19608,
+   "lon": 34.95465,
+   "dist_km": 1.24,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-16",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-64-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261124-96-g20261129",
+   "change": "x1-20261124-96",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 3.64,
+   "lat": 11.22091,
+   "lon": 34.96057,
+   "dist_km": 2.6,
+   "first_seen": "2026-11-24",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261124-96-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261030-74-g20261129",
+   "change": "x1-20261030-74",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.48,
+   "lat": 11.18847,
+   "lon": 34.93197,
+   "dist_km": 3.84,
+   "first_seen": "2026-10-30",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-10-30",
+     "S2"
+    ],
+    [
+     "2026-11-19",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261030-74-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261109-81-g20261129",
+   "change": "x1-20261109-81",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 2.0,
+   "lat": 11.18257,
+   "lon": 34.92334,
+   "dist_km": 4.94,
+   "first_seen": "2026-11-09",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-09",
+     "S2"
+    ],
+    [
+     "2026-11-24",
+     "S2"
+    ],
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261109-81-g20261129.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261126-99",
+   "change": "x1-20261126-99",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.96,
+   "lat": 11.19737,
+   "lon": 34.93894,
+   "dist_km": 2.93,
+   "first_seen": "2026-11-26",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261126-99.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261126-103",
+   "change": "x1-20261126-103",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.84,
+   "lat": 11.19842,
+   "lon": 34.96163,
+   "dist_km": 0.46,
+   "first_seen": "2026-11-26",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261126-103.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261126-102",
+   "change": "x1-20261126-102",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.76,
+   "lat": 11.22581,
+   "lon": 34.99497,
+   "dist_km": 4.43,
+   "first_seen": "2026-11-26",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261126-102.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261126-100",
+   "change": "x1-20261126-100",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.64,
+   "lat": 11.22571,
+   "lon": 34.98954,
+   "dist_km": 4.01,
+   "first_seen": "2026-11-26",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261126-100.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261126-101",
+   "change": "x1-20261126-101",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 0.96,
+   "lat": 11.1824,
+   "lon": 34.96108,
+   "dist_km": 1.8,
+   "first_seen": "2026-11-26",
+   "confirmed": "2026-11-29",
+   "seen": [
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261126-101.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261126-102-g20261214",
+   "change": "x1-20261126-102",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.68,
+   "lat": 11.22581,
+   "lon": 34.99497,
+   "dist_km": 4.43,
+   "first_seen": "2026-11-26",
+   "confirmed": "2026-12-14",
+   "seen": [
+    [
+     "2026-11-26",
+     "S2"
+    ],
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-11-30",
+     "S1"
+    ],
+    [
+     "2026-12-04",
+     "S2"
+    ],
+    [
+     "2026-12-06",
+     "S2"
+    ],
+    [
+     "2026-12-09",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261126-102-g20261214.png",
+   "grown": true,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-x1-20261219-107",
+   "change": "x1-20261219-107",
+   "dam_id": "x1",
+   "dam": "test site x1",
+   "basin": "test",
+   "type": "bare ground or built",
+   "area_ha": 1.68,
+   "lat": 11.22636,
+   "lon": 34.99435,
+   "dist_km": 4.42,
+   "first_seen": "2026-12-19",
+   "confirmed": "2026-12-24",
+   "seen": [
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-07-01",
+    "2026-09-29"
+   ],
+   "img": "data/watch_pc/test/alerts/pc-x1-20261219-107.png",
+   "grown": false,
+   "initial": true,
+   "sent": false,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  }
+ ],
+ "engine": "pc",
+ "source": "Microsoft Planetary Computer",
+ "updated": "2026-12-28T07:02Z",
+ "first_sightings": [
+  {
+   "id": "x1-20261010-2",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-10",
+   "last_seen": "2026-10-10",
+   "area_ha": 0.56,
+   "lat": 11.18465,
+   "lon": 34.96437,
+   "dist_km": 1.48,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261020-28",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-20",
+   "last_seen": "2026-10-20",
+   "area_ha": 0.52,
+   "lat": 11.18213,
+   "lon": 34.9544,
+   "dist_km": 2.15,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-32",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 21.84,
+   "lat": 11.1557,
+   "lon": 34.9576,
+   "dist_km": 4.76,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-33",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 10.52,
+   "lat": 11.18467,
+   "lon": 34.98539,
+   "dist_km": 2.6,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-37",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 3.52,
+   "lat": 11.22622,
+   "lon": 34.97233,
+   "dist_km": 3.2,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-38",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 3.32,
+   "lat": 11.20441,
+   "lon": 35.00921,
+   "dist_km": 4.79,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-40",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 2.72,
+   "lat": 11.1845,
+   "lon": 34.9922,
+   "dist_km": 3.25,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-42",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 1.92,
+   "lat": 11.19944,
+   "lon": 35.00304,
+   "dist_km": 4.07,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-47",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 1.04,
+   "lat": 11.19133,
+   "lon": 34.98489,
+   "dist_km": 2.21,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-48",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 0.96,
+   "lat": 11.1794,
+   "lon": 34.93278,
+   "dist_km": 4.15,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-52",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 0.8,
+   "lat": 11.17469,
+   "lon": 34.9364,
+   "dist_km": 4.12,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-53",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 0.76,
+   "lat": 11.21128,
+   "lon": 34.96939,
+   "dist_km": 1.52,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-54",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 0.76,
+   "lat": 11.1967,
+   "lon": 35.00815,
+   "dist_km": 4.63,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261025-57",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-25",
+   "last_seen": "2026-10-25",
+   "area_ha": 0.56,
+   "lat": 11.21139,
+   "lon": 34.97464,
+   "dist_km": 1.77,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261030-66",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30",
+   "area_ha": 1.28,
+   "lat": 11.17207,
+   "lon": 34.97295,
+   "dist_km": 2.97,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261030-67",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30",
+   "area_ha": 1.2,
+   "lat": 11.21537,
+   "lon": 34.96674,
+   "dist_km": 1.92,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261030-69",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30",
+   "area_ha": 1.04,
+   "lat": 11.19421,
+   "lon": 34.97742,
+   "dist_km": 1.34,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261030-71",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30",
+   "area_ha": 0.8,
+   "lat": 11.1767,
+   "lon": 34.98047,
+   "dist_km": 2.85,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261030-72",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30",
+   "area_ha": 0.68,
+   "lat": 11.19752,
+   "lon": 34.9901,
+   "dist_km": 2.65,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261030-76",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-10-30",
+   "last_seen": "2026-10-30",
+   "area_ha": 0.56,
+   "lat": 11.16017,
+   "lon": 34.97391,
+   "dist_km": 4.28,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261114-83",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-11-14",
+   "last_seen": "2026-11-14",
+   "area_ha": 0.72,
+   "lat": 11.17487,
+   "lon": 34.97632,
+   "dist_km": 2.8,
+   "status": "expired"
+  },
+  {
+   "id": "x1-20261129-104",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "area_ha": 2.76,
+   "lat": 11.19089,
+   "lon": 34.94353,
+   "dist_km": 2.56,
+   "status": "first"
+  },
+  {
+   "id": "x1-20261129-105",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "area_ha": 2.04,
+   "lat": 11.19529,
+   "lon": 34.94821,
+   "dist_km": 1.94,
+   "status": "first"
+  },
+  {
+   "id": "x1-20261129-106",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "area_ha": 0.72,
+   "lat": 11.21101,
+   "lon": 34.93242,
+   "dist_km": 3.92,
+   "status": "first"
+  },
+  {
+   "id": "x1-20261224-108",
+   "dam": "x1",
+   "cls": 1,
+   "first_seen": "2026-12-24",
+   "last_seen": "2026-12-24",
+   "area_ha": 0.68,
+   "lat": 11.16732,
+   "lon": 34.95846,
+   "dist_km": 3.49,
+   "status": "first"
+  }
+ ]
+}

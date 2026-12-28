@@ -1,7 +1,0 @@
-network bounds [33.0, 5.66, 39.8, 15.2] branches 8856
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py:335: UserWarning: Your project has exceeded its noncommercial compute quota and is now in restricted mode. Visit https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode to learn more.
-  warnings.warn(
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py:335: UserWarning: Your project has exceeded its noncommercial compute quota and is now in restricted mode. Visit https://developers.google.com/earth-engine/guides/noncommercial_tiers#restricted_mode to learn more.
-  warnings.warn(
-HydroBASINS level 6 polygons in the box: 167
-sub-basins 67 systems [('Baro-Akobo-Sobat', 138545), ('Blue', 234674), ('Mereb-Gash', 26849), ('Other', 19131), ('Tekeze-Atbara', 92064)]

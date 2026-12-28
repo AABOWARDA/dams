@@ -149,6 +149,7 @@ def run_watch(eng, out_dir, a, dams):
                     ds["s2_done"].append(im["id"])
                 continue
             ds["s2_done"].append(im["id"]); n_img += 1
+            ds.setdefault("s2_clear", []).append(im["date"])
             obs.append((im["date"], "S2", im["id"], feats))
         s1_from = max(b1, today - dt.timedelta(days=FIRST_S1_DAYS)) if first_run else b1
         for im in eng.s1_new(ctx, str(s1_from), end, set(ds["s1_done"])):
@@ -161,6 +162,7 @@ def run_watch(eng, out_dir, a, dams):
                 feats = []                                   # widespread: wet soil or flooding, not a site
             obs.append((im["date"], "S1", im["id"], feats))
         ds["s2_done"] = ds["s2_done"][-60:]; ds["s1_done"] = ds["s1_done"][-60:]
+        ds["s2_clear"] = sorted(set(ds.get("s2_clear", [])))[-60:]
         for date, sensor, img_id, feats in sorted(obs, key=lambda o: o[0]):
             for f in feats:
                 g = shape(f["geometry"]).buffer(0)
@@ -192,6 +194,12 @@ def run_watch(eng, out_dir, a, dams):
                 days = sorted({dt.date.fromisoformat(s[0]) for s in ch["seen"]})
                 ok = any((y - x).days <= CONFIRM_DAYS for x, y in zip(days, days[1:]))   # two sightings within 30 days
                 grown = ch["status"] == "alerted" and ch["area_ha"] >= 2 * ch.get("alerted_ha", 1e9)
+                if ch["cls"] == 4 and not grown:
+                    # radar alone counts only while clouds hide the ground: if two or more clear optical images
+                    # of this circle came in the same weeks and none saw it, it is moisture or season, not a site
+                    t0 = str(dt.date.fromisoformat(ch["first_seen"]) - dt.timedelta(days=10))
+                    if sum(1 for d in ds["s2_clear"] if t0 <= d <= date) >= 2:
+                        ok = False
                 if (ch["status"] == "first" and ok) or grown:
                     ch["status"] = "alerted"; ch["alerted_ha"] = ch["area_ha"]; ch["confirmed"] = date
                     aid = ("" if eng.name == "gee" else eng.name + "-") + ch["id"] + ("-g" + date.replace("-", "") if grown else "")

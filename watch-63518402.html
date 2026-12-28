@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/watchview.css?v=202612280800">
+<link rel="stylesheet" href="assets/watchview.css?v=202612281000">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root{
@@ -115,7 +115,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 <header class="top">
   <div>
     <h1>Proposed dams watch</h1>
-    <div class="sub">A 5 km circle around each of the 41 proposed dams, checked every night against new Sentinel-2 and Sentinel-1 images. A change is sent as an alert once a second image sees it.</div>
+    <div class="sub">A 5 km circle around each of the 41 proposed dams, checked every night against new Sentinel-2 and Sentinel-1 images by two engines (Google Earth Engine and Microsoft Planetary Computer). A change is sent as an alert once a second image sees it.</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <span class="note" id="wUpd"></span>
@@ -126,7 +126,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 <div class="row">
   <div class="panel">
     <div class="w-head"><h2>Circles around the proposed dams</h2>
-      <span class="note"><i class="sw dot" style="background:#e5484d"></i> alert in the last 30 days · <i class="sw dot" style="background:#f59e42"></i> first sighting, waiting for a second image · <i class="sw dot" style="background:#6b7f9c"></i> nothing new</span></div>
+      <span class="note"><i class="sw dot" style="background:#e5484d"></i> alert in the last 30 days (dots: <span style="color:#e5484d">●</span> Earth Engine, <span style="color:#3b82f6">●</span> Planetary Computer) · <i class="sw dot" style="background:#f59e42"></i> first sighting, waiting for a second image · <i class="sw dot" style="background:#6b7f9c"></i> nothing new</span></div>
     <div id="wMap"></div>
   </div>
   <div class="panel">
@@ -141,15 +141,18 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
       <label class="note">Dam <select id="fDam" class="w-sel"><option value="">All</option></select></label>
       <label class="note">Change <select id="fType" class="w-sel"><option value="">All</option><option>bare ground or built</option><option>trees cleared</option><option>new water</option><option>radar change</option></select></label>
       <label class="note">From <input type="date" id="fFrom" class="w-sel"></label>
+      <label class="note">Source <select id="fEng" class="w-sel"><option value="">Both engines</option><option value="gee">Earth Engine</option><option value="pc">Planetary Computer</option><option value="both">Seen by both</option></select></label>
     </div></div>
   <div id="wList"></div>
 </section>
 <section class="panel" style="margin-top:14px">
   <h2>How it works</h2>
   <ul class="methods">
+    <li><b>Two engines.</b> Every night the same circles are checked twice, on Google Earth Engine (Dynamic World land-cover probabilities) and on Microsoft Planetary Computer (spectral indices, no Google). Each alert says which engine saw it; "seen by both" marks a place both confirmed within 30 days.</li>
     <li><b>Where.</b> A circle of 5 km around each proposed dam point from the ministry list (41 dams: Blue Nile 28, Baro–Akobo–Sobat 7, Tekeze–Atbara 6). The points are approximate dam axes.</li>
     <li><b>Baseline.</b> Dynamic World class probabilities averaged over the 90 days before the first of the month (refreshed monthly), and the same season a year earlier, so harvest, leaf-off trees and rainy-season ponds are not taken for change.</li>
     <li><b>Optical change.</b> Every new Sentinel-2 image with at least 70% of the circle clear (Cloud Score+): ground that turned bare or built (not counting cropland after harvest or a falling river's sandbars), trees cleared, or new water; 0.5 ha or more. Clearing for a site on farmland is missed by this rule.</li>
+    <li><b>Planetary Computer engine.</b> Sentinel-2 L2A at 20 m with the SCL cloud mask, against the 90-day median and the same month a year earlier: bare ground when NDVI fell by 0.25 or more below both and the bare-soil index is above 0.1 (cropland and water in ESA WorldCover left out); trees cleared when NDVI went from 0.6 or more to 0.3 or less; new water when MNDWI went from below 0 to above 0.2. Radar from Sentinel-1 RTC with the same rule as below.</li>
     <li><b>Radar change.</b> Every new Sentinel-1 image against the same orbit's baseline: both VV and VH up or down by 3 dB or more over 1 ha or more. Widespread change (over a tenth of the circle: wet soil, floods) is ignored. Radar alone says that something changed, not what.</li>
     <li><b>Alert.</b> Only when a second observation on another day (optical or radar) sees the same place within 30 days; again if it doubles in size. Each alert has a before/after picture and goes to Telegram.</li>
     <li><b>Limits.</b> Sentinel-2 passes every ~5 days, and clouds in June–September can hide the ground for weeks. The alert says what changed; whether it is a dam, a road, a quarry or mining is read from the pictures.</li>
@@ -173,6 +176,6 @@ function setTheme(t, rerender=true){
 document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
-<script src="assets/watchview.js?v=202612280800"></script>
+<script src="assets/watchview.js?v=202612281000"></script>
 </body>
 </html>

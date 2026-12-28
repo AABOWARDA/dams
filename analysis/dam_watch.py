@@ -11,19 +11,11 @@ Files (data/watch/): dams.json, state.json, alerts.json, alerts/<id>.png, log.tx
 Usage: python3 analysis/dam_watch.py [--dams p01,p03] [--force] [--no-send]
 """
 import argparse, datetime as dt, io, json, math, os, sys, time
+from watch_common import (ROOT, RADIUS_M, BASE_DAYS, MIN_HA, TYPES, PAGE, jload, dams_list, km_between,
+                          picture_box, compose_picture, run_watch)
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "watch")
-RADIUS_M = 5000          # circle around each proposed dam point
-BASE_DAYS = 90           # baseline window length, ends at state["baseline_end"] (first day of the month)
-CLEAR_MIN = 0.7          # share of the circle that must be clear (Cloud Score+ cs_cdf >= 0.6)
-MIN_HA = 0.5             # smallest change kept (Sentinel-2); radar: 1 ha
-CONFIRM_DAYS = 30        # a second observation must come within this many days
-FIRST_S1_DAYS = 30       # a dam's first run looks at radar of the last 30 days only (S2: the whole 90)
-TIME_BUDGET_S = 95 * 60  # stop starting new dams after this; the rest continue next night
 START = "2027-01-01"     # nightly runs before this date stop at once (Earth Engine quota)
-PAGE = "https://aabowarda.github.io/dams/watch-63518402.html"
-TYPES = {1: "bare ground or built", 2: "trees cleared", 3: "new water", 4: "radar change"}
 
 
 def init():
@@ -41,28 +33,6 @@ def retry(fn, tries=4):
             if k == tries - 1:
                 raise
             print("   retry:", str(e)[:150], flush=True); time.sleep(20 * (k + 1))
-
-
-def jload(p, default):
-    try:
-        return json.load(open(p))
-    except Exception:
-        return default
-
-
-def dams_list():
-    d = json.load(open(os.path.join(ROOT, "data", "dams", "proposed.json")))
-    L = d["dams"] if isinstance(d, dict) else d
-    out = [{"id": x["id"], "name": x["name"], "basin": x.get("basin"), "purpose": x.get("purpose"),
-            "volume_mm3": x.get("volume_mm3"), "hp_mw": x.get("hp_mw"), "lat": x["lat"], "lon": x["lon"],
-            "radius_m": RADIUS_M} for x in L if x.get("lat") and x.get("lon")]
-    json.dump({"radius_m": RADIUS_M, "source": "data/dams/proposed.json (ministry list)", "dams": out},
-              open(os.path.join(OUT, "dams.json"), "w"), ensure_ascii=False, indent=1)
-    return out
-
-
-def km_between(lat1, lon1, lat2, lon2):
-    return math.hypot((lon2 - lon1) * 111.32 * math.cos(math.radians((lat1 + lat2) / 2)), (lat2 - lat1) * 110.57)
 
 
 # ---------------- Earth Engine pieces ----------------
@@ -156,14 +126,12 @@ def png(ee, img, lon, lat, half_m, px=512):
 
 
 def picture(ee, ch, dam, b0, b1, after_id, path):
-    """before (baseline median) | after (the image that saw it, else the last 30 days), outline + dam point."""
-    from PIL import Image, ImageDraw, ImageFont
+    """before (baseline median) | after (the image that saw it, else the last 30 days)."""
+    from PIL import Image
     cs = ee.ImageCollection("GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED")
     s2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").linkCollection(cs, ["cs_cdf"]).map(lambda i: i.updateMask(i.select("cs_cdf").gte(0.6)))
     pt = ee.Geometry.Point([ch["lon"], ch["lat"]])
-    xs = [c[0] for r in ch["rings"] for c in r]; ys = [c[1] for r in ch["rings"] for c in r]
-    ext = max((max(xs) - min(xs)) * 111320 * math.cos(math.radians(ch["lat"])), (max(ys) - min(ys)) * 110540) if xs else 0
-    half = max(1000, ext * 0.8)
+    half = picture_box(ch)
     vis = dict(bands=["B4", "B3", "B2"], min=0, max=3000, gamma=1.3)
     before = s2.filterBounds(pt).filterDate(b0, b1).median().visualize(**vis)
     if after_id:
@@ -175,48 +143,36 @@ def picture(ee, ch, dam, b0, b1, after_id, path):
         after_lab = "After: 30 days to " + ch["last_seen"]
     ims = []
     for im in (before, after):
-        data, (x0, y0, sx, sy) = png(ee, im, ch["lon"], ch["lat"], half)
-        ims.append(Image.open(io.BytesIO(data)).convert("RGB"))
-    W, H, top = 512, 512, 34
-    out = Image.new("RGB", (2 * W + 8, H + top + 28), (18, 28, 46))
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
-        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
-    except Exception:
-        font = small = ImageFont.load_default()
-    to_px = lambda lon, lat: ((lon - x0) / sx, (y0 - lat) / sy)
-    for k, im in enumerate(ims):
-        dr = ImageDraw.Draw(im)
-        for ring in ch["rings"]:
-            dr.line([to_px(*c) for c in ring], fill=(255, 64, 64), width=3)
-        dx_, dy_ = to_px(dam["lon"], dam["lat"])
-        if 0 <= dx_ <= W and 0 <= dy_ <= H:
-            dr.line([(dx_ - 9, dy_), (dx_ + 9, dy_)], fill=(255, 220, 0), width=3)
-            dr.line([(dx_, dy_ - 9), (dx_, dy_ + 9)], fill=(255, 220, 0), width=3)
-        out.paste(im, (k * (W + 8), top))
-    d = ImageDraw.Draw(out)
-    d.text((8, 8), f"Before: {b0} to {b1}", fill=(230, 237, 247), font=font)
-    d.text((W + 16, 8), after_lab, fill=(230, 237, 247), font=font)
-    d.text((8, H + top + 6), f"{dam['name']} · {TYPES[ch['cls']]} · {ch['area_ha']:.1f} ha · {ch['dist_km']:.1f} km from dam point · red = change, yellow + = dam point · box {2*half/1000:.1f} km",
-           fill=(159, 176, 200), font=small)
-    out.save(path)
+        data, geo = png(ee, im, ch["lon"], ch["lat"], half)
+        ims.append(Image.open(io.BytesIO(data)))
+    compose_picture(ims[0], ims[1], geo, ch, dam, b0, b1, after_lab, half, path, "Google Earth Engine")
 
 
-# ---------------- bookkeeping ----------------
-def match(state, dam_id, ring_geom, cls, date):
-    from shapely.geometry import shape
-    best = None
-    for ch in state["changes"]:
-        if ch["dam"] != dam_id or ch["status"] == "expired":
-            continue
-        try:
-            g = shape({"type": "Polygon", "coordinates": ch["rings"]}).buffer(0)
-            ov = g.buffer(0.0015).intersection(ring_geom.buffer(0.0015)).area
-        except Exception:
-            continue
-        if ov > 0 and (best is None or ov > best[1]):
-            best = (ch, ov)
-    return best[0] if best else None
+class GEE:
+    name, label = "gee", "Google Earth Engine"
+
+    def __init__(self):
+        self.ee = init()
+
+    def prepare(self, dam, b0, b1):
+        ee = self.ee
+        circ = ee.Geometry.Point([dam["lon"], dam["lat"]]).buffer(RADIUS_M)
+        return {"circ": circ, "base": baseline(ee, circ, str(b0), str(b1)), "b0": str(b0), "b1": str(b1)}
+
+    def s2_new(self, ctx, after, before, done):
+        return s2_new(self.ee, ctx["circ"], after, before, done)
+
+    def s2_change(self, ctx, im):
+        return s2_change(self.ee, ctx["circ"], ctx["base"], im["id"], im["date"])
+
+    def s1_new(self, ctx, after, before, done):
+        return s1_new(self.ee, ctx["circ"], after, before, done)
+
+    def s1_change(self, ctx, im):
+        return s1_change(self.ee, ctx["circ"], im["id"], im["orb"], ctx["b0"], ctx["b1"], im["date"], ctx["base"])
+
+    def picture(self, ctx, ch, dam, b0, b1, after_id, path):
+        picture(self.ee, ch, dam, b0, b1, after_id, path)
 
 
 def main():
@@ -224,131 +180,17 @@ def main():
     ap.add_argument("--dams", default=""); ap.add_argument("--force", action="store_true"); ap.add_argument("--no-send", action="store_true")
     ap.add_argument("--test", action="store_true", help="write to data/watch/test/ and never send")
     a = ap.parse_args()
-    global OUT
+    out = OUT
     if a.test:
-        OUT = os.path.join(OUT, "test"); a.no_send = True
+        out = os.path.join(OUT, "test"); a.no_send = True
+    os.makedirs(os.path.join(out, "alerts"), exist_ok=True)
+    dams = dams_list(out)
     today = dt.date.today()
-    os.makedirs(os.path.join(OUT, "alerts"), exist_ok=True)
-    dams = dams_list()
     if str(today) < START and not a.force:
         print(f"{today}: nightly watch starts on {START} (Earth Engine quota); nothing done."); return 0
     if a.dams:
         keep = set(a.dams.split(",")); dams = [d for d in dams if d["id"] in keep]
-    ee = init()
-    from shapely.geometry import shape
-    t_start = time.time()
-    state = jload(os.path.join(OUT, "state.json"), None)
-    if state is None:
-        state = {"baseline_end": str(today - dt.timedelta(days=BASE_DAYS)), "dams": {}, "changes": [], "runs": []}
-    month1 = today.replace(day=1)
-    # each dam keeps its own baseline end: a dam's first run looks back 90 days, then the baseline
-    # moves to the first of each month
-    for ds0 in state["dams"].values():
-        ds0.setdefault("baseline_end", state["baseline_end"])
-        if dt.date.fromisoformat(ds0["baseline_end"]) < month1:
-            ds0["baseline_end"] = str(month1)
-    alerts = jload(os.path.join(OUT, "alerts.json"), {"alerts": []})
-    new_alerts, n_img, n_s1, n_err, left = [], 0, 0, 0, []
-    for dam in dams:
-        if time.time() - t_start > TIME_BUDGET_S:
-            left.append(dam["id"]); continue
-        first_run = dam["id"] not in state["dams"]   # this dam's first night: its old changes go in one summary
-        ds = state["dams"].setdefault(dam["id"], {"s2_done": [], "s1_done": [],
-                                                  "baseline_end": str(today - dt.timedelta(days=BASE_DAYS))})
-        b1 = dt.date.fromisoformat(ds["baseline_end"]); b0 = b1 - dt.timedelta(days=BASE_DAYS)
-        circ = ee.Geometry.Point([dam["lon"], dam["lat"]]).buffer(RADIUS_M)
-        base = baseline(ee, circ, str(b0), str(b1))
-        obs = []                                     # (date, sensor, image id, features)
-        for im in s2_new(ee, circ, str(b1), str(today + dt.timedelta(days=1)), set(ds["s2_done"])):
-            if im["clear"] < CLEAR_MIN:
-                ds["s2_done"].append(im["id"]); continue
-            try:
-                feats = s2_change(ee, circ, base, im["id"], im["date"])
-            except Exception as e:
-                print("   S2", im["id"], "failed:", str(e)[:150]); n_err += 1; continue
-            if feats is None:
-                if (today - dt.date.fromisoformat(im["date"])).days > 10:
-                    ds["s2_done"].append(im["id"])
-                continue
-            ds["s2_done"].append(im["id"]); n_img += 1
-            obs.append((im["date"], "S2", im["id"], feats))
-        s1_from = max(b1, today - dt.timedelta(days=FIRST_S1_DAYS)) if first_run else b1
-        for im in s1_new(ee, circ, str(s1_from), str(today + dt.timedelta(days=1)), set(ds["s1_done"])):
-            try:
-                feats = s1_change(ee, circ, im["id"], im["orb"], str(b0), str(b1), im["date"], base)
-            except Exception as e:
-                print("   S1", im["id"], "failed:", str(e)[:150]); n_err += 1; continue
-            ds["s1_done"].append(im["id"]); n_s1 += 1
-            if sum(f["properties"]["area"] for f in feats) > 0.1 * math.pi * RADIUS_M ** 2:
-                feats = []                                   # widespread: wet soil or flooding, not a site
-            obs.append((im["date"], "S1", im["id"], feats))
-        ds["s2_done"] = ds["s2_done"][-60:]; ds["s1_done"] = ds["s1_done"][-60:]
-        for date, sensor, img_id, feats in sorted(obs, key=lambda o: o[0]):
-            for f in feats:
-                g = shape(f["geometry"]).buffer(0)
-                if g.is_empty:
-                    continue
-                if g.geom_type == "MultiPolygon":
-                    g = max(g.geoms, key=lambda q: q.area)
-                cls = int(f["properties"]["cls"]); area = f["properties"]["area"] / 1e4
-                c = g.centroid
-                ch = match(state, dam["id"], g, cls, date)
-                if ch is None:
-                    ch = {"id": f"{dam['id']}-{date.replace('-', '')}-{len(state['changes']) + 1}", "dam": dam["id"], "cls": cls,
-                          "sensor": sensor, "first_seen": date, "last_seen": date, "seen": [[date, sensor]], "area_ha": round(area, 2),
-                          "lat": round(c.y, 5), "lon": round(c.x, 5), "dist_km": round(km_between(dam["lat"], dam["lon"], c.y, c.x), 2),
-                          "rings": [[[round(x, 5), round(y, 5)] for x, y in g.exterior.coords]], "status": "first",
-                          "s2_id": img_id if sensor == "S2" else None, "s2_last": date if sensor == "S2" else None}
-                    state["changes"].append(ch)
-                    continue
-                if [date, sensor] not in ch["seen"]:
-                    ch["seen"].append([date, sensor])
-                ch["last_seen"] = max(ch["last_seen"], date)
-                if sensor == "S2":
-                    ch["s2_id"], ch["s2_last"] = img_id, date
-                    if ch["cls"] == 4:
-                        ch["cls"] = cls                     # an optical sighting names the kind of change
-                if area > ch["area_ha"]:
-                    ch["area_ha"] = round(area, 2)
-                    ch["rings"] = [[[round(x, 5), round(y, 5)] for x, y in g.exterior.coords]]
-                days = sorted({dt.date.fromisoformat(s[0]) for s in ch["seen"]})
-                ok = any((b - a).days <= CONFIRM_DAYS for a, b in zip(days, days[1:]))   # two sightings within 30 days
-                grown = ch["status"] == "alerted" and ch["area_ha"] >= 2 * ch.get("alerted_ha", 1e9)
-                if (ch["status"] == "first" and ok) or grown:
-                    ch["status"] = "alerted"; ch["alerted_ha"] = ch["area_ha"]; ch["confirmed"] = date
-                    aid = ch["id"] + ("-g" + date.replace("-", "") if grown else "")
-                    path = os.path.join(OUT, "alerts", aid + ".png")
-                    try:
-                        picture(ee, ch, dam, str(b0), str(b1), ch.get("s2_id"), path)
-                        img = os.path.relpath(path, ROOT)
-                    except Exception as e:
-                        print("   picture failed:", str(e)[:150]); img = None
-                    al = {"id": aid, "change": ch["id"], "dam_id": dam["id"], "dam": dam["name"], "basin": dam["basin"],
-                          "type": TYPES[ch["cls"]], "area_ha": ch["area_ha"], "lat": ch["lat"], "lon": ch["lon"],
-                          "dist_km": ch["dist_km"], "first_seen": ch["first_seen"], "confirmed": date,
-                          "seen": ch["seen"], "baseline": [str(b0), str(b1)], "img": img, "grown": grown,
-                          "initial": first_run, "sent": False}
-                    new_alerts.append(al)
-        print(f"{dam['id']} {dam['name']}: S2 {sum(1 for o in obs if o[1]=='S2')} · S1 {sum(1 for o in obs if o[1]=='S1')} · alerts so far {len(new_alerts)}", flush=True)
-        json.dump(state, open(os.path.join(OUT, "state.json"), "w"), separators=(",", ":"))   # keep work if the job is stopped
-    for ch in state["changes"]:
-        if ch["status"] == "first" and (today - dt.date.fromisoformat(ch["last_seen"])).days > CONFIRM_DAYS:
-            ch["status"] = "expired"
-    if left:
-        print(f"time budget reached; {len(left)} dams wait for the next run: {','.join(left)}")
-    if not a.no_send:
-        from telegram_notify import send_alerts
-        send_alerts([x for x in new_alerts if x["initial"]], True, PAGE)
-        send_alerts([x for x in new_alerts if not x["initial"]], False, PAGE)
-    alerts["alerts"] = new_alerts + alerts["alerts"]
-    alerts["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    alerts["first_sightings"] = [{k: c[k] for k in ("id", "dam", "cls", "first_seen", "last_seen", "area_ha", "lat", "lon", "dist_km", "status")}
-                                 for c in state["changes"] if c["status"] in ("first", "expired")][-300:]
-    state["runs"] = (state["runs"] + [{"date": str(today), "s2": n_img, "s1": n_s1, "alerts": len(new_alerts),
-                                       "dams": len(dams) - len(left), "errors": n_err}])[-60:]
-    json.dump(state, open(os.path.join(OUT, "state.json"), "w"), separators=(",", ":"))
-    json.dump(alerts, open(os.path.join(OUT, "alerts.json"), "w"), ensure_ascii=False, indent=1)
-    print(f"done: {n_img} S2 images, {n_s1} S1 images, {len(new_alerts)} new alerts")
+    return run_watch(GEE(), out, a, dams)
 
 
 if __name__ == "__main__":

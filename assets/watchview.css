@@ -19,3 +19,9 @@
 .w-noimg{padding:30px;text-align:center;border:1px dashed var(--border);border-radius:8px;color:var(--text-secondary);font-size:13px}
 .w-tl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .w-tl span{font-size:12px;padding:3px 8px;border-radius:10px;border:1px solid var(--border)}
+.w-eng-gee{background:#fde2e2;color:#8a1c1c}
+.w-eng-pc{background:#dbe8fd;color:#1d4ed8}
+.w-both{background:#d9f2df;color:#166534}
+[data-theme="dark"] .w-eng-gee{background:#4a1d1d;color:#fbb}
+[data-theme="dark"] .w-eng-pc{background:#1c2f52;color:#bcd3ff}
+[data-theme="dark"] .w-both{background:#173a24;color:#a7e3b7}

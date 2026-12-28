@@ -35,6 +35,7 @@ def caption(a, page):
              f"المساحة: {a['area_ha']:.1f} هكتار · على بعد {a['dist_km']:.1f} كم من نقطة السد",
              f"أول رصد: {a['first_seen']} · اتأكد: {a['confirmed']}",
              f"قبل: {a['baseline'][0]} إلى {a['baseline'][1]}",
+             f"المصدر: {a.get('source', 'Google Earth Engine')}",
              f"https://www.google.com/maps/search/?api=1&query={a['lat']},{a['lon']}",
              f"{page}#{a['id']}"]
     return "\n".join(lines)[:1024]
@@ -51,7 +52,8 @@ def send_alerts(alerts, initial, page):
         by = {}
         for a in alerts:
             by.setdefault(a["dam"], []).append(a)
-        txt = [HEAD, "", f"أول تشغيل: {len(alerts)} تغير مؤكد في آخر 90 يوم حوالين {len(by)} سد مقترح.", ""]
+        src = alerts[0].get("source", "Google Earth Engine")
+        txt = [HEAD, "", f"أول تشغيل ({src}): {len(alerts)} تغير مؤكد في آخر 90 يوم حوالين {len(by)} سد مقترح.", ""]
         for dam, L in sorted(by.items(), key=lambda x: -len(x[1])):
             txt.append(f"• {dam}: {len(L)} ({sum(a['area_ha'] for a in L):.1f} هكتار)")
         txt += ["", page]

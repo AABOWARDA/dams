@@ -1,20 +1,27 @@
 name: dam-watch
 
-# Nightly watch around the 41 proposed dams (tab 6), with Telegram alerts.
-# TO STOP THE NIGHTLY RUNS: delete or comment out the two "schedule" lines below (or disable the
-# workflow under Actions > dam-watch > "..." > Disable workflow). Manual runs keep working.
+# Nightly watch around the 41 proposed dams (tab 6), with Telegram alerts. Two engines run side by side:
+#   watch     Google Earth Engine (Dynamic World)      -> data/watch/     (does nothing before 2027-01-01)
+#   watch_pc  Microsoft Planetary Computer (indices)   -> data/watch_pc/
+# TO STOP ALL NIGHTLY RUNS: delete or comment out the two "schedule" lines below (or disable the workflow under
+# Actions > dam-watch > "..." > Disable workflow). Manual runs keep working.
+# TO STOP ONE ENGINE ONLY: change "true" to "false" in that job's "if:" line (marked STOP below).
 on:
   schedule:
-    - cron: "7 21 * * *"          # 23:07 Cairo (winter time); the script does nothing before 2027-01-01
+    - cron: "7 21 * * *"          # 23:07 Cairo (winter time)
   push:
-    paths: ["data/watch/request.json"]   # a manual run from here: same fields as the inputs below
+    paths: ["data/watch/request.json"]   # a manual run from here: same fields as the inputs below, plus "engine"
   workflow_dispatch:
     inputs:
+      engine:
+        description: "gee, pc or both"
+        required: false
+        default: "both"
       dams:
         description: "Only these dam ids, comma separated (empty = all 41)"
         required: false
       force:
-        description: "Run even before the start date"
+        description: "Earth Engine: run even before the start date"
         type: boolean
         default: false
       no_send:
@@ -22,7 +29,7 @@ on:
         type: boolean
         default: false
       test:
-        description: "Test run: write to data/watch/test/, never send"
+        description: "Test run: write to data/watch*/test/, never send"
         type: boolean
         default: false
       telegram_test:
@@ -35,43 +42,48 @@ concurrency: { group: dam-watch, cancel-in-progress: false }
 
 jobs:
   watch:
+    if: ${{ true }}          # STOP the Earth Engine engine: change true to false
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q earthengine-api shapely pillow requests
       - name: Settings
         env:
+          IN_ENGINE: ${{ inputs.engine }}
           IN_DAMS: ${{ inputs.dams }}
           IN_FORCE: ${{ inputs.force }}
           IN_NO_SEND: ${{ inputs.no_send }}
           IN_TEST: ${{ inputs.test }}
           IN_TG: ${{ inputs.telegram_test }}
+          EVENT: ${{ github.event_name }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            python - <<'PY' >> "$GITHUB_ENV"
-          import json, re
-          r = json.load(open("data/watch/request.json"))
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json, os, re
+          e = os.environ
+          if e["EVENT"] == "push":
+              r = json.load(open("data/watch/request.json"))
+          else:
+              r = {"engine": e.get("IN_ENGINE") or "both", "dams": e.get("IN_DAMS", ""), "force": e.get("IN_FORCE") == "true",
+                   "no_send": e.get("IN_NO_SEND") == "true", "test": e.get("IN_TEST") == "true",
+                   "telegram_test": e.get("IN_TG") == "true"}
           d = str(r.get("dams", ""))
+          eng = str(r.get("engine", "both"))
           print("DAMS=" + (d if re.fullmatch(r"[A-Za-z0-9,]*", d) else "BAD"))
+          print("ENGINE=" + (eng if eng in ("gee", "pc", "both") else "both"))
           for k in ("force", "no_send", "test", "telegram_test"):
               print(k.upper() + "=" + ("true" if r.get(k) else "false"))
           PY
-          else
-            case "$IN_DAMS" in *[!A-Za-z0-9,]*) IN_DAMS=BAD;; esac
-            { echo "DAMS=$IN_DAMS"; echo "FORCE=$IN_FORCE"; echo "NO_SEND=$IN_NO_SEND"
-              echo "TEST=$IN_TEST"; echo "TELEGRAM_TEST=$IN_TG"; } >> "$GITHUB_ENV"
-          fi
       - name: Telegram test
         if: env.TELEGRAM_TEST == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -u analysis/telegram_notify.py --test
-      - name: Watch
-        if: env.TELEGRAM_TEST != 'true'
+        run: pip install -q requests && python -u analysis/telegram_notify.py --test
+      - name: Watch (Earth Engine)
+        id: run
+        if: env.TELEGRAM_TEST != 'true' && env.ENGINE != 'pc'
         env:
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
           EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
@@ -79,6 +91,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          pip install -q earthengine-api shapely pillow requests
           ARGS=""
           if [ -n "$DAMS" ]; then
             echo "$DAMS" | grep -Eq '^[A-Za-z0-9,]+$' || { echo "dams: letters, digits and commas only"; exit 1; }
@@ -89,10 +102,79 @@ jobs:
           [ "$TEST" = "true" ] && ARGS="$ARGS --test" && mkdir -p data/watch/test
           cd analysis && python -u dam_watch.py $ARGS 2>&1 | tee ../data/watch/$([ "$TEST" = "true" ] && echo test/)log.txt; exit ${PIPESTATUS[0]}
       - name: Commit
-        if: always() && env.TELEGRAM_TEST != 'true'
+        if: always() && steps.run.conclusion != 'skipped'
         run: |
           git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
-          git add data/watch
-          git commit -qm "dam watch $(date -u +%F)" || exit 0
-          for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          git add data/watch data/watch_pc
+          git commit -qm "dam watch $(date -u +%F) ($GITHUB_JOB)" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
+          echo "push failed"; exit 1
+
+  watch_pc:
+    if: ${{ true }}          # STOP the Planetary Computer engine: change true to false
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Settings
+        env:
+          IN_ENGINE: ${{ inputs.engine }}
+          IN_DAMS: ${{ inputs.dams }}
+          IN_FORCE: ${{ inputs.force }}
+          IN_NO_SEND: ${{ inputs.no_send }}
+          IN_TEST: ${{ inputs.test }}
+          IN_TG: ${{ inputs.telegram_test }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json, os, re
+          e = os.environ
+          if e["EVENT"] == "push":
+              r = json.load(open("data/watch/request.json"))
+          else:
+              r = {"engine": e.get("IN_ENGINE") or "both", "dams": e.get("IN_DAMS", ""), "force": e.get("IN_FORCE") == "true",
+                   "no_send": e.get("IN_NO_SEND") == "true", "test": e.get("IN_TEST") == "true",
+                   "telegram_test": e.get("IN_TG") == "true"}
+          d = str(r.get("dams", ""))
+          eng = str(r.get("engine", "both"))
+          print("DAMS=" + (d if re.fullmatch(r"[A-Za-z0-9,]*", d) else "BAD"))
+          print("ENGINE=" + (eng if eng in ("gee", "pc", "both") else "both"))
+          for k in ("force", "no_send", "test", "telegram_test"):
+              print(k.upper() + "=" + ("true" if r.get(k) else "false"))
+          PY
+      - name: Baseline cache
+        if: env.TELEGRAM_TEST != 'true' && env.ENGINE != 'gee'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/damwatch_pc
+          key: damwatch-pc-${{ github.run_id }}
+          restore-keys: damwatch-pc-
+      - name: Watch (Planetary Computer)
+        id: run
+        if: env.TELEGRAM_TEST != 'true' && env.ENGINE != 'gee'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install -q odc-stac pystac-client planetary-computer rasterio pyproj shapely scipy pillow requests
+          export DAMWATCH_CACHE="$HOME/.cache/damwatch_pc"; mkdir -p "$DAMWATCH_CACHE"
+          find "$DAMWATCH_CACHE" -type f -mtime +70 -delete
+          ARGS=""
+          if [ -n "$DAMS" ]; then
+            echo "$DAMS" | grep -Eq '^[A-Za-z0-9,]+$' || { echo "dams: letters, digits and commas only"; exit 1; }
+            ARGS="$ARGS --dams $DAMS"
+          fi
+          [ "$NO_SEND" = "true" ] && ARGS="$ARGS --no-send"
+          mkdir -p data/watch_pc
+          [ "$TEST" = "true" ] && ARGS="$ARGS --test" && mkdir -p data/watch_pc/test
+          cd analysis && python -u dam_watch_pc.py $ARGS 2>&1 | tee ../data/watch_pc/$([ "$TEST" = "true" ] && echo test/)log.txt; exit ${PIPESTATUS[0]}
+      - name: Commit
+        if: always() && steps.run.conclusion != 'skipped'
+        run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/watch data/watch_pc
+          git commit -qm "dam watch $(date -u +%F) ($GITHUB_JOB)" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
           echo "push failed"; exit 1

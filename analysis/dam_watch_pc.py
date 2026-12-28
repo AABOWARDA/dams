@@ -10,8 +10,8 @@ summarised as its 20th-percentile NDVI (its driest state) and its highest MNDWI:
                         not cropland or water in ESA WorldCover / either baseline
   trees cleared         NDVI >= 0.6 in both baselines, now <= 0.3
   new water             MNDWI < 0 in both baselines, now > 0.2 (and NDVI < 0.1)
-Radar change: VV and VH both up or both down by >= 3 dB against both baselines of the same orbit, after a
-3x3 median filter, outside water; 1 ha or more.
+Radar change: VV and VH both 3 dB or more above the 90th percentile, or below the 10th percentile, of both
+windows of the same orbit (3x3 median filtered), outside water; 1 ha or more.
 
 Files (data/watch_pc/): state.json, alerts.json, alerts/<id>.png, log.txt
 Baseline composites are cached in $DAMWATCH_CACHE (GitHub Actions cache) and reused all month.
@@ -118,17 +118,23 @@ class PC:
         return np.array(res[0::2]), np.array(res[1::2])
 
     def s1_composite(self, ctx, orb, t0, t1):
-        f = os.path.join(CACHE, f"{ctx['dam']}_s1_{orb}_{t0}_{t1}.npz")
+        """10th and 90th percentile of VV and VH (dB, 3x3 median filtered) over [t0, t1), one orbit: the range
+        the ground went through in that window (wet and dry, green and harvested). Cached on disk."""
+        from scipy.ndimage import median_filter
+        f = os.path.join(CACHE, f"{ctx['dam']}_s1v2_{orb}_{t0}_{t1}.npz")
         if os.path.exists(f):
-            z = np.load(f); return z["vv"], z["vh"]
+            z = np.load(f); return z["lo"], z["hi"]
         its = [i for i in self.s1_items(ctx, t0, t1) if i.properties.get("sat:relative_orbit") == orb]
         if not its:
-            nan = np.full(ctx["shape"], np.nan, "float32"); return nan, nan
+            nan = np.full((2,) + ctx["shape"], np.nan, "float32"); return nan, nan
         vv, vh = self.s1_db(ctx, its)
+        st = np.stack([vv, vh])                                      # pol, time, y, x
+        st = np.stack([[median_filter(np.nan_to_num(a, nan=-99), size=3) for a in p] for p in st])
+        st[st < -90] = np.nan
         with np.errstate(all="ignore"):
-            vv, vh = np.nanmedian(vv, axis=0).astype("float32"), np.nanmedian(vh, axis=0).astype("float32")
-        np.savez_compressed(f, vv=vv, vh=vh)
-        return vv, vh
+            lo = np.nanpercentile(st, 10, axis=1).astype("float32"); hi = np.nanpercentile(st, 90, axis=1).astype("float32")
+        np.savez_compressed(f, lo=lo, hi=hi)
+        return lo, hi
 
     # ---------- engine interface ----------
     def prepare(self, dam, b0, b1):
@@ -218,17 +224,18 @@ class PC:
         from scipy.ndimage import median_filter
         orb = im["orb"]
         vv, vh = self.s1_db(ctx, ctx["s1items"].pop(im["id"]))
-        vv, vh = vv[0], vh[0]
-        bvv, bvh = self.s1_composite(ctx, orb, ctx["b0"], ctx["b1"])
+        new = np.stack([median_filter(np.nan_to_num(vv[0], nan=-99), size=3), median_filter(np.nan_to_num(vh[0], nan=-99), size=3)])
+        new[new < -90] = np.nan
+        blo, bhi = self.s1_composite(ctx, orb, ctx["b0"], ctx["b1"])
         m = month_start(dt.date.fromisoformat(im["date"]))
         t0 = m.replace(year=m.year - 1) - dt.timedelta(days=30)
-        lvv, lvh = self.s1_composite(ctx, orb, str(t0), str(t0 + dt.timedelta(days=91)))
-        filt = lambda a: median_filter(np.nan_to_num(a, nan=0.0), size=3)
-        dd = [filt(vv - bvv), filt(vh - bvh)]; dl = [filt(vv - lvv), filt(vh - lvh)]
-        up = (dd[0] >= 3) & (dd[1] >= 3) & (dl[0] >= 3) & (dl[1] >= 3)
-        down = (dd[0] <= -3) & (dd[1] <= -3) & (dl[0] <= -3) & (dl[1] <= -3)
+        llo, lhi = self.s1_composite(ctx, orb, str(t0), str(t0 + dt.timedelta(days=91)))
+        with np.errstate(invalid="ignore"):
+            # 3 dB outside the whole range seen in both windows, in VV and VH alike
+            up = ((new - np.fmax(bhi, lhi)) >= 3).all(axis=0)
+            down = ((np.fmin(blo, llo) - new) >= 3).all(axis=0)
         ly = self.ly_for(ctx, im["date"])
-        ok = ctx["circle"] & np.isfinite(vv) & np.isfinite(bvv) & np.isfinite(lvv) & ~self.water_before(ctx, ly)
+        ok = ctx["circle"] & np.isfinite(new).all(axis=0) & np.isfinite(blo).all(axis=0) & np.isfinite(llo).all(axis=0) & ~self.water_before(ctx, ly)
         cls = np.where((up | down) & ok, 4, 0).astype("uint8")
         return self.vectors(ctx, cls, 1.0)
 

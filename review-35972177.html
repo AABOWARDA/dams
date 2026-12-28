@@ -122,6 +122,10 @@ html[data-theme="light"] .card{box-shadow:0 4px 16px #0000001a}
 html[data-theme="light"] .verdict textarea::placeholder{color:#7a8a93}
 html[data-theme="light"] #map{background:#e8eef2}
 html[data-theme="light"] .leaflet-control-attribution{background:#ffffffcc!important}
+.tri{background:none;border:none}
+.tri svg{display:block;filter:drop-shadow(0 1px 1px #0006)}
+.leaflet-tooltip.basin-lbl{background:none;border:none;box-shadow:none;color:var(--ink);font-weight:700;font-size:13px;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg)}
+.leaflet-tooltip.basin-lbl:before{display:none}
 </style>
 </head>
 <body>
@@ -140,7 +144,7 @@ html[data-theme="light"] .leaflet-control-attribution{background:#ffffffcc!impor
      <p>Decimal degrees (WGS84). You can paste "lat, lon" in the first box, or click the map. Loads the Sentinel‑2 images at that point.</p></div>
     <div class="box"><h3>Runs <span style="font-weight:400;color:var(--mute);font-size:13px">(click to open)</span></h3>
      <ul class="legend" id="legend"></ul>
-     <div class="key"><span><i style="width:10px;height:10px;border-radius:50%;background:#ff2d2d;border:1px solid #fff"></i>Change site</span><span><i class="sw" style="background:#4cc3e6;opacity:.35"></i>Run extent (10 km tiles)</span><span><i class="sw" style="background:#fff;opacity:.45"></i>Selected run</span></div></div>
+     <div class="key"><span><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><path d="M10 2.2 18.6 17.4H1.4Z" fill="#ffd400" stroke="#1b1d24" stroke-width="1.7" stroke-linejoin="round"/></svg>Change site</span><span><i class="sw" style="background:#4cc3e6;opacity:.35"></i>Run extent (10 km tiles)</span><span><i class="sw" style="background:#fff;opacity:.45"></i>Selected run</span></div></div>
    </div>
    <div class="s2bar" id="s2bar" aria-live="polite">
     <button class="btn ghost" id="s2prev" type="button" aria-label="Older image">◀ Older</button>
@@ -156,7 +160,7 @@ html[data-theme="light"] .leaflet-control-attribution{background:#ffffffcc!impor
     <small id="s2note"></small>
    </div>
   </div>
-  <p>The map shows every river branch analysed, coloured by run, with each run's 10 km tiles shaded and the change sites in red. Click a run or a red dot to open its cards, or enter a point to step through its Sentinel‑2 images. Each card below is a place where the land surface changed inside the river corridor (500 m each side) between two years, found with ENDISI and filtered with Dynamic World. Images are Sentinel‑2 (10 m), four 3‑month periods. White corner marks point at the detected area; tick <i>Show detected area</i> to draw its outline. Compare by eye and record your verdict: verdicts stay in this browser and can be exported as CSV.</p>
+  <p>The map shows every river branch analysed, coloured by run, with each run's 10 km tiles shaded and the change sites as yellow triangles. Click a run or a triangle to open its cards, or enter a point to step through its Sentinel‑2 images. Each card below is a place where the land surface changed inside the river corridor (500 m each side) between two years, found with ENDISI and filtered with Dynamic World. Images are Sentinel‑2 (10 m), four 3‑month periods. White corner marks point at the detected area; tick <i>Show detected area</i> to draw its outline. Compare by eye and record your verdict: verdicts stay in this browser and can be exported as CSV.</p>
   <div class="bar">
    <label>Run <select id="grp"></select></label>
    <label>Show <select id="flt">
@@ -300,6 +304,9 @@ const PC='https://planetarycomputer.microsoft.com/api';
 const ll=c=>[c[1],c[0]];
 const short=g=>(RUNS[g]?.label||g).split(' – ')[0];
 function sitePop(g,id,n,la,lo,ha,rule){return `<b>${short(g)} – site ${n}</b><br>${(+ha).toFixed(1)} ha · ${RULE[rule]||rule}<br><span class="num">${la.toFixed(5)}, ${lo.toFixed(5)}</span><br><a href="#" data-card="${id}" data-g="${g}">Open its card ↓</a> · <a href="#" data-s2>Sentinel‑2 timeline</a>`}
+// change sites are drawn as triangles (yellow; orange for the selected run), dark edge so they show on any basemap
+const TRI=(fill,s)=>L.divIcon({className:'tri',iconSize:[s,s],iconAnchor:[s/2,s*0.62],popupAnchor:[0,-s*0.55],
+  html:`<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 18.6 17.4H1.4Z" fill="${fill}" stroke="#1b1d24" stroke-width="1.7" stroke-linejoin="round"/></svg>`});
 async function initMap(){
   if(!window.L)return;
   MAP=L.map('map').setView([10.6,37.2],6);
@@ -320,7 +327,7 @@ async function initMap(){
   const ext=L.layerGroup(main.map(g=>L.polygon(RUNS[g].tiles.filter(t=>TILES[t]).map(t=>TILES[t].map(ll)),{pane:'ext',stroke:false,fillColor:COL[g],fillOpacity:.17,interactive:false}))).addTo(MAP);
   const riv=L.geoJSON(V,{pane:'riv',interactive:false,style:f=>({color:COL[T2R[f.properties.t]]||'#8aa0aa',weight:1.6,opacity:.95})}).addTo(MAP);
   const pts=L.layerGroup().addTo(MAP);
-  main.forEach(g=>RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:5.5,color:'#fff',weight:1.2,fillColor:'#ff2d2d',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(pts)));
+  main.forEach(g=>RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.marker([la,lo],{pane:'pts',icon:TRI('#ffd400',17),title:`Site ${n}`}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(pts)));
   // Ethiopia outline, and the ministry's sub-basins (SubBasin.shp) clipped to Ethiopia
   const MINCOL={'Abay-Blue Nile':'#4cc3e6','Tekeze-Atbara':'#f6c445','White Nile':'#ff8fab'};
   MAP.createPane('sub');MAP.getPane('sub').style.zIndex=330;
@@ -328,8 +335,10 @@ async function initMap(){
   const fmt=n=>Math.round(n).toLocaleString('en-US');
   const ETHC=()=>(window.DAMS_THEME&&DAMS_THEME()==='light')?'#15212a':'#eef4f6';
   fetch(BASE+'map/subbasins_ministry.geojson',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
-    L.geoJSON(g,{pane:'sub',style:f=>({color:MINCOL[f.properties.name]||'#8a9aa3',weight:2,opacity:.95,fillColor:MINCOL[f.properties.name]||'#8a9aa3',fillOpacity:.08}),
-      onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.name}</b><br>${fmt(p.area_in_eth_km2)} km² inside Ethiopia`,{sticky:true})}}).addTo(msub)}).catch(()=>{});
+    const LBL={'Abay-Blue Nile':[10.3,37.2],'Tekeze-Atbara':[13.2,38.3],'White Nile':[7.6,35.0]};
+    L.geoJSON(g,{pane:'sub',style:f=>({color:MINCOL[f.properties.name]||'#8a9aa3',weight:2.4,opacity:1,fillColor:MINCOL[f.properties.name]||'#8a9aa3',fillOpacity:.16}),
+      onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.name}</b><br>${fmt(p.area_in_eth_km2)} km² inside Ethiopia`,{sticky:true});
+        if(LBL[p.name])L.tooltip({permanent:true,direction:'center',className:'basin-lbl',interactive:false}).setLatLng(LBL[p.name]).setContent(p.name==='White Nile'?'White Nile (Baro-Akobo-Sobat)':p.name).addTo(msub)}}).addTo(msub)}).catch(()=>{});
   fetch(BASE+'map/ethiopia.geojson',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
     const lay=L.geoJSON(g,{pane:'sub',interactive:false,style:()=>({color:ETHC(),weight:2.4,opacity:.9,fill:false})}).addTo(eth);
     window.addEventListener('themechange',()=>lay.setStyle({color:ETHC()}))}).catch(()=>{});
@@ -351,7 +360,7 @@ function highlightRun(g){
   hiLayer=L.featureGroup().addTo(MAP);
   const rings=RUNS[g].tiles.filter(t=>TILES[t]).map(t=>TILES[t].map(ll));
   if(rings.length)L.polygon(rings,{pane:'hi',stroke:false,fillColor:'#ffffff',fillOpacity:.22,interactive:false}).addTo(hiLayer);
-  if(!g.includes('_all_')&&!g.includes('_v2'))RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:6,color:'#fff',weight:1.2,fillColor:'#ffb000',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(hiLayer));
+  if(!g.includes('_all_')&&!g.includes('_v2'))RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.marker([la,lo],{pane:'pts',icon:TRI('#ff8a00',20),title:`Site ${n}`}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(hiLayer));
   document.querySelectorAll('#legend button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
   if(fitNext&&rings.length){MAP.fitBounds(hiLayer.getBounds(),{padding:[24,24],maxZoom:11});fitNext=false;$('map').scrollIntoView({behavior:'smooth',block:'center'})}
 }

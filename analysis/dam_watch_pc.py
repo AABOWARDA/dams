@@ -302,6 +302,7 @@ def main():
     ap.add_argument("--dams", default=""); ap.add_argument("--no-send", action="store_true")
     ap.add_argument("--force", action="store_true", help="kept for the shared workflow; this engine has no start date")
     ap.add_argument("--test", action="store_true", help="write to data/watch_pc/test/ and never send")
+    ap.add_argument("--extra", default="", help="test only: extra points id:lat:lon[,id:lat:lon]")
     a = ap.parse_args()
     out = OUT
     if a.test:
@@ -310,6 +311,10 @@ def main():
     dams = dams_list()
     if a.dams:
         keep = set(a.dams.split(",")); dams = [d for d in dams if d["id"] in keep]
+    if a.extra and a.test:                       # a known site, to check that the engine sees real change
+        for e in a.extra.split(","):
+            i, la, lo = e.split(":")
+            dams.append({"id": i, "name": "test site " + i, "basin": "test", "lat": float(la), "lon": float(lo), "radius_m": RADIUS_M})
     return run_watch(PC(), out, a, dams)
 
 

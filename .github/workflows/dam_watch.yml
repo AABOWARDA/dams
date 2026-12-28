@@ -72,6 +72,8 @@ jobs:
           eng = str(r.get("engine", "both"))
           print("DAMS=" + (d if re.fullmatch(r"[A-Za-z0-9,]*", d) else "BAD"))
           print("ENGINE=" + (eng if eng in ("gee", "pc", "both") else "both"))
+          ex = str(r.get("extra", ""))
+          print("EXTRA=" + (ex if re.fullmatch(r"([a-z0-9]+:-?[0-9.]+:-?[0-9.]+,?)*", ex) else ""))
           for k in ("force", "no_send", "test", "telegram_test"):
               print(k.upper() + "=" + ("true" if r.get(k) else "false"))
           PY
@@ -141,6 +143,8 @@ jobs:
           eng = str(r.get("engine", "both"))
           print("DAMS=" + (d if re.fullmatch(r"[A-Za-z0-9,]*", d) else "BAD"))
           print("ENGINE=" + (eng if eng in ("gee", "pc", "both") else "both"))
+          ex = str(r.get("extra", ""))
+          print("EXTRA=" + (ex if re.fullmatch(r"([a-z0-9]+:-?[0-9.]+:-?[0-9.]+,?)*", ex) else ""))
           for k in ("force", "no_send", "test", "telegram_test"):
               print(k.upper() + "=" + ("true" if r.get(k) else "false"))
           PY
@@ -169,6 +173,7 @@ jobs:
           [ "$NO_SEND" = "true" ] && ARGS="$ARGS --no-send"
           mkdir -p data/watch_pc
           [ "$TEST" = "true" ] && ARGS="$ARGS --test" && mkdir -p data/watch_pc/test
+          [ "$TEST" = "true" ] && [ -n "$EXTRA" ] && ARGS="$ARGS --extra $EXTRA"
           cd analysis && python -u dam_watch_pc.py $ARGS 2>&1 | tee ../data/watch_pc/$([ "$TEST" = "true" ] && echo test/)log.txt; exit ${PIPESTATUS[0]}
       - name: Commit
         if: always() && steps.run.conclusion != 'skipped'

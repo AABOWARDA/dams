@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="assets/theme.js?v=202612281200"></script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,13 +76,22 @@ section.sec{padding-bottom:22px}
 #s2 [hidden]{display:none}#s2 .btn:disabled{opacity:.4;cursor:default}
 .shot{white-space:nowrap}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis div:last-child{grid-column:1/-1}#map{height:360px}.bar label{flex:1 1 140px}.bar select,.bar input[type=search]{max-width:none;width:100%}}
+
+.theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 14px;min-height:40px;border-radius:8px;cursor:pointer;font:inherit;font-size:15px;font-weight:600;white-space:nowrap}
+.theme-btn:hover{filter:brightness(1.08)}
+html[data-theme="light"]{color-scheme:light;--bg:#f5f6f8;--ink:#1b1d24;--mute:#55606f;--sea:#ffffff;--line:#d3d8e0;--river:#1f6fc5;--acc:#9a6400;--brown:#b4541a;--alarm:#b8236e;--panel:#ffffff}
+html[data-theme="light"] .bar select,html[data-theme="light"] .bar input[type=search],html[data-theme="light"] .btn,html[data-theme="light"] button.tag,html[data-theme="light"] a.tag{background:#ffffff;border-color:#b9c0cc;color:#1b1d24}
+html[data-theme="light"] .btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+html[data-theme="light"] .cats button[aria-pressed=true]{background:#e2e7f0}
+html[data-theme="light"] .leaflet-control-layers,html[data-theme="light"] .leaflet-bar a{background:#fff!important;color:#1b1d24!important}
+html[data-theme="light"] .leaflet-control-attribution{background:#ffffffcc!important}
 </style>
 </head>
 <body>
 <script src="tabs.js?v=202612272300" data-tab="news"></script>
 <header><div class="wrap">
  <div class="top"><div><h1>أخبار سدود إثيوبيا</h1>
- <p>متابعة آلية لما يُنشر عن السدود في إثيوبيا بلغات العالم، مع تصنيف كل خبر وتسجيل السدود والأماكن المذكورة فيه.</p></div></div>
+ <p>متابعة آلية لما يُنشر عن السدود في إثيوبيا بلغات العالم، مع تصنيف كل خبر وتسجيل السدود والأماكن المذكورة فيه.</p></div><span id="themeSlot"></span></div>
  <div class="kpis" id="kpis"></div>
 </div></header>
 

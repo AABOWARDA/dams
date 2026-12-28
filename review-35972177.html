@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="assets/theme.js?v=202612281200"></script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -111,13 +112,23 @@ dialog .pic{cursor:zoom-out}
 dialog .pic img{max-width:96vw;max-height:86vh;width:auto}
 dialog p{color:#fff;margin:8px 0 0;text-align:center}
 dialog::backdrop{background:#000e}
+
+.theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 14px;min-height:40px;border-radius:8px;cursor:pointer;font:inherit;font-size:15px;font-weight:600;white-space:nowrap}
+.theme-btn:hover{filter:brightness(1.08)}
+html[data-theme="light"]{color-scheme:light;--bg:#f5f7f9;--bg2:#ffffff;--panel:#ffffff;--panel2:#eef2f5;--ink:#15212a;--mute:#53636d;--line:#d3dde3;--accent:#0b6e8f;--gold:#9a6b00;--dam:#c2185b;--brown:#b4541a;--ok:#1f8a4c}
+html[data-theme="light"] header.top{background:linear-gradient(180deg,#dcebf1 0%,var(--bg) 100%)}
+html[data-theme="light"] .bar button,html[data-theme="light"] .tag.a,html[data-theme="light"] .btn{color:#fff}
+html[data-theme="light"] .card{box-shadow:0 4px 16px #0000001a}
+html[data-theme="light"] .verdict textarea::placeholder{color:#7a8a93}
+html[data-theme="light"] #map{background:#e8eef2}
+html[data-theme="light"] .leaflet-control-attribution{background:#ffffffcc!important}
 </style>
 </head>
 <body>
 <script src="tabs.js?v=202612272300" data-tab="rivers"></script>
 <header class="top">
  <div class="wrap">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Change sites along Ethiopian rivers</h1></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Change sites along Ethiopian rivers</h1><span id="themeSlot"></span></div>
   <div class="mapwrap">
    <div id="map" role="region" aria-label="Map of the analysed river branches and change sites"></div>
    <div class="side">
@@ -293,6 +304,9 @@ async function initMap(){
   if(!window.L)return;
   MAP=L.map('map').setView([10.6,37.2],6);
   const dark=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:16,attribution:'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(MAP);
+  const GRAY=t=>`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${t==='light'?'Light':'Dark'}_Gray_Base/MapServer/tile/{z}/{y}/{x}`;
+  if(window.DAMS_THEME&&DAMS_THEME()==='light')dark.setUrl(GRAY('light'));
+  window.addEventListener('themechange',e=>dark.setUrl(GRAY(e.detail)));
   const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
   const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
   [['ext',350],['s2',380],['riv',420],['hi',430],['pts',640]].forEach(([n,z])=>{MAP.createPane(n);MAP.getPane(n).style.zIndex=z});
@@ -307,7 +321,17 @@ async function initMap(){
   const riv=L.geoJSON(V,{pane:'riv',interactive:false,style:f=>({color:COL[T2R[f.properties.t]]||'#8aa0aa',weight:1.6,opacity:.95})}).addTo(MAP);
   const pts=L.layerGroup().addTo(MAP);
   main.forEach(g=>RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:5.5,color:'#fff',weight:1.2,fillColor:'#ff2d2d',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(pts)));
-  L.control.layers({'Dark map':dark,'Satellite (Esri)':sat,'Streets (OSM)':osm},{'River branches analysed':riv,'Run extents (10 km tiles)':ext,'Change sites':pts}).addTo(MAP);
+  // sub-basins (HydroBASINS level 6) under everything else, coloured by river system; major systems as outlines
+  const SYSCOL={'Blue':'#4cc3e6','Baro-Akobo-Sobat':'#ff8fab','Tekeze-Atbara':'#f6c445','Mereb-Gash':'#7ee081','Other':'#b39ddb'};
+  MAP.createPane('sub');MAP.getPane('sub').style.zIndex=330;
+  const sub=L.layerGroup().addTo(MAP),maj=L.layerGroup().addTo(MAP);
+  const fmt=n=>Math.round(n).toLocaleString('en-US');
+  fetch(BASE+'map/subbasins.geojson',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
+    L.geoJSON(g,{pane:'sub',style:f=>({color:SYSCOL[f.properties.sys]||'#8a9aa3',weight:.8,opacity:.75,fillColor:SYSCOL[f.properties.sys]||'#8a9aa3',fillOpacity:.06}),
+      onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.river?p.river+' sub-basin':'Sub-basin'}</b>${p.system?'<br>'+p.system:''}<br>${fmt(p.area_km2)} km² · upstream ${fmt(p.up_km2)} km²<br><span style="opacity:.75">HydroBASINS ${p.id}</span>`,{sticky:true})}}).addTo(sub)}).catch(()=>{});
+  fetch(BASE+'map/basins_major.geojson',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
+    L.geoJSON(g,{pane:'sub',interactive:false,style:f=>({color:SYSCOL[f.properties.sys]||'#8a9aa3',weight:2.6,opacity:.95,fill:false,dashArray:'6 4'})}).addTo(maj)}).catch(()=>{});
+  L.control.layers({'Dark map':dark,'Satellite (Esri)':sat,'Streets (OSM)':osm},{'River branches analysed':riv,'Run extents (10 km tiles)':ext,'Change sites':pts,'Sub-basins (HydroBASINS level 6)':sub,'River systems (outline)':maj}).addTo(MAP);
   L.control.scale({imperial:false}).addTo(MAP);
   const ul=$('legend');ul.innerHTML='';
   main.forEach(g=>{const li=document.createElement('li');const n=RUNS[g].sites.length;

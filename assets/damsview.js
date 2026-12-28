@@ -77,6 +77,9 @@
   function map() {
     MAP = L.map('map').setView([10.8, 37.5], 6);
     const dark = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, attribution: 'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors' }).addTo(MAP);
+    const GRAY = (t) => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${t === 'light' ? 'Light' : 'Dark'}_Gray_Base/MapServer/tile/{z}/{y}/{x}`;
+    if (window.DAMS_THEME && DAMS_THEME() === 'light') dark.setUrl(GRAY('light'));
+    window.addEventListener('themechange', (e) => dark.setUrl(GRAY(e.detail)));
     const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' });
     [['s2', 380], ['ring', 410], ['chg', 620], ['dam', 640]].forEach(([n, z]) => { MAP.createPane(n); MAP.getPane(n).style.zIndex = z; });
     MAP.getPane('ring').style.pointerEvents = 'none';

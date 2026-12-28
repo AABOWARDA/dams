@@ -6,8 +6,8 @@ straight from Planetary Computer's STAC catalogue (no account, no key) at 20 m.
 
 Optical change, against BOTH the 90-day baseline and the same month one year earlier (+-30 days), each
 summarised as its 20th-percentile NDVI (its driest state) and its highest MNDWI:
-  bare ground or built  NDVI dropped by >= 0.25 below both, bare-soil index > 0.1, bright (red >= 0.10; burn
-                        scars are dark and left out),
+  bare ground or built  NDVI dropped by >= 0.25 below both, bare-soil index > 0.1, bright (red >= 0.14: burn
+                        scars and leaf-off woodland are darker and left out),
                         not cropland or water in ESA WorldCover / either baseline
   trees cleared         NDVI >= 0.6 in both baselines, now <= 0.3
   new water             MNDWI < 0 in both baselines, now > 0.2 (and NDVI < 0.1)
@@ -199,8 +199,9 @@ class PC:
         with np.errstate(invalid="ignore"):
             valid = clear & ctx["circle"] & np.isfinite(bn) & np.isfinite(ln)
             ref = np.fmin(bn, ln)              # the driest state seen in either window
-            burnt = red < 0.08                 # fresh burn scars are dark; dug or cleared ground is bright
-            bare = (ndvi <= ref - 0.25) & (bsi > 0.1) & (red >= 0.10) & ~ctx["crop"] & ~self.water_before(ctx, ly)
+            burnt = red < 0.08                 # fresh burn scars are dark; dug ground is bright (red >= 0.14),
+            #                                    leaf-off woodland and dry grass mostly stay below that
+            bare = (ndvi <= ref - 0.25) & (bsi > 0.1) & (red >= 0.14) & ~ctx["crop"] & ~self.water_before(ctx, ly)
             trees = (bn >= 0.6) & (ln >= 0.6) & (ndvi <= 0.3) & ~bare & ~burnt     # green all through both windows
             water = (bm < 0) & (lm < 0) & (mndwi > 0.2) & (ndvi < 0.1)
         cls = np.zeros(ctx["shape"], "uint8")

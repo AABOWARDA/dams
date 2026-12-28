@@ -6,7 +6,8 @@ straight from Planetary Computer's STAC catalogue (no account, no key) at 20 m.
 
 Optical change, against BOTH the 90-day baseline and the same month one year earlier (+-30 days), each
 summarised as its 20th-percentile NDVI (its driest state) and its highest MNDWI:
-  bare ground or built  NDVI dropped by >= 0.25 below both, bare-soil index > 0.1,
+  bare ground or built  NDVI dropped by >= 0.25 below both, bare-soil index > 0.1, bright (red >= 0.10; burn
+                        scars are dark and left out),
                         not cropland or water in ESA WorldCover / either baseline
   trees cleared         NDVI >= 0.6 in both baselines, now <= 0.3
   new water             MNDWI < 0 in both baselines, now > 0.2 (and NDVI < 0.1)
@@ -67,7 +68,7 @@ class PC:
                                   fail_on_error=False).compute())
 
     def s2_stack(self, ctx, t0, t1):
-        """All Sentinel-2 days in [t0, t1): dict date -> (ndvi, mndwi, bsi, clear) float32/bool arrays."""
+        """All Sentinel-2 days in [t0, t1): dict date -> (ndvi, mndwi, bsi, clear, red) float32/bool arrays."""
         its = self.search("sentinel-2-l2a", ctx["bbox_ll"], t0, t1, {"eo:cloud_cover": {"lt": MAX_CLOUD}})
         if not its:
             return {}
@@ -82,7 +83,7 @@ class PC:
             mndwi = (refl["B03"] - refl["B11"]) / (refl["B03"] + refl["B11"] + 1e-6)
             a, b = refl["B11"] + refl["B04"], refl["B08"] + refl["B02"]
             bsi = (a - b) / (a + b + 1e-6)
-            out[d] = (ndvi, mndwi, bsi, clear)
+            out[d] = (ndvi, mndwi, bsi, clear, refl["B04"])
         return out
 
     def composite(self, ctx, t0, t1):
@@ -193,13 +194,14 @@ class PC:
             return ctx["wc_water"] | (ctx["base"][1] > 0) | (ly[1] > 0)    # water at any time in either window
 
     def s2_change(self, ctx, im):
-        ndvi, mndwi, bsi, clear = ctx["s2"].pop(im["id"])
+        ndvi, mndwi, bsi, clear, red = ctx["s2"].pop(im["id"])
         bn, bm = ctx["base"]; ly = self.ly_for(ctx, im["date"]); ln, lm = ly
         with np.errstate(invalid="ignore"):
             valid = clear & ctx["circle"] & np.isfinite(bn) & np.isfinite(ln)
             ref = np.fmin(bn, ln)              # the driest state seen in either window
-            bare = (ndvi <= ref - 0.25) & (bsi > 0.1) & ~ctx["crop"] & ~self.water_before(ctx, ly)
-            trees = (bn >= 0.6) & (ln >= 0.6) & (ndvi <= 0.3) & ~bare     # green all through both windows
+            burnt = red < 0.08                 # fresh burn scars are dark; dug or cleared ground is bright
+            bare = (ndvi <= ref - 0.25) & (bsi > 0.1) & (red >= 0.10) & ~ctx["crop"] & ~self.water_before(ctx, ly)
+            trees = (bn >= 0.6) & (ln >= 0.6) & (ndvi <= 0.3) & ~bare & ~burnt     # green all through both windows
             water = (bm < 0) & (lm < 0) & (mndwi > 0.2) & (ndvi < 0.1)
         cls = np.zeros(ctx["shape"], "uint8")
         cls[trees] = 2; cls[bare] = 1; cls[water] = 3

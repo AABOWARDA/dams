@@ -31,9 +31,14 @@ def main():
             for ft in json.load(open(p))["features"]:
                 pr = ft["properties"]
                 lines.append((shape(ft["geometry"]), pr.get("sys") or "Other", pr.get("name") or "", pr.get("ord") or 0))
+    # the first network carries only its tile id; its river comes from river_tiles.json (main stem tiles weigh more)
+    rt = json.load(open(os.path.join(ROOT, "data", "endisi", "river_tiles.json")))
+    t_main = {t: r for r, v in rt.items() for t in v.get("main", [])}
+    t_all = {t: r for r, v in rt.items() for t in v.get("all", [])}
     for ft in json.load(open(os.path.join(MAP, "rivers.geojson")))["features"]:
-        pr = ft["properties"]
-        lines.append((shape(ft["geometry"]), pr.get("sys") or pr.get("system") or "", pr.get("name") or pr.get("river") or "", 0))
+        t = ft["properties"].get("t")
+        nm = t_main.get(t) or t_all.get(t) or ""
+        lines.append((shape(ft["geometry"]), "", nm, 20 if t in t_main else 8))   # curated names win over v2 names
     allg = unary_union([g for g, *_ in lines])
     x0, y0, x1, y1 = allg.bounds
     area = box(x0 - 0.3, y0 - 0.3, x1 + 0.3, y1 + 0.3)

@@ -152,17 +152,32 @@ dialog img{max-width:92vw;max-height:84vh;display:block}
 dialog p{color:#fff;text-align:center;margin:8px 0 0}
 dialog::backdrop{background:#000d}
 
-/* narrow screens: tabs become a top strip, cards stack */
+/* narrower screens: the tab bar stays on the right at every width; it gets slimmer, then becomes an icon rail */
+.brand .mini{display:none}
+@media (max-width:1240px){
+ :root{--side:220px}
+ .kpi{min-width:0;padding:10px 14px}.kpi b{font-size:26px}
+ .tr{top:20px}.chips{flex-wrap:wrap;justify-content:flex-end;max-width:330px}
+ .layers{min-width:0}
+ .tl{max-width:calc(100% - var(--side) - 370px)}.kpis{flex-wrap:nowrap}.kpi{flex:1}.kpi small{font-size:11px}
+ body.popen .layers{display:none}
+ .pbody{grid-template-columns:minmax(0,1fr) 320px}
+}
 @media (max-width:900px){
- :root{--side:0px;--panelH:62vh}
- #map{top:96px;right:0}
- .side{left:0;bottom:auto;width:auto;height:96px;flex-direction:row;flex-wrap:wrap;align-items:center}
- .brand{padding:8px 14px;border:0}.brand span,.note,.search,.side .foot small,.side .foot a{display:none}
- .side nav{order:3;width:100%;overflow-x:auto}.tabs{display:flex}.tabs a{padding:9px 12px;white-space:nowrap;font-size:13.5px;border-right:0;border-bottom:3px solid transparent}
- .tabs a[aria-current=page]{border-bottom-color:#5fd3b8}
- .side .foot{margin:0 8px 0 auto;padding:0;border:0}.theme-btn{padding:5px 10px;font-size:12.5px}
- .tl{top:108px;left:10px;right:10px}.kpis{gap:6px}.kpi{min-width:0;flex:1;padding:8px 10px}.kpi b{font-size:22px}.kpi small{display:none}
- .tr{display:none}.title{display:none}
- .panel{top:auto}.pbody{grid-template-columns:1fr;overflow:auto}.detail{overflow:visible}
- .s2bar{left:10px;right:10px;top:200px}
+ :root{--side:64px;--panelH:60vh}
+ .brand{padding:16px 0;text-align:center}.brand b:not(.mini),.brand span{display:none}.brand .mini{display:block;font-size:14px}
+ .search,.note,.side .foot small,.side .foot a{display:none}
+ .tabs a{justify-content:center;padding:15px 0}.tabs .tt{display:none}.tabs svg{width:22px;height:22px}
+ .side .foot{padding:12px 8px}
+ .theme-btn{font-size:0;padding:8px 0}.theme-btn::before{content:"◐";font-size:18px}
+ .tl{top:10px;left:10px;right:calc(var(--side) + 10px);max-width:none}.title{display:none}
+ .kpis{gap:6px;flex-wrap:nowrap}.kpi{flex:1;padding:8px 10px}.kpi b{font-size:20px}.kpi small{display:none}.kpi>span{font-size:12px}
+ .tr{top:auto;bottom:84px;right:calc(var(--side) + 10px)}.layers{display:none}
+ .chips{max-width:none;flex-wrap:nowrap;overflow-x:auto}.chips button{padding:6px 10px;font-size:13px}
+ body.popen .tr{display:none}
+ .openbtn{bottom:24px;padding:11px 18px}
+ .leaflet-bottom.leaflet-left{bottom:140px}
+ .panel header{padding:12px 14px 8px}.hint{display:none}.pf{margin-left:0;flex-wrap:wrap}
+ .pbody{grid-template-columns:1fr;overflow:auto;padding:0 14px 14px}.detail{overflow:visible}
+ .s2bar{left:10px;top:96px}
 }

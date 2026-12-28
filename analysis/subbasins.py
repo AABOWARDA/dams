@@ -3,17 +3,15 @@
 Each sub-basin is named after the longest analysed river branch inside it and given its river system
 (Blue Nile, Baro-Akobo-Sobat, Tekeze-Atbara, Mereb-Gash, Other) by the length of branches it holds.
 Writes data/endisi/map/subbasins.geojson and data/endisi/map/basins_major.geojson (the systems, dissolved).
-Run in GitHub Actions (downloads from data.hydrosheds.org).
+Run in GitHub Actions (reads HydroBASINS from the Earth Engine catalogue).
 """
-import io, json, os, zipfile
-import requests, shapefile
+import json, os
 from shapely.geometry import shape, mapping, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP = os.path.join(ROOT, "data", "endisi", "map")
-URL = "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_af_lev01-12_v1c.zip"   # all levels, Africa
 SYS_NAME = {"Blue": "Blue Nile (Abay)", "Baro-Akobo-Sobat": "Baro-Akobo-Sobat", "Tekeze-Atbara": "Tekeze-Atbara",
             "Mereb-Gash": "Mereb-Gash", "Other": "Other (White Nile tributaries)"}
 
@@ -41,32 +39,35 @@ def main():
     area = box(x0 - 0.3, y0 - 0.3, x1 + 0.3, y1 + 0.3)
     print("network bounds", [round(v, 2) for v in (x0, y0, x1, y1)], "branches", len(lines), flush=True)
 
-    r = requests.get(URL, timeout=600); r.raise_for_status()
-    z = zipfile.ZipFile(io.BytesIO(r.content))
-    base = [n[:-4] for n in z.namelist() if n.endswith("lev06_v1c.shp")][0]
-    sf = shapefile.Reader(shp=io.BytesIO(z.read(base + ".shp")), shx=io.BytesIO(z.read(base + ".shx")),
-                          dbf=io.BytesIO(z.read(base + ".dbf")))
-    names = [f[0] for f in sf.fields[1:]]
+    # HydroBASINS level 6 from the Earth Engine catalogue (data.hydrosheds.org refuses downloads from GitHub runners)
+    import ee
+    sa, key, prj = os.environ.get("EE_SERVICE_ACCOUNT"), os.environ.get("EE_KEY_JSON"), os.environ.get("EE_PROJECT")
+    ee.Initialize(ee.ServiceAccountCredentials(sa, key_data=key), project=prj) if sa and key else ee.Initialize(project=prj)
+    fc = (ee.FeatureCollection("WWF/HydroSHEDS/v1/Basins/hybas_6")
+          .filterBounds(ee.Geometry.Rectangle([x0 - 0.3, y0 - 0.3, x1 + 0.3, y1 + 0.3]))
+          .map(lambda f: f.simplify(200).select(["HYBAS_ID", "MAIN_BAS", "SUB_AREA", "UP_AREA"])))
+    rows = fc.getInfo()["features"]
+    print("HydroBASINS level 6 polygons in the box:", len(rows), flush=True)
     tree = STRtree([g for g, *_ in lines])
     feats = []
-    for sr in sf.iterShapeRecords():
-        g = shape(sr.shape.__geo_interface__)
+    for row in rows:
+        g = shape(row["geometry"]).buffer(0)
         if not g.intersects(area):
             continue
-        rec = dict(zip(names, sr.record))
+        rec = row["properties"]
         idx = tree.query(g)
-        L = {}; S = {}
+        L = {}; S = {}; hit = False
         for i in idx:
             lg, sysn, nm, o = lines[i]
             inter = lg.intersection(g)
             if inter.is_empty:
                 continue
-            ln = inter.length
+            ln = inter.length; hit = True
             if sysn:
                 S[sysn] = S.get(sysn, 0) + ln
             if nm:
                 L[nm] = L.get(nm, 0) + ln * (1 + o)
-        if not S and not g.intersects(allg.buffer(0.05)):
+        if not hit:
             continue                                    # outside the analysed network
         sysn = max(S, key=S.get) if S else ""
         feats.append({"type": "Feature", "geometry": None, "_g": g.simplify(0.003, preserve_topology=True),

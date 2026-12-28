@@ -13,8 +13,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q requests pyshp shapely
-      - run: python -u analysis/subbasins.py 2>&1 | tee data/endisi/map/subbasins_log.txt; exit ${PIPESTATUS[0]}
+      - run: pip install -q earthengine-api shapely
+      - env:
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
+          EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
+        run: python -u analysis/subbasins.py 2>&1 | tee data/endisi/map/subbasins_log.txt; exit ${PIPESTATUS[0]}
       - if: always()
         run: |
           git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"

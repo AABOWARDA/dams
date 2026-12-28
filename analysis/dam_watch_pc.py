@@ -53,7 +53,8 @@ class PC:
 
     # ---------- reading ----------
     def search(self, coll, bbox, t0, t1, query=None):
-        return retry(lambda: list(self.cat.search(collections=[coll], bbox=bbox, datetime=f"{t0}/{t1}", query=query).items()))
+        dtr = f"{t0}/{t1}" if t0 else None
+        return retry(lambda: list(self.cat.search(collections=[coll], bbox=bbox, datetime=dtr, query=query).items()))
 
     def load(self, items, bands, gbox, groupby="solar_day"):
         from odc.stac import load
@@ -145,9 +146,10 @@ class PC:
         if os.path.exists(f):
             wc = np.load(f)
         else:
-            its = self.search("esa-worldcover", ctx["bbox_ll"], "2020-01-01", "2022-01-01")
-            newest = max(i.datetime or dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc) for i in its)
-            its = [i for i in its if i.datetime == newest]
+            its = self.search("esa-worldcover", ctx["bbox_ll"], None, None)   # items carry no single datetime
+            key = lambda i: str(i.properties.get("start_datetime") or i.properties.get("datetime") or "")
+            newest = max(key(i) for i in its)
+            its = [i for i in its if key(i) == newest]
             wc = self.load(its, ["map"], gbox, groupby="solar_day")["map"].values[0].astype("uint8")
             np.save(f, wc)
         ctx["crop"], ctx["wc_water"] = wc == 40, wc == 80

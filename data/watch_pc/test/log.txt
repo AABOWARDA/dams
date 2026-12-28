@@ -1,0 +1,3 @@
+p04 Karadobi dam: S2 23 · S1 2 · alerts so far 0 · 18 s
+p27 Gumara A dam: S2 24 · S1 2 · alerts so far 0 · 13 s
+done: 47 S2 images, 4 S1 images, 0 new alerts, 0 errors, 0.5 min

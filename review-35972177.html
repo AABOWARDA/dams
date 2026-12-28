@@ -321,19 +321,19 @@ async function initMap(){
   const riv=L.geoJSON(V,{pane:'riv',interactive:false,style:f=>({color:COL[T2R[f.properties.t]]||'#8aa0aa',weight:1.6,opacity:.95})}).addTo(MAP);
   const pts=L.layerGroup().addTo(MAP);
   main.forEach(g=>RUNS[g].sites.forEach(([id,n,la,lo,ha,rule])=>L.circleMarker([la,lo],{pane:'pts',radius:5.5,color:'#fff',weight:1.2,fillColor:'#ff2d2d',fillOpacity:1}).bindPopup(sitePop(g,id,n,la,lo,ha,rule)).addTo(pts)));
-  // sub-basins: the ministry's three (SubBasin.shp) shown; HydroBASINS level 6 as a finer layer to switch on
-  const SYSCOL={'Blue':'#4cc3e6','Baro-Akobo-Sobat':'#ff8fab','Tekeze-Atbara':'#f6c445','Mereb-Gash':'#7ee081','Other':'#b39ddb'};
+  // Ethiopia outline, and the ministry's sub-basins (SubBasin.shp) clipped to Ethiopia
   const MINCOL={'Abay-Blue Nile':'#4cc3e6','Tekeze-Atbara':'#f6c445','White Nile':'#ff8fab'};
   MAP.createPane('sub');MAP.getPane('sub').style.zIndex=330;
-  const msub=L.layerGroup().addTo(MAP),sub=L.layerGroup();
+  const msub=L.layerGroup().addTo(MAP),eth=L.layerGroup().addTo(MAP);
   const fmt=n=>Math.round(n).toLocaleString('en-US');
+  const ETHC=()=>(window.DAMS_THEME&&DAMS_THEME()==='light')?'#15212a':'#eef4f6';
   fetch(BASE+'map/subbasins_ministry.geojson',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
-    L.geoJSON(g,{pane:'sub',style:f=>({color:MINCOL[f.properties.name]||'#8a9aa3',weight:2.6,opacity:.95,fillColor:MINCOL[f.properties.name]||'#8a9aa3',fillOpacity:.07}),
-      onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.name}</b><br>${fmt(p.area_km2)} km²`,{sticky:true})}}).addTo(msub)}).catch(()=>{});
-  fetch(BASE+'map/subbasins.geojson',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
-    L.geoJSON(g,{pane:'sub',style:f=>({color:SYSCOL[f.properties.sys]||'#8a9aa3',weight:.8,opacity:.75,fillColor:SYSCOL[f.properties.sys]||'#8a9aa3',fillOpacity:.04,dashArray:'3 3'}),
-      onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.river?p.river+' sub-basin':'Sub-basin'}</b>${p.system?'<br>'+p.system:''}<br>${fmt(p.area_km2)} km² · upstream ${fmt(p.up_km2)} km²<br><span style="opacity:.75">HydroBASINS ${p.id}</span>`,{sticky:true})}}).addTo(sub)}).catch(()=>{});
-  L.control.layers({'Dark map':dark,'Satellite (Esri)':sat,'Streets (OSM)':osm},{'River branches analysed':riv,'Run extents (10 km tiles)':ext,'Change sites':pts,'Sub-basins (ministry: Abay, Tekeze-Atbara, White Nile)':msub,'Smaller sub-basins (HydroBASINS level 6)':sub}).addTo(MAP);
+    L.geoJSON(g,{pane:'sub',style:f=>({color:MINCOL[f.properties.name]||'#8a9aa3',weight:2,opacity:.95,fillColor:MINCOL[f.properties.name]||'#8a9aa3',fillOpacity:.08}),
+      onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<b>${p.name}</b><br>${fmt(p.area_in_eth_km2)} km² inside Ethiopia`,{sticky:true})}}).addTo(msub)}).catch(()=>{});
+  fetch(BASE+'map/ethiopia.geojson',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{if(!g)return;
+    const lay=L.geoJSON(g,{pane:'sub',interactive:false,style:()=>({color:ETHC(),weight:2.4,opacity:.9,fill:false})}).addTo(eth);
+    window.addEventListener('themechange',()=>lay.setStyle({color:ETHC()}))}).catch(()=>{});
+  L.control.layers({'Dark map':dark,'Satellite (Esri)':sat,'Streets (OSM)':osm},{'River branches analysed':riv,'Run extents (10 km tiles)':ext,'Change sites':pts,'Ethiopia (outline)':eth,'Sub-basins in Ethiopia (ministry)':msub}).addTo(MAP);
   L.control.scale({imperial:false}).addTo(MAP);
   const ul=$('legend');ul.innerHTML='';
   main.forEach(g=>{const li=document.createElement('li');const n=RUNS[g].sites.length;

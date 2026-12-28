@@ -241,16 +241,21 @@ def main():
     if state is None:
         state = {"baseline_end": str(today - dt.timedelta(days=BASE_DAYS)), "dams": {}, "changes": [], "runs": []}
     month1 = today.replace(day=1)
-    if state["runs"] and dt.date.fromisoformat(state["baseline_end"]) < month1:
-        state["baseline_end"] = str(month1)         # monthly baseline refresh
-    b1 = dt.date.fromisoformat(state["baseline_end"]); b0 = b1 - dt.timedelta(days=BASE_DAYS)
+    # each dam keeps its own baseline end: a dam's first run looks back 90 days, then the baseline
+    # moves to the first of each month
+    for ds0 in state["dams"].values():
+        ds0.setdefault("baseline_end", state["baseline_end"])
+        if dt.date.fromisoformat(ds0["baseline_end"]) < month1:
+            ds0["baseline_end"] = str(month1)
     alerts = jload(os.path.join(OUT, "alerts.json"), {"alerts": []})
     new_alerts, n_img, n_s1, n_err, left = [], 0, 0, 0, []
     for dam in dams:
         if time.time() - t_start > TIME_BUDGET_S:
             left.append(dam["id"]); continue
         first_run = dam["id"] not in state["dams"]   # this dam's first night: its old changes go in one summary
-        ds = state["dams"].setdefault(dam["id"], {"s2_done": [], "s1_done": []})
+        ds = state["dams"].setdefault(dam["id"], {"s2_done": [], "s1_done": [],
+                                                  "baseline_end": str(today - dt.timedelta(days=BASE_DAYS))})
+        b1 = dt.date.fromisoformat(ds["baseline_end"]); b0 = b1 - dt.timedelta(days=BASE_DAYS)
         circ = ee.Geometry.Point([dam["lon"], dam["lat"]]).buffer(RADIUS_M)
         base = baseline(ee, circ, str(b0), str(b1))
         obs = []                                     # (date, sensor, image id, features)

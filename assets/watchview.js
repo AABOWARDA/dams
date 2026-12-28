@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
-  const V = "202612272300";
+  const V = "202612280800";
   const G = { map: null, tiles: null, layer: null, dam: "" };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -83,7 +83,7 @@
     }
     $("wList").innerHTML = L2.map((a) => `<article class="w-card" id="${esc(a.id)}">
       <div>${a.img ? `<a href="${esc(a.img)}?v=${V}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(a.img)}?v=${V}" alt="Before and after Sentinel-2 images of ${esc(a.type)} near ${esc(a.dam)}"></a>` : '<div class="w-noimg">No picture</div>'}</div>
-      <div><h3>${esc(a.dam)}<span class="w-tag">${esc(a.type)}</span>${a.grown ? '<span class="w-tag">grew 2×</span>' : ""}${a.initial ? '<span class="w-tag">first run</span>' : ""}</h3>
+      <div><h3>${esc(a.dam)}<span class="w-tag">${esc(a.type)}</span>${a.grown ? '<span class="w-tag">grew 2×</span>' : ""}${a.initial ? '<span class="w-tag">first run</span>' : ""}${a.test ? '<span class="w-tag">test run</span>' : ""}</h3>
         <dl><dt>Area</dt><dd>${f1(a.area_ha)} ha</dd><dt>From dam point</dt><dd>${f1(a.dist_km)} km</dd>
         <dt>First seen</dt><dd>${a.first_seen}</dd><dt>Confirmed</dt><dd>${a.confirmed}</dd>
         <dt>Seen by</dt><dd>${(a.seen || []).map((s) => s[0] + " " + s[1]).join(", ")}</dd>
@@ -106,7 +106,7 @@
     const wait = D.first.filter((c) => c.status === "first").length;
     $("wKpis").innerHTML = [
       ["Dams watched", D.dams.length, "5 km circle each"],
-      ["Last run", r ? r.date : "–", r ? `${r.s2} optical, ${r.s1} radar images` : "starts 1 Jan 2027"],
+      ["Last run", r ? r.date + (r.test ? " (test)" : "") : "–", r ? (r.test ? `test on ${r.dams} dams; nightly from 1 Jan 2027` : `${r.s2} optical, ${r.s1} radar images`) : "starts 1 Jan 2027"],
       ["Alerts, last 30 days", recent, `${D.alerts.length} in all`],
       ["Waiting for a 2nd image", wait, "first sightings"],
     ].map((k) => `<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");

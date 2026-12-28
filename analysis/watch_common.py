@@ -119,12 +119,13 @@ def run_watch(eng, out_dir, a, dams):
         if dt.date.fromisoformat(ds0["baseline_end"]) < month1:
             ds0["baseline_end"] = str(month1)
     alerts = jload(os.path.join(out_dir, "alerts.json"), {"alerts": []})
-    new_alerts, n_img, n_s1, n_err, left = [], 0, 0, 0, []
+    new_alerts, n_img, n_s1, n_err, left, n_first = [], 0, 0, 0, [], 0
     for dam in dams:
         if time.time() - t_start > TIME_BUDGET_S:
             left.append(dam["id"]); continue
         t_dam = time.time()
         first_run = dam["id"] not in state["dams"]   # this dam's first night: its old changes go in one summary
+        n_first += first_run
         ds = state["dams"].setdefault(dam["id"], {"s2_done": [], "s1_done": [],
                                                   "baseline_end": str(today - dt.timedelta(days=BASE_DAYS))})
         b1 = dt.date.fromisoformat(ds["baseline_end"]); b0 = b1 - dt.timedelta(days=BASE_DAYS)
@@ -224,7 +225,7 @@ def run_watch(eng, out_dir, a, dams):
         print(f"time budget reached; {len(left)} dams wait for the next run: {','.join(left)}")
     if not a.no_send:
         from telegram_notify import send_alerts
-        send_alerts([x for x in new_alerts if x["initial"]], True, PAGE)
+        send_alerts([x for x in new_alerts if x["initial"]], True, PAGE, n_first, eng.label)
         send_alerts([x for x in new_alerts if not x["initial"]], False, PAGE)
     alerts["alerts"] = new_alerts + alerts["alerts"]
     alerts["engine"] = eng.name; alerts["source"] = eng.label

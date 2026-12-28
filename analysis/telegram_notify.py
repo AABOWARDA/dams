@@ -41,19 +41,22 @@ def caption(a, page):
     return "\n".join(lines)[:1024]
 
 
-def send_alerts(alerts, initial, page):
+def send_alerts(alerts, initial, page, first_dams=0, source=None):
+    """initial: one summary for the dams on their first run (first_dams of them), sent even when nothing was
+    found, so that the start of the watch is visible; otherwise one photo message per alert, none if no alert."""
     token, chat = _creds()
     if not token:
         print("   telegram: no TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secret, nothing sent"); return
-    if not alerts:
+    if not alerts and not (initial and first_dams):
         return
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if initial:   # first run: one summary, not one message per old change
         by = {}
         for a in alerts:
             by.setdefault(a["dam"], []).append(a)
-        src = alerts[0].get("source", "Google Earth Engine")
-        txt = [HEAD, "", f"أول تشغيل ({src}): {len(alerts)} تغير مؤكد في آخر 90 يوم حوالين {len(by)} سد مقترح.", ""]
+        src = source or (alerts[0].get("source") if alerts else "Google Earth Engine")
+        txt = [HEAD, "", f"أول تشغيل ({src}) على {first_dams} سد مقترح: {len(alerts)} تغير مؤكد في آخر 90 يوم"
+                         + (f" حوالين {len(by)} سد." if alerts else "، يعني مفيش تغير اتأكد بمشاهدتين."), ""]
         for dam, L in sorted(by.items(), key=lambda x: -len(x[1])):
             txt.append(f"• {dam}: {len(L)} ({sum(a['area_ha'] for a in L):.1f} هكتار)")
         txt += ["", page]

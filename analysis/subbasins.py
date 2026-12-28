@@ -13,7 +13,7 @@ from shapely.strtree import STRtree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP = os.path.join(ROOT, "data", "endisi", "map")
-URL = "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_af_lev06_v1c.zip"
+URL = "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_af_lev01-12_v1c.zip"   # all levels, Africa
 SYS_NAME = {"Blue": "Blue Nile (Abay)", "Baro-Akobo-Sobat": "Baro-Akobo-Sobat", "Tekeze-Atbara": "Tekeze-Atbara",
             "Mereb-Gash": "Mereb-Gash", "Other": "Other (White Nile tributaries)"}
 
@@ -41,8 +41,9 @@ def main():
     area = box(x0 - 0.3, y0 - 0.3, x1 + 0.3, y1 + 0.3)
     print("network bounds", [round(v, 2) for v in (x0, y0, x1, y1)], "branches", len(lines), flush=True)
 
-    z = zipfile.ZipFile(io.BytesIO(requests.get(URL, timeout=300).content))
-    base = [n[:-4] for n in z.namelist() if n.endswith(".shp")][0]
+    r = requests.get(URL, timeout=600); r.raise_for_status()
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    base = [n[:-4] for n in z.namelist() if n.endswith("lev06_v1c.shp")][0]
     sf = shapefile.Reader(shp=io.BytesIO(z.read(base + ".shp")), shx=io.BytesIO(z.read(base + ".shx")),
                           dbf=io.BytesIO(z.read(base + ".dbf")))
     names = [f[0] for f in sf.fields[1:]]

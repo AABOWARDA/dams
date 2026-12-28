@@ -1,6 +1,7 @@
 """Telegram messages for the proposed-dams watch (tab 6).
 
-Reads TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID from the environment (GitHub Secrets).
+Reads TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID from the environment (GitHub Secrets). TELEGRAM_CHAT_ID may hold
+several chats separated by commas (a person, a group, a channel such as @name or -100...); each gets every message.
 Without them nothing is sent and the run goes on. Every message says it is an automatic alert.
   send_alerts(alerts, initial, page): one photo message per alert; on the first run one summary message.
   python3 analysis/telegram_notify.py --test   sends one test message.
@@ -18,14 +19,33 @@ def _creds():
     return (t, c) if t and c else (None, None)
 
 
+def _chats():
+    _, c = _creds()
+    return [x.strip() for x in (c or "").split(",") if x.strip()]
+
+
 def _post(method, data, files=None):
     import requests
     token, _ = _creds()
     r = requests.post(API.format(token=token, method=method), data=data, files=files, timeout=60)
     ok = r.status_code == 200 and r.json().get("ok")
     if not ok:   # never print the token or the full URL
-        print(f"   telegram {method}: HTTP {r.status_code} {r.text[:200]}")
+        print(f"   telegram {method} to chat {str(data.get('chat_id'))[-4:]}: HTTP {r.status_code} {r.text[:200]}")
     return ok
+
+
+def _send(method, data, photo_path=None):
+    """Send to every chat in TELEGRAM_CHAT_ID; True if at least one got it."""
+    ok_any = False
+    for chat in _chats():
+        d = dict(data, chat_id=chat)
+        if photo_path:
+            with open(photo_path, "rb") as f:
+                ok = _post(method, d, {"photo": f})
+        else:
+            ok = _post(method, d)
+        ok_any = ok_any or bool(ok)
+    return ok_any
 
 
 def caption(a, page):
@@ -60,17 +80,16 @@ def send_alerts(alerts, initial, page, first_dams=0, source=None):
         for dam, L in sorted(by.items(), key=lambda x: -len(x[1])):
             txt.append(f"• {dam}: {len(L)} ({sum(a['area_ha'] for a in L):.1f} هكتار)")
         txt += ["", page]
-        if _post("sendMessage", {"chat_id": chat, "text": "\n".join(txt)[:4000], "disable_web_page_preview": "true"}):
+        if _send("sendMessage", {"text": "\n".join(txt)[:4000], "disable_web_page_preview": "true"}):
             for a in alerts:
                 a["sent"] = True
         return
     for a in alerts:
         cap = caption(a, page)
         if a.get("img") and os.path.exists(os.path.join(root, a["img"])):
-            with open(os.path.join(root, a["img"]), "rb") as f:
-                ok = _post("sendPhoto", {"chat_id": chat, "caption": cap}, {"photo": f})
+            ok = _send("sendPhoto", {"caption": cap}, os.path.join(root, a["img"]))
         else:
-            ok = _post("sendMessage", {"chat_id": chat, "text": cap, "disable_web_page_preview": "true"})
+            ok = _send("sendMessage", {"text": cap, "disable_web_page_preview": "true"})
         a["sent"] = bool(ok)
 
 
@@ -79,19 +98,21 @@ if __name__ == "__main__":
         token, chat = _creds()
         if not token:
             print("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set"); sys.exit(1)
-        ok = _post("sendMessage", {"chat_id": chat, "text": HEAD + "\n\nرسالة تجريبية: البوت متوصل والرصد الليلي هيبعت هنا."})
-        print("test message sent" if ok else "test message failed")
-        if not ok:   # show which chats have messaged this bot, so the right TELEGRAM_CHAT_ID can be set
-            import requests
-            r = requests.get(API.format(token=token, method="getMe"), timeout=30).json()
-            print("bot:", "@" + r.get("result", {}).get("username", "?"))
-            u = requests.get(API.format(token=token, method="getUpdates"), timeout=30).json()
-            seen = {}
-            for x in u.get("result", []):
-                m = x.get("message") or x.get("my_chat_member") or {}
-                c = m.get("chat") or {}
+        allok = True
+        for c in _chats():
+            ok = _post("sendMessage", {"chat_id": c, "text": HEAD + "\n\nرسالة تجريبية: البوت متوصل والرصد الليلي هيبعت هنا."})
+            print(f"test message to chat ...{c[-4:]}:", "sent" if ok else "failed"); allok = allok and ok
+        # list the chats this bot can see (people who pressed Start, groups and channels it was added to),
+        # so that the right TELEGRAM_CHAT_ID can be set
+        import requests
+        r = requests.get(API.format(token=token, method="getMe"), timeout=30).json()
+        print("bot:", "@" + r.get("result", {}).get("username", "?"))
+        u = requests.get(API.format(token=token, method="getUpdates"), timeout=30).json()
+        seen = {}
+        for x in u.get("result", []):
+            for k in ("message", "channel_post", "my_chat_member", "edited_message"):
+                c = (x.get(k) or {}).get("chat") or {}
                 if c.get("id") is not None:
-                    seen[c["id"]] = c.get("type")
-            print("chats that wrote to this bot:", seen or "none yet (press Start in the bot and send a message)")
-            print("TELEGRAM_CHAT_ID length:", len(chat.strip()), "digits ok:", chat.strip().lstrip("-").isdigit())
-        sys.exit(0 if ok else 1)
+                    seen[c["id"]] = f"{c.get('type')}: {c.get('title') or 'private chat'}"
+        print("chats this bot has seen:", seen or "none yet (press Start in the bot, or add it to the group/channel and post there)")
+        sys.exit(0 if allok else 1)

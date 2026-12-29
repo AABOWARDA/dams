@@ -55,7 +55,8 @@
   }
   function renderMap(fit) {
     if (!S.map) {
-      S.map = L.map("vgmap", { scrollWheelZoom: false, zoomControl: true });
+      S.map = L.map("vgmap", { scrollWheelZoom: document.body.classList.contains("nrm-full"), zoomControl: true });
+      window._map = S.map;
       S.kit = window.NRMMap ? NRMMap.attach(S.map, { kmlExtra: () => S.data.reservoirs.filter((r) => r.dam).map((r) => ({ name: r.name, lat: r.dam[0], lon: r.dam[1] })), kmlName: "Reservoirs", kmlFile: "reservoirs" }) : null;
       setTiles();
     }
@@ -226,7 +227,12 @@
     $("vgns").innerHTML = ns.length ? `Not shown yet: ${ns.map((x) => `<b>${esc(x.name)}</b> (${esc(x.country)}, built ${x.built})`).join(", ")}: the lake stayed below the water level the elevation model saw in 2000, so it needs altimetry or a survey table.` : "";
   }
 
-  function select(k) { S.sel = k; renderSel(); renderTable(); renderMap(false); }
+  function select(k) {
+    S.sel = k; if (window.NRM_SIDE) NRM_SIDE("sel"); renderSel(); renderTable(); renderMap(false);
+    // full-screen layout: bring the picked reservoir into view once the side panel has opened
+    const r = window.NRM_SIDE && S.data.reservoirs.find((x) => x.key === k);
+    if (r && r.dam) setTimeout(() => S.map.setView([r.dam[0], r.dam[1]], Math.max(S.map.getZoom(), 7)), 320);
+  }
 
   function renderAll(fit) { renderMap(fit); renderSel(); renderTable(); }
 

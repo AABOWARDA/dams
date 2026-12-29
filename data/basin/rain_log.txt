@@ -1,0 +1,23 @@
+431 months to download, 0 already in the file
+grid 740 411 units mm/month
+2022 2026 done in 44 s 59 months so far
+2017 2021 done in 38 s 119 months so far
+2012 2016 done in 51 s 179 months so far
+2007 2011 done in 37 s 239 months so far
+2002 2006 done in 39 s 299 months so far
+1997 2001 done in 32 s 359 months so far
+1992 1996 done in 52 s 419 months so far
+1991 1991 done in 2 s 431 months so far
+wrote /home/runner/work/dams/dams/data/basin/nile_rain.json 431 months 1991-01 to 2026-11
+2017 12 months  inflow to Nasser 84.4  natural sum 105.4
+2018 12 months  inflow to Nasser 69.7  natural sum 87.6
+2019 12 months  inflow to Nasser 83.0  natural sum 103.8
+2020 12 months  inflow to Nasser 87.2  natural sum 107.1
+2021 12 months  inflow to Nasser 74.1  natural sum 100.9
+2022 12 months  inflow to Nasser 63.3  natural sum 96.0
+2023 12 months  inflow to Nasser 66.4  natural sum 102.5
+2024 12 months  inflow to Nasser 53.2  natural sum 99.1
+2025 12 months  inflow to Nasser 63.3  natural sum 90.8
+2026 11 months  inflow to Nasser 59.9  natural sum 72.3
+normal year inflow 69.9 natural 92.0
+{'bn': 65, 'wn': 16, 'main1': 18, 'main2': 51, 'main3': 28, 'atb': 63}

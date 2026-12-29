@@ -5,8 +5,8 @@
   const PCONF = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
   const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  const V = "202612292330";
-  const G = { map: null, layer: null, kit: null, D: null, rivers: null, F: null, M: null, play: null };
+  const V = "202612300010";
+  const G = { map: null, layer: null, kit: null, D: null, rivers: null, F: null, M: null, play: null, SB: null, NR: null };
   const LBL = { tana: "top", karadobi: "right", beko: "top", mandaya: "bottom", fincha: "right", arjo: "right" };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -87,6 +87,26 @@
     });
     if (M) M.nodes.forEach((x) => { x.idx = {}; M.months.forEach((m, i) => (x.idx[m] = i)); });
   }
+  function prepSub(SB, NR) {
+    if (!SB) return;
+    SB.features.forEach((f) => {
+      const p = f.properties; p.id = p.name.split(" ")[0];
+      const info = p.info || [], pick = (k) => (info.find((x) => x.startsWith(k)) || "").split(":").slice(1).join(":").trim();
+      p.area = pick("المساحة"); p.rainYear = pick("الأمطار"); p.outflow = pick("التدفق الخارج الطبيعي"); p.aswan = pick("المساهمة عند أسوان");
+      p.en = ((info[0] || "").match(/\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$/) || [, ""])[1];
+    });
+    if (!NR) return;
+    NR.idx = {}; NR.months.forEach((m, i) => (NR.idx[m] = i));
+    NR.z = {};
+    NR.zones.forEach((z) => {
+      z.norm = [];
+      for (let mo = 1; mo <= 12; mo++) {
+        const v = NR.months.map((m, i) => (m >= "1991" && m.slice(0, 4) <= "2020" && +m.slice(5) === mo ? z.rain_mm[i] : null)).filter((x) => x != null);
+        z.norm.push(v.length ? sum(v) / v.length : null);
+      }
+      NR.z[z.id] = z;
+    });
+  }
   // area-weighted rain over the Abay above GERD for a month: [mm, normal mm]
   function abayRain(m) {
     const F = G.F; if (!F || F.idx[m] == null) return null;
@@ -126,7 +146,7 @@
       window._map = G.map;
       L.control.zoom({ position: "bottomleft" }).addTo(G.map);
       L.control.scale({ imperial: false, position: "bottomleft" }).addTo(G.map);
-      G.map.fitBounds([[8.0, 29.6], [23.2, 39.6]], { paddingTopLeft: [60, 130], paddingBottomRight: [30, 70] });
+      G.map.fitBounds([[-4.5, 23.5], [23.2, 40.5]], { paddingTopLeft: [60, 125], paddingBottomRight: [30, 60] });
       G.kit = window.NRMMap ? NRMMap.attach(G.map, {
         kmlFile: "nile-to-nasser", kmlName: "Flow points and dams",
         kmlExtra: () => D.nodes.map((x) => ({ name: x.name, lat: x.lat, lon: x.lon, desc: x.kind })), fullEl: document.querySelector(".fm-shell")
@@ -134,7 +154,7 @@
       window._kit = G.kit;
       if (!G.kit) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri", maxZoom: 16 }).addTo(G.map);
       G.map.on("nrmbase", () => drawMap(G.D));
-      let zl = null; G.map.on("zoomend", () => { const z = G.map.getZoom() >= 7; if (z !== zl) { zl = z; drawMap(G.D); } });
+      G.map.on("zoomend", () => drawMap(G.D));
     }
     if (G.layer) G.map.removeLayer(G.layer);
     const i = +$("nlMonth").value, r = D.R[i], m = r.month;
@@ -145,19 +165,28 @@
     const qmax = Math.max(rivQ, ...Object.values(D.reachQ));
     const W = (q) => 1 + 9 * Math.sqrt(Math.max(q, 0) / qmax);
     $("nlMap").classList.toggle("nl-map-plain", !img);
-    const F = G.F, shade = $("nlRain").checked;
-    if (F && F.idx[m] != null) {
-      const fi = F.idx[m], mo = +m.slice(5) - 1;
-      F.zones.forEach((z) => {
-        const p = (100 * z.rain_mm[fi]) / (z.rainNorm[mo] || 1), low = z.rainNorm[mo] < 10;
-        z.outline.forEach((poly) => {
-          L.polygon(poly.map((ring) => ring.map((c) => [c[1], c[0]])), {
-            color: img ? "#ffffff" : css("--text-muted"), weight: img ? 1.4 : 1, opacity: img ? 0.85 : 1, dashArray: "4 4",
-            fillColor: anomColor(p), fillOpacity: shade && !low ? 0.38 : 0
-          }).bindTooltip(`<b>${esc(z.name)}</b> sub-basin (${Math.round(z.zone_area_km2).toLocaleString("en")} km²)<br>Rain in ${lab(m)}: ${Math.round(z.rain_mm[fi])} mm · normal ${Math.round(z.rainNorm[mo])} mm` + (low ? "<br>(dry month: % not shown)" : `<br>${Math.round(p)}% of normal`), { className: "nl-tip", sticky: true }).addTo(grp);
-        });
-        if (shade) L.marker(z.cen, { icon: L.divIcon({ className: "", html: "", iconSize: [0, 0] }), interactive: false })
-          .bindTooltip(`${Math.round(z.rain_mm[fi])} mm${low ? "" : `<br>${Math.round(p)}%`}`, { className: "nl-rain", permanent: true, direction: "center" }).addTo(grp);
+    const shade = $("nlRain").checked, SB = G.SB, NR = G.NR;
+    if (SB) {
+      const mo = +m.slice(5) - 1, ni = NR && NR.idx[m] != null ? NR.idx[m] : null;
+      SB.features.forEach((f) => {
+        const p = f.properties, z = NR && NR.z[p.id];
+        const v = z && ni != null ? z.rain_mm[ni] : null, nv = z ? z.norm[mo] : null;
+        const low = nv == null || nv < 10, pct = v != null && !low ? (100 * v) / nv : null;
+        const fill = pct != null ? anomColor(pct) : p.color || "#9bb";
+        const fo = !shade ? 0 : pct != null ? 0.42 : v == null ? 0.18 : 0;
+        const tip = `<b>${esc(p.name)}</b>${p.en ? `<br>${esc(p.en)}` : ""}<br><span class="note">${esc(p.major)} · ${esc(p.area)}</span>` +
+          (v != null ? `<br>Rain in ${lab(m)}: <b>${Math.round(v)} mm</b>${nv != null ? ` · normal ${Math.round(nv)} mm` : ""}${pct != null ? ` (${Math.round(pct)}%)` : low ? " (dry month)" : ""}` : `<br>Monthly rain: not yet available for ${lab(m)}`) +
+          `<br>Long-term rain: ${esc(p.rainYear)}<br>Natural outflow: ${esc(p.outflow)}<br>Contribution at Aswan: ${esc(p.aswan)}`;
+        const lay = L.geoJSON(f, { style: { color: img ? "#ffffff" : css("--text-muted"), weight: img ? 1.1 : 0.9, opacity: img ? 0.8 : 0.9, dashArray: "4 4", fillColor: fill, fillOpacity: fo } })
+          .bindTooltip(tip, { className: "nl-tip", sticky: true }).addTo(grp);
+        if (shade) {
+          const bb = lay.getBounds(), pa = G.map.latLngToContainerPoint(bb.getNorthWest()), pb = G.map.latLngToContainerPoint(bb.getSouthEast());
+          if (Math.abs(pb.x - pa.x) > 54 && Math.abs(pb.y - pa.y) > 34) {
+            const txt = v != null ? `${Math.round(v)} mm${pct != null ? `<br>${Math.round(pct)}%` : ""}` : (p.rainYear || "").split("=")[0].replace("مم/سنة", "mm/yr").trim();
+            L.marker(bb.getCenter(), { icon: L.divIcon({ className: "", html: "", iconSize: [0, 0] }), interactive: false })
+              .bindTooltip(txt, { className: "nl-rain", permanent: true, direction: "center" }).addTo(grp);
+          }
+        }
       });
     }
     if (G.rivers) {
@@ -202,7 +231,7 @@
     G.layer = grp.addTo(G.map);
     $("nlLeg").innerHTML = (shade ? [["< 50%", "#b35806"], ["50–75", "#f1a340"], ["75–90", "#fee0b6"], ["90–110", "#d8daeb"], ["110–125", "#998ec3"], ["> 125%", "#542788"]]
       .map((c) => `<span><i style="background:${c[1]};border-radius:2px"></i>Rain ${c[0]} of normal</span>`).join("") : "") +
-      `<span><i style="border:1.5px dashed #8a97a6;background:transparent;border-radius:2px"></i>Sub-basin feeding GERD</span>` +
+      `<span><i style="border:1.5px dashed #8a97a6;background:transparent;border-radius:2px"></i>Nile sub-basin (57)${G.NR ? "" : " · monthly rain coming"}</span>` +
       `<span><i style="border:2px dashed #f59e42;background:transparent"></i>Proposed dam</span>` +
       `<span><i style="background:${rc};height:6px;width:20px;border-radius:2px"></i>River: width = mean flow</span>` +
       `<span><i style="background:${WN};height:5px;width:20px;border-radius:2px"></i>White Nile</span>` +
@@ -326,6 +355,7 @@
       <tr><td>Sudan's withdrawals</td><td>${badge("est")}</td><td>${A.withdraw_bcm} bcm a year (Woods 2021, MIT thesis: mean of the most recent decade). A later paper gives 16.0–17.8 for 2011–2020 (Khalifa, Woods & Eltahir 2023, J. Hydrology). Spread over the months by an assumed irrigation calendar; ${Math.round(A.withdraw_blue_nile_share * 100)}% taken from the Blue Nile, the rest below Khartoum.</td></tr>
       <tr><td>Reservoir evaporation</td><td>${badge("est")}</td><td>Satellite water area × an assumed open-water rate (mm a day): ${ev}. Gives Merowe about 1.5 bcm a year, as published.</td></tr>
       <tr><td>Channel losses, Khartoum to Dongola</td><td>${badge("est")}</td><td>Long-term monthly difference between Dongola and Khartoum + Mogren + Kilo 3 (GRDC records; about ${f1(-sum(g.dongola.bcm) + sum(g.khartoum.bcm) + sum(g.mogren.bcm) + sum(g.kilo3.bcm))} bcm a year).</td></tr>
+      <tr><td>Rain on the 57 Nile sub-basins (map)</td><td>${badge("meas")}</td><td>CHIRPS monthly rain (Climate Hazards Center), averaged over each sub-basin; normal = 1991–2020 mean of the same month. Sub-basins and their long-term figures from the Nile sub-basins file (natural hydrology). Shown on the map only; the balance does not use them yet.</td></tr>
       <tr><td>Lake Nasser storage</td><td>${badge("meas")}</td><td>DAHITI satellite water level and the level–volume relation of Elba, Farghaly & Urban (2014).</td></tr>
       </tbody></table></div>
       <h3>Check against Lake Nasser</h3>
@@ -375,9 +405,9 @@
   window.renderAll = renderAll;
 
   const opt = (u) => fetch(u + "?v=" + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  Promise.all([fetch("data/basin/nile_cascade.json?v=" + V).then((r) => { if (!r.ok) throw new Error("nile_cascade.json " + r.status); return r.json(); }), opt("data/basin/abay_rivers.json"), opt("data/basin/abay_forcing.json"), opt("data/basin/abay_flow.json")])
-    .then(([D, Rv, F, M]) => {
-      G.rivers = Rv; G.F = F; G.M = M; prepRain(F, M);
+  Promise.all([fetch("data/basin/nile_cascade.json?v=" + V).then((r) => { if (!r.ok) throw new Error("nile_cascade.json " + r.status); return r.json(); }), opt("data/basin/abay_rivers.json"), opt("data/basin/abay_forcing.json"), opt("data/basin/abay_flow.json"), opt("data/endisi/map/nile_subbasins.geojson"), opt("data/basin/nile_rain.json")])
+    .then(([D, Rv, F, M, SB, NR]) => {
+      G.rivers = Rv; G.F = F; G.M = M; G.SB = SB; G.NR = NR; prepRain(F, M); prepSub(SB, NR);
       prep(D); G.D = D;
       timeline(D);
       $("nlRain").onchange = () => drawMap(D);

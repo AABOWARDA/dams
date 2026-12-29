@@ -1,0 +1,35 @@
+name: nile-rain
+
+# Monthly CHIRPS rain for the 57 Nile sub-basins (no Earth Engine), then the Nile-to-Nasser balance.
+# Runs when data/basin/rain_request.json is pushed, on the 25th of each month, or from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["data/basin/rain_request.json"]
+  schedule:
+    - cron: "17 6 25 * *"
+
+concurrency: { group: nile-rain, cancel-in-progress: true }
+permissions: { contents: write }
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy rasterio
+      - name: CHIRPS rain by sub-basin
+        run: python -u analysis/nile_rain.py 1991 2>&1 | tee data/basin/rain_log.txt
+      - name: Nile to Nasser balance
+        run: python -u analysis/nile_cascade.py 2>&1 | tee -a data/basin/rain_log.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
+          git add data/basin/nile_rain.json data/basin/nile_cascade.json data/basin/rain_log.txt
+          git commit -m "nile rain $(date -u +%F)" || exit 0
+          for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          echo "push failed"; exit 1

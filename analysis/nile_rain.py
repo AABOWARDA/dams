@@ -32,7 +32,7 @@ def fetch(y, m):
     for url in (BASE.format(y=y, m=m) + ".gz", BASE.format(y=y, m=m)):
         for k in range(4):
             try:
-                with urllib.request.urlopen(url, timeout=120) as r:
+                with urllib.request.urlopen(url, timeout=60) as r:
                     b = r.read()
                 return gzip.decompress(b) if url.endswith(".gz") else b
             except urllib.error.HTTPError as e:
@@ -98,9 +98,29 @@ def main():
             out.append(round(float((v[ok] * wv[ok]).sum() / wv[ok].sum()), 1) if ok.any() else None)
         return out
 
+    ids = [f["properties"]["name"].split(" ")[0] for f in g["features"]]
+
+    def save():
+        for mm, row in vals.items():
+            have[mm] = dict(zip(ids, row))
+        months = sorted(have)
+        zones = []
+        for f, zid in zip(g["features"], ids):
+            p = f["properties"]
+            area = next((x for x in p.get("info", []) if x.startswith("المساحة")), "")
+            zones.append(dict(id=zid, name=p["name"], major=p["major"], color=p.get("color"),
+                              area_km2=float(area.split(":")[1].replace("كم2", "").replace(",", "").strip()) if area else None,
+                              rain_mm=[have[mm].get(zid) for mm in months]))
+        tmp = OUT + ".tmp"
+        json.dump(dict(generated=date.today().isoformat(), source="CHIRPS-2.0 Africa monthly (Climate Hazards Center, UCSB), mean over each sub-basin",
+                       months=months, zones=zones), open(tmp, "w"), ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, OUT)
+        return months
+
     done = 0
+    t0 = time.time()
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(fetch, y, m): (y, m) for (y, m) in want}
+        futs = {ex.submit(fetch, y, m): (y, m) for (y, m) in sorted(want, reverse=True)}
         for fu in cf.as_completed(futs):
             y, m = futs[fu]
             data = fu.result()
@@ -112,23 +132,12 @@ def main():
             vals[f"{y}-{m:02d}"] = reduce(data)
             done += 1
             if done % 25 == 0:
-                print(done, "done")
+                print(done, "done", round(time.time() - t0), "s", flush=True)
+                save()
 
     if masks is None and not have:
         sys.exit("no CHIRPS file could be downloaded")
-    ids = [f["properties"]["name"].split(" ")[0] for f in g["features"]]
-    for m, row in vals.items():
-        have[m] = dict(zip(ids, row))
-    months = sorted(have)
-    zones = []
-    for f, zid in zip(g["features"], ids):
-        p = f["properties"]
-        area = next((x for x in p.get("info", []) if x.startswith("المساحة")), "")
-        zones.append(dict(id=zid, name=p["name"], major=p["major"], color=p.get("color"),
-                          area_km2=float(area.split(":")[1].replace("كم2", "").replace(",", "").strip()) if area else None,
-                          rain_mm=[have[m].get(zid) for m in months]))
-    json.dump(dict(generated=date.today().isoformat(), source="CHIRPS-2.0 Africa monthly (Climate Hazards Center, UCSB), mean over each sub-basin",
-                   months=months, zones=zones), open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+    months = save()
     print("wrote", OUT, len(months), "months", months[0], "to", months[-1])
 
 

@@ -22,8 +22,11 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q numpy rasterio
       - name: CHIRPS rain by sub-basin
+        timeout-minutes: 110
+        continue-on-error: true
         run: python -u analysis/nile_rain.py 1991 2>&1 | tee data/basin/rain_log.txt
       - name: Nile to Nasser balance
+        if: always()
         run: python -u analysis/nile_cascade.py 2>&1 | tee -a data/basin/rain_log.txt
       - name: Commit
         if: always()

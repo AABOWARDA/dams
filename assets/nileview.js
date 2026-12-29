@@ -1,0 +1,308 @@
+/* Nile to Lake Nasser (beta): monthly water balance from GERD down to the inflow of Lake Nasser.
+   Data: data/basin/nile_cascade.json (analysis/nile_cascade.py), data/basin/abay_rivers.json (river widths in Ethiopia). */
+(function () {
+  "use strict";
+  const PCONF = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
+  const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const V = "202612292200";
+  const G = { map: null, layer: null, kit: null, D: null, rivers: null };
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const f1 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(1));
+  const f2 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(2));
+  const sg = (x) => (x == null || isNaN(x) ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lab = (m) => MN[+m.slice(5) - 1] + " " + m.slice(0, 4);
+  const sum = (a) => a.reduce((t, v) => t + (v || 0), 0);
+  const cms = (bcm, m) => (bcm * 1e9) / (DAYS[+m.slice(5) - 1] * 86400);
+  const BASIS = { meas: ["Measured", "nl-b-meas"], model: ["Model", "nl-b-model"], est: ["Estimate", "nl-b-est"] };
+  const badge = (k) => `<span class="nl-basis ${BASIS[k][1]}">${BASIS[k][0]}</span>`;
+  const WN = "#7fb0dc", ATB = "#c99a4e";
+
+  function layout(extra) {
+    return Object.assign({
+      margin: { l: 52, r: 12, t: 8, b: 36 }, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+      font: { family: "Inter,system-ui,sans-serif", size: 12, color: css("--text-secondary") },
+      xaxis: { gridcolor: css("--grid"), linecolor: css("--axis"), zeroline: false },
+      yaxis: { gridcolor: css("--grid"), linecolor: css("--axis"), zeroline: false },
+      hoverlabel: { bgcolor: css("--surface-1"), bordercolor: css("--border"), font: { color: css("--text-primary") } },
+      showlegend: false, hovermode: "x unified"
+    }, extra || {});
+  }
+
+  // ---------- derived numbers ----------
+  const REACH = {
+    bn: ["Blue Nile in Sudan", (r) => (r.border + r.khartoum_bn) / 2],
+    wn: ["White Nile, Jebel Aulia to Khartoum", (r) => r.white_nile],
+    atb: ["Atbara (with Tekeze and Setit)", (r) => r.atbara_mouth],
+    main1: ["Main Nile, Khartoum to the Atbara", (r) => r.tamaniat],
+    main2: ["Main Nile, Atbara to Dongola (Merowe)", (r) => r.merowe_in],
+    main3: ["Main Nile, Dongola to Lake Nasser", (r) => r.dongola]
+  };
+  const PTS = [
+    ["gerd", "GERD release", (r) => r.border, "model", "Rain model inflow minus satellite storage change (before Aug 2020: natural flow)"],
+    ["dr", "Dinder & Rahad (added)", (r) => r.dinder_rahad, "est", "7% of the Blue Nile, same month"],
+    ["khartoum_bn", "Blue Nile at Khartoum", (r) => r.khartoum_bn, "est", "After Roseires, Sennar and Blue Nile withdrawals"],
+    ["mogren", "White Nile at Khartoum", (r) => r.white_nile, "est", "Long-term monthly mean, GRDC Mogren"],
+    ["tamaniat", "Main Nile below Khartoum", (r) => r.tamaniat, "est", "Blue + White Nile"],
+    ["atbara_mouth", "Atbara at its mouth", (r) => r.atbara_mouth, "est", "Long-term regime × wetness, minus Tekeze, Upper Atbara & Setit, Khashm el Girba"],
+    ["merowe", "Into Merowe", (r) => r.merowe_in, "est", "Main Nile + Atbara"],
+    ["dongola", "Inflow to Lake Nasser (at Dongola)", (r) => r.dongola, "est", "After Merowe, its evaporation, withdrawals and channel losses"]
+  ];
+
+  function prep(D) {
+    D.n = D.months.length; D.R = D.rows;
+    D.mean = {};
+    const keys = ["border", "khartoum_bn", "white_nile", "atbara_mouth", "tamaniat", "merowe_in", "dongola", "dinder_rahad", "natural_total"];
+    keys.forEach((k) => {
+      const s = Array(12).fill(0), c = Array(12).fill(0);
+      D.R.forEach((r) => { const mo = +r.month.slice(5) - 1; s[mo] += r[k]; c[mo]++; });
+      D.mean[k] = s.map((v, i) => v / (c[i] || 1));
+    });
+    D.normIn = D.normal.map((x) => x.dongola);
+    D.reachQ = {};
+    Object.keys(REACH).forEach((k) => { D.reachQ[k] = sum(D.R.map((r) => REACH[k][1](r))) / D.n * 12 * 1e9 / (365.25 * 86400); });
+    D.ptMean = (fn, mo) => { const v = D.R.filter((r) => +r.month.slice(5) - 1 === mo).map(fn); return sum(v) / (v.length || 1); };
+    return D;
+  }
+  const win = (D, a, b, fn) => sum(D.R.slice(Math.max(0, a), b + 1).map(fn));
+  const normWin = (D, a, b) => sum(D.months.slice(Math.max(0, a), b + 1).map((m) => D.normIn[+m.slice(5) - 1]));
+  function augStart(D, i) { let k = i; while (k > 0 && D.months[k].slice(5) !== "08") k--; return k; }
+
+  // ---------- the line of numbers at the top ----------
+  function stats(D) {
+    const i = +$("nlMonth").value, r = D.R[i], m = r.month, mo = +m.slice(5) - 1;
+    const pc = (v, n) => Math.round((100 * v) / n);
+    const cls = (p) => (p >= 110 ? "nl-up" : p <= 90 ? "nl-down" : "");
+    const p1 = pc(r.dongola, D.normIn[mo]);
+    const a12 = Math.max(0, i - 11), s12 = win(D, a12, i, (x) => x.dongola), n12 = normWin(D, a12, i), p12 = pc(s12, n12);
+    const a0 = augStart(D, i), sw = win(D, a0, i, (x) => x.dongola), nw = normWin(D, a0, i);
+    const gerdTxt = r.month >= "2020-08" ? "GERD release" : "Blue Nile at GERD (before storage)";
+    const prevY = D.R[i - 12], ns = r.nasser_bcm, nd = prevY && prevY.nasser_bcm != null && ns != null ? ns - prevY.nasser_bcm : null;
+    const box = (cl, k, v, e, ec) => `<div class="nl-s ${cl}"><span>${k}</span><b>${v}${e ? `<em class="${ec || ""}">${e}</em>` : ""}</b></div>`;
+    $("nlStats").innerHTML =
+      box("main", `Inflow to Lake Nasser · ${lab(m)}`, `${f1(r.dongola)} bcm`, `${p1}% of normal`, cls(p1)) +
+      box("", `Last 12 months`, `${f1(s12)} bcm`, `${p12}% of normal`, cls(p12)) +
+      box("", `Since 1 Aug ${D.months[a0].slice(0, 4)} (water year)`, `${f1(sw)} bcm`, `normal ${f1(nw)}`) +
+      box("", `${gerdTxt} · ${lab(m)}`, `${f1(r.border)} bcm`, r.month >= "2020-08" ? `storage ${sg(r.gerd_dS)}` : "") +
+      box("", `Lake Nasser stored · ${lab(m)}`, ns != null ? `${f1(ns)} bcm` : "–", nd != null ? `${sg(nd)} in 12 months` : "", nd == null ? "" : nd < 0 ? "nl-down" : "nl-up");
+  }
+
+  // ---------- map ----------
+  function drawMap(D) {
+    if (!G.map) {
+      G.map = L.map("nlMap", { zoomControl: false, zoomSnap: 0.25 });
+      window._map = G.map;
+      L.control.zoom({ position: "bottomleft" }).addTo(G.map);
+      L.control.scale({ imperial: false, position: "bottomleft" }).addTo(G.map);
+      G.map.fitBounds([[8.0, 29.6], [23.2, 39.6]], { paddingTopLeft: [60, 70], paddingBottomRight: [30, 70] });
+      G.kit = window.NRMMap ? NRMMap.attach(G.map, {
+        kmlFile: "nile-to-nasser", kmlName: "Flow points and dams",
+        kmlExtra: () => D.nodes.map((x) => ({ name: x.name, lat: x.lat, lon: x.lon, desc: x.kind })), fullEl: document.querySelector(".fm-shell")
+      }) : null;
+      window._kit = G.kit;
+      if (!G.kit) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri", maxZoom: 16 }).addTo(G.map);
+      G.map.on("nrmbase", () => drawMap(G.D));
+    }
+    if (G.layer) G.map.removeLayer(G.layer);
+    const i = +$("nlMonth").value, r = D.R[i], m = r.month;
+    const grp = L.layerGroup(), img = G.kit && G.kit.kind() !== "map";
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const rc = img ? "#5fd4ff" : dark ? "#4cc3e6" : "#1f6fb2";
+    const rivQ = G.rivers ? Math.max(...G.rivers.lines.map((l) => l.q)) : 0;
+    const qmax = Math.max(rivQ, ...Object.values(D.reachQ));
+    const W = (q) => 1 + 9 * Math.sqrt(Math.max(q, 0) / qmax);
+    if (G.rivers) {
+      G.rivers.lines.slice().sort((a, b) => a.q - b.q).forEach((l) => {
+        L.polyline(l.c.map((c) => [c[1], c[0]]), { color: rc, weight: W(l.q), opacity: 0.9, lineCap: "round", interactive: l.q > 60 })
+          .bindTooltip(`Ethiopia · mean flow ${Math.round(l.q).toLocaleString("en")} m³/s`, { className: "nl-tip", sticky: true }).addTo(grp);
+      });
+    }
+    Object.keys(REACH).forEach((k) => {
+      const ln = D.lines[k]; if (!ln || ln.length < 2) return;
+      const v = REACH[k][1](r), mo = +m.slice(5) - 1, mv = D.ptMean(REACH[k][1], mo);
+      L.polyline(ln, { color: k === "wn" ? (img ? "#d6ecff" : WN) : k === "atb" ? (img ? "#ffd38a" : ATB) : rc, weight: W(D.reachQ[k]), opacity: 0.95, lineCap: "round", lineJoin: "round" })
+        .bindTooltip(`<b>${esc(REACH[k][0])}</b><br>${lab(m)}: ${f2(v)} bcm (${Math.round(cms(v, m)).toLocaleString("en")} m³/s)<br>Same month, mean 2017–2026: ${f2(mv)} bcm<br>Width = mean flow 2017–2026, ${Math.round(D.reachQ[k]).toLocaleString("en")} m³/s`, { className: "nl-tip", sticky: true }).addTo(grp);
+    });
+    // dams
+    Object.entries(D.dams).forEach(([k, d]) => {
+      const vol = r.vol[k], ds = r.dS[k];
+      L.circleMarker([d.lat, d.lon], { radius: 6, weight: 2, color: "#fff", fillColor: "#0f766e", fillOpacity: 0.95 })
+        .bindTooltip(`<b>${esc(d.name)}</b> (${esc(d.river)}, ${esc(d.built)})<br>${D.dams[k].abs_ok && vol != null ? "Stored " + f2(vol) + " bcm · " : ""}change in ${lab(m)} ${sg(ds)} bcm<br>Evaporation ${f2(r.evap[k])} bcm (estimate)`, { className: "nl-tip" }).addTo(grp);
+    });
+    // flow points with their numbers
+    const show = { gerd: ["bottom", r.border, r.month >= "2020-08" ? "released" : "natural"], khartoum_bn: ["right", r.khartoum_bn, "Blue Nile"], mogren: ["left", r.white_nile, "White Nile"], atbara_mouth: ["right", r.atbara_mouth, "Atbara"], merowe: ["right", r.merowe_in, "into Merowe"], dongola: ["left", r.dongola, "into Lake Nasser"] };
+    const OFF = { top: [0, -9], bottom: [0, 9], left: [-9, 0], right: [9, 0] };
+    D.nodes.forEach((x) => {
+      if (D.dams[x.key] && !show[x.key]) return;
+      const s = show[x.key], main = x.key === "dongola";
+      const mk = L.circleMarker([x.lat, x.lon], { radius: main ? 9 : x.key === "gerd" ? 8 : 6, weight: 2, color: "#fff", fillColor: main ? css("--series-2") : css("--series-1"), fillOpacity: 0.95 });
+      if (s) mk.bindTooltip(`<b>${esc(x.key === "gerd" ? "GERD" : x.key === "dongola" ? "Lake Nasser inflow" : x.key === "merowe" ? "Merowe" : x.name.split(" (")[0])}</b><br>${f1(s[1])} bcm ${esc(s[2])}`, { className: "nl-tip nl-lbl", permanent: true, direction: s[0], offset: OFF[s[0]] });
+      else mk.bindTooltip(`<b>${esc(x.name)}</b>`, { className: "nl-tip" });
+      mk.addTo(grp);
+    });
+    if (r.nasser_bcm != null) {
+      L.circleMarker([22.44, 31.77], { radius: 8, weight: 2.5, color: css("--series-2"), fillColor: "#ffffff", fillOpacity: 0.85 })
+        .bindTooltip(`<b>Lake Nasser</b><br>${f1(r.nasser_bcm)} bcm stored`, { className: "nl-tip nl-lbl", permanent: true, direction: "right", offset: [9, 0] }).addTo(grp);
+    }
+    G.layer = grp.addTo(G.map);
+    $("nlLeg").innerHTML =
+      `<span><i style="background:${rc};height:6px;width:20px;border-radius:2px"></i>River: width = mean flow</span>` +
+      `<span><i style="background:${WN};height:5px;width:20px;border-radius:2px"></i>White Nile</span>` +
+      `<span><i style="background:${ATB};height:5px;width:20px;border-radius:2px"></i>Atbara</span>` +
+      `<span><i style="background:${css("--series-1")}"></i>Flow point (bcm this month)</span>` +
+      `<span><i style="background:#0f766e"></i>Dam in Sudan or on the Tekeze</span>` +
+      `<span><i style="background:${css("--series-2")}"></i>Inflow to Lake Nasser</span>`;
+  }
+
+  // ---------- charts and tables ----------
+  function inChart(D) {
+    const X = D.months.map((m) => m + "-15");
+    const tr = [
+      { x: X, y: D.R.map((r) => r.khartoum_bn), type: "bar", name: "Blue Nile at Khartoum", marker: { color: css("--series-1") }, hovertemplate: "%{y:.2f}" },
+      { x: X, y: D.R.map((r) => r.white_nile), type: "bar", name: "White Nile", marker: { color: WN }, hovertemplate: "%{y:.2f}" },
+      { x: X, y: D.R.map((r) => r.atbara_mouth), type: "bar", name: "Atbara", marker: { color: ATB }, hovertemplate: "%{y:.2f}" },
+      { x: X, y: D.months.map((m) => D.normIn[+m.slice(5) - 1]), type: "scatter", mode: "lines", name: "Normal inflow to Lake Nasser", line: { color: css("--band-line"), width: 1.8, dash: "dot" }, hovertemplate: "%{y:.2f}" },
+      { x: X, y: D.R.map((r) => r.dongola), type: "scatter", mode: "lines", name: "Inflow to Lake Nasser", line: { color: css("--series-2"), width: 2.6 }, hovertemplate: "%{y:.2f}" }
+    ];
+    Plotly.react("nlIn", tr, layout({ barmode: "stack", bargap: 0.15, yaxis: { title: { text: "bcm per month" }, gridcolor: css("--grid"), zeroline: false } }), PCONF);
+    $("nlInLeg").innerHTML = [["Blue Nile at Khartoum", css("--series-1"), "band"], ["White Nile at Khartoum", WN, "band"], ["Atbara at its mouth", ATB, "band"], ["Inflow to Lake Nasser", css("--series-2"), ""], ["Normal inflow (average year before GERD, today's withdrawals)", css("--band-line"), ""]]
+      .map((l) => `<span><i class="sw ${l[2]}" style="background:${l[1]}"></i>${esc(l[0])}</span>`).join("");
+    const i = +$("nlMonth").value, r = D.R[i];
+    const a = Math.max(0, i - 11), s = win(D, a, i, (x) => x.dongola), n = normWin(D, a, i);
+    const hb = win(D, a, i, (x) => sum(Object.values(x.dS)) + x.gerd_dS);
+    $("nlInSay").innerHTML = `${lab(D.months[a])} to ${lab(r.month)}: about <b>${f1(s)} bcm</b> reached Lake Nasser, against <b>${f1(n)} bcm</b> in a normal year (${Math.round((100 * s) / n)}%). ` +
+      (hb >= 0 ? `In the same 12 months GERD and the dams in Sudan and on the Tekeze held back a net ${f1(hb)} bcm. ` : `In the same 12 months GERD and the dams in Sudan and on the Tekeze let out a net ${f1(-hb)} bcm from storage. `) + `The White Nile and the long-term figures behind it are estimates, so read this as a range of roughly ±10%.`;
+  }
+
+  function ptsTable(D) {
+    const i = +$("nlMonth").value, r = D.R[i], mo = +r.month.slice(5) - 1, a = Math.max(0, i - 11);
+    $("nlPts").querySelector("tbody").innerHTML = PTS.map((p) =>
+      `<tr${p[0] === "dongola" ? ' style="font-weight:600"' : ""}><td title="${esc(p[4])}">${esc(p[1])}</td><td class="r">${f2(p[2](r))}</td><td class="r">${f2(D.ptMean(p[2], mo))}</td><td class="r">${f1(win(D, a, i, p[2]))}</td><td>${badge(p[3])} <span class="note">${esc(p[4])}</span></td></tr>`).join("");
+  }
+
+  function damsTable(D) {
+    const i = +$("nlMonth").value, r = D.R[i], a = Math.max(0, i - 11);
+    const rows = Object.entries(D.dams).map(([k, d]) =>
+      `<tr><td>${esc(d.name)}</td><td>${esc(d.river)}</td><td class="r"${d.abs_ok ? "" : ' title="Only the change is reliable here: the elevation model was made with water already in the reservoir"'}>${d.abs_ok && r.vol[k] != null ? f2(r.vol[k]) : "–"}</td><td class="r">${sg(r.dS[k])}</td><td class="r">${sg(win(D, a, i, (x) => x.dS[k]))}</td><td class="r">${f2(win(D, a, i, (x) => x.evap[k]))}</td></tr>`);
+    const p = D.R[i - 1], y = D.R[i - 12];
+    rows.push(`<tr style="font-weight:600"><td>Lake Nasser</td><td>Main Nile</td><td class="r">${f1(r.nasser_bcm)}</td><td class="r">${p && p.nasser_bcm != null && r.nasser_bcm != null ? sg(r.nasser_bcm - p.nasser_bcm) : "–"}</td><td class="r">${y && y.nasser_bcm != null && r.nasser_bcm != null ? sg(r.nasser_bcm - y.nasser_bcm) : "–"}</td><td class="r">not estimated</td></tr>`);
+    $("nlDams").querySelector("tbody").innerHTML = rows.join("");
+    const X = D.R.filter((x) => x.nasser_bcm != null);
+    Plotly.react("nlNasser", [{ x: X.map((x) => x.month + "-15"), y: X.map((x) => x.nasser_bcm), type: "scatter", mode: "lines", line: { color: css("--series-2"), width: 2.4 }, hovertemplate: "%{y:.1f} bcm<extra></extra>" }],
+      layout({ yaxis: { title: { text: "Lake Nasser storage, bcm" }, gridcolor: css("--grid"), zeroline: false } }), PCONF);
+  }
+
+  function cumSetup(D) {
+    const opts = D.months.map((m, i) => `<option value="${i}">${lab(m)}</option>`).join("");
+    $("cFrom").innerHTML = opts; $("cTo").innerHTML = opts;
+    const last = D.n - 1;
+    const quick = () => {
+      const i = +$("nlMonth").value;
+      return [["Water year from 1 August", augStart(D, i), i], ["Last 12 months", Math.max(0, i - 11), i],
+        ["Since GERD storage began", Math.max(0, D.months.indexOf("2020-08")), last], ["All months from 2017", 0, last]];
+    };
+    $("cQuick").innerHTML = "Quick: " + quick().map((q, k) => `<button type="button" class="nl-quick" data-q="${k}">${esc(q[0])}</button>`).join("");
+    $("cQuick").querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { const q = quick()[+b.dataset.q]; $("cFrom").value = String(q[1]); $("cTo").value = String(q[2]); cumul(D); }));
+    $("cFrom").value = String(augStart(D, last)); $("cTo").value = String(last);
+    ["cFrom", "cTo"].forEach((id) => ($(id).onchange = () => cumul(D)));
+    cumul(D);
+  }
+  function cumul(D) {
+    let a = +$("cFrom").value, b = +$("cTo").value; if (a > b) [a, b] = [b, a];
+    const S = (fn) => win(D, a, b, fn), n = b - a + 1;
+    const nat = S((r) => r.natural_total), bnN = S((r) => r.natural_bn), dr = S((r) => r.dinder_rahad), atb = S((r) => r.atbara_natural), wn = S((r) => r.white_nile);
+    const gK = S((r) => r.gerd_dS), gE = S((r) => r.gerd_evap), sK = S((r) => sum(Object.values(r.dS))), sE = S((r) => sum(Object.values(r.evap)));
+    const wd = S((r) => r.withdraw), ch = S((r) => r.channel), inflow = S((r) => r.dongola), norm = normWin(D, a, b);
+    const adj = inflow - (nat - gK - gE - sK - sE - wd + ch);
+    $("cSum").innerHTML = `${lab(D.months[a])} to ${lab(D.months[b])} (${n} month${n > 1 ? "s" : ""}): about <b>${f1(inflow)} bcm</b> reached Lake Nasser; a normal year gives <b>${f1(norm)} bcm</b> for the same months (${Math.round((100 * inflow) / norm)}%). ` +
+      `Without any dam or withdrawal, ${f1(nat)} bcm would have come down the rivers.`;
+    const line = (t, v, b, cl) => `<tr class="${cl || ""}"><td>${t}</td><td class="r">${v}</td><td>${b ? badge(b) : ""}</td></tr>`;
+    $("cTab").querySelector("tbody").innerHTML =
+      line("Water from upstream, no dams, no withdrawals", f1(nat), "", "") +
+      line("&nbsp;&nbsp;Blue Nile at GERD", f1(bnN), "model", "sub") +
+      line("&nbsp;&nbsp;Dinder and Rahad", f1(dr), "est", "sub") +
+      line("&nbsp;&nbsp;Atbara, Tekeze and Setit", f1(atb), "est", "sub") +
+      line("&nbsp;&nbsp;White Nile at Khartoum", f1(wn), "est", "sub") +
+      line("Kept in GERD", sg(-gK), "meas") +
+      line("Evaporation from GERD", sg(-gE), "model") +
+      line("Kept in Roseires, Sennar, Khashm el Girba, Upper Atbara & Setit, Tekeze, Merowe", sg(-sK), "meas") +
+      line("Evaporation from these reservoirs", sg(-sE), "est") +
+      line("Withdrawals in Sudan (13.8 bcm a year)", sg(-wd), "est") +
+      line("Channel losses, Khartoum to Dongola", sg(ch), "est") +
+      (Math.abs(adj) >= 0.05 ? line("Months where a river could not go below zero", sg(adj), "", "sub") : "") +
+      line("Reached Lake Nasser", f1(inflow), "est", "tot");
+    const X = D.months.slice(a, b + 1).map((m) => m + "-15");
+    let c1 = 0, c2 = 0, c3 = 0;
+    const tr = [
+      { x: X, y: D.R.slice(a, b + 1).map((r) => (c3 += r.natural_total)), type: "scatter", mode: "lines", name: "No dams, no withdrawals", line: { color: css("--band-line"), width: 1.6 }, hovertemplate: "%{y:.1f} bcm" },
+      { x: X, y: D.months.slice(a, b + 1).map((m) => (c2 += D.normIn[+m.slice(5) - 1])), type: "scatter", mode: "lines", name: "Normal", line: { color: css("--band-line"), width: 2, dash: "dot" }, hovertemplate: "%{y:.1f} bcm" },
+      { x: X, y: D.R.slice(a, b + 1).map((r) => (c1 += r.dongola)), type: "scatter", mode: "lines", name: "Reached Lake Nasser", line: { color: css("--series-2"), width: 2.6 }, hovertemplate: "%{y:.1f} bcm" }];
+    Plotly.react("cChart", tr, layout({ yaxis: { title: { text: "bcm since " + lab(D.months[a]) }, gridcolor: css("--grid"), zeroline: false } }), PCONF);
+    $("cLeg").innerHTML = [["Reached Lake Nasser, added up", css("--series-2")], ["Normal, added up (dotted)", css("--band-line")], ["No dams and no withdrawals, added up", css("--band-line")]]
+      .map((l) => `<span><i class="sw" style="background:${l[1]}"></i>${esc(l[0])}</span>`).join("");
+  }
+
+  function methods(D) {
+    const A = D.assumptions, g = D.grdc;
+    // check: what Lake Nasser's level says left the lake (Aswan release + evaporation), by water year Aug-Jul
+    const chk = [];
+    for (let k = 0; k < D.n; k++) {
+      if (D.months[k].slice(5) !== "08" || k + 11 >= D.n || k === 0) continue;
+      const s0 = D.R[k - 1].nasser_bcm, s1 = D.R[k + 11].nasser_bcm; if (s0 == null || s1 == null) continue;
+      const inf = win(D, k, k + 11, (r) => r.dongola);
+      chk.push([D.months[k].slice(0, 4), inf, s1 - s0, inf - (s1 - s0)]);
+    }
+    const out = chk.map((c) => c[3]), mean = sum(out) / (out.length || 1);
+    const ev = Object.entries(A.evap_mm_day).map(([k, v]) => `${esc(D.dams[k].name)} ${v}`).join(", ");
+    $("nlMethods").innerHTML = `
+      <h3>The idea</h3>
+      <p>The same principle as the Abay tab, carried down to Lake Nasser: start from the water the rivers bring, subtract what each dam keeps (satellites), what evaporates, what Sudan takes, and what the channel loses, reach by reach:
+      GERD → Roseires → Sennar → Khartoum (+ White Nile) → Atbara joins → Merowe → Dongola → Lake Nasser. Monthly, January 2017 to ${lab(D.months[D.n - 1])}.</p>
+      <h3>What each part is based on</h3>
+      <div class="tablewrap"><table><thead><tr><th>Part</th><th>Basis</th><th>How</th></tr></thead><tbody>
+      <tr><td>Blue Nile reaching Sudan</td><td>${badge("model")}</td><td>GERD release from the Abay tab: rain model inflow (calibrated to the Roseires record) minus satellite storage change and evaporation. Before Aug 2020, the natural flow.</td></tr>
+      <tr><td>Storage change of Roseires, Sennar, Khashm el Girba, Upper Atbara & Setit, Tekeze, Merowe</td><td>${badge("meas")}</td><td>Satellite water area and level–area–volume relation (Lakes tab), 3-month running mean.</td></tr>
+      <tr><td>Dinder and Rahad</td><td>${badge("est")}</td><td>${Math.round(A.dinder_rahad_share * 100)}% of the Blue Nile flow of the same month (Hassaballah et al. 2017, HESS 21:5217).</td></tr>
+      <tr><td>Atbara, with Tekeze and Setit</td><td>${badge("est")}</td><td>Long-term monthly record at Kilo 3 (${esc(g.kilo3.label)}; ${f1(g.kilo3.year_bcm)} bcm a year), scaled by how wet the Blue Nile model is that month against its 1981–2010 normal (kept between ${A.wet_index_clip[0]} and ${A.wet_index_clip[1]}×). Then minus the storage change of Tekeze, Upper Atbara & Setit and Khashm el Girba.</td></tr>
+      <tr><td>White Nile at Khartoum</td><td>${badge("est")}</td><td>Long-term monthly mean at Mogren (${esc(g.mogren.label)}; ${f1(g.mogren.year_bcm)} bcm a year), already after Jebel Aulia. Same every year: the White Nile varies little, but this is the weakest part (phase 3).</td></tr>
+      <tr><td>Sudan's withdrawals</td><td>${badge("est")}</td><td>${A.withdraw_bcm} bcm a year (Woods 2021, MIT thesis: mean of the most recent decade). A later paper gives 16.0–17.8 for 2011–2020 (Khalifa, Woods & Eltahir 2023, J. Hydrology). Spread over the months by an assumed irrigation calendar; ${Math.round(A.withdraw_blue_nile_share * 100)}% taken from the Blue Nile, the rest below Khartoum.</td></tr>
+      <tr><td>Reservoir evaporation</td><td>${badge("est")}</td><td>Satellite water area × an assumed open-water rate (mm a day): ${ev}. Gives Merowe about 1.5 bcm a year, as published.</td></tr>
+      <tr><td>Channel losses, Khartoum to Dongola</td><td>${badge("est")}</td><td>Long-term monthly difference between Dongola and Khartoum + Mogren + Kilo 3 (GRDC records; about ${f1(-sum(g.dongola.bcm) + sum(g.khartoum.bcm) + sum(g.mogren.bcm) + sum(g.kilo3.bcm))} bcm a year).</td></tr>
+      <tr><td>Lake Nasser storage</td><td>${badge("meas")}</td><td>DAHITI satellite water level and the level–volume relation of Elba, Farghaly & Urban (2014).</td></tr>
+      </tbody></table></div>
+      <h3>Check against Lake Nasser</h3>
+      <p>For each water year (August to July): inflow (this page) minus the change in Lake Nasser storage (satellites) = what left the lake through Aswan plus what evaporated from it.
+      This comes to <b>${f1(Math.min(...out))}–${f1(Math.max(...out))} bcm</b> a year, mean <b>${f1(mean)}</b>. Under the 1959 agreement Egypt's share at Aswan is 55.5 bcm and about 10 bcm a year is lost from the lake, about 65.5 in all, more in years when water is spilled to Toshka. So the totals are in the right range; single years can be off by several bcm.</p>
+      <div class="tablewrap"><table><thead><tr><th>Water year</th><th class="r">Inflow (bcm)</th><th class="r">Change in Lake Nasser</th><th class="r">Left the lake + evaporation</th></tr></thead><tbody>
+      ${chk.map((c) => `<tr><td>${c[0]}/${String(+c[0] + 1).slice(2)}</td><td class="r">${f1(c[1])}</td><td class="r">${sg(c[2])}</td><td class="r">${f1(c[3])}</td></tr>`).join("")}</tbody></table></div>
+      <h3>What would make it better</h3>
+      <ul><li>Ministry gauge flows at El Diem, Khartoum, Dongola and the Aswan inflow, to calibrate (they stay off the public site; only the fitted factors would be published).</li>
+      <li>Phase 2: rain model for the Atbara–Tekeze and the Baro–Akobo–Sobat, as for the Abay.</li>
+      <li>Phase 3: White Nile from Lake Victoria through the Sudd, with satellite lake levels.</li>
+      <li>Sudan's actual withdrawals by month, if they can be had.</li></ul>`;
+  }
+
+  function renderAll() {
+    const D = G.D; if (!D) return;
+    stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); cumul(D);
+  }
+  window.renderAll = renderAll;
+
+  const opt = (u) => fetch(u + "?v=" + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([fetch("data/basin/nile_cascade.json?v=" + V).then((r) => { if (!r.ok) throw new Error("nile_cascade.json " + r.status); return r.json(); }), opt("data/basin/abay_rivers.json")])
+    .then(([D, Rv]) => {
+      G.rivers = Rv;
+      prep(D); G.D = D;
+      $("nlMonth").innerHTML = D.months.map((m, k) => `<option value="${k}">${lab(m)}</option>`).reverse().join("");
+      $("nlMonth").value = String(D.n - 1);
+      $("nlMonth").onchange = () => { stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); };
+      $("nlUpd").textContent = "Data to " + lab(D.months[D.n - 1]) + " · built " + D.generated;
+      stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); cumSetup(D); methods(D);
+      document.querySelectorAll('#fmSheet [role=tab]').forEach((b) => b.addEventListener("click", () => setTimeout(() => {
+        ["nlIn", "cChart", "nlNasser"].forEach((id) => { const e = $(id); if (e && e.offsetParent && window.Plotly) Plotly.Plots.resize(e); });
+      }, 60)));
+    })
+    .catch((e) => { $("nlStats").innerHTML = `<div class="nl-s"><span>Could not load the data</span><b>${esc(e.message)}</b></div>`; });
+})();

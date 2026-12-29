@@ -9,7 +9,8 @@
     ["watch", "watch-63518402.html", "Proposed dams watch", "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
     ["lakes", "lakes-87848805.html", "Lakes & reservoirs", "M3 9c3-2 6 2 9 0s6 2 9 0M3 15c3-2 6 2 9 0s6 2 9 0"],
     ["dams", "dams-79254610.html", "All dams", "M4 20V10l8-6 8 6v10M9 20v-6h6v6"],
-    ["basin", "basin-41639027.html", "Basin & scenarios", "M5 20V12M10 20V6M15 20v-9M20 20v-5"]
+    ["basin", "basin-41639027.html", "Basin & scenarios", "M5 20V12M10 20V6M15 20v-9M20 20v-5"],
+    ["nile", "nile-58204716.html", "Nile to Lake Nasser (beta)", "M6 3c0 4 4 5 4 9s-5 4-5 9M14 3c0 3 3 4 3 7s-3 4-3 6 3 3 5 5"]
   ];
   var KEY = "lakes-theme-v2", root = document.documentElement;
   var me = document.currentScript.getAttribute("data-tab");

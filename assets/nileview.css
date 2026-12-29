@@ -51,3 +51,27 @@
 .nl-budget td:first-child{min-width:200px}
 .nl-s{padding:5px 13px}
 @media (max-width:1440px){.nl-name{display:none}}
+/* timeline under the line of numbers */
+.nl-time{display:flex;align-items:center;gap:6px;padding:6px 14px 4px;background:color-mix(in srgb,var(--surface-1) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+.nl-tbtn{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);font:600 16px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.nl-tbtn:hover{background:var(--surface-2)}
+.nl-play{width:36px;font-size:12px}
+.nl-track{position:relative;flex:1;min-width:0;height:44px;margin:0 6px}
+.nl-track svg{position:absolute;left:8px;right:8px;top:2px;height:22px;width:calc(100% - 16px)}
+.nl-track input[type=range]{position:absolute;left:0;right:0;top:4px;width:100%;margin:0;height:22px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.nl-track input[type=range]::-webkit-slider-runnable-track{height:22px;background:transparent}
+.nl-track input[type=range]::-moz-range-track{height:22px;background:transparent}
+.nl-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:26px;margin-top:-2px;background:var(--series-2);border-radius:2px;box-shadow:0 0 0 2px var(--surface-1)}
+.nl-track input[type=range]::-moz-range-thumb{width:4px;height:26px;background:var(--series-2);border:0;border-radius:2px}
+.nl-track input[type=range]:focus-visible{outline:2px solid var(--series-1);outline-offset:2px}
+.nl-years{position:absolute;left:8px;right:8px;bottom:0;height:14px;font-size:10.5px;color:var(--text-muted)}
+.nl-years span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nl-years span::before{content:"";position:absolute;left:50%;top:-4px;width:1px;height:4px;background:var(--border)}
+.nl-now{flex:none;min-width:82px;text-align:center;font-weight:700;font-size:14px;color:var(--text-primary)}
+.nl-trtop{top:118px!important}
+.nl-chk{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:6px;cursor:pointer}
+.nl-chk input{width:16px;height:16px;margin:0}
+.leaflet-tooltip.nl-rain{background:transparent;border:0;box-shadow:none;padding:0;font-size:10.5px;line-height:1.2;text-align:center;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}
+.leaflet-tooltip.nl-rain::before{display:none}
+:root[data-theme="light"] .nl-map-plain .leaflet-tooltip.nl-rain{color:#10233a;text-shadow:0 0 3px #fff,0 0 2px #fff}
+@media (max-width:900px){.nl-time{padding:5px 8px 3px}.nl-tbtn{width:28px;height:28px}.nl-now{min-width:66px;font-size:12.5px}.nl-trtop{top:112px!important}}

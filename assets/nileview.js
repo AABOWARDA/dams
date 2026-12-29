@@ -5,8 +5,9 @@
   const PCONF = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
   const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  const V = "202612292200";
-  const G = { map: null, layer: null, kit: null, D: null, rivers: null };
+  const V = "202612292330";
+  const G = { map: null, layer: null, kit: null, D: null, rivers: null, F: null, M: null, play: null };
+  const LBL = { tana: "top", karadobi: "right", beko: "top", mandaya: "bottom", fincha: "right", arjo: "right" };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const f1 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(1));
@@ -66,6 +67,33 @@
     D.ptMean = (fn, mo) => { const v = D.R.filter((r) => +r.month.slice(5) - 1 === mo).map(fn); return sum(v) / (v.length || 1); };
     return D;
   }
+  function anomColor(p) {
+    const st = [[50, "#b35806"], [75, "#f1a340"], [90, "#fee0b6"], [110, "#d8daeb"], [125, "#998ec3"], [1e9, "#542788"]];
+    for (const [t, c] of st) if (p < t) return c;
+    return "#542788";
+  }
+  function prepRain(F, M) {
+    if (!F) return;
+    F.idx = {}; F.months.forEach((m, i) => (F.idx[m] = i));
+    const NI = [];
+    for (let mo = 1; mo <= 12; mo++) NI.push(F.months.map((m, i) => (m.slice(0, 4) >= "1991" && m.slice(0, 4) <= "2020" && +m.slice(5) === mo ? i : -1)).filter((i) => i >= 0));
+    const mean = (a, idx) => idx.reduce((t, i) => t + a[i], 0) / (idx.length || 1);
+    F.area = sum(F.zones.map((z) => z.zone_area_km2));
+    F.zones.forEach((z) => {
+      z.rainNorm = NI.map((idx) => mean(z.rain_mm, idx));
+      let best = null; z.outline.forEach((poly) => { const r = poly[0]; if (!best || r.length > best.length) best = r; });
+      const c = best.reduce((a, q) => [a[0] + q[0], a[1] + q[1]], [0, 0]);
+      z.cen = [c[1] / best.length, c[0] / best.length];
+    });
+    if (M) M.nodes.forEach((x) => { x.idx = {}; M.months.forEach((m, i) => (x.idx[m] = i)); });
+  }
+  // area-weighted rain over the Abay above GERD for a month: [mm, normal mm]
+  function abayRain(m) {
+    const F = G.F; if (!F || F.idx[m] == null) return null;
+    const i = F.idx[m], mo = +m.slice(5) - 1;
+    let r = 0, n = 0; F.zones.forEach((z) => { r += z.rain_mm[i] * z.zone_area_km2; n += z.rainNorm[mo] * z.zone_area_km2; });
+    return [r / F.area, n / F.area];
+  }
   const win = (D, a, b, fn) => sum(D.R.slice(Math.max(0, a), b + 1).map(fn));
   const normWin = (D, a, b) => sum(D.months.slice(Math.max(0, a), b + 1).map((m) => D.normIn[+m.slice(5) - 1]));
   function augStart(D, i) { let k = i; while (k > 0 && D.months[k].slice(5) !== "08") k--; return k; }
@@ -80,12 +108,14 @@
     const a0 = augStart(D, i), sw = win(D, a0, i, (x) => x.dongola), nw = normWin(D, a0, i);
     const gerdTxt = r.month >= "2020-08" ? "GERD release" : "Blue Nile at GERD (before storage)";
     const prevY = D.R[i - 12], ns = r.nasser_bcm, nd = prevY && prevY.nasser_bcm != null && ns != null ? ns - prevY.nasser_bcm : null;
+    const rn = abayRain(m);
     const box = (cl, k, v, e, ec) => `<div class="nl-s ${cl}"><span>${k}</span><b>${v}${e ? `<em class="${ec || ""}">${e}</em>` : ""}</b></div>`;
     $("nlStats").innerHTML =
       box("main", `Inflow to Lake Nasser · ${lab(m)}`, `${f1(r.dongola)} bcm`, `${p1}% of normal`, cls(p1)) +
       box("", `Last 12 months`, `${f1(s12)} bcm`, `${p12}% of normal`, cls(p12)) +
       box("", `Since 1 Aug ${D.months[a0].slice(0, 4)} (water year)`, `${f1(sw)} bcm`, `normal ${f1(nw)}`) +
       box("", `${gerdTxt} · ${lab(m)}`, `${f1(r.border)} bcm`, r.month >= "2020-08" ? `storage ${sg(r.gerd_dS)}` : "") +
+      (rn ? box("", `Rain over the Abay · ${lab(m)}`, `${Math.round(rn[0])} mm`, rn[1] >= 10 ? `${Math.round((100 * rn[0]) / rn[1])}% of normal` : `normal ${Math.round(rn[1])}`, rn[1] >= 10 ? cls(Math.round((100 * rn[0]) / rn[1])) : "") : "") +
       box("", `Lake Nasser stored · ${lab(m)}`, ns != null ? `${f1(ns)} bcm` : "–", nd != null ? `${sg(nd)} in 12 months` : "", nd == null ? "" : nd < 0 ? "nl-down" : "nl-up");
   }
 
@@ -96,7 +126,7 @@
       window._map = G.map;
       L.control.zoom({ position: "bottomleft" }).addTo(G.map);
       L.control.scale({ imperial: false, position: "bottomleft" }).addTo(G.map);
-      G.map.fitBounds([[8.0, 29.6], [23.2, 39.6]], { paddingTopLeft: [60, 70], paddingBottomRight: [30, 70] });
+      G.map.fitBounds([[8.0, 29.6], [23.2, 39.6]], { paddingTopLeft: [60, 130], paddingBottomRight: [30, 70] });
       G.kit = window.NRMMap ? NRMMap.attach(G.map, {
         kmlFile: "nile-to-nasser", kmlName: "Flow points and dams",
         kmlExtra: () => D.nodes.map((x) => ({ name: x.name, lat: x.lat, lon: x.lon, desc: x.kind })), fullEl: document.querySelector(".fm-shell")
@@ -104,6 +134,7 @@
       window._kit = G.kit;
       if (!G.kit) L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri", maxZoom: 16 }).addTo(G.map);
       G.map.on("nrmbase", () => drawMap(G.D));
+      let zl = null; G.map.on("zoomend", () => { const z = G.map.getZoom() >= 7; if (z !== zl) { zl = z; drawMap(G.D); } });
     }
     if (G.layer) G.map.removeLayer(G.layer);
     const i = +$("nlMonth").value, r = D.R[i], m = r.month;
@@ -113,6 +144,22 @@
     const rivQ = G.rivers ? Math.max(...G.rivers.lines.map((l) => l.q)) : 0;
     const qmax = Math.max(rivQ, ...Object.values(D.reachQ));
     const W = (q) => 1 + 9 * Math.sqrt(Math.max(q, 0) / qmax);
+    $("nlMap").classList.toggle("nl-map-plain", !img);
+    const F = G.F, shade = $("nlRain").checked;
+    if (F && F.idx[m] != null) {
+      const fi = F.idx[m], mo = +m.slice(5) - 1;
+      F.zones.forEach((z) => {
+        const p = (100 * z.rain_mm[fi]) / (z.rainNorm[mo] || 1), low = z.rainNorm[mo] < 10;
+        z.outline.forEach((poly) => {
+          L.polygon(poly.map((ring) => ring.map((c) => [c[1], c[0]])), {
+            color: img ? "#ffffff" : css("--text-muted"), weight: img ? 1.4 : 1, opacity: img ? 0.85 : 1, dashArray: "4 4",
+            fillColor: anomColor(p), fillOpacity: shade && !low ? 0.38 : 0
+          }).bindTooltip(`<b>${esc(z.name)}</b> sub-basin (${Math.round(z.zone_area_km2).toLocaleString("en")} km²)<br>Rain in ${lab(m)}: ${Math.round(z.rain_mm[fi])} mm · normal ${Math.round(z.rainNorm[mo])} mm` + (low ? "<br>(dry month: % not shown)" : `<br>${Math.round(p)}% of normal`), { className: "nl-tip", sticky: true }).addTo(grp);
+        });
+        if (shade) L.marker(z.cen, { icon: L.divIcon({ className: "", html: "", iconSize: [0, 0] }), interactive: false })
+          .bindTooltip(`${Math.round(z.rain_mm[fi])} mm${low ? "" : `<br>${Math.round(p)}%`}`, { className: "nl-rain", permanent: true, direction: "center" }).addTo(grp);
+      });
+    }
     if (G.rivers) {
       G.rivers.lines.slice().sort((a, b) => a.q - b.q).forEach((l) => {
         L.polyline(l.c.map((c) => [c[1], c[0]]), { color: rc, weight: W(l.q), opacity: 0.9, lineCap: "round", interactive: l.q > 60 })
@@ -125,7 +172,13 @@
       L.polyline(ln, { color: k === "wn" ? (img ? "#d6ecff" : WN) : k === "atb" ? (img ? "#ffd38a" : ATB) : rc, weight: W(D.reachQ[k]), opacity: 0.95, lineCap: "round", lineJoin: "round" })
         .bindTooltip(`<b>${esc(REACH[k][0])}</b><br>${lab(m)}: ${f2(v)} bcm (${Math.round(cms(v, m)).toLocaleString("en")} m³/s)<br>Same month, mean 2017–2026: ${f2(mv)} bcm<br>Width = mean flow 2017–2026, ${Math.round(D.reachQ[k]).toLocaleString("en")} m³/s`, { className: "nl-tip", sticky: true }).addTo(grp);
     });
-    // dams
+    // dams and flow points in Ethiopia (natural flow from the rain model)
+    if (G.M) G.M.nodes.forEach((x) => {
+      if (x.key === "gerd" || x.idx[m] == null) return;
+      const prop = x.kind === "proposed", v = x.flow_bcm[x.idx[m]], dir = LBL[x.key] || "right";
+      L.circleMarker([x.lat, x.lon], { radius: 6, weight: 2, color: prop ? "#f59e42" : "#fff", dashArray: prop ? "4 3" : null, fillColor: prop ? "transparent" : x.kind === "lake" ? "#4cc3e6" : css("--series-1"), fillOpacity: prop ? 0 : 0.9 })
+        .bindTooltip(`<b>${esc(x.name)}</b>${prop ? " (proposed)" : ""}<br>${f2(v)} bcm natural`, { className: "nl-tip nl-lbl", permanent: G.map.getZoom() >= 7, direction: dir, offset: { top: [0, -8], bottom: [0, 8], left: [-8, 0], right: [8, 0] }[dir] }).addTo(grp);
+    });
     Object.entries(D.dams).forEach(([k, d]) => {
       const vol = r.vol[k], ds = r.dS[k];
       L.circleMarker([d.lat, d.lon], { radius: 6, weight: 2, color: "#fff", fillColor: "#0f766e", fillOpacity: 0.95 })
@@ -147,7 +200,10 @@
         .bindTooltip(`<b>Lake Nasser</b><br>${f1(r.nasser_bcm)} bcm stored`, { className: "nl-tip nl-lbl", permanent: true, direction: "right", offset: [9, 0] }).addTo(grp);
     }
     G.layer = grp.addTo(G.map);
-    $("nlLeg").innerHTML =
+    $("nlLeg").innerHTML = (shade ? [["< 50%", "#b35806"], ["50–75", "#f1a340"], ["75–90", "#fee0b6"], ["90–110", "#d8daeb"], ["110–125", "#998ec3"], ["> 125%", "#542788"]]
+      .map((c) => `<span><i style="background:${c[1]};border-radius:2px"></i>Rain ${c[0]} of normal</span>`).join("") : "") +
+      `<span><i style="border:1.5px dashed #8a97a6;background:transparent;border-radius:2px"></i>Sub-basin feeding GERD</span>` +
+      `<span><i style="border:2px dashed #f59e42;background:transparent"></i>Proposed dam</span>` +
       `<span><i style="background:${rc};height:6px;width:20px;border-radius:2px"></i>River: width = mean flow</span>` +
       `<span><i style="background:${WN};height:5px;width:20px;border-radius:2px"></i>White Nile</span>` +
       `<span><i style="background:${ATB};height:5px;width:20px;border-radius:2px"></i>Atbara</span>` +
@@ -284,6 +340,34 @@
       <li>Sudan's actual withdrawals by month, if they can be had.</li></ul>`;
   }
 
+  // ---------- timeline ----------
+  function timeline(D) {
+    const sl = $("nlMonth"), n = D.n;
+    sl.max = String(n - 1); sl.value = String(n - 1);
+    const mx = Math.max(...D.R.map((r) => r.dongola));
+    const bars = D.R.map((r, k) => {
+      const h = (20 * r.dongola) / mx, nh = (20 * D.normIn[+r.month.slice(5) - 1]) / mx;
+      return `<rect x="${k}" y="${22 - h}" width="0.8" height="${h}" fill="${css("--series-1")}" opacity="0.55"/><rect x="${k}" y="${22 - nh}" width="0.8" height="0.6" fill="${css("--text-muted")}"/>`;
+    }).join("");
+    const sv = $("nlSpark"); sv.setAttribute("viewBox", `0 0 ${n} 22`); sv.innerHTML = bars;
+    $("nlYears").innerHTML = D.months.map((m, k) => (m.slice(5) === "01" ? `<span style="left:${(100 * k) / (n - 1)}%">${m.slice(0, 4)}</span>` : "")).join("");
+    const light = () => { $("nlNow").textContent = lab(D.months[+sl.value]); stats(D); drawMap(D); };
+    const heavy = () => { inChart(D); ptsTable(D); damsTable(D); };
+    let t = null;
+    const go = (k) => { sl.value = String(Math.max(0, Math.min(n - 1, k))); light(); clearTimeout(t); t = setTimeout(heavy, 250); };
+    sl.addEventListener("input", () => { light(); clearTimeout(t); t = setTimeout(heavy, 250); });
+    $("nlPrev").onclick = () => go(+sl.value - 1);
+    $("nlNext").onclick = () => go(+sl.value + 1);
+    const stop = () => { clearInterval(G.play); G.play = null; $("nlPlay").textContent = "▶"; $("nlPlay").setAttribute("aria-label", "Play"); };
+    $("nlPlay").onclick = () => {
+      if (G.play) return stop();
+      if (+sl.value >= n - 1) sl.value = String(Math.max(0, n - 24));
+      $("nlPlay").textContent = "❚❚"; $("nlPlay").setAttribute("aria-label", "Pause");
+      G.play = setInterval(() => { if (+sl.value >= n - 1) return stop(); go(+sl.value + 1); }, 800);
+    };
+    $("nlNow").textContent = lab(D.months[n - 1]);
+  }
+
   function renderAll() {
     const D = G.D; if (!D) return;
     stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); cumul(D);
@@ -291,13 +375,12 @@
   window.renderAll = renderAll;
 
   const opt = (u) => fetch(u + "?v=" + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  Promise.all([fetch("data/basin/nile_cascade.json?v=" + V).then((r) => { if (!r.ok) throw new Error("nile_cascade.json " + r.status); return r.json(); }), opt("data/basin/abay_rivers.json")])
-    .then(([D, Rv]) => {
-      G.rivers = Rv;
+  Promise.all([fetch("data/basin/nile_cascade.json?v=" + V).then((r) => { if (!r.ok) throw new Error("nile_cascade.json " + r.status); return r.json(); }), opt("data/basin/abay_rivers.json"), opt("data/basin/abay_forcing.json"), opt("data/basin/abay_flow.json")])
+    .then(([D, Rv, F, M]) => {
+      G.rivers = Rv; G.F = F; G.M = M; prepRain(F, M);
       prep(D); G.D = D;
-      $("nlMonth").innerHTML = D.months.map((m, k) => `<option value="${k}">${lab(m)}</option>`).reverse().join("");
-      $("nlMonth").value = String(D.n - 1);
-      $("nlMonth").onchange = () => { stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); };
+      timeline(D);
+      $("nlRain").onchange = () => drawMap(D);
       $("nlUpd").textContent = "Data to " + lab(D.months[D.n - 1]) + " · built " + D.generated;
       stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); cumSetup(D); methods(D);
       document.querySelectorAll('#fmSheet [role=tab]').forEach((b) => b.addEventListener("click", () => setTimeout(() => {

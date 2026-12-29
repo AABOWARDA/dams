@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/fullmap.css?v=202612292110">
-<link rel="stylesheet" href="assets/nileview.css?v=202612292200">
+<link rel="stylesheet" href="assets/nileview.css?v=202612292330">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
 <script src="assets/mapkit.js?v=202612291000"></script>
@@ -124,11 +124,24 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
   <div class="nl-strip">
    <div class="nl-name"><b>Nile to Lake Nasser</b><small>Beta · partly estimated</small></div>
    <div class="nl-stats" id="nlStats" aria-live="polite"></div>
-   <label class="nl-month"><span>Month</span><select id="nlMonth" aria-label="Month"></select></label>
+  </div>
+  <div class="nl-time" role="group" aria-label="Timeline">
+   <button type="button" class="nl-tbtn" id="nlPrev" aria-label="Previous month">‹</button>
+   <button type="button" class="nl-tbtn nl-play" id="nlPlay" aria-label="Play">▶</button>
+   <button type="button" class="nl-tbtn" id="nlNext" aria-label="Next month">›</button>
+   <div class="nl-track">
+    <svg id="nlSpark" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <input type="range" id="nlMonth" min="0" max="0" value="0" aria-label="Month">
+    <div class="nl-years" id="nlYears" aria-hidden="true"></div>
+   </div>
+   <output class="nl-now" id="nlNow" for="nlMonth"></output>
   </div>
  </div>
  <div class="fm-ov fm-tr nl-trtop">
-  <div class="fm-card fm-legend" id="nlLeg" aria-label="Legend"></div>
+  <div class="fm-card fm-legend">
+   <label class="nl-chk"><input type="checkbox" id="nlRain" checked> Rain on the sub-basins</label>
+   <div id="nlLeg" aria-label="Legend"></div>
+  </div>
  </div>
  <button type="button" class="fm-open" id="fmOpen" aria-expanded="false" aria-controls="fmSheet">⌃ Show charts and tables</button>
  <section class="fm-sheet" id="fmSheet" aria-label="Charts and tables" hidden>
@@ -199,6 +212,6 @@ document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
 <script src="assets/fullmap.js?v=202612292100"></script>
-<script src="assets/nileview.js?v=202612292200"></script>
+<script src="assets/nileview.js?v=202612292330"></script>
 </body>
 </html>

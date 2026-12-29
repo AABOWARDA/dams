@@ -124,9 +124,7 @@ if __name__ == "__main__":
             msg = ("البوت اتضاف للجروبات أو القنوات دي، ولسه مش بيبعت لها:\n" + lines +
                    "\n\nعشان يبعت لها، ضيف رقمها في الـ Secret اسمه TELEGRAM_CHAT_ID بعد فاصلة، مثلاً:\n"
                    + ",".join(sorted(known)) + "," + str(next(iter(new))))
-        else:
-            msg = ("ملقيتش أي جروب أو قناة جديدة البوت اتضاف لها في آخر 24 ساعة.\n"
-                   "اكتب في الجروب: /start@ETHDAMBot وبعدين اطلب الاختبار تاني.")
-        for c in known:
-            _post("sendMessage", {"chat_id": c, "text": HEAD + "\n\n" + msg})
+            for c in known:
+                if not c.startswith("-"):   # only to private chats, not to the groups already receiving alerts
+                    _post("sendMessage", {"chat_id": c, "text": HEAD + "\n\n" + msg})
         sys.exit(0 if allok else 1)

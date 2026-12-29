@@ -23,7 +23,7 @@
     m.setView(m.unproject(p, z), z);
   };
   function pick(id) {
-    document.querySelectorAll(".fm-tabs [role=tab]").forEach((b) => {
+    document.querySelectorAll("#fmSheet .fm-tabs [role=tab]").forEach((b) => {
       const on = b.id === "tab-" + id; b.setAttribute("aria-selected", on);
       const pane = $(b.getAttribute("aria-controls")); if (pane) pane.hidden = !on;
     });
@@ -40,6 +40,6 @@
   if (mq.addEventListener) mq.addEventListener("change", moveFilters); moveFilters();
   if (open) open.onclick = () => show(true);
   if (close) close.onclick = () => show(false);
-  document.querySelectorAll(".fm-tabs [role=tab]").forEach((b) => (b.onclick = () => pick(b.id.replace("tab-", ""))));
+  document.querySelectorAll("#fmSheet .fm-tabs [role=tab]").forEach((b) => (b.onclick = () => pick(b.id.replace("tab-", ""))));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen() && !(window._kit && window._kit.tool())) show(false); });
 })();

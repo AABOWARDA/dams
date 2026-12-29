@@ -1,8 +1,0 @@
-Tue Dec 29 21:55:17 UTC 2026
-IRI http=200 bytes=2439016 seconds=2.633565
-pointwidth
-standard_name
-	longitude
-gridtype
-units
-IRI5yr http=200 bytes=72999728 seconds=51.612253

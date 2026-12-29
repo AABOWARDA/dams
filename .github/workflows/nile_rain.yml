@@ -20,9 +20,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q numpy rasterio
+      - run: pip install -q numpy rasterio netCDF4
       - name: CHIRPS rain by sub-basin
-        timeout-minutes: 110
+        timeout-minutes: 90
         continue-on-error: true
         run: python -u analysis/nile_rain.py 1991 2>&1 | tee data/basin/rain_log.txt
       - name: Nile to Nasser balance

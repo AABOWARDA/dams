@@ -1,28 +1,44 @@
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/rasterio/warp.py:390: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
   dest = _reproject(
-p01 Aleltu East: S2 19 · S1 6 · alerts so far 0 · 205 s
-p02 Baro1&2: S2 16 · S1 3 · alerts so far 1 · 204 s
-p03 Beko Abo low & high: S2 24 · S1 5 · alerts so far 1 · 182 s
-p04 Karadobi dam: S2 23 · S1 2 · alerts so far 1 · 18 s
-p05 lower dabus: S2 22 · S1 10 · alerts so far 1 · 504 s
-p06 Lower Didessa: S2 18 · S1 5 · alerts so far 4 · 193 s
-p07 Sor dam: S2 18 · S1 3 · alerts so far 4 · 173 s
-p08 Tams dam: S2 14 · S1 3 · alerts so far 6 · 170 s
-p09 Tekeze2-Tekeze7A: S2 25 · S1 2 · alerts so far 43 · 471 s
-p10 Upper Dabus: S2 21 · S1 5 · alerts so far 43 · 221 s
-p11 Upper Mandaya dam: S2 22 · S1 5 · alerts so far 48 · 235 s
-p12 Yeda 1&2: S2 18 · S1 2 · alerts so far 48 · 125 s
-p13 Aleltu HP dam: S2 25 · S1 2 · alerts so far 48 · 123 s
-p14 Angereb: S2 23 · S1 5 · alerts so far 49 · 161 s
-p15 Beles Dangur dam: S2 22 · S1 5 · alerts so far 135 · 751 s
-p16 Birbir 1&2: S2 21 · S1 3 · alerts so far 135 · 161 s
-p17 Dabana HP Dam: S2 22 · S1 3 · alerts so far 135 · 178 s
-p18 Dabus dam: S2 22 · S1 5 · alerts so far 135 · 157 s
-p19 DUMBONG Dam: S2 14 · S1 5 · alerts so far 142 · 187 s
-p20 Fettem dam: S2 24 · S1 7 · alerts so far 145 · 296 s
-p21 GALEGU DAM HP & IRRIGATION: S2 22 · S1 5 · alerts so far 175 · 294 s
-p22 Geba I+II: S2 12 · S1 3 · alerts so far 175 · 153 s
-p23 GENDAWUHA DAM TK 22 – IRR: S2 38 · S1 5 · alerts so far 184 · 491 s
-p24 Gilo 1&2 dam: S2 17 · S1 5 · alerts so far 184 · 174 s
-time budget reached; 17 dams wait for the next run: p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41
-done: 502 S2 images, 104 S1 images, 184 new alerts, 0 errors, 97.1 min
+p01 Aleltu East: S2 1 · S1 0 · alerts so far 0 · 19 s
+p02 Baro1&2: S2 0 · S1 0 · alerts so far 0 · 16 s
+p03 Beko Abo low & high: S2 0 · S1 0 · alerts so far 0 · 18 s
+p04 Karadobi dam: S2 0 · S1 0 · alerts so far 0 · 18 s
+p05 lower dabus: S2 0 · S1 0 · alerts so far 0 · 24 s
+p06 Lower Didessa: S2 0 · S1 0 · alerts so far 0 · 16 s
+p07 Sor dam: S2 0 · S1 0 · alerts so far 0 · 12 s
+p08 Tams dam: S2 0 · S1 0 · alerts so far 0 · 13 s
+p09 Tekeze2-Tekeze7A: S2 0 · S1 0 · alerts so far 0 · 12 s
+p10 Upper Dabus: S2 0 · S1 0 · alerts so far 0 · 19 s
+p11 Upper Mandaya dam: S2 0 · S1 0 · alerts so far 0 · 19 s
+p12 Yeda 1&2: S2 0 · S1 0 · alerts so far 0 · 11 s
+p13 Aleltu HP dam: S2 0 · S1 0 · alerts so far 0 · 12 s
+p14 Angereb: S2 0 · S1 0 · alerts so far 0 · 12 s
+p15 Beles Dangur dam: S2 0 · S1 0 · alerts so far 0 · 17 s
+p16 Birbir 1&2: S2 0 · S1 0 · alerts so far 0 · 10 s
+p17 Dabana HP Dam: S2 0 · S1 0 · alerts so far 0 · 16 s
+p18 Dabus dam: S2 0 · S1 0 · alerts so far 0 · 11 s
+p19 DUMBONG Dam: S2 0 · S1 0 · alerts so far 0 · 11 s
+p20 Fettem dam: S2 0 · S1 0 · alerts so far 0 · 11 s
+p21 GALEGU DAM HP & IRRIGATION: S2 0 · S1 0 · alerts so far 0 · 12 s
+p22 Geba I+II: S2 0 · S1 0 · alerts so far 0 · 11 s
+p23 GENDAWUHA DAM TK 22 – IRR: S2 0 · S1 0 · alerts so far 0 · 46 s
+p24 Gilo 1&2 dam: S2 0 · S1 0 · alerts so far 0 · 15 s
+p25 GOANG DAM TK 16 HP & IRR: S2 24 · S1 5 · alerts so far 0 · 106 s
+p26 Guder dam_Upper & Lower: S2 24 · S1 2 · alerts so far 0 · 205 s
+p27 Gumara A dam: S2 24 · S1 2 · alerts so far 0 · 44 s
+p28 Gumara B dam: S2 24 · S1 2 · alerts so far 0 · 94 s
+p29 Jema dam: S2 16 · S1 7 · alerts so far 0 · 159 s
+p30 Kessie dam: S2 25 · S1 2 · alerts so far 0 · 79 s
+p31 Lower Dinder HP and Irr: S2 24 · S1 5 · alerts so far 4 · 137 s
+p32 Nekempt HP Dam: S2 20 · S1 7 · alerts so far 5 · 163 s
+p33 Rahad dam: S2 22 · S1 5 · alerts so far 6 · 138 s
+p34 SEREBA TANA PUMPING IRRIGATION: S2 24 · S1 7 · alerts so far 6 · 250 s
+p35 Tekezi 3: S2 25 · S1 4 · alerts so far 6 · 99 s
+p36 Tekezi 12: S2 41 · S1 4 · alerts so far 6 · 209 s
+p37 Tekezi 25: S2 31 · S1 8 · alerts so far 6 · 139 s
+p38 Upper Dinder HP and Irr: S2 20 · S1 5 · alerts so far 6 · 122 s
+p39 Upper Guder Dam: S2 20 · S1 2 · alerts so far 6 · 80 s
+p40 Negeso: S2 22 · S1 5 · alerts so far 6 · 149 s
+p41 Shinfa: S2 23 · S1 5 · alerts so far 6 · 153 s
+done: 410 S2 images, 77 S1 images, 6 new alerts, 0 errors, 45.1 min

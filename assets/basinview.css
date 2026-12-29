@@ -36,5 +36,5 @@
 #pScen .bs-scen{grid-template-columns:300px minmax(0,1fr)}
 .fm-sheet .chart{height:300px}
 .fm-sheet .chart.sm{height:260px}
-.bs-chk2{display:flex!important;align-items:center;gap:7px;min-height:36px;color:var(--text-primary)!important;font-size:13.5px!important;align-self:end}
+.bs-chk2{display:flex!important;align-items:center;gap:6px;min-height:30px;color:var(--text-primary)!important;font-size:12px!important;align-self:end}
 .bs-chk2 input{width:17px;height:17px;margin:0;accent-color:var(--series-1)}

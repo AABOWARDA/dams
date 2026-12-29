@@ -69,7 +69,7 @@
       ["Natural inflow to GERD, " + lab(m), f2(q) + " bcm", Math.round(pct) + "% of normal for " + MN[cm]],
       ["Natural inflow, last 12 months", f1(y12) + " bcm", "Normal year " + f1(g.normYear) + " bcm"],
       ["GERD storage, " + lab(s[0]), f1(s[3]) + " bcm", (D.gerd.pct_full != null ? D.gerd.pct_full + "% full · " : "") + "level " + f1(s[2]) + " m"],
-      ["Released from GERD, " + lab(br[0]), f2(br[4]) + " bcm", "Computed: inflow − evaporation − storage change"],
+      ["Released from GERD, " + lab(br[0]), f2(br[4]) + " bcm", "inflow − evaporation − storage change"],
     ].map((k) => `<div class="kpi"><div class="k">${esc(k[0])}</div><div class="v">${k[1]}</div><div class="n">${esc(k[2])}</div></div>`).join("");
     $("bsUpd").textContent = "Rain to " + D.F.chirps_to + " · storage to " + lab(s[0]);
   }

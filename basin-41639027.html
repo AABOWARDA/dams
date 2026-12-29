@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/basinview.css?v=202612292030">
-<link rel="stylesheet" href="assets/fullmap.css?v=202612292030">
+<link rel="stylesheet" href="assets/basinview.css?v=202612292110">
+<link rel="stylesheet" href="assets/fullmap.css?v=202612292110">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
 <script src="assets/mapkit.js?v=202612291000"></script>
@@ -112,7 +112,7 @@ tbody tr:hover{background:var(--surface-2)}
 footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 .leaflet-container{font-family:inherit}
 :root{--fm-card:var(--surface-1);--fm-ink:var(--text-primary);--fm-mute:var(--text-secondary);--fm-line:var(--border);--fm-bg:var(--bg);--fm-accent:var(--series-1)}
-.fm-tl{max-width:calc(100% - 440px)}
+.fm-tl{max-width:calc(100% - 400px)}
 @media (max-width:900px){.fm-tl{max-width:none}}
 </style>
 </head>
@@ -125,7 +125,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
  <div class="fm-ov fm-tl">
   <div class="fm-card fm-title">
    <h1>Abay (Blue Nile) basin</h1>
-   <p>Natural flow from a rain model, storage from satellites, and what the dams keep. Line width = long-term mean flow. Model calibration is <b>provisional</b> (see Methods).</p>
+   <p>Natural flow from a rain model, storage from satellites. Line width = long-term mean flow. Calibration is <b>provisional</b>.</p>
   </div>
   <div class="fm-kpis" id="bsKpis"></div>
  </div>
@@ -258,6 +258,6 @@ document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
 <script src="assets/fullmap.js?v=202612292100"></script>
-<script src="assets/basinview.js?v=202612292100"></script>
+<script src="assets/basinview.js?v=202612292110"></script>
 </body>
 </html>

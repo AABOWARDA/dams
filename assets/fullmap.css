@@ -30,7 +30,9 @@ body.nrm-full{overflow:hidden;height:100vh;margin:0}
 @keyframes fmup{from{transform:translateY(40%);opacity:.3}to{transform:none;opacity:1}}
 .fm-sheet[hidden]{display:none}
 .fm-sheet>header{display:flex;align-items:center;gap:10px;padding:12px 20px 8px;flex-wrap:wrap}
-.fm-tabs{display:flex;gap:4px}
+.fm-tabs{display:flex;gap:4px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:thin}
+.fm-tabs button{flex:none;white-space:nowrap}
+.fm-filters input[type=checkbox]{width:17px!important;max-width:17px;min-height:0;padding:0}
 .fm-tabs button{border:1px solid var(--fm-line);background:var(--fm-card);color:var(--fm-ink);border-radius:8px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
 .fm-tabs button[aria-selected=true]{background:#1f4e79;border-color:#1f4e79;color:#fff;font-weight:600}
 .fm-close{margin-left:auto;border:1px solid var(--fm-line);background:var(--fm-card);color:var(--fm-ink);border-radius:8px;width:40px;height:38px;cursor:pointer;font-size:16px}

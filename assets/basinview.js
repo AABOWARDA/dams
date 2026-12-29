@@ -16,7 +16,7 @@
   const f2 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(2));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lab = (m) => MN[+m.slice(5) - 1] + " " + m.slice(0, 4);
-  const V = "202612231350";
+  const V = "202612292100";
 
   function layout(extra) {
     return Object.assign({
@@ -93,27 +93,32 @@
 
   function drawMap(D) {
     if (!G.map) {
-      G.map = L.map("bsMap", { scrollWheelZoom: false, zoomSnap: 0.25 });
+      G.map = L.map("bsMap", { zoomControl: false, zoomSnap: 0.25 });
+      window._map = G.map;
+      L.control.zoom({ position: "bottomleft" }).addTo(G.map);
+      L.control.scale({ imperial: false, position: "bottomleft" }).addTo(G.map);
       const pts = []; D.F.zones.forEach((z) => z.outline.forEach((p) => p[0].forEach((c) => pts.push([c[1], c[0]]))));
-      G.map.fitBounds(L.latLngBounds(pts).pad(0.04));
-      G.kit = window.NRMMap ? NRMMap.attach(G.map, { kmlFile: "abay-basin" }) : null;
+      G.map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [70, 190], paddingBottomRight: [40, 80] });
+      G.kit = window.NRMMap ? NRMMap.attach(G.map, { kmlFile: "abay-basin", kmlName: "Flow points", kmlExtra: () => D.M.nodes.map((x) => ({ name: x.name, lat: x.lat, lon: x.lon, desc: x.kind + "; catchment " + x.up_area_km2 + " km2; normal year " + f1(x.normYear) + " bcm" })), fullEl: document.querySelector(".fm-shell") }) : null;
+      window._kit = G.kit;
+      G.map.on("nrmbase", () => drawMap(G.D));
       setTiles();
     }
     if (G.zoneLayer) G.map.removeLayer(G.zoneLayer);
     const i = +$("bsMonth").value, mo = +D.months[i].slice(5) - 1;
-    const grp = L.layerGroup(), shade = $("bsShade").checked;
+    const grp = L.layerGroup(), shade = $("bsShade").checked, img = G.kit && G.kit.kind() !== "map";
     D.F.zones.forEach((z) => {
       const p = (100 * z.rain_mm[i]) / (z.rainNorm[mo] || 1), low = z.rainNorm[mo] < 10;
       z.outline.forEach((poly) => {
         L.polygon(poly.map((ring) => ring.map((c) => [c[1], c[0]])), {
-          color: css("--text-muted"), weight: 1, dashArray: "3 3", fillColor: low ? "#888" : anomColor(p), fillOpacity: shade ? 0.45 : 0
+          color: img ? "#ffffff" : css("--text-muted"), weight: img ? 1.4 : 1, opacity: img ? 0.85 : 1, dashArray: "4 4", fillColor: anomColor(p), fillOpacity: shade && !low ? 0.4 : 0
         }).bindTooltip(`<b>${esc(z.name)}</b> area<br>Rain ${f1(z.rain_mm[i])} mm · normal ${f1(z.rainNorm[mo])} mm` + (low ? "<br>(dry month: % not shown)" : `<br>${Math.round(p)}% of normal`), { className: "bs-tip", sticky: true }).addTo(grp);
       });
     });
     if (G.rivers) {
-      const qmax = Math.max(...G.rivers.lines.map((l) => l.q)), rc = document.documentElement.getAttribute("data-theme") === "dark" ? "#4cc3e6" : "#1f6fb2";
+      const qmax = Math.max(...G.rivers.lines.map((l) => l.q)), rc = img ? "#5fd4ff" : document.documentElement.getAttribute("data-theme") === "dark" ? "#4cc3e6" : "#1f6fb2";
       G.rivers.lines.slice().sort((a, b) => a.q - b.q).forEach((l) => {
-        L.polyline(l.c.map((c) => [c[1], c[0]]), { color: rc, weight: 0.8 + 7 * Math.sqrt(l.q / qmax), opacity: 0.9, lineCap: "round", interactive: l.q > 30 })
+        L.polyline(l.c.map((c) => [c[1], c[0]]), { color: rc, weight: 1 + 8 * Math.sqrt(l.q / qmax), opacity: 0.95, lineCap: "round", interactive: l.q > 30 })
           .bindTooltip(`Mean flow ${Math.round(l.q).toLocaleString("en")} m³/s · upstream ${l.up.toLocaleString("en")} km²`, { className: "bs-tip", sticky: true }).addTo(grp);
       });
     }
@@ -129,9 +134,11 @@
     });
     G.zoneLayer = grp.addTo(G.map);
     $("bsMapLeg").innerHTML = [["< 50%", "#b35806"], ["50–75", "#f1a340"], ["75–90", "#fee0b6"], ["90–110", "#d8daeb"], ["110–125", "#998ec3"], ["> 125%", "#542788"]]
-      .map((c) => `<span><i class="sw band" style="background:${c[1]}"></i>${c[0]}</span>`).join("") +
-      `<span><i class="sw dot" style="border:2px dashed #f59e42"></i>Proposed dam</span>` +
-      (G.rivers ? `<span><i class="sw" style="background:var(--series-1);height:5px"></i>Line width = long-term mean flow</span>` : "");
+      .map((c) => `<span><i style="background:${c[1]};border-radius:2px"></i>Rain ${c[0]}</span>`).join("") +
+      `<span><i style="border:2px dashed #f59e42;background:transparent"></i>Proposed dam</span>` +
+      `<span><i style="background:${css("--series-1")}"></i>Dam or flow point</span>` +
+      (G.rivers ? `<span><i style="background:#1f6fb2;height:5px;width:18px;border-radius:2px"></i>River: width = long-term mean flow</span>` : "") +
+      `<span><i style="border:1.5px dashed #8a97a6;background:transparent;border-radius:2px"></i>Sub-basin</span>`;
     $("bsMapLeg").querySelectorAll("span").forEach((e, k) => { if (k < 6) e.style.display = shade ? "" : "none"; });
   }
 
@@ -359,22 +366,67 @@
   }
 
   function views() {
-    const show = (s) => {
-      $("pNow").hidden = s; $("pScen").hidden = !s;
-      $("vNow").setAttribute("aria-pressed", String(!s)); $("vScen").setAttribute("aria-pressed", String(s));
-      $("vNow").setAttribute("aria-selected", String(!s)); $("vScen").setAttribute("aria-selected", String(s));
-      if (s && !G.ran) { G.ran = true; runScen(G.D); }
-      if (!s && G.map) setTimeout(() => G.map.invalidateSize(), 50);
-      window.dispatchEvent(new Event("resize"));
-    };
-    $("vNow").onclick = () => { history.replaceState(null, "", "#now"); show(false); };
-    $("vScen").onclick = () => { history.replaceState(null, "", "#scenarios"); show(true); };
-    if (location.hash === "#scenarios") show(true);
+    // scenarios run the first time their tab is opened
+    $("tab-scen").addEventListener("click", () => { history.replaceState(null, "", "#scenarios"); if (!G.ran) { G.ran = true; runScen(G.D); } });
+    if (location.hash === "#scenarios" && window.NRM_OPEN) { NRM_OPEN("scen"); G.ran = true; runScen(G.D); }
+  }
+
+  // ---------- totals for a period ----------
+  function cumSetup(D) {
+    const opts = D.months.map((m, i) => `<option value="${i}">${lab(m)}</option>`).join("");
+    $("cFrom").innerHTML = opts; $("cTo").innerHTML = opts;
+    const last = D.n - 1, lm = D.months[last], wy = (+lm.slice(5) >= 7 ? +lm.slice(0, 4) : +lm.slice(0, 4) - 1) + "-07";
+    $("cFrom").value = String(Math.max(0, D.months.indexOf(wy))); $("cTo").value = String(last);
+    $("cPt").innerHTML = D.M.nodes.slice().sort((a, b) => b.up_area_km2 - a.up_area_km2).map((x) => `<option value="${x.key}">${esc(x.name)}</option>`).join("");
+    $("cPt").value = "gerd";
+    const quick = [["This water year (from July)", wy], ["Last 12 months", D.months[Math.max(0, last - 11)]], ["Since GERD storage began", (D.M.gerd_balance.rows[0] || [D.months[0]])[0]]];
+    $("cQuick").innerHTML = "Quick: " + quick.map((q, k) => `<button type="button" class="bs-quick" data-q="${k}">${esc(q[0])}</button>`).join("");
+    $("cQuick").querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { const i = D.months.indexOf(quick[+b.dataset.q][1]); if (i >= 0) { $("cFrom").value = String(i); $("cTo").value = String(last); cumul(D); } }));
+    ["cFrom", "cTo", "cPt"].forEach((id) => ($(id).onchange = () => cumul(D)));
+    cumul(D);
+  }
+  function cumul(D) {
+    let a = +$("cFrom").value, b = +$("cTo").value; if (a > b) [a, b] = [b, a];
+    const ms = D.months.slice(a, b + 1), n = ms.length, key = $("cPt").value, x = D.node[key];
+    const normOf = (nd) => ms.reduce((t, m) => t + nd.norm[+m.slice(5) - 1], 0);
+    const sumOf = (nd) => nd.flow_bcm.slice(a, b + 1).reduce((t, v) => t + v, 0);
+    const q = sumOf(x), nq = normOf(x);
+    let txt = `<b>${esc(x.name)}</b>, ${lab(ms[0])} to ${lab(ms[n - 1])} (${n} month${n > 1 ? "s" : ""}): natural flow <b>${f1(q)} bcm</b>, normal for the same months ${f1(nq)} bcm (<b>${Math.round((100 * q) / nq)}%</b>).`;
+    // GERD water balance where satellite storage exists
+    const rows = D.M.gerd_balance.rows.filter((r) => r[0] >= ms[0] && r[0] <= ms[n - 1]);
+    let bal = null;
+    if (key === "gerd" && rows.length) {
+      const S = (k) => rows.reduce((t, r) => t + r[k], 0);
+      bal = { inflow: S(1), evap: S(2), dS: S(3), rel: S(4), from: rows[0][0], to: rows[rows.length - 1][0] };
+      txt += ` At GERD, ${lab(bal.from)} to ${lab(bal.to)}: released <b>${f1(bal.rel)} bcm</b>, kept in the lake <b>${f1(bal.dS)} bcm</b>, lost to evaporation <b>${f1(bal.evap)} bcm</b>.` +
+        (rows.length < n ? ` (Storage from satellites covers ${rows.length} of these months.)` : "");
+    }
+    $("cSum").innerHTML = txt;
+    // cumulative chart
+    const X = ms.map((m) => m + "-15"); let c = 0, cn = 0;
+    const cq = x.flow_bcm.slice(a, b + 1).map((v) => (c += v)), cnorm = ms.map((m) => (cn += x.norm[+m.slice(5) - 1]));
+    const tr = [
+      { x: X, y: cnorm, type: "scatter", mode: "lines", name: "Normal, added up", line: { color: css("--band-line"), width: 2, dash: "dot" }, hovertemplate: "%{y:.1f} bcm" },
+      { x: X, y: cq, type: "scatter", mode: "lines", name: "Natural flow, added up", line: { color: css("--series-1"), width: 2.5 }, hovertemplate: "%{y:.1f} bcm" }];
+    const leg = [["Natural flow, added up", css("--series-1"), ""], ["Normal for the same months, added up", css("--band-line"), "dashed"]];
+    if (bal) {
+      const RX = rows.map((r) => r[0] + "-15"); let cr = 0, cs = 0;
+      tr.push({ x: RX, y: rows.map((r) => (cr += r[4])), type: "scatter", mode: "lines", name: "Released, added up", line: { color: css("--series-2"), width: 2.5 }, hovertemplate: "%{y:.1f} bcm" });
+      tr.push({ x: RX, y: rows.map((r) => (cs += r[3])), type: "scatter", mode: "lines", name: "Kept in the lake, added up", line: { color: "#8b5cf6", width: 2 }, hovertemplate: "%{y:.1f} bcm" });
+      leg.push(["GERD release, added up", css("--series-2"), ""], ["Kept in GERD, added up", "#8b5cf6", ""]);
+    }
+    Plotly.react("cChart", tr, layout({ yaxis: { title: { text: "bcm since " + lab(ms[0]) }, gridcolor: css("--grid"), zeroline: false } }), PCONF);
+    $("cLeg").innerHTML = leg.map((l) => `<span><i class="sw" style="background:${l[1]}${l[2] ? ";opacity:.7" : ""}"></i>${esc(l[0])}</span>`).join("");
+    // every point for the same period
+    $("cTab").querySelector("tbody").innerHTML = D.M.nodes.slice().sort((p, r) => p.up_area_km2 - r.up_area_km2).map((nd) => {
+      const v = sumOf(nd), w = normOf(nd);
+      return `<tr${nd.key === key ? ' style="font-weight:600"' : ""}><td>${esc(nd.name)}</td><td class="r">${f1(v)}</td><td class="r">${f1(w)}</td><td class="r">${Math.round((100 * v) / w)}%</td></tr>`;
+    }).join("");
   }
 
   function renderAll() {
     const D = G.D; if (!D) return;
-    setTiles(); drawMap(D); flowChart(D);
+    setTiles(); drawMap(D); flowChart(D); cumul(D);
     if (G.ran) runScen(D);
   }
   window.setTiles = setTiles;
@@ -390,7 +442,7 @@
       $("bsMonth").innerHTML = D.months.slice(-24).map((m, k) => `<option value="${D.n - 24 + k}">${lab(m)}</option>`).reverse().join("");
       $("bsMonth").onchange = () => drawMap(D);
       $("bsShade").onchange = () => drawMap(D);
-      kpis(D); drawMap(D); flowChart(D); nodeTable(D); storeBars(D); scenSetup(D); methods(D); views();
+      kpis(D); drawMap(D); flowChart(D); nodeTable(D); storeBars(D); scenSetup(D); methods(D); cumSetup(D); views();
     })
     .catch((e) => { $("bsKpis").innerHTML = `<div class="kpi">Could not load data: ${esc(e.message)}</div>`; });
 })();

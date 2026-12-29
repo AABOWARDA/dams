@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/basinview.css?v=202612231330">
+<link rel="stylesheet" href="assets/basinview.css?v=202612292100">
+<link rel="stylesheet" href="assets/fullmap.css?v=202612292100">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
 <script src="assets/mapkit.js?v=202612291000"></script>
@@ -110,65 +111,80 @@ tbody tr:hover{background:var(--surface-2)}
 .methods li{margin-bottom:6px}
 footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 .leaflet-container{font-family:inherit}
+:root{--fm-card:var(--surface-1);--fm-ink:var(--text-primary);--fm-mute:var(--text-secondary);--fm-line:var(--border);--fm-bg:var(--bg);--fm-accent:var(--series-1)}
+.fm-tl{max-width:calc(100% - 440px)}
+@media (max-width:900px){.fm-tl{max-width:none}}
 </style>
 </head>
-<body>
+<body class="nrm-full">
 <script src="tabs.js?v=202612291000" data-tab="basin"></script>
-<div class="wrap">
-<header class="top">
-  <div>
-    <h1>Abay (Blue Nile) basin: natural flow, storage and scenarios</h1>
-    <div class="sub">Natural flow from a rain model, storage from satellites, and what the dams keep. Model calibration is <b>provisional</b> (see Methods).</div>
+<span id="nrmFoot"><small id="bsUpd"></small></span>
+<button class="btn" id="themeBtn" type="button" hidden>Dark mode</button>
+<div class="fm-shell">
+ <div id="bsMap" class="fm-map" role="region" aria-label="Map of the Abay basin rivers and flow points"></div>
+ <div class="fm-ov fm-tl">
+  <div class="fm-card fm-title">
+   <h1>Abay (Blue Nile) basin</h1>
+   <p>Natural flow from a rain model, storage from satellites, and what the dams keep. Line width = long-term mean flow. Model calibration is <b>provisional</b> (see Methods).</p>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <span class="note" id="bsUpd"></span>
-    <button class="btn" id="themeBtn" type="button">Dark mode</button>
+  <div class="fm-kpis" id="bsKpis"></div>
+ </div>
+ <div class="fm-ov fm-tr">
+  <div class="fm-card fm-filters">
+   <label>Month<select id="bsMonth" class="bs-sel"></select></label>
+   <label class="bs-chk2"><input type="checkbox" id="bsShade"> Shade by rain vs normal</label>
   </div>
-</header>
-<div class="bs-views" role="tablist" aria-label="Views">
-  <button class="chip" role="tab" id="vNow" aria-pressed="true" aria-selected="true">Basin now</button>
-  <button class="chip" role="tab" id="vScen" aria-pressed="false" aria-selected="false">Scenarios</button>
-</div>
-
-<section id="pNow">
-  <div class="kpis" id="bsKpis"></div>
-  <div class="row">
-    <div class="panel">
-      <div class="bs-head"><h2>River network now</h2>
-        <div class="bs-ctl"><label class="note"><input type="checkbox" id="bsShade" checked> Shade areas by rain vs normal</label>
-        <label class="note">Month <select id="bsMonth" class="bs-sel"></select></label></div></div>
-      <div id="bsMap"></div>
-      <div class="legend-inline" id="bsMapLeg"></div>
+  <div class="fm-card fm-legend" id="bsMapLeg" aria-label="Legend"></div>
+ </div>
+ <button type="button" class="fm-open" id="fmOpen" aria-expanded="false" aria-controls="fmSheet">⌃ Show charts and tables</button>
+ <section class="fm-sheet" id="fmSheet" aria-label="Charts and tables" hidden>
+  <header>
+   <div class="fm-tabs" role="tablist">
+    <button type="button" role="tab" id="tab-flow" aria-selected="true" aria-controls="pane-flow">GERD inflow and release</button>
+    <button type="button" role="tab" id="tab-cum" aria-selected="false" aria-controls="pane-cum">Totals for a period</button>
+    <button type="button" role="tab" id="tab-nodes" aria-selected="false" aria-controls="pane-nodes">Flow at each point</button>
+    <button type="button" role="tab" id="tab-store" aria-selected="false" aria-controls="pane-store">Storage</button>
+    <button type="button" role="tab" id="tab-scen" aria-selected="false" aria-controls="pane-scen">Scenarios</button>
+    <button type="button" role="tab" id="tab-meth" aria-selected="false" aria-controls="pane-meth">Methods</button>
+   </div>
+   <button type="button" class="fm-close" id="fmClose" aria-label="Close">⌄</button>
+  </header>
+  <div class="fm-body">
+   <div id="pane-flow" role="tabpanel" aria-labelledby="tab-flow">
+    <div class="note">Monthly. Release = natural inflow − net evaporation from the lake − change in storage (satellites).</div>
+    <div id="bsFlow" class="chart"></div>
+    <div class="legend-inline">
+     <span><i class="sw" style="background:var(--band-line)"></i>Natural inflow (rain model)</span>
+     <span><i class="sw" style="background:var(--series-1)"></i>Released (computed)</span>
+     <span><i class="sw band" style="background:var(--series-2);opacity:.45"></i>Stored in the lake</span>
     </div>
-    <div class="panel">
-      <h2>GERD: natural inflow and what was let through</h2>
-      <div class="note">Monthly. Release = natural inflow − net evaporation from the lake − change in storage (satellites).</div>
-      <div id="bsFlow" class="chart"></div>
-      <div class="legend-inline">
-        <span><i class="sw" style="background:var(--band-line)"></i>Natural inflow (rain model)</span>
-        <span><i class="sw" style="background:var(--series-1)"></i>Released (computed)</span>
-        <span><i class="sw band" style="background:var(--series-2);opacity:.45"></i>Stored in the lake</span>
-      </div>
-      <div class="plain" id="bsHeld"></div>
+    <div class="plain" id="bsHeld"></div>
+   </div>
+   <div id="pane-cum" role="tabpanel" aria-labelledby="tab-cum" hidden>
+    <div class="bs-cumctl">
+     <label class="note">From <select id="cFrom" class="bs-sel"></select></label>
+     <label class="note">to <select id="cTo" class="bs-sel"></select></label>
+     <label class="note">Point <select id="cPt" class="bs-sel"></select></label>
+     <span class="note" id="cQuick"></span>
     </div>
-  </div>
-  <div class="row">
-    <div class="panel">
-      <h2>Natural flow at each point</h2>
-      <div class="tablewrap"><table id="bsNodes"><thead><tr>
-        <th>Point</th><th>Status</th><th class="r">Catchment km²</th><th class="r">Last month (bcm)</th><th class="r">% of normal</th><th class="r">Last 12 months</th><th class="r">Normal year</th>
-      </tr></thead><tbody></tbody></table></div>
-      <div class="note">Normal = 1991–2020 mean of the model. Flow without any dam, so it is what would reach each point naturally.</div>
+    <div class="plain" id="cSum"></div>
+    <div class="bs-cumgrid">
+     <div><div id="cChart" class="chart sm"></div><div class="legend-inline" id="cLeg"></div></div>
+     <div class="tablewrap"><table id="cTab"><thead><tr><th>Point</th><th class="r">Natural flow (bcm)</th><th class="r">Normal, same months</th><th class="r">% of normal</th></tr></thead><tbody></tbody></table></div>
     </div>
-    <div class="panel">
-      <h2>Storage in the basin's reservoirs</h2>
-      <div id="bsStore"></div>
-      <div class="note">From tab 2 (virtual gauges). Proposed dams are shown on the map with dashed circles.</div>
-    </div>
-  </div>
-</section>
-
-<section id="pScen" hidden>
+   </div>
+   <div id="pane-nodes" role="tabpanel" aria-labelledby="tab-nodes" hidden>
+    <div class="tablewrap"><table id="bsNodes"><thead><tr>
+     <th>Point</th><th>Status</th><th class="r">Catchment km²</th><th class="r">Last month (bcm)</th><th class="r">% of normal</th><th class="r">Last 12 months</th><th class="r">Normal year</th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="note">Normal = 1991–2020 mean of the model. Flow without any dam, so it is what would reach each point naturally.</div>
+   </div>
+   <div id="pane-store" role="tabpanel" aria-labelledby="tab-store" hidden>
+    <div id="bsStore"></div>
+    <div class="note">From tab 2 (virtual gauges). Proposed dams are shown on the map with dashed circles.</div>
+   </div>
+   <div id="pane-scen" role="tabpanel" aria-labelledby="tab-scen" hidden>
+<div id="pScen">
   <div class="bs-scen">
     <aside class="panel bs-build">
       <h2>Build a scenario</h2>
@@ -216,13 +232,14 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
       </div>
     </div>
   </div>
-</section>
-
-<section class="panel" style="margin-top:14px">
-  <h2>Methods and limits</h2>
-  <ul class="methods" id="bsMethods"></ul>
-</section>
-<footer>Data: CHIRPS rain, TerraClimate evaporation, HydroBASINS, Sentinel-1/Sentinel-2 storage (tab 2). Planned dam capacities from the ministry list.</footer>
+</div>
+   </div>
+   <div id="pane-meth" role="tabpanel" aria-labelledby="tab-meth" hidden>
+    <ul class="methods" id="bsMethods"></ul>
+    <footer>Data: CHIRPS rain, TerraClimate evaporation, HydroBASINS, Sentinel-1/Sentinel-2 storage (tab 2). Planned dam capacities from the ministry list.</footer>
+   </div>
+  </div>
+ </section>
 </div>
 <script>
 // theme
@@ -240,6 +257,7 @@ function setTheme(t, rerender=true){
 document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
-<script src="assets/basinview.js?v=202612231350"></script>
+<script src="assets/fullmap.js?v=202612292100"></script>
+<script src="assets/basinview.js?v=202612292100"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   const TYPES = { 1: "bare ground or built", 2: "trees cleared", 3: "new water", 4: "radar change" };
 
   function setTiles() {
-    if (!G.map) return;
+    if (!G.map || G.kit) return;
     if (G.tiles) G.map.removeLayer(G.tiles);
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
     G.tiles = L.layerGroup([
@@ -32,8 +32,14 @@
 
   function drawMap(D) {
     if (!G.map) {
-      G.map = L.map("wMap", { scrollWheelZoom: false, zoomSnap: 0.25 });
-      G.map.fitBounds(L.latLngBounds(D.dams.map((d) => [d.lat, d.lon])).pad(0.08));
+      G.map = L.map("wMap", { zoomControl: false, zoomSnap: 0.25 });
+      window._map = G.map;
+      L.control.zoom({ position: "bottomleft" }).addTo(G.map);
+      L.control.scale({ imperial: false, position: "bottomleft" }).addTo(G.map);
+      G.map.fitBounds(L.latLngBounds(D.dams.map((d) => [d.lat, d.lon])).pad(0.08), { paddingTopLeft: [60, 200], paddingBottomRight: [20, 80] });
+      // backgrounds, map tools and coordinates from the shared map kit (assets/mapkit.js)
+      G.kit = window.NRMMap ? NRMMap.attach(G.map, { kmlExtra: () => D.alerts.filter((a) => !G.dam || a.dam_id === G.dam).map((a) => ({ name: `${a.dam}: ${a.type}`, lat: a.lat, lon: a.lon, desc: `${f1(a.area_ha)} ha, confirmed ${a.confirmed}, ${ENG[a.engine]}` })).concat(D.dams.map((d) => ({ name: d.name + " (proposed dam point)", lat: d.lat, lon: d.lon, desc: d.basin }))), kmlName: "Alerts and proposed dam points", kmlFile: "proposed-dams-watch", fullEl: document.querySelector(".fm-shell") }) : null;
+      window._kit = G.kit;
       setTiles();
     }
     if (G.layer) G.map.removeLayer(G.layer);
@@ -43,12 +49,12 @@
       const col = s.recent ? "#e5484d" : s.wait ? "#f59e42" : "#6b7f9c";
       L.circle([d.lat, d.lon], { radius: d.radius_m, color: col, weight: d.id === G.dam ? 4 : 2, fillColor: col, fillOpacity: 0.12 })
         .bindTooltip(`<b>${esc(d.name)}</b> (${esc(d.basin)})<br>${s.al.length} alert(s)${s.last ? ", last " + s.last : ""}${s.wait ? " · " + s.wait + " waiting" : ""}`)
-        .on("click", () => pick(D, d.id)).addTo(grp);
+        .on("click", (e) => { if (G.kit && G.kit.tool()) G.kit.click(e); else pick(D, d.id); }).addTo(grp);
     });
     D.alerts.filter((a) => !G.dam || a.dam_id === G.dam).forEach((a) => {
       L.circleMarker([a.lat, a.lon], { radius: 5, color: "#fff", weight: 1.5, fillColor: ENG_COL[a.engine] || "#e5484d", fillOpacity: 1 })
         .bindTooltip(`${esc(a.dam)} · ${esc(a.type)} · ${f1(a.area_ha)} ha · ${a.confirmed} · ${ENG[a.engine]}${a.both ? " · seen by both" : ""}`)
-        .on("click", () => { location.hash = a.id; const el = $(a.id); if (el) el.scrollIntoView({ behavior: "smooth" }); }).addTo(grp);
+        .on("click", (e) => { if (G.kit && G.kit.tool()) { G.kit.click(e); return; } location.hash = a.id; if (window.NRM_OPEN) NRM_OPEN("alerts"); const el = $(a.id); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }).addTo(grp);
     });
     G.layer = grp.addTo(G.map);
   }
@@ -65,7 +71,7 @@
   function damPanel(D) {
     const box = $("wDam");
     const d = D.dams.find((x) => x.id === G.dam);
-    if (!d) { box.hidden = true; return; }
+    if (!d) { box.innerHTML = '<h2>Select a dam</h2><p class="note">Click a dam in the table or a circle on the map to see its alerts and sightings.</p>'; return; }
     const s = status(D, d);
     const fs = D.first.filter((c) => c.dam === d.id);
     box.hidden = false;
@@ -101,7 +107,7 @@
   function pick(D, id) {
     G.dam = id; $("fDam").value = id;
     drawMap(D); damTable(D); damPanel(D); list(D);
-    if (id) { const d = D.dams.find((x) => x.id === id); G.map.setView([d.lat, d.lon], 12); }
+    if (id) { if (window.NRM_OPEN) NRM_OPEN("dams"); const d = D.dams.find((x) => x.id === id); window.NRM_FLY ? NRM_FLY(d.lat, d.lon, 12) : G.map.setView([d.lat, d.lon], 12); }
   }
 
   function kpis(D) {
@@ -138,6 +144,7 @@
     $("fDam").innerHTML = '<option value="">All</option>' + D.dams.map((d) => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
     ["fDam", "fType", "fFrom", "fEng"].forEach((k) => ($(k).onchange = () => (k === "fDam" ? pick(D, $("fDam").value) : list(D))));
     kpis(D); drawMap(D); damTable(D); list(D);
-    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 300); }
+    damPanel(D);
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { if (window.NRM_OPEN) NRM_OPEN("alerts"); setTimeout(() => el.scrollIntoView(), 300); } }
   });
 })();

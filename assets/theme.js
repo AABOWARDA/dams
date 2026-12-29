@@ -6,7 +6,7 @@
   var KEY = "lakes-theme-v2", root = document.documentElement;
   var t = null;
   try { t = localStorage.getItem(KEY); } catch (e) {}
-  root.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  root.setAttribute("data-theme", t === "dark" ? "dark" : "light");
   var ar = (root.getAttribute("lang") || "").indexOf("ar") === 0;
   function label(b) {
     var dark = root.getAttribute("data-theme") === "dark";

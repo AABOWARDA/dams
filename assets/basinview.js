@@ -82,7 +82,7 @@
   }
 
   function setTiles() {
-    if (!G.map) return;
+    if (!G.map || G.kit) return;
     if (G.tiles) G.map.removeLayer(G.tiles);
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
     G.tiles = L.layerGroup([
@@ -96,6 +96,7 @@
       G.map = L.map("bsMap", { scrollWheelZoom: false, zoomSnap: 0.25 });
       const pts = []; D.F.zones.forEach((z) => z.outline.forEach((p) => p[0].forEach((c) => pts.push([c[1], c[0]]))));
       G.map.fitBounds(L.latLngBounds(pts).pad(0.04));
+      G.kit = window.NRMMap ? NRMMap.attach(G.map, { kmlFile: "abay-basin" }) : null;
       setTiles();
     }
     if (G.zoneLayer) G.map.removeLayer(G.zoneLayer);

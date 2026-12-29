@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/watchview.css?v=202612281000">
+<link rel="stylesheet" href="assets/watchview.css?v=202612291000">
+<link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
+<link rel="stylesheet" href="assets/fullmap.css?v=202612291000">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root{
@@ -107,48 +109,62 @@ tbody tr:hover{background:var(--surface-2)}
 .methods li{margin-bottom:6px}
 footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 .leaflet-container{font-family:inherit}
+:root{--fm-card:var(--surface-1);--fm-ink:var(--text-primary);--fm-mute:var(--text-secondary);--fm-line:var(--border);--fm-bg:var(--bg);--fm-accent:var(--accent)}
+#wMap{border:0;border-radius:0}
+.fm-body .w-dams{max-height:none}
+#wDam{overflow:auto}
+.fm-kpis .kpi{max-width:230px}
 </style>
 </head>
-<body>
-<script src="tabs.js?v=202612272300" data-tab="watch"></script>
-<div class="wrap">
-<header class="top">
-  <div>
-    <h1>Proposed dams watch</h1>
-    <div class="sub">A 5 km circle around each of the 41 proposed dams, checked every night against new Sentinel-2 and Sentinel-1 images by two engines (Google Earth Engine and Microsoft Planetary Computer). A change is sent as an alert once a second image sees it.</div>
+<body class="nrm-full">
+<script src="tabs.js?v=202612291000" data-tab="watch"></script>
+<span id="nrmFoot"><small id="wUpd"></small></span>
+<button class="btn" id="themeBtn" type="button" hidden>Dark mode</button>
+<div class="fm-shell">
+ <div id="wMap" class="fm-map" role="region" aria-label="Map of the circles around the proposed dams"></div>
+ <div class="fm-ov fm-tl">
+  <div class="fm-card fm-title">
+   <h1>Proposed dams watch</h1>
+   <p>A 5 km circle around each of the 41 proposed dams, checked every night against new Sentinel-2 and Sentinel-1 images. A change becomes an alert once a second image sees it.</p>
   </div>
-  <div style="display:flex;gap:8px;align-items:center">
-    <span class="note" id="wUpd"></span>
-    <button class="btn" id="themeBtn" type="button">Dark mode</button>
+  <div class="fm-kpis" id="wKpis"></div>
+ </div>
+ <div class="fm-ov fm-tr">
+  <div class="fm-card fm-legend" aria-label="Legend">
+   <span><i style="background:#e5484d"></i>Alert in the last 30 days</span>
+   <span><i style="background:#f59e42"></i>First sighting, waiting for a second image</span>
+   <span><i style="background:#6b7f9c"></i>Nothing new</span>
+   <span><i style="background:#3b82f6;border:1.5px solid #fff"></i>Alert point, Planetary Computer</span>
+   <span><i style="background:#e5484d;border:1.5px solid #fff"></i>Alert point, Earth Engine (tests)</span>
   </div>
-</header>
-<div class="kpis" id="wKpis"></div>
-<div class="row">
-  <div class="panel">
-    <div class="w-head"><h2>Circles around the proposed dams</h2>
-      <span class="note"><i class="sw dot" style="background:#e5484d"></i> alert in the last 30 days (dots: <span style="color:#e5484d">●</span> Earth Engine, <span style="color:#3b82f6">●</span> Planetary Computer) · <i class="sw dot" style="background:#f59e42"></i> first sighting, waiting for a second image · <i class="sw dot" style="background:#6b7f9c"></i> nothing new</span></div>
-    <div id="wMap"></div>
-  </div>
-  <div class="panel">
-    <div class="w-head"><h2>Dams</h2><span class="note">Click a dam to see its history</span></div>
+ </div>
+ <button type="button" class="fm-open" id="fmOpen" aria-expanded="false" aria-controls="fmSheet">⌃ Show the dams and alerts</button>
+ <section class="fm-sheet" id="fmSheet" aria-label="Dams and alerts" hidden>
+  <header>
+   <div class="fm-tabs" role="tablist">
+    <button type="button" role="tab" id="tab-dams" aria-selected="true" aria-controls="pane-dams">Dams</button>
+    <button type="button" role="tab" id="tab-alerts" aria-selected="false" aria-controls="pane-alerts"><span id="wListTitle">Alerts</span></button>
+    <button type="button" role="tab" id="tab-how" aria-selected="false" aria-controls="pane-how">How it works</button>
+   </div>
+   <button type="button" class="fm-close" id="fmClose" aria-label="Close the list">⌄</button>
+  </header>
+  <div class="fm-body">
+   <div class="fm-split" id="pane-dams" role="tabpanel" aria-labelledby="tab-dams">
     <div class="tablewrap w-dams"><table id="wDams"><thead><tr><th>Dam</th><th>Basin</th><th class="r">Alerts</th><th>Last alert</th><th class="r">Waiting</th></tr></thead><tbody></tbody></table></div>
-  </div>
-</div>
-<section class="panel" id="wDam" hidden></section>
-<section class="panel">
-  <div class="w-head"><h2 id="wListTitle">Alerts</h2>
-    <div class="w-ctl">
-      <label class="note">Dam <select id="fDam" class="w-sel"><option value="">All</option></select></label>
-      <label class="note">Change <select id="fType" class="w-sel"><option value="">All</option><option>bare ground or built</option><option>trees cleared</option><option>new water</option><option>radar change</option></select></label>
-      <label class="note">From <input type="date" id="fFrom" class="w-sel"></label>
-      <label class="note">Source <select id="fEng" class="w-sel"><option value="">Both engines</option><option value="gee">Earth Engine</option><option value="pc">Planetary Computer</option><option value="both">Seen by both</option></select></label>
-    </div></div>
-  <div id="wList"></div>
-</section>
-<section class="panel" style="margin-top:14px">
-  <h2>How it works</h2>
+    <section class="panel" id="wDam" aria-live="polite"></section>
+   </div>
+   <div id="pane-alerts" role="tabpanel" aria-labelledby="tab-alerts" hidden>
+    <div class="w-ctl" style="margin-bottom:8px">
+     <label class="note">Dam <select id="fDam" class="w-sel"><option value="">All</option></select></label>
+     <label class="note">Change <select id="fType" class="w-sel"><option value="">All</option><option>bare ground or built</option><option>trees cleared</option><option>new water</option><option>radar change</option></select></label>
+     <label class="note">From <input type="date" id="fFrom" class="w-sel"></label>
+     <label class="note">Source <select id="fEng" class="w-sel"><option value="">Both engines</option><option value="gee">Earth Engine</option><option value="pc">Planetary Computer</option><option value="both">Seen by both</option></select></label>
+    </div>
+    <div id="wList"></div>
+   </div>
+   <div id="pane-how" role="tabpanel" aria-labelledby="tab-how" hidden>
   <ul class="methods">
-    <li><b>Two engines.</b> Every night the same circles are checked twice, on Google Earth Engine (Dynamic World land-cover probabilities) and on Microsoft Planetary Computer (spectral indices, no Google). Each alert says which engine saw it; "seen by both" marks a place both confirmed within 30 days.</li>
+    <li><b>Engines.</b> The nightly check runs on Microsoft Planetary Computer (spectral indices, no Google). The Google Earth Engine engine (Dynamic World land-cover probabilities) was switched off on 29 Dec 2026; its earlier test alerts stay on the map. Each alert says which engine saw it; "seen by both" marks a place both confirmed within 30 days.</li>
     <li><b>Where.</b> A circle of 5 km around each proposed dam point from the ministry list (41 dams: Blue Nile 28, Baro–Akobo–Sobat 7, Tekeze–Atbara 6). The points are approximate dam axes.</li>
     <li><b>Baseline.</b> Dynamic World class probabilities averaged over the 90 days before the first of the month (refreshed monthly), and the same season a year earlier, so harvest, leaf-off trees and rainy-season ponds are not taken for change.</li>
     <li><b>Optical change.</b> Every new Sentinel-2 image with at least 70% of the circle clear (Cloud Score+): ground that turned bare or built (not counting cropland after harvest or a falling river's sandbars), trees cleared, or new water; 0.5 ha or more. Clearing for a site on farmland is missed by this rule.</li>
@@ -157,14 +173,16 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
     <li><b>Alert.</b> Only when a second observation on another day (optical or radar) sees the same place within 30 days; again if it doubles in size. Each alert has a before/after picture and goes to Telegram.</li>
     <li><b>Limits.</b> Sentinel-2 passes every ~5 days, and clouds in June–September can hide the ground for weeks. The alert says what changed; whether it is a dam, a road, a quarry or mining is read from the pictures.</li>
   </ul>
-</section>
-<footer>Sentinel-2 (Copernicus), Dynamic World (Google/WRI), Cloud Score+, Sentinel-1. Proposed dams: ministry list.</footer>
+    <footer>Sentinel-2 (Copernicus), Dynamic World (Google/WRI), Cloud Score+, Sentinel-1. Proposed dams: ministry list.</footer>
+   </div>
+  </div>
+ </section>
 </div>
 <script>
 // theme
 (function(){
   let t = null; try{ t = localStorage.getItem("lakes-theme-v2"); }catch(e){}
-  if(!t) t = "dark";
+  if(!t) t = "light";
   setTheme(t, false);
 })();
 function setTheme(t, rerender=true){
@@ -176,6 +194,8 @@ function setTheme(t, rerender=true){
 document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
-<script src="assets/watchview.js?v=202612281000"></script>
+<script src="assets/mapkit.js?v=202612291000"></script>
+<script src="assets/fullmap.js?v=202612291000"></script>
+<script src="assets/watchview.js?v=202612291000"></script>
 </body>
 </html>

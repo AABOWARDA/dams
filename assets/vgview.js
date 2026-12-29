@@ -46,7 +46,7 @@
 
   // ---------- map ----------
   function setTiles() {
-    if (!S.map) return;
+    if (!S.map || S.kit) return;
     if (S.tiles) S.tiles.forEach((t) => S.map.removeLayer(t));
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
     const base = L.tileLayer(ESRI + `Canvas/World_${dark ? "Dark" : "Light"}_Gray_Base/MapServer/tile/{z}/{y}/{x}`, { attribution: "Tiles &copy; Esri", maxZoom: 16 });
@@ -56,6 +56,7 @@
   function renderMap(fit) {
     if (!S.map) {
       S.map = L.map("vgmap", { scrollWheelZoom: false, zoomControl: true });
+      S.kit = window.NRMMap ? NRMMap.attach(S.map, { kmlExtra: () => S.data.reservoirs.filter((r) => r.dam).map((r) => ({ name: r.name, lat: r.dam[0], lon: r.dam[1] })), kmlName: "Reservoirs", kmlFile: "reservoirs" }) : null;
       setTiles();
     }
     Object.values(S.layers).forEach((l) => S.map.removeLayer(l));
@@ -66,13 +67,13 @@
       const grp = L.layerGroup();
       if (r.outline) {
         L.geoJSON(r.outline, { style: { color: col, weight: sel ? 2.5 : 1.5, fillColor: col, fillOpacity: sel ? 0.35 : 0.22 } })
-          .on("click", () => select(r.key)).addTo(grp);
+          .on("click", (e) => { if (S.kit && S.kit.tool()) S.kit.click(e); else select(r.key); }).addTo(grp);
       }
       if (r.dam) {
         const rad = 6 + 2.6 * Math.sqrt(r.capacity_bcm || 1);
         L.circleMarker([r.dam[0], r.dam[1]], { radius: rad, color: sel ? "#ffffff" : "#0b1220", weight: sel ? 3 : 1.5, fillColor: col, fillOpacity: 0.9 })
           .bindTooltip(`<b>${esc(r.name)}</b><br>${it.pct == null ? "" : it.pct + "% full · "}${fmt(it.vol, 1)} bcm`, { permanent: true, direction: "right", offset: [rad, 0], className: "vg-tip" })
-          .on("click", () => select(r.key)).addTo(grp);
+          .on("click", (e) => { if (S.kit && S.kit.tool()) S.kit.click(e); else select(r.key); }).addTo(grp);
         bounds.push([r.dam[0], r.dam[1]]);
       }
       grp.addTo(S.map); S.layers[r.key] = grp;

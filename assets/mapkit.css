@@ -1,0 +1,35 @@
+/* Nile Rivers Monitor map kit (assets/mapkit.js): tools, background picker, coordinates. Works on any page. */
+.nrm-map{--k-card:#ffffff;--k-ink:#16324f;--k-mute:#5b6b7a;--k-line:#dbe2e8;--k-chip:#f1f4f7;--k-navy:#1f4e79;--k-teal:#1f7a6d}
+html[data-theme=dark] .nrm-map{--k-card:#14232d;--k-ink:#eef4f6;--k-mute:#a7bac3;--k-line:#2a4150;--k-chip:#1a2c38;--k-navy:#2a5f90;--k-teal:#3fb6a3}
+.nrm-tools{position:relative;display:flex;flex-direction:column;gap:2px;padding:4px;background:var(--k-card);border:1px solid var(--k-line);border-radius:10px;box-shadow:0 2px 10px #0f233a33;clear:both}
+.nrm-tools button{width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--k-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.nrm-tools button:hover{background:var(--k-chip)}
+.nrm-tools button[aria-pressed=true]{background:var(--k-navy);color:#fff}
+.nrm-tools button:focus-visible{outline:3px solid #4cc3e6;outline-offset:1px}
+.nrm-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nrm-tip{position:absolute;left:calc(100% + 8px);background:var(--k-navy);color:#fff;font:600 13px/1.35 Inter,"Segoe UI",system-ui,sans-serif;padding:7px 11px;border-radius:7px;box-shadow:0 2px 8px #0004;width:max-content;max-width:280px;pointer-events:none}
+.nrm-tip small{display:block;font-weight:400;opacity:.85}
+.nrm-tip[hidden]{display:none}
+.nrm-mlabel{background:#fff!important;color:#16324f!important;border:0!important;border-radius:6px;font:700 12.5px/1.3 Inter,"Segoe UI",system-ui,sans-serif;padding:3px 7px;box-shadow:0 1px 4px #0005}
+.nrm-mlabel::before,.nrm-pinlbl::before{display:none}
+.nrm-pinlbl{background:#ff4fa3!important;color:#fff!important;border:0!important;border-radius:5px;font:600 12px/1.3 Inter,"Segoe UI",system-ui,sans-serif;padding:2px 6px}
+.nrm-copy{margin-top:6px;border:1px solid #c9d3dc;background:#f1f4f7;border-radius:6px;padding:3px 8px;cursor:pointer;color:#16324f;font:inherit}
+.nrm-bg{position:relative;font:13px/1.35 Inter,"Segoe UI",system-ui,sans-serif}
+.nrm-bgbtn{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:74px;height:74px;border:3px solid #fff;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px #0006;background:#33402f}
+.nrm-bgbtn .sw{position:absolute;inset:0;background-size:cover;background-position:center}
+.nrm-bgbtn .t{position:relative;background:#0d1a12b8;color:#fff;font-size:11px;font-weight:600;padding:4px 0;text-align:center}
+.nrm-bgbtn:focus-visible{outline:3px solid #4cc3e6}
+.nrm-bgmenu{position:absolute;right:0;bottom:84px;width:340px;max-width:calc(100vw - 40px);background:var(--k-card);color:var(--k-ink);border:1px solid var(--k-line);border-radius:12px;padding:12px;box-shadow:0 8px 26px #0005}
+.nrm-bgmenu[hidden]{display:none}
+.nrm-bghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.nrm-bghead b{font-size:14px}.nrm-bghead span{font-size:12px;color:var(--k-mute)}
+.nrm-bggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nrm-bggrid button{border:2px solid transparent;border-radius:10px;padding:4px;background:var(--k-card);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;color:var(--k-ink);font:inherit}
+.nrm-bggrid button:hover{border-color:var(--k-line)}
+.nrm-bggrid button[aria-pressed=true]{border-color:var(--k-teal)}
+.nrm-bggrid .th{display:block;height:54px;border-radius:7px;background-size:cover;background-position:center;background-color:#cfd6c8}
+.nrm-bggrid b{font-size:12px;line-height:1.2}.nrm-bggrid small{font-size:10.5px;color:var(--k-mute);line-height:1.25}
+.nrm-coords{background:#0d1a12c7;color:#fff;border-radius:7px;padding:5px 10px;font:12px/1.3 Inter,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.nrm-map[data-base=img] .leaflet-control-attribution,.nrm-map[data-base=topo] .leaflet-control-attribution{background:#0d1a12aa!important;color:#e6ece8!important}
+.nrm-map[data-base=img] .leaflet-control-attribution a{color:#cfe3ff!important}
+@media (max-width:700px){.nrm-tools button{width:34px;height:34px}.nrm-tip{display:none}.nrm-bgbtn{width:58px;height:58px}.nrm-bgmenu{bottom:66px;width:300px}}
+@media print{.nrm-tools,.nrm-bg,.leaflet-control-zoom{display:none!important}}

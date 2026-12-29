@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/theme.js?v=202612291000"></script>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nile Rivers Monitor – River change sites (trial design)</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
+<link rel="stylesheet" href="assets/beta/shell.css?v=202612291000">
+</head>
+<body class="nrm-full">
+<script src="tabs.js?v=202612291000" data-tab="rivers"></script>
+<form id="nrmSearch" role="search"><label class="sr" for="q">Search a site, river, sub-basin or "lat, lon"</label><input id="q" type="search" placeholder="Search a site, river or lat, lon" autocomplete="off"></form>
+<span id="nrmFoot"><small id="lastrun">–</small><a href="review-35972177.html" style="display:block;margin-top:6px;color:#cfe3ff;font-size:12px;text-align:left">Full site cards (previous layout) ↗</a></span>
+<div class="shell">
+ <div id="map" role="region" aria-label="Map of change sites along Ethiopian rivers"></div>
+
+ <!-- top-left: title and KPIs -->
+ <div class="ov tl">
+  <div class="card title"><h1>River change sites</h1><p id="period">–</p></div>
+  <div class="kpis">
+   <div class="card kpi"><span>Change sites<small>found in the last run</small></span><b class="num" id="k-sites">–</b></div>
+   <div class="card kpi"><span>River watched<small>500 m either side</small></span><b class="num"><span id="k-km">–</span><i>km</i></b></div>
+   <div class="card kpi"><span>Tiles checked<small>10 km squares</small></span><b class="num" id="k-tiles">–</b></div>
+  </div>
+ </div>
+
+ <!-- top-right: systems and layers -->
+ <div class="ov tr">
+  <div class="card chips" role="group" aria-label="River system">
+   <button type="button" data-sys="all" aria-pressed="true">All systems</button>
+   <button type="button" data-sys="blue" aria-pressed="false">Blue Nile</button>
+   <button type="button" data-sys="baro" aria-pressed="false">Baro-Akobo-Sobat</button>
+   <button type="button" data-sys="tekeze" aria-pressed="false">Tekeze-Atbara</button>
+  </div>
+  <details class="card layers" open>
+   <summary>Layers</summary>
+   <label><input type="checkbox" data-lay="sites" checked><svg class="ic" viewBox="0 0 20 20"><path d="M10 2.2 18.6 17.4H1.4Z" fill="#ffd400" stroke="#1b1d24" stroke-width="1.7" stroke-linejoin="round"/></svg>Change sites</label>
+   <label><input type="checkbox" data-lay="rivers" checked><i class="ln" style="background:#3a86c8"></i>Rivers</label>
+   <label><input type="checkbox" data-lay="sub" checked><i class="sq" style="background:#a9cbe6"></i>Nile sub-basins</label>
+   <label><input type="checkbox" data-lay="eth" checked><i class="ln dk"></i>Ethiopia outline</label>
+   <label><input type="checkbox" data-lay="branches"><i class="ln" style="background:#0aa6a6"></i>River branches analysed</label>
+   <label><input type="checkbox" data-lay="tiles"><i class="sq" style="background:#bfe3d6"></i>Run tiles</label>
+   <label><input type="checkbox" data-lay="labels" checked><i class="sq lbl-ic">A</i>Place names</label>
+  </details>
+ </div>
+
+ <!-- Sentinel-2 timeline bar (opens on request) -->
+ <div class="card s2bar" id="s2bar" aria-live="polite" hidden>
+  <button class="btn ghost" id="s2prev" type="button" aria-label="Older image">◀</button>
+  <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
+  <button class="btn ghost" id="s2next" type="button" aria-label="Newer image">▶</button>
+  <span class="lbl" id="s2lbl">–</span>
+  <label>Cloud ≤ <select id="s2cc"><option>10</option><option selected>30</option><option>60</option><option value="101">any</option></select> %</label>
+  <label>Period <select id="s2per"><option value="12">12 months</option><option value="24" selected>2 years</option><option value="60">5 years</option><option value="120">since 2017</option></select></label>
+  <label>Bands <select id="s2bd"><option value="tc">True colour</option><option value="fc">False colour</option></select></label>
+  <a id="s2cop" target="_blank" rel="noopener">Copernicus ↗</a>
+  <button class="btn ghost" id="s2x" type="button" aria-label="Close the timeline">✕</button>
+ </div>
+
+ <!-- bottom: open button and half-screen panel -->
+ <button type="button" class="openbtn" id="openbtn" aria-expanded="false" aria-controls="panel"><span aria-hidden="true">⌃</span> <span id="openlbl">Show the change sites</span></button>
+ <section class="panel" id="panel" aria-label="Change sites list" hidden>
+  <header>
+   <h2><span class="num" id="p-n">–</span> change sites</h2><span class="hint">sorted by area · click one to fly to it</span>
+   <div class="pf">
+    <label>Kind <select id="fKind"><option value="all">All kinds</option><option value="bare/built rise">Bare ground or built</option><option value="trees cleared, stays bare in rains">Trees cleared</option><option value="built">Built-up</option></select></label>
+    <label>Area <select id="fArea"><option value="0">Any size</option><option value="1">1 ha or more</option><option value="5">5 ha or more</option><option value="10">10 ha or more</option></select></label>
+    <button type="button" class="btn ghost sq" id="closebtn" aria-label="Close the list">⌄</button>
+   </div>
+  </header>
+  <div class="pbody">
+   <ul class="cards" id="cards"></ul>
+   <aside class="detail" id="detail"><p class="empty">Click a site in the list or on the map.</p></aside>
+  </div>
+ </section>
+
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="assets/mapkit.js?v=202612291000"></script>
+<script src="assets/beta/rivers.js?v=202612291000"></script>
+</body>
+</html>

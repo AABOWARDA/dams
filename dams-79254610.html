@@ -1,66 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="assets/theme.js?v=202612281200"></script>
+<script src="assets/theme.js?v=202612291000"></script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dams in Ethiopia: existing, under construction and proposed</title>
+<title>All dams – Nile Rivers Monitor</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/damsview.css?v=202612281200">
+<link rel="stylesheet" href="assets/damsview.css?v=202612291000">
+<link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
+<link rel="stylesheet" href="assets/fullmap.css?v=202612291000">
+<style>
+:root{--fm-card:var(--panel);--fm-ink:var(--ink);--fm-mute:var(--mute);--fm-line:var(--line);--fm-bg:var(--bg);--fm-accent:var(--accent);--fm-tools-top:226px;--fm-tools-top-sm:150px}
+body.nrm-full{background:var(--bg)}
+#s2bar{position:absolute;z-index:650;top:150px;left:18px;right:18px;margin:0;box-shadow:0 4px 14px #0004}
+#detail{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fm-body .tablewrap{margin-top:0;max-height:none}
+#pane-water .panel{border:0;padding:0;background:none}
+.fm-legend .lc{width:15px;height:15px}
+</style>
 </head>
-<body>
-<script src="tabs.js?v=202612272300" data-tab="dams"></script>
-<main class="wrap">
- <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1>Dams in Ethiopia: existing, under construction and proposed</h1><span id="themeSlot"></span></div>
- <p class="sub">Every dam in the ministry's lists, existing, under construction and proposed, with the change sites detected along the rivers within 15 km and the news within 30 km. Proposed dams also get two impact rings: 5 km around the dam axis, where construction starts (access roads, camps, quarries, cofferdams, river diversion), and 25 km (approach roads, reservoir clearing, resettlement, power lines); a change site inside the 5 km ring is an alert. Click a dam for its Sentinel‑2 images. Source: <span id="src"></span>.</p>
- <section class="kpis" id="kpis" aria-label="Summary"></section>
- <div class="bar">
-  <label>Sub-basin<select id="fb"></select></label>
-  <label>Show<select id="fs"><option value="">All dams</option><option>Existing</option><option>Under construction</option><option>Proposed</option><option value="near">With a change site ≤15 km</option></select></label>
-  <label>Search<input id="fq" type="search" placeholder="name, river, purpose…"></label>
-  <span class="note" id="count" style="margin:0 0 8px"></span>
+<body class="nrm-full">
+<script src="tabs.js?v=202612291000" data-tab="dams"></script>
+<div class="fm-shell">
+ <div id="map" class="fm-map" role="region" aria-label="Map of dams in Ethiopia"></div>
+
+ <div class="fm-ov fm-tl">
+  <div class="fm-card fm-title">
+   <h1>All dams</h1>
+   <p>Existing, under construction and proposed dams from the ministry's lists, with the change sites within 15 km and the news within 30 km.</p>
+   <details><summary>More about this map</summary><p>Proposed dams get two impact rings: 5 km around the dam axis, where construction starts (access roads, camps, quarries, cofferdams, river diversion), and 25 km (approach roads, reservoir clearing, resettlement, power lines); a change site inside the 5 km ring is an alert. Click a dam for its details and its Sentinel‑2 images. Source: <span id="src"></span>.</p>
+   <p>Reservoir volumes, heights and years are as given in the list; blank means not given. Guder Fato has no coordinates in the list, so it is not on the map. Change sites come from the latest river runs and cover only the river corridors, so a ring is only partly scanned. Anger is listed as proposed in the 16‑12 file and as under construction in the 17‑12 file; it is shown as under construction.</p></details>
+  </div>
+  <section class="fm-kpis" id="kpis" aria-label="Summary"></section>
  </div>
- <div class="grid">
-  <div>
-   <div id="map" role="region" aria-label="Map"></div>
-   <div class="legend"><span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span><span><i style="background:#f6b443"></i>Under construction</span><span><i style="background:#7ee081;border:1.5px solid #fff"></i>Proposed (rings 5 and 25 km)</span><span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span><span><i style="border:2px solid #ff3df2;background:transparent"></i>New water (colours: see the legend above its table)</span></div>
-   <div class="s2bar" id="s2bar" aria-live="polite">
-    <button class="btn" id="s2prev" type="button">◀ Older</button>
-    <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
-    <button class="btn" id="s2next" type="button">Newer ▶</button>
-    <span id="s2lbl">–</span>
-    <label class="note" style="margin:0">Cloud ≤ <select id="s2cc"><option>10</option><option selected>30</option><option>60</option><option value="101">any</option></select> %</label>
-    <label class="note" style="margin:0">Period <select id="s2per"><option value="12">last 12 months</option><option value="24" selected>last 2 years</option><option value="60">last 5 years</option><option value="120">since 2017</option></select></label>
-    <label class="note" style="margin:0">Bands <select id="s2bd"><option value="tc">True colour</option><option value="fc">False colour (vegetation red)</option></select></label>
-    <label class="note" style="margin:0">Opacity <input type="range" id="s2op" min="0" max="100" value="100" style="width:90px"></label>
-    <button class="btn" id="s2x" type="button">Close</button>
-    <small id="s2note"></small>
+
+ <div class="fm-ov fm-tr">
+  <div class="fm-card fm-filters bar">
+   <label>Sub-basin<select id="fb"></select></label>
+   <label>Show<select id="fs"><option value="">All dams</option><option>Existing</option><option>Under construction</option><option>Proposed</option><option value="near">With a change site ≤15 km</option></select></label>
+   <label>Search<input id="fq" type="search" placeholder="name, river, purpose…"></label>
+  </div>
+  <div class="fm-card fm-legend" aria-label="Legend">
+   <span><i style="background:#4cc3e6"></i>Existing (size = reservoir)</span>
+   <span><i style="background:#f6b443"></i>Under construction</span>
+   <span><i style="background:#7ee081;border:1.5px solid #fff"></i>Proposed (rings 5 and 25 km)</span>
+   <span><i style="background:#ff2d2d;width:9px;height:9px"></i>Change site (rivers tab)</span>
+   <span><i style="border:2px solid #ff3df2;background:transparent"></i>New water</span>
+  </div>
+ </div>
+
+ <div class="s2bar" id="s2bar" aria-live="polite">
+  <button class="btn" id="s2prev" type="button">◀ Older</button>
+  <input type="range" id="s2rng" min="0" max="0" value="0" aria-label="Sentinel-2 image date">
+  <button class="btn" id="s2next" type="button">Newer ▶</button>
+  <span id="s2lbl">–</span>
+  <label class="note" style="margin:0">Cloud ≤ <select id="s2cc"><option>10</option><option selected>30</option><option>60</option><option value="101">any</option></select> %</label>
+  <label class="note" style="margin:0">Period <select id="s2per"><option value="12">last 12 months</option><option value="24" selected>last 2 years</option><option value="60">last 5 years</option><option value="120">since 2017</option></select></label>
+  <label class="note" style="margin:0">Bands <select id="s2bd"><option value="tc">True colour</option><option value="fc">False colour (vegetation red)</option></select></label>
+  <label class="note" style="margin:0">Opacity <input type="range" id="s2op" min="0" max="100" value="100" style="width:90px"></label>
+  <button class="btn" id="s2x" type="button">Close</button>
+  <small id="s2note"></small>
+ </div>
+
+ <button type="button" class="fm-open" id="fmOpen" aria-expanded="false" aria-controls="fmSheet">⌃ Show the dams list</button>
+ <section class="fm-sheet" id="fmSheet" aria-label="Dams list and new water" hidden>
+  <header>
+   <div class="fm-tabs" role="tablist">
+    <button type="button" role="tab" id="tab-dams" aria-selected="true" aria-controls="pane-dams">Dams <span class="note" id="count" style="margin:0;font-size:12px"></span></button>
+    <button type="button" role="tab" id="tab-water" aria-selected="false" aria-controls="pane-water">New water detected</button>
+   </div>
+   <button type="button" class="fm-close" id="fmClose" aria-label="Close the list">⌄</button>
+  </header>
+  <div class="fm-body">
+   <div class="fm-split" id="pane-dams" role="tabpanel" aria-labelledby="tab-dams">
+    <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <aside id="detail" aria-live="polite"><h2>Select a dam</h2><p class="note">Click a dam on the map or a row in the table to see its details, the change sites and news around it, and its Sentinel‑2 images.</p></aside>
+   </div>
+   <div id="pane-water" role="tabpanel" aria-labelledby="tab-water" hidden>
+    <section class="panel" id="water" aria-labelledby="wh">
+     <h2 id="wh" class="sr">New water detected (possible new reservoirs)</h2>
+     <p class="note" style="margin-top:0">Water seen by Dynamic World in most clear Sentinel‑2 scenes of a three-month window, where no water was ever mapped from 1984 to 2021 (JRC Global Surface Water), compared with the same months a year earlier. The <b>dry-season scan</b> (February–April) is the main one: seasonal water has gone by then, so new water there is usually held by a dam. The scan after the rains (September–December) is an early warning. <b>Alerts</b> (Nile basin): water that <i>appeared this year</i>, water <i>new since 2021 and full for over a year</i> (compact shape: reservoirs built 2022–2025), and new water at a proposed dam site. <b>MNDWI ✓</b>: the MNDWI water index agrees in most clear scenes; <b>MNDWI ?</b>: it does not, check by eye (bodies of 5 ha or more; smaller ones get no MNDWI verdict). <i>Probably river channel</i> (narrow, even width, on a monitored river, water a year earlier too) is hidden unless you pick it under Kind.</p>
+     <div class="wlegend"><span><i style="background:#ff3df2"></i>Appeared this year</span><span><i style="background:#ffb020"></i>New since 2021, full &gt; 1 year</span><span><i style="background:#ff7a7a"></i>At a proposed dam site</span><span><i style="background:#4cc3e6"></i>Reservoir of a listed dam</span><span><i style="background:#3a7bd5"></i>Known water grew</span><span><i style="background:#b48cff"></i>Other</span><span><i style="background:#8a919c"></i>River channel</span></div>
+     <div class="bar">
+      <label>Scan<select id="wscan"></select></label>
+      <label>Show<select id="wf"><option value="alert">Alerts only</option><option value="nile">All new water, Nile basin</option></select></label>
+      <label>Kind<select id="wk"></select></label>
+      <label>Review<select id="wr"></select></label>
+      <button type="button" id="wkml" class="wbtn">Download KML (filtered)</button>
+      <button type="button" id="wsend" class="wbtn">Send reviews to GitHub</button>
+     </div>
+     <p class="note" id="wsum" style="margin:0 0 4px"></p>
+     <p class="note" id="wpend" style="margin:0 0 8px"></p>
+     <div class="tablewrap" style="margin-top:4px"><table><thead><tr><th scope="col">ID</th><th class="num" scope="col" data-wk="area_ha">Area (ha)</th><th scope="col">Kind</th><th class="num" scope="col" data-wk="now">Water now</th><th class="num" scope="col" data-wk="prev">A year ago</th><th scope="col">Nearest listed dam</th><th scope="col">Review</th></tr></thead><tbody id="wbody"></tbody></table></div>
+    </section>
    </div>
   </div>
-  <aside class="panel" id="detail" aria-live="polite"><h2>Select a dam</h2><p class="note">Click a dam on the map or a row in the table to see its details, the change sites and news around it, and its Sentinel‑2 images.</p></aside>
- </div>
- <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
- <p class="note">Reservoir volumes, heights and years are as given in the list; blank means not given. Guder Fato has no coordinates in the list, so it is not on the map. *Change sites nearby: within 15 km of an existing dam; for a proposed dam, within 5 km / within 25 km. Change sites come from the latest river runs (rivers tab) and cover only the river corridors, so a ring is only partly scanned. Anger is listed as proposed in the 16‑12 file and as under construction in the 17‑12 file; it is shown as under construction.</p>
- <section class="panel" style="margin-top:18px" id="water" aria-labelledby="wh">
-  <h2 id="wh">New water detected (possible new reservoirs)</h2>
-  <p class="note" style="margin-top:0">Water seen by Dynamic World in most clear Sentinel‑2 scenes of a three-month window, where no water was ever mapped from 1984 to 2021 (JRC Global Surface Water), compared with the same months a year earlier. The <b>dry-season scan</b> (February–April) is the main one: seasonal water has gone by then, so new water there is usually held by a dam. The scan after the rains (September–December) is an early warning. <b>Alerts</b> (Nile basin): water that <i>appeared this year</i>, water <i>new since 2021 and full for over a year</i> (compact shape: reservoirs built 2022–2025), and new water at a proposed dam site. <b>MNDWI ✓</b>: the MNDWI water index agrees in most clear scenes; <b>MNDWI ?</b>: it does not, check by eye (bodies of 5 ha or more; smaller ones get no MNDWI verdict). <i>Probably river channel</i> (narrow, even width, on a monitored river, water a year earlier too) is hidden unless you pick it under Kind.</p>
-  <div class="wlegend"><span><i style="background:#ff3df2"></i>Appeared this year</span><span><i style="background:#ffb020"></i>New since 2021, full &gt; 1 year</span><span><i style="background:#ff7a7a"></i>At a proposed dam site</span><span><i style="background:#4cc3e6"></i>Reservoir of a listed dam</span><span><i style="background:#3a7bd5"></i>Known water grew</span><span><i style="background:#b48cff"></i>Other</span><span><i style="background:#8a919c"></i>River channel</span></div>
-  <div class="bar">
-   <label>Scan<select id="wscan"></select></label>
-   <label>Show<select id="wf"><option value="alert">Alerts only</option><option value="nile">All new water, Nile basin</option></select></label>
-   <label>Kind<select id="wk"></select></label>
-   <label>Review<select id="wr"></select></label>
-   <button type="button" id="wkml" class="wbtn">Download KML (filtered)</button>
-   <button type="button" id="wsend" class="wbtn">Send reviews to GitHub</button>
-  </div>
-  <p class="note" id="wsum" style="margin:0 0 4px"></p>
-  <p class="note" id="wpend" style="margin:0 0 8px"></p>
-  <div class="tablewrap" style="margin-top:4px"><table><thead><tr><th scope="col">ID</th><th class="num" scope="col" data-wk="area_ha">Area (ha)</th><th scope="col">Kind</th><th class="num" scope="col" data-wk="now">Water now</th><th class="num" scope="col" data-wk="prev">A year ago</th><th scope="col">Nearest listed dam</th><th scope="col">Review</th></tr></thead><tbody id="wbody"></tbody></table></div>
  </section>
-</main>
+</div>
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="assets/mapkit.js?v=202612291000"></script>
+<script src="assets/fullmap.js?v=202612291000"></script>
 <script>window.DAMS_CFG={mode:"existing",data:"data/dams/existing.json",proposed:"data/dams/proposed.json",rivers:"review-35972177.html",news:"news-65723439.html",inner:5,outer:25};</script>
-<script src="assets/damsview.js?v=202612281200"></script>
+<script src="assets/damsview.js?v=202612291000"></script>
 </body>
 </html>

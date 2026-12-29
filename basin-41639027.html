@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/basinview.css?v=202612231330">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
+<script src="assets/mapkit.js?v=202612291000"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-basic.min.js"></script>
 <style>
 :root{
@@ -111,7 +113,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 </style>
 </head>
 <body>
-<script src="tabs.js?v=202612272300" data-tab="basin"></script>
+<script src="tabs.js?v=202612291000" data-tab="basin"></script>
 <div class="wrap">
 <header class="top">
   <div>
@@ -226,7 +228,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 // theme
 (function(){
   let t = null; try{ t = localStorage.getItem("lakes-theme-v2"); }catch(e){}
-  if(!t) t = "dark";
+  if(!t) t = "light";
   setTheme(t, false);
 })();
 function setTheme(t, rerender=true){

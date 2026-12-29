@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/vgview.css?v=202612222130">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
+<script src="assets/mapkit.js?v=202612291000"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-basic.min.js"></script>
 <style>
 :root{
@@ -111,7 +113,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
 </style>
 </head>
 <body>
-<script src="tabs.js?v=202612272300" data-tab="lakes"></script>
+<script src="tabs.js?v=202612291000" data-tab="lakes"></script>
 <div class="wrap">
   <header class="top">
     <div>
@@ -257,7 +259,7 @@ function plain(l){
 // theme
 (function(){
   let t = null; try{ t = localStorage.getItem("lakes-theme-v2"); }catch(e){}
-  if(!t) t = "dark";
+  if(!t) t = "light";
   setTheme(t, false);
 })();
 function setTheme(t, rerender=true){
@@ -340,8 +342,9 @@ function renderKPIs(){
 // ---------- map ----------
 let map, tiles, layerCtl, useSat = false, markers = {};
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+let KIT=null;
 function setTiles(){
-  if(!map) return;
+  if(!map || KIT) return;
   if(tiles) tiles.forEach(t=>map.removeLayer(t));
   if(layerCtl) map.removeControl(layerCtl);
   const dark = document.documentElement.getAttribute("data-theme")==="dark";
@@ -357,7 +360,7 @@ function setTiles(){
   map.off("baselayerchange").on("baselayerchange", e => { useSat = (e.layer===sat); });
 }
 function renderMap(fit=true){
-  if(!map){ map = L.map("map").setView([15,34.5],4); setTiles(); }
+  if(!map){ map = L.map("map").setView([15,34.5],4); KIT = window.NRMMap ? NRMMap.attach(map, {kmlExtra: () => visible().filter(l => l.lat != null).map(l => ({name: l.name || l.key, lat: l.lat, lon: l.lon})), kmlName: "Lakes and reservoirs", kmlFile: "lakes-reservoirs"}) : null; setTiles(); }
   Object.values(markers).forEach(m=>map.removeLayer(m)); markers = {};
   const L_ = visible();
   for(const l of L_){
@@ -365,7 +368,7 @@ function renderMap(fit=true){
     const m = L.circleMarker([l.lat,l.lon],{radius: l.key===state.sel?11:8, color: css("--surface-1"), weight:2,
       fillColor: css(STATUS[s.status].cv), fillOpacity: 1}).addTo(map);
     m.bindTooltip(`<b>${l.name}</b><br>${fmt(s.last_value)} m · ${STATUS[s.status].t}<br><small>${fmtDate(s.last_date)}</small>`);
-    m.on("click", ()=>select(l.key));
+    m.on("click", (e)=>{ if(KIT && KIT.tool()) KIT.click(e); else select(l.key); });
     markers[l.key] = m;
   }
   document.getElementById("mapLegend").innerHTML = Object.keys(STATUS).filter(k=>L_.some(l=>l.stats.status===k))
@@ -561,6 +564,6 @@ document.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{
   state.range=+b.dataset.range; document.querySelectorAll("[data-range]").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderDetail(); });
 renderAll();
 </script>
-<script src="assets/vgview.js?v=202612222230"></script>
+<script src="assets/vgview.js?v=202612291000"></script>
 </body>
 </html>

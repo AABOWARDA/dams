@@ -23,7 +23,7 @@
 .bs-bar .v{text-align:right;font-variant-numeric:tabular-nums}
 .bs-tip{font:12px/1.4 Inter,system-ui,sans-serif}
 .bs-ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.leaflet-tooltip.bs-lbl{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);box-shadow:none;padding:3px 7px;font-size:11.5px;line-height:1.3}
+.leaflet-tooltip.bs-lbl{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);box-shadow:none;padding:2px 5px;font-size:10.5px;line-height:1.25}
 .leaflet-tooltip.bs-lbl::before{display:none}
 .bs-tq{color:var(--text-secondary)}
 .bs-chk{display:grid;gap:3px}.bs-chk span:last-child{display:flex;align-items:center;gap:6px;min-height:36px;color:var(--text-primary);font-size:13.5px}

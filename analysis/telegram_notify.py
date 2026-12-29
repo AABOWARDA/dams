@@ -115,4 +115,18 @@ if __name__ == "__main__":
                 if c.get("id") is not None:
                     seen[c["id"]] = f"{c.get('type')}: {c.get('title') or 'private chat'}"
         print("chats this bot has seen:", seen or "none yet (press Start in the bot, or add it to the group/channel and post there)")
+        # tell the people already receiving alerts which groups and channels the bot was added to,
+        # with the number to add to the TELEGRAM_CHAT_ID secret (so nobody has to open the run log)
+        known = set(_chats())
+        new = {k: v for k, v in seen.items() if str(k) not in known and not v.startswith("private")}
+        if new:
+            lines = "\n".join(f"• {v.split(': ', 1)[1]} ({v.split(':')[0]}): {k}" for k, v in new.items())
+            msg = ("البوت اتضاف للجروبات أو القنوات دي، ولسه مش بيبعت لها:\n" + lines +
+                   "\n\nعشان يبعت لها، ضيف رقمها في الـ Secret اسمه TELEGRAM_CHAT_ID بعد فاصلة، مثلاً:\n"
+                   + ",".join(sorted(known)) + "," + str(next(iter(new))))
+        else:
+            msg = ("ملقيتش أي جروب أو قناة جديدة البوت اتضاف لها في آخر 24 ساعة.\n"
+                   "اكتب في الجروب: /start@ETHDAMBot وبعدين اطلب الاختبار تاني.")
+        for c in known:
+            _post("sendMessage", {"chat_id": c, "text": HEAD + "\n\n" + msg})
         sys.exit(0 if allok else 1)

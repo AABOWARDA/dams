@@ -42,7 +42,7 @@ concurrency: { group: dam-watch, cancel-in-progress: false }
 
 jobs:
   watch:
-    if: ${{ true }}          # STOP the Earth Engine engine: change true to false
+    if: ${{ false }}         # Earth Engine is OFF for the nightly watch (user's decision, 29 Dec 2026): change false to true to bring it back
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -148,6 +148,12 @@ jobs:
           for k in ("force", "no_send", "test", "telegram_test"):
               print(k.upper() + "=" + ("true" if r.get(k) else "false"))
           PY
+      - name: Telegram test
+        if: env.TELEGRAM_TEST == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: pip install -q requests && python -u analysis/telegram_notify.py --test
       - name: Baseline cache
         if: env.TELEGRAM_TEST != 'true' && env.ENGINE != 'gee'
         uses: actions/cache@v4

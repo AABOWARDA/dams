@@ -11,7 +11,7 @@ const fmt=n=>Number(n).toLocaleString('en-US');
 const mon=d=>new Date(d+'T00:00:00Z').toLocaleString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
 let ALL=[],SYS='all',Q='',SEL=null,MAP=null,KM=0,TILESN=0,season='dry';
 const MK={}, GROUPS={};
-let ring=null,base=null,labels=null,sat=null,satLab=null;
+let ring=null,base=null,labels=null,BASE_ID='esri',subLayer=null,rivLayer=null;
 const L_=window.L;
 
 const TRI=(fill,s)=>L_.divIcon({className:'tri',iconSize:[s,s],iconAnchor:[s/2,s*0.62],
@@ -41,32 +41,35 @@ function initMap(){
   [['sub',330],['riv',400],['lab',450],['s2',460],['pts',640]].forEach(([n,z])=>{MAP.createPane(n);MAP.getPane(n).style.zIndex=z});
   ['sub','riv','lab'].forEach(n=>MAP.getPane(n).style.pointerEvents='none');
   MAP.getPane('sub').style.pointerEvents='auto';
-  base=L_.tileLayer(tiles('base'),{maxZoom:19,maxNativeZoom:16,attribution:'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(MAP);
-  labels=L_.tileLayer(tiles('ref'),{pane:'lab',maxZoom:19,maxNativeZoom:16}).addTo(MAP);
-  sat=L_.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
-  satLab=L_.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{pane:'lab',maxZoom:19});
-  window.addEventListener('themechange',()=>{base.setUrl(tiles('base'));labels.setUrl(tiles('ref'));ethLayer&&ethLayer.setStyle({color:ethC()})});
-  MAP.on('click',e=>{L_.popup().setLatLng(e.latlng).setContent(`<b class="num">${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}</b><br><a href="#" data-s2>Sentinel‑2 images here</a>`).openOn(MAP)});
+  try{const b=localStorage.getItem('nrm-base');if(b&&BASES[b])BASE_ID=b}catch(e){}
+  setBase(BASE_ID);bgMenu();
+  window.addEventListener('themechange',()=>{if(BASES[BASE_ID].kind==='map')setBase(BASE_ID);restyle()});
+  const showLL=ll=>{$('coords').textContent=`${ll.lat.toFixed(5)}° N, ${ll.lng.toFixed(5)}° E`};showLL(MAP.getCenter());
+  MAP.on('mousemove',e=>showLL(e.latlng));
+  MAP.on('click',e=>{if(TOOL)return;L_.popup().setLatLng(e.latlng).setContent(`<b class="num">${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}</b><br><a href="#" data-s2>Sentinel‑2 images here</a>`).openOn(MAP)});
   MAP.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-s2]');if(a)a.onclick=ev=>{ev.preventDefault();const p=e.popup.getLatLng();MAP.closePopup();goTo(p.lat,p.lng)}});
   layers();
 }
 const LAY={};let ethLayer=null;
-const ethC=()=>document.documentElement.getAttribute('data-theme')==='dark'?'#eef4f6':'#16324f';
+const ethC=()=>BASES[BASE_ID].kind!=='map'?'#ffffff':document.documentElement.getAttribute('data-theme')==='dark'?'#eef4f6':'#16324f';
+const onImg=()=>BASES[BASE_ID].kind!=='map';
+function restyle(){ethLayer&&ethLayer.setStyle({color:ethC()});rivLayer&&rivLayer.setStyle({color:onImg()?'#7fd4ff':'#3a86c8',weight:onImg()?1.6:1.3,opacity:.9});subLayer&&subLayer.eachLayer(l=>l.setStyle(subStyle(l.feature)))}
+const subStyle=f=>onImg()?{color:f.properties.color,weight:2,opacity:.95,fillColor:f.properties.color,fillOpacity:.1}:{color:f.properties.color,weight:1,opacity:.9,fillColor:f.properties.color,fillOpacity:.2};
 const get=u=>fetch(BASE+u,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
 function layers(){
   LAY.sites=L_.layerGroup().addTo(MAP);
   LAY.rivers=L_.layerGroup().addTo(MAP);LAY.sub=L_.layerGroup().addTo(MAP);LAY.eth=L_.layerGroup().addTo(MAP);
   LAY.branches=L_.layerGroup();LAY.tiles=L_.layerGroup();
-  get('map/nile_subbasins.geojson').then(g=>L_.geoJSON(g,{pane:'sub',style:f=>({color:f.properties.color,weight:1,opacity:.9,fillColor:f.properties.color,fillOpacity:.2}),
+  get('map/nile_subbasins.geojson').then(g=>subLayer=L_.geoJSON(g,{pane:'sub',style:subStyle,
     onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<div dir="rtl" style="text-align:right"><b>${esc(p.name)}</b><br>${esc(p.major)}</div>`,{sticky:true});
-      l.on('mouseover',()=>l.setStyle({fillOpacity:.36}));l.on('mouseout',()=>l.setStyle({fillOpacity:.2}))}}).addTo(LAY.sub)).catch(()=>{});
-  get('map/nile_rivers.geojson').then(g=>L_.geoJSON(g,{pane:'riv',interactive:false,style:()=>({color:'#3a86c8',weight:1.3,opacity:.85})}).addTo(LAY.rivers)).catch(()=>{});
+      l.on('mouseover',()=>{if(TOOL){l.closeTooltip();return}l.setStyle({fillOpacity:.34})});l.on('mouseout',()=>l.setStyle(subStyle(f)))}}).addTo(LAY.sub)).catch(()=>{});
+  get('map/nile_rivers.geojson').then(g=>{rivLayer=L_.geoJSON(g,{pane:'riv',interactive:false}).addTo(LAY.rivers);restyle()}).catch(()=>{});
   get('map/ethiopia.geojson').then(g=>{ethLayer=L_.geoJSON(g,{pane:'riv',interactive:false,style:()=>({color:ethC(),weight:2,opacity:.85,fill:false})}).addTo(LAY.eth)}).catch(()=>{});
   document.querySelectorAll('[data-lay]').forEach(c=>c.onchange=()=>toggle(c.dataset.lay,c.checked));
 }
 let branchesLoaded=false,tilesLoaded=false;
 function toggle(k,on){
-  if(k==='sat'){if(on){base.remove();labels.remove();sat.addTo(MAP);satLab.addTo(MAP)}else{sat.remove();satLab.remove();base.addTo(MAP);labels.addTo(MAP)}return}
+  if(k==='labels'){if(on)labels&&labels.addTo(MAP);else labels&&labels.remove();return}
   const g=LAY[k];if(!g)return;
   if(on){g.addTo(MAP);
     if(k==='branches'&&!branchesLoaded){branchesLoaded=true;get('map/rivers.geojson').then(j=>L_.geoJSON(j,{pane:'riv',interactive:false,style:()=>({color:'#0aa6a6',weight:1.4,opacity:.9})}).addTo(g)).catch(()=>{branchesLoaded=false})}
@@ -79,7 +82,7 @@ function drawSites(){
   LAY.sites.clearLayers();
   const show=new Set(visible().map(s=>s.id));
   ALL.forEach(s=>{if(!show.has(s.id))return;
-    const m=MK[s.id]||(MK[s.id]=L_.marker([s.lat,s.lon],{pane:'pts',icon:YEL,title:`Site ${s.n} · ${s.run}`,keyboard:true}).on('click',()=>select(s.id,true)));
+    const m=MK[s.id]||(MK[s.id]=L_.marker([s.lat,s.lon],{pane:'pts',icon:YEL,title:`Site ${s.n} · ${s.run}`,keyboard:true}).on('click',e=>{if(TOOL){toolClick(e)}else select(s.id,true)}));
     m.setIcon(SEL===s.id?ORA:YEL);m.setZIndexOffset(SEL===s.id?1000:0);m.addTo(LAY.sites)});
 }
 
@@ -230,9 +233,103 @@ $('s2cc').onchange=$('s2per').onchange=()=>s2search();
 $('s2bd').onchange=()=>showS2(s2.i);
 $('s2x').onclick=()=>{s2tok++;showS2(-1);s2.items=[];$('s2bar').hidden=true;if(s2.marker){s2.marker.remove();s2.marker=null}};
 
+
+// ---------- backgrounds ----------
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
+const yday=(()=>{const d=new Date(Date.now()-86400000*1.5);return d.toISOString().slice(0,10)})();
+const BASES={
+  esri:{name:'Esri World Imagery',note:'Sharp satellite photos, default',kind:'img',url:ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',max:18,attr:'Imagery © Esri, Maxar, Earthstar Geographics'},
+  clarity:{name:'Esri Clarity',note:'Same photos, crisper processing',kind:'img',url:'https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',max:18,attr:'Imagery © Esri, Maxar, Earthstar Geographics (Clarity)'},
+  s2c:{name:'Sentinel-2 cloudless',note:'Green, cloud-free 10 m mosaic (2024)',kind:'img',url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg',max:14,attr:'<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024)'},
+  nasa:{name:'NASA daily',note:'MODIS true colour, '+yday+': smoke, floods',kind:'img',url:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/'+yday+'/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',max:9,attr:'NASA EOSDIS GIBS / Worldview'},
+  topo:{name:'Terrain',note:'Relief and contours',kind:'topo',url:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',max:17,attr:'© OpenStreetMap contributors, SRTM · style © OpenTopoMap (CC-BY-SA)'},
+  map:{name:'Plain map',note:'Grey, light or dark with the theme',kind:'map',url:null,max:16,attr:'Basemap © Esri, HERE, Garmin, © OpenStreetMap contributors'}
+};
+const thumb=id=>{const b=BASES[id];return (b.url||tiles('base')).replace('{s}','a').replace('{z}','6').replace('{x}','38').replace('{y}','30')};
+function setBase(id){
+  BASE_ID=id;const b=BASES[id];
+  if(base)base.remove();
+  const labOn=!labels||MAP.hasLayer(labels);if(labels)labels.remove();
+  base=L_.tileLayer(b.url||tiles('base'),{maxZoom:19,maxNativeZoom:b.max,attribution:b.attr,subdomains:'abc'}).addTo(MAP);
+  base.bringToBack();
+  labels=L_.tileLayer(b.kind==='map'?tiles('ref'):ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{pane:'lab',maxZoom:19,maxNativeZoom:b.kind==='map'?16:18});
+  if(labOn)labels.addTo(MAP);
+  $('bgsw').style.backgroundImage=`url("${thumb(id)}")`;
+  try{localStorage.setItem('nrm-base',id)}catch(e){}
+  document.querySelectorAll('#bggrid button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bg===id));
+  restyle();
+}
+function bgMenu(){
+  const g=$('bggrid');g.innerHTML='';
+  Object.entries(BASES).forEach(([id,b])=>{const x=document.createElement('button');x.type='button';x.dataset.bg=id;x.setAttribute('aria-pressed',id===BASE_ID);
+    x.innerHTML=`<span class="th" style="background-image:url('${thumb(id)}')"></span><b>${esc(b.name)}</b><small>${esc(b.note)}</small>`;
+    x.onclick=()=>{setBase(id);showBg(false)};g.append(x)});
+}
+function showBg(on){$('bgmenu').hidden=!on;$('bgbtn').setAttribute('aria-expanded',on)}
+$('bgbtn').onclick=()=>showBg($('bgmenu').hidden);
+document.addEventListener('click',e=>{if(!$('bgmenu').hidden&&!e.target.closest('#bgmenu,#bgbtn'))showBg(false)});
+
+// ---------- map tools ----------
+let TOOL=null,cur=null,curPts=[],pinN=0;const DRAW=L_.featureGroup();
+const TIPS={dist:['Measure distance','Click points along the way; double-click or press Esc to finish'],area:['Measure area','Click the corners; double-click or press Esc to finish'],
+  coord:['Get coordinates','Click anywhere on the map'],pin:['Mark a point','Click to drop a numbered point']};
+const R_=6371.0088,rad=d=>d*Math.PI/180;
+function km(pts){let t=0;for(let i=1;i<pts.length;i++)t+=pts[i-1].distanceTo(pts[i])/1000;return t}
+function km2(pts){if(pts.length<3)return 0;let a=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];a+=rad(q.lng-p.lng)*(2+Math.sin(rad(p.lat))+Math.sin(rad(q.lat)))}return Math.abs(a*R_*R_/2)}
+const fkm=v=>v<1?Math.round(v*1000)+' m':v.toLocaleString('en-US',{maximumFractionDigits:v<100?2:1})+' km';
+const fa=v=>v<1?Math.round(v*100).toLocaleString('en-US')+' ha':v.toLocaleString('en-US',{maximumFractionDigits:v<100?2:0})+' km²'+(v<1000?` (${Math.round(v*100).toLocaleString('en-US')} ha)`:'');
+const dms=(v,p,n)=>{const a=Math.abs(v),d=Math.floor(a),m=Math.floor((a-d)*60),s=((a-d)*60-m)*60;return `${d}° ${m}′ ${s.toFixed(1)}″ ${v>=0?p:n}`};
+const PINK={color:'#ff4fa3',weight:3,dashArray:'8 6'};
+function setTool(t){
+  finish();TOOL=TOOL===t?null:t;
+  document.querySelectorAll('#tools [data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===TOOL));
+  const tip=$('tip');
+  if(TOOL){const b=document.querySelector(`#tools [data-tool="${TOOL}"]`);tip.innerHTML=`${TIPS[TOOL][0]}<small>${TIPS[TOOL][1]}</small>`;tip.style.top=(b.offsetTop+$('tools').offsetTop+2)+'px';tip.hidden=false;
+    MAP.doubleClickZoom.disable();MAP.getContainer().style.cursor='crosshair';MAP.closePopup()}
+  else{tip.hidden=true;MAP.doubleClickZoom.enable();MAP.getContainer().style.cursor=''}
+}
+function finish(){
+  if(cur&&curPts.length<(cur instanceof L_.Polygon?3:2))DRAW.removeLayer(cur);
+  cur=null;curPts=[];
+}
+function label(layer,text){layer.unbindTooltip().bindTooltip(text,{permanent:true,direction:'right',className:'mlabel',offset:[8,0]}).openTooltip()}
+function toolClick(e){
+  if(!TOOL)return;const p=e.latlng;
+  if(TOOL==='coord'){
+    const t=`${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}`;
+    L_.popup().setLatLng(p).setContent(`<b class="num">${t}</b><br><span class="num">${dms(p.lat,'N','S')}, ${dms(p.lng,'E','W')}</span><br><button type="button" class="copy" data-copy="${t}">Copy</button>`).openOn(MAP);return}
+  if(TOOL==='pin'){pinN++;const m=L_.circleMarker(p,{radius:7,color:'#fff',weight:2.5,fillColor:'#ff4fa3',fillOpacity:1}).addTo(DRAW);
+    m.feature={properties:{name:'Point '+pinN}};m.bindTooltip('Point '+pinN,{permanent:true,direction:'top',className:'pinlbl',offset:[0,-8]});
+    m.bindPopup(`<b>Point ${pinN}</b><br><span class="num">${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</span>`);return}
+  curPts.push(p);
+  if(!cur){cur=(TOOL==='area'?L_.polygon(curPts,{...PINK,fillColor:'#ff4fa3',fillOpacity:.18}):L_.polyline(curPts,PINK)).addTo(DRAW);cur.feature={properties:{}}}
+  else cur.setLatLngs(curPts);
+  const txt=TOOL==='area'?fa(km2(curPts)):fkm(km(curPts));cur.feature.properties.name=(TOOL==='area'?'Area ':'Distance ')+txt;
+  if(curPts.length>=(TOOL==='area'?3:2))label(cur,txt);
+  L_.circleMarker(p,{radius:4,color:'#ff4fa3',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(DRAW);
+}
+function kml(){
+  const x=v=>esc(v),c=ll=>`${ll.lng.toFixed(6)},${ll.lat.toFixed(6)},0`;
+  const sites=visible().map(s=>`<Placemark><name>Site ${s.n} · ${x(short(s.run))}</name><description>${x(s.run)}; ${x(KIND[s.rule]||s.rule)}; ${s.ha} ha</description><Point><coordinates>${s.lon},${s.lat},0</coordinates></Point></Placemark>`).join('');
+  const own=[];DRAW.eachLayer(l=>{const n=(l.feature&&l.feature.properties.name)||'';if(!n)return;
+    if(l instanceof L_.Polygon)own.push(`<Placemark><name>${x(n)}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${[...l.getLatLngs()[0],l.getLatLngs()[0][0]].map(c).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`);
+    else if(l instanceof L_.Polyline)own.push(`<Placemark><name>${x(n)}</name><LineString><coordinates>${l.getLatLngs().map(c).join(' ')}</coordinates></LineString></Placemark>`);
+    else if(l.getLatLng)own.push(`<Placemark><name>${x(n)}</name><Point><coordinates>${c(l.getLatLng())}</coordinates></Point></Placemark>`)});
+  const doc=`<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Nile Rivers Monitor export</name><Folder><name>My measurements and points</name>${own.join('')}</Folder><Folder><name>Change sites (${visible().length}, as filtered)</name>${sites}</Folder></Document></kml>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'application/vnd.google-earth.kml+xml'}));a.download='nile-rivers-monitor.kml';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+document.querySelectorAll('#tools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+document.querySelectorAll('#tools [data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+  if(a==='kml')kml();else if(a==='print')window.print();
+  else if(a==='full'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  else if(a==='clear'){finish();DRAW.clearLayers();pinN=0}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TOOL){const busy=!!cur;finish();if(!busy)setTool(TOOL)}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c&&navigator.clipboard){navigator.clipboard.writeText(c.dataset.copy).then(()=>{c.textContent='Copied'}).catch(()=>{})}});
+function initTools(){DRAW.addTo(MAP);MAP.on('click',toolClick);MAP.on('dblclick',e=>{if(TOOL==='dist'||TOOL==='area'){finish()}})}
+
 // ---------- start ----------
 async function init(){
-  if(L_)initMap();
+  if(L_){initMap();initTools()}
   let d;
   try{d=await get('map/sites_all.json')}catch(e){$('cards').innerHTML='<li class="none">The sites could not be loaded.</li>';return}
   ALL=d.sites;KM=d.km;TILESN=d.tiles;

@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nile Rivers Monitor – River change sites (trial design)</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/beta/shell.css?v=202612282330">
+<link rel="stylesheet" href="assets/beta/shell.css?v=202612290900">
 </head>
 <body>
 <div class="shell">
@@ -40,9 +40,30 @@
    <label><input type="checkbox" data-lay="eth" checked><i class="ln dk"></i>Ethiopia outline</label>
    <label><input type="checkbox" data-lay="branches"><i class="ln" style="background:#0aa6a6"></i>River branches analysed</label>
    <label><input type="checkbox" data-lay="tiles"><i class="sq" style="background:#bfe3d6"></i>Run tiles</label>
-   <label><input type="checkbox" data-lay="sat"><i class="sq" style="background:#5b6b4a"></i>Satellite image</label>
+   <label><input type="checkbox" data-lay="labels" checked><i class="sq lbl-ic">A</i>Place names</label>
   </details>
  </div>
+
+ <!-- map tools -->
+ <div class="card tools" role="toolbar" aria-label="Map tools" id="tools">
+  <button type="button" data-tool="dist" aria-pressed="false" title="Measure distance" aria-label="Measure distance"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
+  <button type="button" data-tool="area" aria-pressed="false" title="Measure area" aria-label="Measure area"><svg viewBox="0 0 24 24"><path d="M4 6l7-3 9 5-2 11-12 2z"/></svg></button>
+  <button type="button" data-tool="coord" aria-pressed="false" title="Get coordinates" aria-label="Get coordinates"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></button>
+  <button type="button" data-tool="pin" aria-pressed="false" title="Mark a point" aria-label="Mark a point"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></button>
+  <button type="button" data-act="kml" title="Export drawings and the listed change sites to KML" aria-label="Export to KML"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
+  <button type="button" data-act="print" title="Print or save the map as PDF" aria-label="Print the map"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg></button>
+  <button type="button" data-act="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button type="button" data-act="clear" title="Clear measurements and points" aria-label="Clear measurements and points"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+ </div>
+ <div class="tip" id="tip" hidden></div>
+
+ <!-- background picker -->
+ <button type="button" class="bgbtn" id="bgbtn" aria-expanded="false" aria-controls="bgmenu"><span id="bgsw" class="sw"></span><span>Background</span></button>
+ <div class="card bgmenu" id="bgmenu" role="dialog" aria-label="Choose the background" hidden>
+  <div class="bghead"><b>Background</b><span>place names stay on top</span></div>
+  <div class="bggrid" id="bggrid"></div>
+ </div>
+ <div class="coords num" id="coords" aria-live="off">–</div>
 
  <!-- Sentinel-2 timeline bar (opens on request) -->
  <div class="card s2bar" id="s2bar" aria-live="polite" hidden>
@@ -76,7 +97,9 @@
 
  <!-- right: navy tab bar -->
  <aside class="side" aria-label="Platform">
-  <div class="brand"><b>Nile Rivers Monitor</b><b class="mini" aria-hidden="true">NRM</b><span>Ethiopian rivers and dams</span></div>
+  <div class="brand">
+   <div class="org"><div class="logo" id="logo" aria-label="Nile Water Sector logo">Logo</div><p dir="rtl">قطاع مياه النيل<br><small>وزارة الموارد المائية والري</small></p></div>
+   <b>Nile Rivers Monitor</b><b class="mini" aria-hidden="true">NRM</b><span>Ethiopian rivers and dams</span></div>
   <form class="search" id="search" role="search"><label class="sr" for="q">Search a site, river, sub-basin or "lat, lon"</label>
    <input id="q" type="search" placeholder="Search a site, river or lat, lon" autocomplete="off"></form>
   <nav aria-label="Sections"><ul class="tabs">
@@ -87,10 +110,10 @@
    <li><a href="basin-41639027.html" title="Basin &amp; scenarios"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20v-5"/></svg><span class="tt">Basin &amp; scenarios</span></a></li>
   </ul></nav>
   <p class="note">Trial design. The other tabs still open in the current design.</p>
-  <div class="foot"><span id="themeSlot"></span><small id="lastrun">–</small><a href="review-35972177.html">Open the current design ↗</a></div>
+  <div class="foot"><span id="themeSlot"></span><small id="lastrun">–</small><p class="credit">Developed by<br><b>Dr. Sara Zouriq</b></p><a href="review-35972177.html">Open the current design ↗</a></div>
  </aside>
 </div>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="assets/beta/rivers.js?v=202612282200"></script>
+<script src="assets/beta/rivers.js?v=202612290900"></script>
 </body>
 </html>

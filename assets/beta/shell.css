@@ -152,6 +152,46 @@ dialog img{max-width:92vw;max-height:84vh;display:block}
 dialog p{color:#fff;text-align:center;margin:8px 0 0}
 dialog::backdrop{background:#000d}
 
+
+/* map tools */
+.tools{position:absolute;z-index:520;left:20px;top:240px;display:flex;flex-direction:column;gap:2px;padding:4px}
+.tools button{width:42px;height:42px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tools button:hover{background:var(--chip)}
+.tools button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tip{position:absolute;z-index:520;left:76px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:7px 11px;border-radius:7px;box-shadow:var(--shadow);max-width:320px}
+.tip small{display:block;font-weight:400;opacity:.85}
+.mlabel{background:#fff;color:#16324f;border:0;border-radius:6px;font-weight:700;font-size:12.5px;padding:3px 7px;box-shadow:0 1px 4px #0005}
+.mlabel::before{display:none}
+.pinlbl{background:#ff4fa3;color:#fff;border:0;border-radius:5px;font-weight:600;font-size:12px;padding:2px 6px}
+.pinlbl::before{display:none}
+.copy{margin-top:6px;border:1px solid var(--line);background:var(--chip);border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--ink)}
+/* background picker */
+.bgbtn{position:absolute;z-index:600;right:calc(var(--side) + 20px);bottom:26px;width:78px;height:78px;border:3px solid #fff;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px #0006;background:#333;display:flex;flex-direction:column;justify-content:flex-end}
+.bgbtn .sw{position:absolute;inset:0;background-size:cover;background-position:center}
+.bgbtn span:last-child{position:relative;background:#0d1a12b8;color:#fff;font-size:11px;font-weight:600;padding:4px 0}
+.bgmenu{position:absolute;z-index:650;right:calc(var(--side) + 20px);bottom:114px;width:350px;padding:14px}
+.bgmenu[hidden]{display:none}
+.bghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.bghead b{font-size:14px}.bghead span{font-size:12px;color:var(--mute)}
+.bggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bggrid button{border:2px solid transparent;border-radius:10px;padding:4px;background:var(--card);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.bggrid button:hover{border-color:var(--line)}
+.bggrid button[aria-pressed=true]{border-color:var(--teal)}
+.bggrid .th{display:block;height:58px;border-radius:7px;background-size:cover;background-position:center;background-color:#cfd6c8}
+.bggrid b{font-size:12px;line-height:1.2}.bggrid small{font-size:10.5px;color:var(--mute);line-height:1.25}
+.coords{position:absolute;z-index:500;left:20px;bottom:26px;background:#0d1a12c7;color:#fff;border-radius:8px;padding:7px 11px;font-size:12px}
+body.popen .bgbtn,body.popen .bgmenu,body.popen .coords,body.popen .tools,body.popen .tip{display:none}
+.leaflet-bottom.leaflet-left{bottom:64px}
+.lbl-ic{border:1px solid var(--mute);font-size:8px;line-height:9px;text-align:center;font-style:normal;color:var(--mute);background:none!important;opacity:1}
+/* sidebar logo and credit */
+.org{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{width:56px;height:56px;flex:none;border-radius:12px;background:#fff;color:var(--navy);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.org p{margin:0;font-size:12.5px;line-height:1.35;color:var(--navyink)}.org small{color:var(--navymute);font-size:11.5px}
+.credit{margin:4px 0 0;padding-top:10px;border-top:1px solid #ffffff1f;font-size:12px;color:var(--navymute)}
+.credit b{color:#fff;font-size:14px}
+@media print{.side,.tools,.tip,.bgbtn,.bgmenu,.openbtn,.panel,.s2bar,.leaflet-control-zoom{display:none!important}#map{right:0!important}}
+
 /* narrower screens: the tab bar stays on the right at every width; it gets slimmer, then becomes an icon rail */
 .brand .mini{display:none}
 @media (max-width:1240px){
@@ -172,7 +212,9 @@ dialog::backdrop{background:#000d}
  .theme-btn{font-size:0;padding:8px 0}.theme-btn::before{content:"◐";font-size:18px}
  .tl{top:10px;left:10px;right:calc(var(--side) + 10px);max-width:none}.title{display:none}
  .kpis{gap:6px;flex-wrap:nowrap}.kpi{flex:1;padding:8px 10px}.kpi b{font-size:20px}.kpi small{display:none}.kpi>span{font-size:12px}
- .tr{top:auto;bottom:84px;right:calc(var(--side) + 10px)}.layers{display:none}
+ .tr{top:auto;bottom:118px;right:calc(var(--side) + 10px)}.layers{display:none}
+ .tools{top:96px;left:10px}.tools button{width:36px;height:36px}.tip{display:none!important}.org p,.credit{display:none}.org{justify-content:center;margin:0 0 6px}.logo{width:40px;height:40px;font-size:9px}
+ .bgbtn{width:60px;height:60px;right:calc(var(--side) + 10px);bottom:96px}.bgmenu{right:calc(var(--side) + 10px);left:10px;width:auto;bottom:164px}.coords{left:10px;bottom:84px;font-size:11px}
  .chips{max-width:none;flex-wrap:nowrap;overflow-x:auto}.chips button{padding:6px 10px;font-size:13px}
  body.popen .tr{display:none}
  .openbtn{bottom:24px;padding:11px 18px}

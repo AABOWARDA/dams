@@ -1,6 +1,90 @@
 {
  "alerts": [
   {
+   "id": "pc-p21-20261129-401-g20261229",
+   "change": "p21-20261129-401",
+   "dam_id": "p21",
+   "dam": "GALEGU DAM HP & IRRIGATION",
+   "basin": "Blue Nile",
+   "type": "trees cleared",
+   "area_ha": 1.64,
+   "lat": 12.16453,
+   "lon": 36.02644,
+   "dist_km": 4.78,
+   "first_seen": "2026-11-29",
+   "confirmed": "2026-12-29",
+   "seen": [
+    [
+     "2026-11-29",
+     "S2"
+    ],
+    [
+     "2026-12-14",
+     "S2"
+    ],
+    [
+     "2026-12-16",
+     "S2"
+    ],
+    [
+     "2026-12-19",
+     "S2"
+    ],
+    [
+     "2026-12-24",
+     "S2"
+    ],
+    [
+     "2026-12-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-09-02",
+    "2026-12-01"
+   ],
+   "img": "data/watch_pc/alerts/pc-p21-20261129-401-g20261229.png",
+   "grown": true,
+   "initial": false,
+   "sent": true,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
+   "id": "pc-p21-20261224-415",
+   "change": "p21-20261224-415",
+   "dam_id": "p21",
+   "dam": "GALEGU DAM HP & IRRIGATION",
+   "basin": "Blue Nile",
+   "type": "bare ground or built",
+   "area_ha": 0.8,
+   "lat": 12.1689,
+   "lon": 36.02323,
+   "dist_km": 4.31,
+   "first_seen": "2026-12-24",
+   "confirmed": "2026-12-29",
+   "seen": [
+    [
+     "2026-12-24",
+     "S2"
+    ],
+    [
+     "2026-12-29",
+     "S2"
+    ]
+   ],
+   "baseline": [
+    "2026-09-02",
+    "2026-12-01"
+   ],
+   "img": "data/watch_pc/alerts/pc-p21-20261224-415.png",
+   "grown": false,
+   "initial": false,
+   "sent": true,
+   "engine": "pc",
+   "source": "Microsoft Planetary Computer"
+  },
+  {
    "id": "pc-p31-20261027-516",
    "change": "p31-20261027-516",
    "dam_id": "p31",
@@ -8515,32 +8599,8 @@
  ],
  "engine": "pc",
  "source": "Microsoft Planetary Computer",
- "updated": "2026-12-29T04:18Z",
+ "updated": "2026-12-30T02:00Z",
  "first_sightings": [
-  {
-   "id": "p10-20261020-156",
-   "dam": "p10",
-   "cls": 3,
-   "first_seen": "2026-10-20",
-   "last_seen": "2026-10-20",
-   "area_ha": 3.32,
-   "lat": 9.96323,
-   "lon": 34.91077,
-   "dist_km": 3.66,
-   "status": "expired"
-  },
-  {
-   "id": "p10-20261020-157",
-   "dam": "p10",
-   "cls": 2,
-   "first_seen": "2026-10-20",
-   "last_seen": "2026-10-20",
-   "area_ha": 2.76,
-   "lat": 9.93128,
-   "lon": 34.90247,
-   "dist_km": 0.87,
-   "status": "expired"
-  },
   {
    "id": "p10-20261020-158",
    "dam": "p10",
@@ -8767,7 +8827,7 @@
    "lat": 10.00383,
    "lon": 35.8599,
    "dist_km": 2.43,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p11-20261129-179",
@@ -8779,7 +8839,7 @@
    "lat": 9.99144,
    "lon": 35.8545,
    "dist_km": 2.75,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p11-20261129-180",
@@ -8791,7 +8851,7 @@
    "lat": 9.99628,
    "lon": 35.86113,
    "dist_km": 2.92,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p11-20261129-181",
@@ -8803,7 +8863,7 @@
    "lat": 9.98831,
    "lon": 35.85052,
    "dist_km": 2.81,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p11-20261129-182",
@@ -8815,7 +8875,7 @@
    "lat": 9.99922,
    "lon": 35.85525,
    "dist_km": 2.21,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p11-20261129-185",
@@ -8827,7 +8887,7 @@
    "lat": 9.98483,
    "lon": 35.84183,
    "dist_km": 2.91,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p11-20261224-187",
@@ -9271,7 +9331,7 @@
    "lat": 11.12573,
    "lon": 35.79597,
    "dist_km": 4.29,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p15-20261129-291",
@@ -9283,7 +9343,7 @@
    "lat": 11.13035,
    "lon": 35.8065,
    "dist_km": 3.38,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p15-20261129-292",
@@ -9295,7 +9355,7 @@
    "lat": 11.11772,
    "lon": 35.8012,
    "dist_km": 3.6,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p15-20261129-293",
@@ -9307,7 +9367,7 @@
    "lat": 11.10837,
    "lon": 35.82667,
    "dist_km": 1.23,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p15-20261206-294",
@@ -10315,7 +10375,7 @@
    "lat": 12.19892,
    "lon": 36.02031,
    "dist_km": 4.52,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p21-20261129-400",
@@ -10327,7 +10387,7 @@
    "lat": 12.18148,
    "lon": 36.00463,
    "dist_km": 2.21,
-   "status": "first"
+   "status": "expired"
   },
   {
    "id": "p21-20261224-414",
@@ -10339,18 +10399,6 @@
    "lat": 12.15495,
    "lon": 35.96389,
    "dist_km": 3.4,
-   "status": "first"
-  },
-  {
-   "id": "p21-20261224-415",
-   "dam": "p21",
-   "cls": 1,
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "area_ha": 0.6,
-   "lat": 12.1689,
-   "lon": 36.02323,
-   "dist_km": 4.31,
    "status": "first"
   },
   {
@@ -12116,6 +12164,42 @@
    "lon": 36.23361,
    "dist_km": 3.64,
    "status": "expired"
+  },
+  {
+   "id": "p21-20261229-577",
+   "dam": "p21",
+   "cls": 1,
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "area_ha": 0.64,
+   "lat": 12.14551,
+   "lon": 35.96216,
+   "dist_km": 4.34,
+   "status": "first"
+  },
+  {
+   "id": "p21-20261229-578",
+   "dam": "p21",
+   "cls": 1,
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "area_ha": 0.56,
+   "lat": 12.15322,
+   "lon": 35.96031,
+   "dist_km": 3.81,
+   "status": "first"
+  },
+  {
+   "id": "p23-20261229-579",
+   "dam": "p23",
+   "cls": 1,
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "area_ha": 0.52,
+   "lat": 12.61224,
+   "lon": 36.57483,
+   "dist_km": 4.84,
+   "status": "first"
   }
  ]
 }

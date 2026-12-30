@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/fullmap.css?v=202612292110">
-<link rel="stylesheet" href="assets/nileview.css?v=202612292330">
+<link rel="stylesheet" href="assets/nileview.css?v=202612301740">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
 <script src="assets/mapkit.js?v=202612291000"></script>
@@ -124,6 +124,8 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
   <div class="nl-strip">
    <div class="nl-name"><b>Nile to Lake Nasser</b><small>Beta · partly estimated</small></div>
    <div class="nl-stats" id="nlStats" aria-live="polite"></div>
+   <a class="nl-xl" id="nlXl" href="data/basin/nile_to_nasser.xlsx" download="nile_to_nasser.xlsx" title="Download all the data of this tab as an Excel workbook">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Excel</a>
   </div>
   <div class="nl-time" role="group" aria-label="Timeline">
    <button type="button" class="nl-tbtn" id="nlPrev" aria-label="Previous month">‹</button>
@@ -212,6 +214,6 @@ document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
 <script src="assets/fullmap.js?v=202612292100"></script>
-<script src="assets/nileview.js?v=202612300010"></script>
+<script src="assets/nileview.js?v=202612301740"></script>
 </body>
 </html>

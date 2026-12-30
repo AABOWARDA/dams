@@ -5,7 +5,7 @@
   const PCONF = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
   const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  const V = "202612300010";
+  const V = "202612301740";
   const G = { map: null, layer: null, kit: null, D: null, rivers: null, F: null, M: null, play: null, SB: null, NR: null };
   const LBL = { tana: "top", karadobi: "right", beko: "top", mandaya: "bottom", fincha: "right", arjo: "right" };
   const $ = (id) => document.getElementById(id);
@@ -363,6 +363,7 @@
       This comes to <b>${f1(Math.min(...out))}–${f1(Math.max(...out))} bcm</b> a year, mean <b>${f1(mean)}</b>. Under the 1959 agreement Egypt's share at Aswan is 55.5 bcm and about 10 bcm a year is lost from the lake, about 65.5 in all, more in years when water is spilled to Toshka. So the totals are in the right range; single years can be off by several bcm.</p>
       <div class="tablewrap"><table><thead><tr><th>Water year</th><th class="r">Inflow (bcm)</th><th class="r">Change in Lake Nasser</th><th class="r">Left the lake + evaporation</th></tr></thead><tbody>
       ${chk.map((c) => `<tr><td>${c[0]}/${String(+c[0] + 1).slice(2)}</td><td class="r">${f1(c[1])}</td><td class="r">${sg(c[2])}</td><td class="r">${f1(c[3])}</td></tr>`).join("")}</tbody></table></div>
+      <h3>Download</h3><p>All the numbers of this tab, month by month, with the reservoirs, the water-year check, the normal year, the rain of the 57 sub-basins and every assumption: <a href="data/basin/nile_to_nasser.xlsx" download>nile_to_nasser.xlsx</a> (Excel, updated with the data).</p>
       <h3>What would make it better</h3>
       <ul><li>Ministry gauge flows at El Diem, Khartoum, Dongola and the Aswan inflow, to calibrate (they stay off the public site; only the fitted factors would be published).</li>
       <li>Phase 2: rain model for the Atbara–Tekeze and the Baro–Akobo–Sobat, as for the Abay.</li>
@@ -412,6 +413,7 @@
       timeline(D);
       $("nlRain").onchange = () => drawMap(D);
       $("nlUpd").textContent = "Data to " + lab(D.months[D.n - 1]) + " · built " + D.generated;
+      $("nlXl").href = "data/basin/nile_to_nasser.xlsx?v=" + D.generated;
       stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); cumSetup(D); methods(D);
       document.querySelectorAll('#fmSheet [role=tab]').forEach((b) => b.addEventListener("click", () => setTimeout(() => {
         ["nlIn", "cChart", "nlNasser"].forEach((id) => { const e = $(id); if (e && e.offsetParent && window.Plotly) Plotly.Plots.resize(e); });

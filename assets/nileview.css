@@ -75,3 +75,7 @@
 .leaflet-tooltip.nl-rain::before{display:none}
 :root[data-theme="light"] .nl-map-plain .leaflet-tooltip.nl-rain{color:#10233a;text-shadow:0 0 3px #fff,0 0 2px #fff}
 @media (max-width:900px){.nl-time{padding:5px 8px 3px}.nl-tbtn{width:28px;height:28px}.nl-now{min-width:66px;font-size:12.5px}.nl-trtop{top:112px!important}}
+.nl-xl{display:flex;align-items:center;gap:6px;flex:none;align-self:center;margin:0 12px;padding:7px 12px;border-radius:8px;background:#1d6f42;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.nl-xl:hover{background:#185c37}
+.nl-xl:focus-visible{outline:2px solid var(--series-1);outline-offset:2px}
+@media (max-width:900px){.nl-xl{margin:0 6px;padding:6px 9px}}

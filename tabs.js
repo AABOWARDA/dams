@@ -10,7 +10,8 @@
     ["lakes", "lakes-87848805.html", "Lakes & reservoirs", "M3 9c3-2 6 2 9 0s6 2 9 0M3 15c3-2 6 2 9 0s6 2 9 0"],
     ["dams", "dams-79254610.html", "All dams", "M4 20V10l8-6 8 6v10M9 20v-6h6v6"],
     ["basin", "basin-41639027.html", "Basin & scenarios", "M5 20V12M10 20V6M15 20v-9M20 20v-5"],
-    ["nile", "nile-58204716.html", "Nile to Lake Nasser (beta)", "M6 3c0 4 4 5 4 9s-5 4-5 9M14 3c0 3 3 4 3 7s-3 4-3 6 3 3 5 5"]
+    ["nile", "nile-58204716.html", "Nile to Lake Nasser (beta)", "M6 3c0 4 4 5 4 9s-5 4-5 9M14 3c0 3 3 4 3 7s-3 4-3 6 3 3 5 5"],
+    ["calc", "calc-46193058.html", "Level ↔ volume calculator", "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 6h8v3H8zM8 12h2M12 12h2M16 12v6M8 15h2M12 15h2M8 18h2M12 18h2"]
   ];
   var KEY = "lakes-theme-v2", root = document.documentElement;
   var me = document.currentScript.getAttribute("data-tab");

@@ -1,44 +1,44 @@
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/rasterio/warp.py:390: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
   dest = _reproject(
-p01 Aleltu East: S2 0 · S1 0 · alerts so far 0 · 6 s
-p02 Baro1&2: S2 1 · S1 0 · alerts so far 0 · 4 s
-p03 Beko Abo low & high: S2 0 · S1 0 · alerts so far 0 · 4 s
-p04 Karadobi dam: S2 0 · S1 0 · alerts so far 0 · 4 s
-p05 lower dabus: S2 1 · S1 1 · alerts so far 0 · 39 s
-p06 Lower Didessa: S2 0 · S1 0 · alerts so far 0 · 32 s
-p07 Sor dam: S2 1 · S1 0 · alerts so far 0 · 2 s
-p08 Tams dam: S2 1 · S1 0 · alerts so far 0 · 31 s
-p09 Tekeze2-Tekeze7A: S2 0 · S1 0 · alerts so far 0 · 5 s
-p10 Upper Dabus: S2 1 · S1 0 · alerts so far 0 · 32 s
-p11 Upper Mandaya dam: S2 0 · S1 0 · alerts so far 0 · 36 s
-p12 Yeda 1&2: S2 0 · S1 0 · alerts so far 0 · 5 s
-p13 Aleltu HP dam: S2 0 · S1 0 · alerts so far 0 · 10 s
-p14 Angereb: S2 0 · S1 0 · alerts so far 0 · 26 s
-p15 Beles Dangur dam: S2 1 · S1 0 · alerts so far 0 · 4 s
-p16 Birbir 1&2: S2 1 · S1 0 · alerts so far 0 · 10 s
-p17 Dabana HP Dam: S2 0 · S1 0 · alerts so far 0 · 5 s
-p18 Dabus dam: S2 1 · S1 0 · alerts so far 0 · 2 s
-p19 DUMBONG Dam: S2 1 · S1 0 · alerts so far 0 · 2 s
-p20 Fettem dam: S2 0 · S1 0 · alerts so far 0 · 2 s
-p21 GALEGU DAM HP & IRRIGATION: S2 1 · S1 0 · alerts so far 2 · 10 s
-p22 Geba I+II: S2 0 · S1 0 · alerts so far 2 · 2 s
-p23 GENDAWUHA DAM TK 22 – IRR: S2 1 · S1 0 · alerts so far 2 · 12 s
-p24 Gilo 1&2 dam: S2 0 · S1 0 · alerts so far 2 · 3 s
-p25 GOANG DAM TK 16 HP & IRR: S2 0 · S1 0 · alerts so far 2 · 13 s
-p26 Guder dam_Upper & Lower: S2 0 · S1 0 · alerts so far 2 · 14 s
-p27 Gumara A dam: S2 0 · S1 0 · alerts so far 2 · 19 s
-p28 Gumara B dam: S2 0 · S1 0 · alerts so far 2 · 16 s
-p29 Jema dam: S2 0 · S1 0 · alerts so far 2 · 18 s
-p30 Kessie dam: S2 0 · S1 0 · alerts so far 2 · 14 s
-p31 Lower Dinder HP and Irr: S2 1 · S1 0 · alerts so far 2 · 17 s
-p32 Nekempt HP Dam: S2 0 · S1 0 · alerts so far 2 · 21 s
-p33 Rahad dam: S2 1 · S1 0 · alerts so far 2 · 19 s
-p34 SEREBA TANA PUMPING IRRIGATION: S2 0 · S1 0 · alerts so far 2 · 12 s
-p35 Tekezi 3: S2 0 · S1 0 · alerts so far 2 · 20 s
-p36 Tekezi 12: S2 0 · S1 0 · alerts so far 2 · 30 s
-p37 Tekezi 25: S2 0 · S1 0 · alerts so far 2 · 19 s
-p38 Upper Dinder HP and Irr: S2 1 · S1 0 · alerts so far 2 · 19 s
-p39 Upper Guder Dam: S2 0 · S1 0 · alerts so far 2 · 14 s
-p40 Negeso: S2 0 · S1 0 · alerts so far 2 · 20 s
-p41 Shinfa: S2 1 · S1 0 · alerts so far 2 · 27 s
-done: 15 S2 images, 1 S1 images, 2 new alerts, 0 errors, 10.1 min
+p01 Aleltu East: S2 1 · S1 0 · alerts so far 0 · 7 s
+p02 Baro1&2: S2 0 · S1 0 · alerts so far 0 · 4 s
+p03 Beko Abo low & high: S2 0 · S1 1 · alerts so far 0 · 48 s
+p04 Karadobi dam: S2 0 · S1 0 · alerts so far 0 · 5 s
+p05 lower dabus: S2 0 · S1 1 · alerts so far 0 · 50 s
+p06 Lower Didessa: S2 0 · S1 1 · alerts so far 0 · 45 s
+p07 Sor dam: S2 0 · S1 0 · alerts so far 0 · 2 s
+p08 Tams dam: S2 0 · S1 0 · alerts so far 0 · 4 s
+p09 Tekeze2-Tekeze7A: S2 0 · S1 0 · alerts so far 0 · 2 s
+p10 Upper Dabus: S2 0 · S1 1 · alerts so far 0 · 47 s
+p11 Upper Mandaya dam: S2 0 · S1 1 · alerts so far 0 · 45 s
+p12 Yeda 1&2: S2 0 · S1 0 · alerts so far 0 · 2 s
+p13 Aleltu HP dam: S2 0 · S1 0 · alerts so far 0 · 3 s
+p14 Angereb: S2 0 · S1 1 · alerts so far 0 · 44 s
+p15 Beles Dangur dam: S2 0 · S1 1 · alerts so far 0 · 45 s
+p16 Birbir 1&2: S2 0 · S1 0 · alerts so far 0 · 2 s
+p17 Dabana HP Dam: S2 0 · S1 0 · alerts so far 0 · 4 s
+p18 Dabus dam: S2 0 · S1 1 · alerts so far 0 · 43 s
+p19 DUMBONG Dam: S2 0 · S1 1 · alerts so far 0 · 44 s
+p20 Fettem dam: S2 0 · S1 1 · alerts so far 0 · 51 s
+p21 GALEGU DAM HP & IRRIGATION: S2 0 · S1 1 · alerts so far 0 · 44 s
+p22 Geba I+II: S2 0 · S1 0 · alerts so far 0 · 3 s
+p23 GENDAWUHA DAM TK 22 – IRR: S2 0 · S1 1 · alerts so far 0 · 55 s
+p24 Gilo 1&2 dam: S2 0 · S1 1 · alerts so far 0 · 45 s
+p25 GOANG DAM TK 16 HP & IRR: S2 0 · S1 1 · alerts so far 0 · 42 s
+p26 Guder dam_Upper & Lower: S2 0 · S1 0 · alerts so far 0 · 3 s
+p27 Gumara A dam: S2 0 · S1 0 · alerts so far 0 · 4 s
+p28 Gumara B dam: S2 0 · S1 0 · alerts so far 0 · 3 s
+p29 Jema dam: S2 0 · S1 1 · alerts so far 0 · 56 s
+p30 Kessie dam: S2 0 · S1 0 · alerts so far 0 · 2 s
+p31 Lower Dinder HP and Irr: S2 0 · S1 1 · alerts so far 0 · 46 s
+p32 Nekempt HP Dam: S2 0 · S1 1 · alerts so far 0 · 47 s
+p33 Rahad dam: S2 0 · S1 1 · alerts so far 0 · 49 s
+p34 SEREBA TANA PUMPING IRRIGATION: S2 0 · S1 1 · alerts so far 0 · 42 s
+p35 Tekezi 3: S2 0 · S1 0 · alerts so far 0 · 5 s
+p36 Tekezi 12: S2 1 · S1 0 · alerts so far 0 · 7 s
+p37 Tekezi 25: S2 1 · S1 0 · alerts so far 0 · 5 s
+p38 Upper Dinder HP and Irr: S2 0 · S1 1 · alerts so far 0 · 44 s
+p39 Upper Guder Dam: S2 0 · S1 0 · alerts so far 0 · 3 s
+p40 Negeso: S2 0 · S1 0 · alerts so far 0 · 4 s
+p41 Shinfa: S2 0 · S1 1 · alerts so far 0 · 48 s
+done: 3 S2 images, 21 S1 images, 0 new alerts, 0 errors, 17.6 min

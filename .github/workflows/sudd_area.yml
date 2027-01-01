@@ -1,6 +1,7 @@
 name: sudd-area
 
-# Monthly flooded area of the Sudd, Machar and lower Bahr el Ghazal swamps (MODIS, Earth Engine).
+# Monthly flooded area of the Sudd, Machar and lower Bahr el Ghazal swamps (Sentinel-1 radar, Earth Engine).
+# analysis/sudd_area.py (MODIS, optical) was the first try and is kept for the record.
 # data/basin/sudd_request.json, or from the Actions tab. Changes no existing file.
 on:
   workflow_dispatch:
@@ -13,7 +14,7 @@ permissions: { contents: write }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,12 +25,12 @@ jobs:
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
           EE_SERVICE_ACCOUNT: ${{ secrets.EE_SERVICE_ACCOUNT }}
           EE_KEY_JSON: ${{ secrets.EE_KEY_JSON }}
-        run: python -u analysis/sudd_area.py 2>&1 | tee data/basin/sudd_log.txt
+        run: python -u analysis/sudd_s1.py 2>&1 | tee data/basin/sudd_log.txt
       - name: Commit
         if: always()
         run: |
           git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
-          for f in data/basin/sudd_area.json data/basin/sudd_log.txt; do [ -f "$f" ] && git add "$f"; done
-          git commit -m "sudd flooded area $(date -u +%F)" || exit 0
+          for f in data/basin/sudd_area_s1.json data/basin/sudd_log.txt; do [ -f "$f" ] && git add "$f"; done
+          git commit -m "sudd flooded area (Sentinel-1) $(date -u +%F)" || exit 0
           for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           echo "push failed"; exit 1

@@ -98,6 +98,32 @@ def linres(q, k):
     return out
 
 
+# Off: the MODIS open-water area (sudd_area.json) misses flooded papyrus and grass, so it is a few
+# thousand km2 where the Sudd floods tens of thousands, and its jumps make the balance worse
+# (tested 2027-01-01: Lake Nasser check mean 78.5, spread 13.4, against 76.5 and 9.4 without it).
+# Turn on once a flooded-area series that includes flooded vegetation is available.
+USE_SUDD_AREA = False
+
+
+def area_series(months):
+    """Flooded area (km2) per month for 4-5 and 6-6 from sudd_area.json, lined up with the rain months;
+    months before MODIS (2000) or after its last month use that zone's mean of the same month."""
+    p = os.path.join(B, "sudd_area.json")
+    if not USE_SUDD_AREA or not os.path.exists(p):
+        return None
+    S = json.load(open(p))
+    out = {}
+    for z in ("4-5", "6-6"):
+        d = dict(zip(S["months"], S["zones"][z]["flooded_km2"]))
+        clim = {}
+        for m, v in d.items():
+            if v is not None:
+                clim.setdefault(m[5:], []).append(v)
+        clim = {k: float(np.mean(v)) for k, v in clim.items()}
+        out[z] = np.array([d[m] if d.get(m) is not None else clim.get(m[5:], 0.0) for m in months], float)
+    return out
+
+
 def main():
     months, rz, ez, lt = load()
     n = len(months)
@@ -133,6 +159,15 @@ def main():
     routed = linres(nat, 1.5)
     f = 13.0 / (routed[cal].sum() / 30)
     mouth = routed * f
+    SA = area_series(months)
+    if SA is not None:
+        # Machar marshes and plains: loss = kM * flooded area (6-6) * (potential evaporation - rain)
+        net66 = np.clip(np.array(ez["6-6"]["pet_mm"], float) - np.nan_to_num(np.array(rz["6-6"]["rain_mm"], float)), 0, None)
+        lossM = SA["6-6"] * net66 / 1e6
+        ref = [i for i in cal if months[i] >= "2001"]
+        kM = (routed[ref].sum() - 13.0 * len(ref) / 12) / max(lossM[ref].sum(), 1e-9)
+        mouth = np.clip(routed - kM * lossM, 0.02 * routed, None)
+        out["notes"]["machar_area_k"] = round(float(kM), 3)
     out["notes"]["sobat"] = dict(x1=X1_ABAY, x2={z: round(float(v), 3) for z, v in sx2.items()}, natural_bcm=round(sann, 2), natural_target_bcm=round(tgt, 2),
                                  routing_k_months=1.5, pass_factor=round(f, 3), mouth_bcm=13.0,
                                  per_zone_model={z: round(float(zone_q(rz, ez, z, X1_ABAY, sx2[z])[cal].sum() / 30), 2) for z in SZ},
@@ -186,7 +221,7 @@ def main():
     mong = vic + local + tor
     out["notes"]["torrents"] = dict(x1=X1_ABAY, x2=round(tx2, 3), mean_bcm=round(tann, 2))
 
-    # Sudd: out_annual = a * in_annual^b on a 12-month moving inflow
+    # Sudd: out_annual = a * in_annual^b on a 12-month moving inflow (used when no flooded area is available)
     b = 0.6
     ok = ~np.isnan(mong)
     mov = np.array([np.nanmean(mong[max(0, i - 11):i + 1]) * 12 if ok[i] else np.nan for i in range(n)])   # bcm/yr
@@ -194,6 +229,20 @@ def main():
     mean_in = float(np.nanmean(mov[ref]))
     a = 0.461 * mean_in / mean_in ** b
     sudd = a * mov ** b / 12                                   # bcm a month, smooth
+    if SA is not None:
+        # Sudd with its measured flooded area: loss = kS * area(4-5) * (potential evaporation - rain); the
+        # wetland delays the rest by a linear store of 4 months (my pick). kS fitted so 2001-2020 passes 46.1%.
+        net45 = np.clip(np.array(ez["4-5"]["pet_mm"], float) - np.nan_to_num(np.array(rz["4-5"]["rain_mm"], float)), 0, None)
+        lossS = SA["4-5"] * net45 / 1e6
+        inflow = np.nan_to_num(mong)
+        ref2 = [i for i in cal if months[i] >= "2001" and ok[i]]
+        kS = (inflow[ref2].sum() * (1 - 0.461)) / max(lossS[ref2].sum(), 1e-9)
+        sudd = linres(np.clip(inflow - kS * lossS, 0.1 * inflow, None), 4.0)
+        sudd[~ok] = np.nan
+        out["notes"]["sudd_area"] = dict(k=round(float(kS), 3), flooded_mean_km2_2001_2020=round(float(SA["4-5"][ref2].mean())),
+                                         flooded_max_km2=round(float(np.nanmax(SA["4-5"]))), store_months=4.0,
+                                         outflow_mean_2001_2020_bcm=round(float(np.nanmean(sudd[ref2]) * 12), 2))
+        print("Sudd (flooded area)", out["notes"]["sudd_area"])
     beg = np.full(n, 0.29 / 12)
     malakal = sudd + beg + mouth
     out["notes"]["sudd"] = dict(b=b, a=round(a, 3), inflow_mean_1993_2020_bcm=round(mean_in, 2),

@@ -5,10 +5,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nile Rivers Monitor – River change sites (trial design)</title>
+<title>Nile Rivers Monitor – River change sites</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
 <link rel="stylesheet" href="assets/beta/shell.css?v=202612292040">
+<link rel="stylesheet" href="assets/beta/rivers_trial.css?v=202701020050">
 </head>
 <body class="nrm-full">
 <script src="tabs.js?v=202612291000" data-tab="rivers"></script>
@@ -64,7 +65,7 @@
  <button type="button" class="openbtn" id="openbtn" aria-expanded="false" aria-controls="panel"><span aria-hidden="true">⌃</span> <span id="openlbl">Show the change sites</span></button>
  <section class="panel" id="panel" aria-label="Change sites list" hidden>
   <header>
-   <h2><span class="num" id="p-n">–</span> change sites</h2><span class="hint">sorted by area · click one to fly to it</span>
+   <h2><span class="num" id="p-n">–</span> change sites</h2><span class="hint">sorted by area · full cards · “Show on map” flies to a site</span>
    <div class="pf">
     <label>Kind <select id="fKind"><option value="all">All kinds</option><option value="bare/built rise">Bare ground or built</option><option value="trees cleared, stays bare in rains">Trees cleared</option><option value="built">Built-up</option></select></label>
     <label>Area <select id="fArea"><option value="0">Any size</option><option value="1">1 ha or more</option><option value="5">5 ha or more</option><option value="10">10 ha or more</option></select></label>
@@ -73,13 +74,12 @@
   </header>
   <div class="pbody">
    <ul class="cards" id="cards"></ul>
-   <aside class="detail" id="detail"><p class="empty">Click a site in the list or on the map.</p></aside>
   </div>
  </section>
 
 </div>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="assets/mapkit.js?v=202612291000"></script>
-<script src="assets/beta/rivers.js?v=202612291000"></script>
+<script src="assets/beta/rivers_trial.js?v=202701020050"></script>
 </body>
 </html>

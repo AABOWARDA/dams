@@ -28,6 +28,9 @@ jobs:
       - name: Nile to Nasser balance
         if: always()
         run: python -u analysis/nile_cascade.py 2>&1 | tee -a data/basin/rain_log.txt
+      - name: Second version (rain models for Atbara, Dinder-Rahad; White Nile trial)
+        if: always()
+        run: python -u analysis/nile_models.py 2>&1 | tee -a data/basin/rain_log.txt && python -u analysis/nile_cascade_v2.py 2>&1 | tee -a data/basin/rain_log.txt
       - name: Excel workbook
         if: always()
         run: python -u analysis/nile_excel.py 2>&1 | tee -a data/basin/rain_log.txt
@@ -36,6 +39,7 @@ jobs:
         run: |
           git config user.name "rivers-monitor"; git config user.email "rivers-monitor@users.noreply.github.com"
           git add data/basin/nile_rain.json data/basin/nile_cascade.json data/basin/nile_to_nasser.xlsx data/basin/rain_log.txt
+          for f in data/basin/nile_models.json data/basin/nile_cascade_v2.json data/basin/nile_cascade_v2_wn.json; do [ -f "$f" ] && git add "$f"; done
           git commit -m "nile rain $(date -u +%F)" || exit 0
           for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           echo "push failed"; exit 1

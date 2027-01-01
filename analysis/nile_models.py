@@ -46,9 +46,20 @@ X1_ABAY = 1135.0
 def load():
     R = json.load(open(os.path.join(B, "nile_rain.json")))
     E = json.load(open(os.path.join(B, "nile_pet.json")))
-    assert R["months"] == E["months"], "rain and evaporation months differ"
     rz = {z["id"]: z for z in R["zones"]}
-    ez = {z["id"]: z for z in E["zones"]}
+    ei = {m: i for i, m in enumerate(E["months"])}
+    ez = {}
+    for z in E["zones"]:   # line evaporation up with the rain months; months it lacks use its mean of the same month
+        clim = {}
+        for m, v in zip(E["months"], z["pet_mm"]):
+            if v is not None:
+                clim.setdefault(m[5:], []).append(v)
+        clim = {k: sum(v) / len(v) for k, v in clim.items()}
+        pet = []
+        for m in R["months"]:
+            v = z["pet_mm"][ei[m]] if m in ei else None
+            pet.append(clim.get(m[5:]) if v is None else v)
+        ez[z["id"]] = dict(z, pet_mm=pet)
     G = json.load(open(os.path.join(ROOT, "data", "endisi", "map", "nile_subbasins.geojson")))
     lt = {}
     for f in G["features"]:
@@ -67,7 +78,7 @@ def zone_q(rz, ez, zid, x1, x2):
 
 def fit_x2(rz, ez, zones, target, idx, x1=X1_ABAY):
     best = None
-    for x2 in np.linspace(0.2, 1.6, 141):
+    for x2 in np.linspace(0.1, 2.5, 241):
         q = sum(zone_q(rz, ez, z, x1, x2) for z in zones)
         ann = q[idx].sum() / (len(idx) / 12)
         if best is None or abs(ann - target) < best[0]:
@@ -116,14 +127,15 @@ def main():
     # ---- Sobat
     SZ = ["6-1", "6-2", "6-3", "6-4", "6-7"]
     tgt = sum(lt[z] for z in SZ)
-    sx2, sann = fit_x2(rz, ez, SZ, tgt, cal)
-    nat = sum(zone_q(rz, ez, z, X1_ABAY, sx2) for z in SZ)
+    sx2 = {z: fit_x2(rz, ez, [z], lt[z], cal)[0] for z in SZ}      # one X2 per sub-basin, fitted to its own long-term flow
+    nat = sum(zone_q(rz, ez, z, X1_ABAY, sx2[z]) for z in SZ)
+    sann = float(nat[cal].sum() / 30)
     routed = linres(nat, 1.5)
     f = 13.0 / (routed[cal].sum() / 30)
     mouth = routed * f
-    out["notes"]["sobat"] = dict(x1=X1_ABAY, x2=round(sx2, 3), natural_bcm=round(sann, 2), natural_target_bcm=round(tgt, 2),
+    out["notes"]["sobat"] = dict(x1=X1_ABAY, x2={z: round(float(v), 3) for z, v in sx2.items()}, natural_bcm=round(sann, 2), natural_target_bcm=round(tgt, 2),
                                  routing_k_months=1.5, pass_factor=round(f, 3), mouth_bcm=13.0,
-                                 per_zone_model={z: round(float(zone_q(rz, ez, z, X1_ABAY, sx2)[cal].sum() / 30), 2) for z in SZ},
+                                 per_zone_model={z: round(float(zone_q(rz, ez, z, X1_ABAY, sx2[z])[cal].sum() / 30), 2) for z in SZ},
                                  per_zone_file={z: lt[z] for z in SZ})
     out["series"]["sobat_natural"] = nat
     out["series"]["sobat_mouth"] = mouth

@@ -101,14 +101,16 @@ def linres(q, k):
 # Off: the MODIS open-water area (sudd_area.json) misses flooded papyrus and grass, so it is a few
 # thousand km2 where the Sudd floods tens of thousands, and its jumps make the balance worse
 # (tested 2027-01-01: Lake Nasser check mean 78.5, spread 13.4, against 76.5 and 9.4 without it).
+# Sentinel-1 radar area (sudd_area_s1.json, sees flooded vegetation) tested 2027-01-02: mean 79.7, spread 11.0: also worse.
 # Turn on once a flooded-area series that includes flooded vegetation is available.
 USE_SUDD_AREA = False
+CAL_FROM = "2015"      # first year of the Sentinel-1 flooded area; k is fitted on CAL_FROM-2020
 
 
 def area_series(months):
     """Flooded area (km2) per month for 4-5 and 6-6 from sudd_area.json, lined up with the rain months;
     months before MODIS (2000) or after its last month use that zone's mean of the same month."""
-    p = os.path.join(B, "sudd_area.json")
+    p = os.path.join(B, "sudd_area_s1.json")          # Sentinel-1 radar (2015 on); the MODIS file is not used
     if not USE_SUDD_AREA or not os.path.exists(p):
         return None
     S = json.load(open(p))
@@ -164,7 +166,7 @@ def main():
         # Machar marshes and plains: loss = kM * flooded area (6-6) * (potential evaporation - rain)
         net66 = np.clip(np.array(ez["6-6"]["pet_mm"], float) - np.nan_to_num(np.array(rz["6-6"]["rain_mm"], float)), 0, None)
         lossM = SA["6-6"] * net66 / 1e6
-        ref = [i for i in cal if months[i] >= "2001"]
+        ref = [i for i in cal if months[i] >= CAL_FROM]
         kM = (routed[ref].sum() - 13.0 * len(ref) / 12) / max(lossM[ref].sum(), 1e-9)
         mouth = np.clip(routed - kM * lossM, 0.02 * routed, None)
         out["notes"]["machar_area_k"] = round(float(kM), 3)
@@ -231,17 +233,17 @@ def main():
     sudd = a * mov ** b / 12                                   # bcm a month, smooth
     if SA is not None:
         # Sudd with its measured flooded area: loss = kS * area(4-5) * (potential evaporation - rain); the
-        # wetland delays the rest by a linear store of 4 months (my pick). kS fitted so 2001-2020 passes 46.1%.
+        # wetland delays the rest by a linear store of 4 months (my pick). kS fitted so CAL_FROM-2020 passes 46.1%.
         net45 = np.clip(np.array(ez["4-5"]["pet_mm"], float) - np.nan_to_num(np.array(rz["4-5"]["rain_mm"], float)), 0, None)
         lossS = SA["4-5"] * net45 / 1e6
         inflow = np.nan_to_num(mong)
-        ref2 = [i for i in cal if months[i] >= "2001" and ok[i]]
+        ref2 = [i for i in cal if months[i] >= CAL_FROM and ok[i]]
         kS = (inflow[ref2].sum() * (1 - 0.461)) / max(lossS[ref2].sum(), 1e-9)
         sudd = linres(np.clip(inflow - kS * lossS, 0.1 * inflow, None), 4.0)
         sudd[~ok] = np.nan
-        out["notes"]["sudd_area"] = dict(k=round(float(kS), 3), flooded_mean_km2_2001_2020=round(float(SA["4-5"][ref2].mean())),
+        out["notes"]["sudd_area"] = dict(k=round(float(kS), 3), flooded_mean_km2_cal=round(float(SA["4-5"][ref2].mean())),
                                          flooded_max_km2=round(float(np.nanmax(SA["4-5"]))), store_months=4.0,
-                                         outflow_mean_2001_2020_bcm=round(float(np.nanmean(sudd[ref2]) * 12), 2))
+                                         outflow_mean_cal_bcm=round(float(np.nanmean(sudd[ref2]) * 12), 2))
         print("Sudd (flooded area)", out["notes"]["sudd_area"])
     beg = np.full(n, 0.29 / 12)
     malakal = sudd + beg + mouth

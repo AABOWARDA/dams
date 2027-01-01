@@ -59,9 +59,7 @@ function layers(){
   LAY.sites=L_.layerGroup().addTo(MAP);
   LAY.rivers=L_.layerGroup().addTo(MAP);LAY.sub=L_.layerGroup().addTo(MAP);LAY.eth=L_.layerGroup().addTo(MAP);
   LAY.branches=L_.layerGroup();LAY.tiles=L_.layerGroup();
-  get('map/nile_subbasins.geojson').then(g=>subLayer=L_.geoJSON(g,{pane:'sub',style:subStyle,
-    onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`<div dir="rtl" style="text-align:right"><b>${esc(p.name)}</b><br>${esc(p.major)}</div>`,{sticky:true});
-      l.on('mouseover',()=>{if(TOOLON()){l.closeTooltip();return}l.setStyle({fillOpacity:.34})});l.on('mouseout',()=>l.setStyle(subStyle(f)))}}).addTo(LAY.sub)).catch(()=>{});
+  get('map/nile_subbasins.geojson').then(g=>subLayer=L_.geoJSON(g,{pane:'sub',style:subStyle,interactive:false})   /* no hover label on the sub-basins (trial) */.addTo(LAY.sub)).catch(()=>{});
   get('map/nile_rivers.geojson').then(g=>{rivLayer=L_.geoJSON(g,{pane:'riv',interactive:false}).addTo(LAY.rivers);restyle()}).catch(()=>{});
   get('map/ethiopia.geojson').then(g=>{ethLayer=L_.geoJSON(g,{pane:'riv',interactive:false,style:()=>({color:ethC(),weight:2,opacity:.85,fill:false})}).addTo(LAY.eth)}).catch(()=>{});
   document.querySelectorAll('[data-lay]').forEach(c=>c.onchange=()=>toggle(c.dataset.lay,c.checked));

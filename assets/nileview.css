@@ -79,3 +79,20 @@
 .nl-xl:hover{background:#185c37}
 .nl-xl:focus-visible{outline:2px solid var(--series-1);outline-offset:2px}
 @media (max-width:900px){.nl-xl{margin:0 6px;padding:6px 9px}}
+/* layers panel */
+.nl-layers{max-width:270px}
+.nl-lh{font-size:12px;color:var(--text-primary);margin-bottom:2px}
+.nl-lay{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-primary);cursor:pointer;line-height:1.3}
+.nl-lay input{width:15px;height:15px;margin:0;flex:none}
+.nl-lay i{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
+.nl-scale{display:flex;gap:0;margin:2px 0 0 22px}
+.nl-scale span{font-size:9.5px;padding:1px 3px;color:#222;flex:1;text-align:center}
+.nl-tipnote{font-size:10.5px;margin-top:2px}
+body.fm-popen .fm-tr .fm-legend.nl-layers{display:grid}
+.fm-sheet header .nl-xl{margin:0 8px 0 auto;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.nl-xl[disabled]{opacity:.6;cursor:wait}
+.nl-inhead{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.leaflet-interactive{cursor:pointer}
+.nl-lh{border:0;background:none;padding:0;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.nl-layers.nl-closed>*:not(.nl-lh){display:none}
+@media (max-width:900px){.fm-tr.nl-trtop{display:grid!important;right:8px;top:104px!important}.nl-layers{max-width:230px}}

@@ -5,8 +5,10 @@
   const PCONF = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
   const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  const V = "202612301740";
-  const G = { map: null, layer: null, kit: null, D: null, rivers: null, F: null, M: null, play: null, SB: null, NR: null };
+  const V = "202701012000";
+  const G = { map: null, layer: null, kit: null, D: null, rivers: null, F: null, M: null, play: null, SB: null, NR: null, sel: { kind: "nasser" }, view: null };
+  // map layers people can switch off
+  const VIS = { rain: true, sub: true, eth: true, reach: true, pts: true, dams: true, ethpts: true, nasser: true };
   const LBL = { tana: "top", karadobi: "right", beko: "top", mandaya: "bottom", fincha: "right", arjo: "right" };
   const $ = (id) => document.getElementById(id);
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -165,8 +167,8 @@
     const qmax = Math.max(rivQ, ...Object.values(D.reachQ));
     const W = (q) => 1 + 9 * Math.sqrt(Math.max(q, 0) / qmax);
     $("nlMap").classList.toggle("nl-map-plain", !img);
-    const shade = $("nlRain").checked, SB = G.SB, NR = G.NR;
-    if (SB) {
+    const shade = VIS.rain, SB = G.SB, NR = G.NR;
+    if (SB && (VIS.sub || VIS.rain)) {
       const mo = +m.slice(5) - 1, ni = NR && NR.idx[m] != null ? NR.idx[m] : null;
       SB.features.forEach((f) => {
         const p = f.properties, z = NR && NR.z[p.id];
@@ -174,11 +176,8 @@
         const low = nv == null || nv < 10, pct = v != null && !low ? (100 * v) / nv : null;
         const fill = pct != null ? anomColor(pct) : p.color || "#9bb";
         const fo = !shade ? 0 : pct != null ? 0.42 : v == null ? 0.18 : 0;
-        const tip = `<b>${esc(p.name)}</b>${p.en ? `<br>${esc(p.en)}` : ""}<br><span class="note">${esc(p.major)} · ${esc(p.area)}</span>` +
-          (v != null ? `<br>Rain in ${lab(m)}: <b>${Math.round(v)} mm</b>${nv != null ? ` · normal ${Math.round(nv)} mm` : ""}${pct != null ? ` (${Math.round(pct)}%)` : low ? " (dry month)" : ""}` : `<br>Monthly rain: not yet available for ${lab(m)}`) +
-          `<br>Long-term rain: ${esc(p.rainYear)}<br>Natural outflow: ${esc(p.outflow)}<br>Contribution at Aswan: ${esc(p.aswan)}`;
-        const lay = L.geoJSON(f, { style: { color: img ? "#ffffff" : css("--text-muted"), weight: img ? 1.1 : 0.9, opacity: img ? 0.8 : 0.9, dashArray: "4 4", fillColor: fill, fillOpacity: fo } })
-          .bindTooltip(tip, { className: "nl-tip", sticky: true }).addTo(grp);
+        const lay = L.geoJSON(f, { style: { color: img ? "#ffffff" : css("--text-muted"), weight: img ? 1.1 : 0.9, opacity: VIS.sub ? (img ? 0.8 : 0.9) : 0, dashArray: "4 4", fillColor: fill, fillOpacity: fo } })
+          .on("click", () => select({ kind: "sub", key: p.id, name: p.name.replace(/^\S+\s/, "") + (p.en ? " (" + p.en + ")" : "") })).addTo(grp);
         if (shade) {
           const bb = lay.getBounds(), pa = G.map.latLngToContainerPoint(bb.getNorthWest()), pb = G.map.latLngToContainerPoint(bb.getSouthEast());
           if (Math.abs(pb.x - pa.x) > 54 && Math.abs(pb.y - pa.y) > 34) {
@@ -189,76 +188,192 @@
         }
       });
     }
-    if (G.rivers) {
+    if (G.rivers && VIS.eth) {
       G.rivers.lines.slice().sort((a, b) => a.q - b.q).forEach((l) => {
         L.polyline(l.c.map((c) => [c[1], c[0]]), { color: rc, weight: W(l.q), opacity: 0.9, lineCap: "round", interactive: l.q > 60 })
           .bindTooltip(`Ethiopia · mean flow ${Math.round(l.q).toLocaleString("en")} m³/s`, { className: "nl-tip", sticky: true }).addTo(grp);
       });
     }
-    Object.keys(REACH).forEach((k) => {
+    if (VIS.reach) Object.keys(REACH).forEach((k) => {
       const ln = D.lines[k]; if (!ln || ln.length < 2) return;
       const v = REACH[k][1](r), mo = +m.slice(5) - 1, mv = D.ptMean(REACH[k][1], mo);
       L.polyline(ln, { color: k === "wn" ? (img ? "#d6ecff" : WN) : k === "atb" ? (img ? "#ffd38a" : ATB) : rc, weight: W(D.reachQ[k]), opacity: 0.95, lineCap: "round", lineJoin: "round" })
         .bindTooltip(`<b>${esc(REACH[k][0])}</b><br>${lab(m)}: ${f2(v)} bcm (${Math.round(cms(v, m)).toLocaleString("en")} m³/s)<br>Same month, mean 2017–2026: ${f2(mv)} bcm<br>Width = mean flow 2017–2026, ${Math.round(D.reachQ[k]).toLocaleString("en")} m³/s`, { className: "nl-tip", sticky: true }).addTo(grp);
     });
     // dams and flow points in Ethiopia (natural flow from the rain model)
-    if (G.M) G.M.nodes.forEach((x) => {
+    if (G.M && VIS.ethpts) G.M.nodes.forEach((x) => {
       if (x.key === "gerd" || x.idx[m] == null) return;
       const prop = x.kind === "proposed", v = x.flow_bcm[x.idx[m]], dir = LBL[x.key] || "right";
       L.circleMarker([x.lat, x.lon], { radius: 6, weight: 2, color: prop ? "#f59e42" : "#fff", dashArray: prop ? "4 3" : null, fillColor: prop ? "transparent" : x.kind === "lake" ? "#4cc3e6" : css("--series-1"), fillOpacity: prop ? 0 : 0.9 })
-        .bindTooltip(`<b>${esc(x.name)}</b>${prop ? " (proposed)" : ""}<br>${f2(v)} bcm natural`, { className: "nl-tip nl-lbl", permanent: G.map.getZoom() >= 7, direction: dir, offset: { top: [0, -8], bottom: [0, 8], left: [-8, 0], right: [8, 0] }[dir] }).addTo(grp);
+        .bindTooltip(`<b>${esc(x.name)}</b>${prop ? " (proposed)" : ""}<br>${f2(v)} bcm natural`, { className: "nl-tip nl-lbl", permanent: G.map.getZoom() >= 7, direction: dir, offset: { top: [0, -8], bottom: [0, 8], left: [-8, 0], right: [8, 0] }[dir] })
+        .on("click", () => select({ kind: "eth", key: x.key, name: x.name + (prop ? " (proposed site)" : "") })).addTo(grp);
     });
-    Object.entries(D.dams).forEach(([k, d]) => {
+    if (VIS.dams) Object.entries(D.dams).forEach(([k, d]) => {
       const vol = r.vol[k], ds = r.dS[k];
       L.circleMarker([d.lat, d.lon], { radius: 6, weight: 2, color: "#fff", fillColor: "#0f766e", fillOpacity: 0.95 })
-        .bindTooltip(`<b>${esc(d.name)}</b> (${esc(d.river)}, ${esc(d.built)})<br>${D.dams[k].abs_ok && vol != null ? "Stored " + f2(vol) + " bcm · " : ""}change in ${lab(m)} ${sg(ds)} bcm<br>Evaporation ${f2(r.evap[k])} bcm (estimate)`, { className: "nl-tip" }).addTo(grp);
+        .bindTooltip(`<b>${esc(d.name)}</b> (${esc(d.river)}, ${esc(d.built)})<br>${D.dams[k].abs_ok && vol != null ? "Stored " + f2(vol) + " bcm · " : ""}change in ${lab(m)} ${sg(ds)} bcm<br>Evaporation ${f2(r.evap[k])} bcm (estimate)`, { className: "nl-tip" })
+        .on("click", () => select({ kind: "dam", key: k, name: d.name })).addTo(grp);
     });
     // flow points with their numbers
     const show = { gerd: ["bottom", r.border, r.month >= "2020-08" ? "released" : "natural"], khartoum_bn: ["right", r.khartoum_bn, "Blue Nile"], mogren: ["left", r.white_nile, "White Nile"], atbara_mouth: ["right", r.atbara_mouth, "Atbara"], merowe: ["right", r.merowe_in, "into Merowe"], dongola: ["left", r.dongola, "into Lake Nasser"] };
     const OFF = { top: [0, -9], bottom: [0, 9], left: [-9, 0], right: [9, 0] };
-    D.nodes.forEach((x) => {
+    if (VIS.pts) D.nodes.forEach((x) => {
       if (D.dams[x.key] && !show[x.key]) return;
       const s = show[x.key], main = x.key === "dongola";
       const mk = L.circleMarker([x.lat, x.lon], { radius: main ? 9 : x.key === "gerd" ? 8 : 6, weight: 2, color: "#fff", fillColor: main ? css("--series-2") : css("--series-1"), fillOpacity: 0.95 });
       if (s) mk.bindTooltip(`<b>${esc(x.key === "gerd" ? "GERD" : x.key === "dongola" ? "Lake Nasser inflow" : x.key === "merowe" ? "Merowe" : x.name.split(" (")[0])}</b><br>${f1(s[1])} bcm ${esc(s[2])}`, { className: "nl-tip nl-lbl", permanent: true, direction: s[0], offset: OFF[s[0]] });
       else mk.bindTooltip(`<b>${esc(x.name)}</b>`, { className: "nl-tip" });
+      mk.on("click", () => select(x.key === "gerd" ? { kind: "gerd", key: "gerd", name: "GERD" } : x.key === "dongola" ? { kind: "nasser" } : { kind: "flow", key: x.key, name: x.name }));
       mk.addTo(grp);
     });
-    if (r.nasser_bcm != null) {
+    if (r.nasser_bcm != null && VIS.nasser) {
       L.circleMarker([22.44, 31.77], { radius: 8, weight: 2.5, color: css("--series-2"), fillColor: "#ffffff", fillOpacity: 0.85 })
-        .bindTooltip(`<b>Lake Nasser</b><br>${f1(r.nasser_bcm)} bcm stored`, { className: "nl-tip nl-lbl", permanent: true, direction: "right", offset: [9, 0] }).addTo(grp);
+        .bindTooltip(`<b>Lake Nasser</b><br>${f1(r.nasser_bcm)} bcm stored`, { className: "nl-tip nl-lbl", permanent: true, direction: "right", offset: [9, 0] })
+        .on("click", () => select({ kind: "lake", key: "nasser", name: "Lake Nasser storage" })).addTo(grp);
     }
     G.layer = grp.addTo(G.map);
-    $("nlLeg").innerHTML = (shade ? [["< 50%", "#b35806"], ["50–75", "#f1a340"], ["75–90", "#fee0b6"], ["90–110", "#d8daeb"], ["110–125", "#998ec3"], ["> 125%", "#542788"]]
-      .map((c) => `<span><i style="background:${c[1]};border-radius:2px"></i>Rain ${c[0]} of normal</span>`).join("") : "") +
-      `<span><i style="border:1.5px dashed #8a97a6;background:transparent;border-radius:2px"></i>Nile sub-basin (57)${G.NR ? "" : " · monthly rain coming"}</span>` +
-      `<span><i style="border:2px dashed #f59e42;background:transparent"></i>Proposed dam</span>` +
-      `<span><i style="background:${rc};height:6px;width:20px;border-radius:2px"></i>River: width = mean flow</span>` +
-      `<span><i style="background:${WN};height:5px;width:20px;border-radius:2px"></i>White Nile</span>` +
-      `<span><i style="background:${ATB};height:5px;width:20px;border-radius:2px"></i>Atbara</span>` +
-      `<span><i style="background:${css("--series-1")}"></i>Flow point (bcm this month)</span>` +
-      `<span><i style="background:#0f766e"></i>Dam in Sudan or on the Tekeze</span>` +
-      `<span><i style="background:${css("--series-2")}"></i>Inflow to Lake Nasser</span>`;
+    layersPanel(rc);
+  }
+
+  function layersPanel(rc) {
+    const sw = (st) => `<i style="${st}"></i>`;
+    const rows = [
+      ["rain", "Rain vs normal (shading + mm)", sw("background:linear-gradient(90deg,#b35806,#fee0b6,#d8daeb,#542788);border-radius:2px;width:20px;height:9px")],
+      ["sub", "Sub-basin outlines (57)", sw("border:1.5px dashed #8a97a6;background:transparent;border-radius:2px")],
+      ["eth", "Rivers in Ethiopia (width = mean flow)", sw(`background:${rc};height:5px;width:20px;border-radius:2px`)],
+      ["reach", "Nile in Sudan: Blue, White, Atbara, Main", sw(`background:linear-gradient(90deg,${rc},${WN},${ATB});height:5px;width:20px;border-radius:2px`)],
+      ["pts", "Flow points and their numbers", sw(`background:${css("--series-1")}`)],
+      ["dams", "Dams in Sudan and on the Tekeze", sw("background:#0f766e")],
+      ["ethpts", "Dams and sites in Ethiopia", sw("border:2px dashed #f59e42;background:transparent")],
+      ["nasser", "Lake Nasser", sw(`border:2.5px solid ${css("--series-2")};background:#fff`)]
+    ];
+    const el = $("nlLayers");
+    if (G.layOpen == null) G.layOpen = window.innerWidth > 900;
+    el.classList.toggle("nl-closed", !G.layOpen);
+    el.innerHTML = `<button type="button" class="nl-lh" aria-expanded="${G.layOpen}">Layers ${G.layOpen ? "▴" : "▾"}</button>` + rows.map(([k, t, i]) =>
+      `<label class="nl-lay"><input type="checkbox" data-k="${k}"${VIS[k] ? " checked" : ""}>${i}<span>${esc(t)}</span></label>`).join("") +
+      (VIS.rain ? `<div class="nl-scale">${[["<50", "#b35806"], ["75", "#f1a340"], ["90", "#fee0b6"], ["110", "#d8daeb"], ["125", "#998ec3"], [">125%", "#542788"]].map((c) => `<span style="background:${c[1]}">${c[0]}</span>`).join("")}</div>` : "") +
+      `<div class="note nl-tipnote">Click a dam, a point or a sub-basin to see its numbers below.</div>`;
+    el.querySelector(".nl-lh").onclick = () => { G.layOpen = !G.layOpen; layersPanel(rc); };
+    el.querySelectorAll("input[data-k]").forEach((cb) => (cb.onchange = () => { VIS[cb.dataset.k] = cb.checked; drawMap(G.D); }));
   }
 
   // ---------- charts and tables ----------
+  const FLOW = { border: "border", dr: "dinder_rahad", khartoum_bn: "khartoum_bn", mogren: "white_nile", tamaniat: "tamaniat", atbara_mouth: "atbara_mouth", merowe: "merowe_in", dongola: "dongola" };
+  function select(sel) {
+    G.sel = sel;
+    $("tab-in").textContent = sel.kind === "nasser" ? "Inflow to Lake Nasser" : sel.name;
+    if (window.NRM_OPEN) NRM_OPEN("in");
+    inChart(G.D);
+  }
+
   function inChart(D) {
-    const X = D.months.map((m) => m + "-15");
-    const tr = [
-      { x: X, y: D.R.map((r) => r.khartoum_bn), type: "bar", name: "Blue Nile at Khartoum", marker: { color: css("--series-1") }, hovertemplate: "%{y:.2f}" },
-      { x: X, y: D.R.map((r) => r.white_nile), type: "bar", name: "White Nile", marker: { color: WN }, hovertemplate: "%{y:.2f}" },
-      { x: X, y: D.R.map((r) => r.atbara_mouth), type: "bar", name: "Atbara", marker: { color: ATB }, hovertemplate: "%{y:.2f}" },
-      { x: X, y: D.months.map((m) => D.normIn[+m.slice(5) - 1]), type: "scatter", mode: "lines", name: "Normal inflow to Lake Nasser", line: { color: css("--band-line"), width: 1.8, dash: "dot" }, hovertemplate: "%{y:.2f}" },
-      { x: X, y: D.R.map((r) => r.dongola), type: "scatter", mode: "lines", name: "Inflow to Lake Nasser", line: { color: css("--series-2"), width: 2.6 }, hovertemplate: "%{y:.2f}" }
-    ];
-    Plotly.react("nlIn", tr, layout({ barmode: "stack", bargap: 0.15, yaxis: { title: { text: "bcm per month" }, gridcolor: css("--grid"), zeroline: false } }), PCONF);
-    $("nlInLeg").innerHTML = [["Blue Nile at Khartoum", css("--series-1"), "band"], ["White Nile at Khartoum", WN, "band"], ["Atbara at its mouth", ATB, "band"], ["Inflow to Lake Nasser", css("--series-2"), ""], ["Normal inflow (average year before GERD, today's withdrawals)", css("--band-line"), ""]]
-      .map((l) => `<span><i class="sw ${l[2]}" style="background:${l[1]}"></i>${esc(l[0])}</span>`).join("");
+    const X = D.months.map((m) => m + "-15"), sel = G.sel, moOf = (m) => +m.slice(5) - 1;
     const i = +$("nlMonth").value, r = D.R[i];
-    const a = Math.max(0, i - 11), s = win(D, a, i, (x) => x.dongola), n = normWin(D, a, i);
-    const hb = win(D, a, i, (x) => sum(Object.values(x.dS)) + x.gerd_dS);
-    $("nlInSay").innerHTML = `${lab(D.months[a])} to ${lab(r.month)}: about <b>${f1(s)} bcm</b> reached Lake Nasser, against <b>${f1(n)} bcm</b> in a normal year (${Math.round((100 * s) / n)}%). ` +
-      (hb >= 0 ? `In the same 12 months GERD and the dams in Sudan and on the Tekeze held back a net ${f1(hb)} bcm. ` : `In the same 12 months GERD and the dams in Sudan and on the Tekeze let out a net ${f1(-hb)} bcm from storage. `) + `The White Nile and the long-term figures behind it are estimates, so read this as a range of roughly ±10%.`;
+    let tr = [], leg = [], say = "", note = "", ytitle = "bcm per month", barmode = "stack", head = [], rows = [];
+    const line = (y, name, color, dash, w) => ({ x: X, y, type: "scatter", mode: "lines", name, line: { color, width: w || 2.2, dash: dash || "solid" }, hovertemplate: "%{y:.2f}" });
+    const bar = (y, name, color) => ({ x: X, y, type: "bar", name, marker: { color }, hovertemplate: "%{y:.2f}" });
+    $("nlBack").hidden = sel.kind === "nasser";
+    if (sel.kind === "nasser") {
+      note = "Monthly, billion m³ (bcm). Bars: what reaches the main Nile below Khartoum and from the Atbara. Line: what reaches Lake Nasser after Merowe, evaporation, Sudan's withdrawals and channel losses.";
+      tr = [bar(D.R.map((x) => x.khartoum_bn), "Blue Nile at Khartoum", css("--series-1")), bar(D.R.map((x) => x.white_nile), "White Nile", WN), bar(D.R.map((x) => x.atbara_mouth), "Atbara", ATB),
+        line(D.months.map((m) => D.normIn[moOf(m)]), "Normal inflow to Lake Nasser", css("--band-line"), "dot", 1.8), line(D.R.map((x) => x.dongola), "Inflow to Lake Nasser", css("--series-2"), "solid", 2.6)];
+      leg = [["Blue Nile at Khartoum", css("--series-1"), "band"], ["White Nile at Khartoum", WN, "band"], ["Atbara at its mouth", ATB, "band"], ["Inflow to Lake Nasser", css("--series-2"), ""], ["Normal inflow (average year before GERD, today's withdrawals)", css("--band-line"), ""]];
+      const a = Math.max(0, i - 11), s1 = win(D, a, i, (x) => x.dongola), n = normWin(D, a, i);
+      const hb = win(D, a, i, (x) => sum(Object.values(x.dS)) + x.gerd_dS);
+      say = `${lab(D.months[a])} to ${lab(r.month)}: about <b>${f1(s1)} bcm</b> reached Lake Nasser, against <b>${f1(n)} bcm</b> in a normal year (${Math.round((100 * s1) / n)}%). ` +
+        (hb >= 0 ? `In the same 12 months GERD and the dams in Sudan and on the Tekeze held back a net ${f1(hb)} bcm. ` : `In the same 12 months GERD and the dams in Sudan and on the Tekeze let out a net ${f1(-hb)} bcm from storage. `) + `The White Nile and the long-term figures behind it are estimates, so read this as a range of roughly ±10%.`;
+      head = ["Month", "Blue Nile at Khartoum", "White Nile at Khartoum", "Atbara at its mouth", "Inflow to Lake Nasser", "Normal inflow"];
+      rows = D.R.map((x) => [x.month, x.khartoum_bn, x.white_nile, x.atbara_mouth, x.dongola, D.normIn[moOf(x.month)]]);
+    } else if (sel.kind === "gerd") {
+      note = "GERD, monthly, bcm. Bars: water released to Sudan. Grey line: natural inflow from the rain model. Purple line: storage change (above zero = water kept in the lake).";
+      tr = [bar(D.R.map((x) => x.border), "Released", css("--series-1")), line(D.R.map((x) => x.natural_bn), "Natural inflow", css("--band-line")), line(D.R.map((x) => x.gerd_dS), "Storage change", "#8b5cf6")];
+      leg = [["Released to Sudan", css("--series-1"), "band"], ["Natural inflow (rain model)", css("--band-line"), ""], ["Storage change (+ kept, − let out)", "#8b5cf6", ""]];
+      const a = Math.max(0, i - 11);
+      say = `${lab(D.months[a])} to ${lab(r.month)}: natural inflow about <b>${f1(win(D, a, i, (x) => x.natural_bn))} bcm</b>, released <b>${f1(win(D, a, i, (x) => x.border))} bcm</b>, storage change ${sg(win(D, a, i, (x) => x.gerd_dS))} bcm, evaporation ${f1(win(D, a, i, (x) => x.gerd_evap))} bcm. Before August 2020 there was no storage, so the release equals the natural flow.`;
+      head = ["Month", "Natural inflow", "Released to Sudan", "Storage change (+ kept)", "Evaporation"];
+      rows = D.R.map((x) => [x.month, x.natural_bn, x.border, x.gerd_dS, x.gerd_evap]);
+    } else if (sel.kind === "flow") {
+      const f = FLOW[sel.key], sn = (m) => D.ptMean((x) => x[f], moOf(m));
+      note = `${sel.name}, monthly, bcm. Bars: flow each month. Dotted line: mean of the same month over 2017–2026.`;
+      tr = [bar(D.R.map((x) => x[f]), sel.name, css("--series-1")), line(D.months.map(sn), "Same month, mean 2017–2026", css("--band-line"), "dot", 1.8)];
+      leg = [[sel.name, css("--series-1"), "band"], ["Same month, mean 2017–2026", css("--band-line"), ""]];
+      const a = Math.max(0, i - 11);
+      say = `${lab(D.months[a])} to ${lab(r.month)}: about <b>${f1(win(D, a, i, (x) => x[f]))} bcm</b> passed this point. See How it is estimated for what this point is based on.`;
+      head = ["Month", sel.name + " (bcm)", "Same month, mean 2017–2026"];
+      rows = D.R.map((x) => [x.month, x[f], sn(x.month)]);
+    } else if (sel.kind === "dam") {
+      const k = sel.key, dm = D.dams[k];
+      note = `${dm.name} (${dm.river}), monthly, bcm. Bars: storage change (above zero = water kept). Line: evaporation (estimate)${dm.abs_ok ? ". Green line, right axis: water stored" : ""}.`;
+      tr = [bar(D.R.map((x) => x.dS[k]), "Storage change", "#0f766e"), line(D.R.map((x) => x.evap[k]), "Evaporation", css("--series-2"))];
+      leg = [["Storage change (+ kept, − let out)", "#0f766e", "band"], ["Evaporation (estimate)", css("--series-2"), ""]];
+      if (dm.abs_ok) { tr.push(Object.assign(line(D.R.map((x) => x.vol[k]), "Stored", "#16a34a"), { yaxis: "y2" })); leg.push(["Water stored (right axis)", "#16a34a", ""]); }
+      const a = Math.max(0, i - 11);
+      say = `${lab(D.months[a])} to ${lab(r.month)}: storage change ${sg(win(D, a, i, (x) => x.dS[k]))} bcm, evaporation ${f2(win(D, a, i, (x) => x.evap[k]))} bcm. Built ${esc(dm.built)}.` + (dm.abs_ok ? ` Stored in ${lab(r.month)}: ${f2(r.vol[k])} bcm.` : " Only the change is shown: the elevation model was made with water already in the reservoir.");
+      head = ["Month", "Storage change (+ kept)", "Evaporation"].concat(dm.abs_ok ? ["Stored (bcm)"] : []);
+      rows = D.R.map((x) => [x.month, x.dS[k], x.evap[k]].concat(dm.abs_ok ? [x.vol[k]] : []));
+    } else if (sel.kind === "eth" && G.M) {
+      const nd = G.M.nodes.find((x) => x.key === sel.key), idx = {}; G.M.months.forEach((m, j) => (idx[m] = j));
+      const cal = G.M.months.map((m, j) => (m >= "1981" && m.slice(0, 4) <= "2010" ? j : -1)).filter((j) => j >= 0);
+      const nm = Array.from({ length: 12 }, (_, mo) => { const v = cal.filter((j) => +G.M.months[j].slice(5) === mo + 1).map((j) => nd.flow_bcm[j]); return sum(v) / (v.length || 1); });
+      const v = D.months.map((m) => (idx[m] != null ? nd.flow_bcm[idx[m]] : null));
+      note = `${sel.name}, monthly natural flow from the rain model (no dams), bcm. Dotted line: model mean of the same month, 1981–2010.`;
+      tr = [bar(v, "Natural flow", css("--series-1")), line(D.months.map((m) => nm[moOf(m)]), "Normal", css("--band-line"), "dot", 1.8)];
+      leg = [["Natural flow (rain model)", css("--series-1"), "band"], ["Same month, 1981–2010 mean", css("--band-line"), ""]];
+      say = `Natural flow at this point from the rain model, the water a dam here would receive. Normal year: ${f1(sum(nm))} bcm.`;
+      head = ["Month", "Natural flow (bcm)", "Normal, same month"]; rows = D.months.map((m, j) => [m, v[j], nm[moOf(m)]]);
+    } else if (sel.kind === "sub" && G.NR && G.NR.z[sel.key]) {
+      const z = G.NR.z[sel.key], v = D.months.map((m) => (G.NR.idx[m] != null ? z.rain_mm[G.NR.idx[m]] : null));
+      note = `${sel.name}: monthly rain, mm (CHIRPS). Dotted line: the 1991–2020 mean of the same month.`;
+      ytitle = "mm per month";
+      tr = [bar(v, "Rain", css("--series-1")), line(D.months.map((m) => z.norm[moOf(m)]), "Normal", css("--band-line"), "dot", 1.8)];
+      leg = [["Rain (CHIRPS)", css("--series-1"), "band"], ["Same month, 1991–2020 mean", css("--band-line"), ""]];
+      const a = Math.max(0, i - 11), s12 = sum(v.slice(a, i + 1)), n12 = sum(D.months.slice(a, i + 1).map((m) => z.norm[moOf(m)]));
+      say = `${lab(D.months[a])} to ${lab(r.month)}: <b>${Math.round(s12)} mm</b> of rain, ${Math.round((100 * s12) / (n12 || 1))}% of normal. Sub-basin area: ${z.area_km2 ? Math.round(z.area_km2).toLocaleString("en") + " km²" : "–"}.`;
+      head = ["Month", "Rain (mm)", "Normal, same month (mm)"]; rows = D.months.map((m, j) => [m, v[j], z.norm[moOf(m)]]);
+    } else if (sel.kind === "lake") {
+      note = "Lake Nasser storage, bcm, monthly mean from satellite water level (DAHITI).";
+      ytitle = "bcm stored";
+      tr = [line(D.R.map((x) => x.nasser_bcm), "Lake Nasser storage", css("--series-2"), "solid", 2.6)];
+      leg = [["Lake Nasser storage", css("--series-2"), ""]];
+      say = `Stored in ${lab(r.month)}: <b>${f1(r.nasser_bcm)} bcm</b>.`;
+      head = ["Month", "Lake Nasser storage (bcm)", "Level (m)"]; rows = D.R.map((x) => [x.month, x.nasser_bcm, x.nasser_wl]);
+      barmode = "overlay";
+    }
+    const lay = layout({ barmode, bargap: 0.15, yaxis: { title: { text: ytitle }, gridcolor: css("--grid"), zeroline: true, zerolinecolor: css("--axis") } });
+    if (tr.some((t) => t.yaxis === "y2")) lay.yaxis2 = { title: { text: "bcm stored" }, overlaying: "y", side: "right", showgrid: false };
+    Plotly.react("nlIn", tr, lay, PCONF);
+    $("nlInNote").textContent = note;
+    $("nlInLeg").innerHTML = leg.map((l) => `<span><i class="sw ${l[2]}" style="background:${l[1]}"></i>${esc(l[0])}</span>`).join("");
+    $("nlInSay").innerHTML = say;
+    G.view = { name: sel.kind === "nasser" ? "Inflow to Lake Nasser" : sel.name, head, rows };
+  }
+
+  // ---------- Excel: what the open panel shows ----------
+  function loadXLSX() {
+    if (window.XLSX) return Promise.resolve();
+    return new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "assets/vendor/xlsx/xlsx.full.min.js?v=0.18.5"; sc.onload = ok; sc.onerror = () => no(new Error("Excel writer did not load")); document.head.appendChild(sc); });
+  }
+  function exportView() {
+    const D = G.D, pane = [...document.querySelectorAll("#fmSheet [role=tabpanel]")].find((p) => !p.hidden);
+    if (!pane) return;
+    const btn = $("nlXl"); btn.disabled = true;
+    loadXLSX().then(() => {
+      const wb = XLSX.utils.book_new(), add = (name, aoa) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), name.replace(/[\\\/?*\[\]:]/g, " ").slice(0, 31));
+      const tab = (t) => [...t.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => { const x = c.textContent.replace(/\s+/g, " ").trim(), n = Number(x.replace(/[−–]/g, "-").replace(/,/g, "")); return x !== "" && !isNaN(n) && /^[−–+\-]?[\d.,]+$/.test(x) ? n : x; }));
+      const m = D.months[+$("nlMonth").value];
+      let fname = "nile_to_nasser";
+      if (pane.id === "pane-in" && G.view) { add(G.view.name, [G.view.head].concat(G.view.rows)); fname += "_" + G.view.name; }
+      else {
+        pane.querySelectorAll("table").forEach((t, k) => add((pane.id === "pane-meth" ? (k ? "Check by water year" : "Basis of each part") : ($("tab-" + pane.id.slice(5)) || {}).textContent || "Table") + (k && pane.id !== "pane-meth" ? " " + (k + 1) : ""), tab(t)));
+        if (pane.id === "pane-dams") add("Lake Nasser storage", [["Month", "Storage (bcm)", "Level (m)"]].concat(D.R.map((x) => [x.month, x.nasser_bcm, x.nasser_wl])));
+        if (pane.id === "pane-cum") { let a = +$("cFrom").value, b = +$("cTo").value; if (a > b) [a, b] = [b, a]; let c1 = 0, c2 = 0, c3 = 0;
+          add("Added up", [["Month", "Reached Lake Nasser, added up", "Normal, added up", "No dams and no withdrawals, added up"]].concat(D.R.slice(a, b + 1).map((x) => [x.month, +(c1 += x.dongola).toFixed(3), +(c2 += D.normIn[+x.month.slice(5) - 1]).toFixed(3), +(c3 += x.natural_total).toFixed(3)]))); fname += "_" + D.months[a] + "_to_" + D.months[b]; }
+        fname += "_" + (($("tab-" + pane.id.slice(5)) || {}).textContent || "table");
+      }
+      add("About", [["Nile to Lake Nasser (beta), Nile Rivers Monitor"], ["Month selected: " + m], ["Units: billion m³ (bcm) unless a column says otherwise"], ["Satellite-based estimates for monitoring, not official figures."], ["Full data of the tab: data/basin/nile_to_nasser.xlsx"]]);
+      XLSX.writeFile(wb, fname.replace(/[^\w\-]+/g, "_").replace(/_+/g, "_") + ".xlsx");
+    }).catch((e) => alert(e.message)).finally(() => (btn.disabled = false));
   }
 
   function ptsTable(D) {
@@ -404,6 +519,7 @@
     stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); cumul(D);
   }
   window.renderAll = renderAll;
+  window._nlSelect = (s) => select(s);
 
   const opt = (u) => fetch(u + "?v=" + V).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   Promise.all([fetch("data/basin/nile_cascade.json?v=" + V).then((r) => { if (!r.ok) throw new Error("nile_cascade.json " + r.status); return r.json(); }), opt("data/basin/abay_rivers.json"), opt("data/basin/abay_forcing.json"), opt("data/basin/abay_flow.json"), opt("data/endisi/map/nile_subbasins.geojson"), opt("data/basin/nile_rain.json")])
@@ -411,9 +527,9 @@
       G.rivers = Rv; G.F = F; G.M = M; G.SB = SB; G.NR = NR; prepRain(F, M); prepSub(SB, NR);
       prep(D); G.D = D;
       timeline(D);
-      $("nlRain").onchange = () => drawMap(D);
+      $("nlXl").onclick = exportView;
+      $("nlBack").onclick = () => select({ kind: "nasser" });
       $("nlUpd").textContent = "Data to " + lab(D.months[D.n - 1]) + " · built " + D.generated;
-      $("nlXl").href = "data/basin/nile_to_nasser.xlsx?v=" + D.generated;
       stats(D); drawMap(D); inChart(D); ptsTable(D); damsTable(D); cumSetup(D); methods(D);
       document.querySelectorAll('#fmSheet [role=tab]').forEach((b) => b.addEventListener("click", () => setTimeout(() => {
         ["nlIn", "cChart", "nlNasser"].forEach((id) => { const e = $(id); if (e && e.offsetParent && window.Plotly) Plotly.Plots.resize(e); });

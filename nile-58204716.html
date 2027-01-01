@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/fullmap.css?v=202612292110">
-<link rel="stylesheet" href="assets/nileview.css?v=202612301740">
+<link rel="stylesheet" href="assets/nileview.css?v=202701012000">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="assets/mapkit.css?v=202612291000">
 <script src="assets/mapkit.js?v=202612291000"></script>
@@ -124,8 +124,6 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
   <div class="nl-strip">
    <div class="nl-name"><b>Nile to Lake Nasser</b><small>Beta · partly estimated</small></div>
    <div class="nl-stats" id="nlStats" aria-live="polite"></div>
-   <a class="nl-xl" id="nlXl" href="data/basin/nile_to_nasser.xlsx" download="nile_to_nasser.xlsx" title="Download all the data of this tab as an Excel workbook">
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Excel</a>
   </div>
   <div class="nl-time" role="group" aria-label="Timeline">
    <button type="button" class="nl-tbtn" id="nlPrev" aria-label="Previous month">‹</button>
@@ -140,10 +138,7 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
   </div>
  </div>
  <div class="fm-ov fm-tr nl-trtop">
-  <div class="fm-card fm-legend">
-   <label class="nl-chk"><input type="checkbox" id="nlRain" checked> Rain on the sub-basins</label>
-   <div id="nlLeg" aria-label="Legend"></div>
-  </div>
+  <div class="fm-card fm-legend nl-layers" id="nlLayers" role="group" aria-label="Map layers"></div>
  </div>
  <button type="button" class="fm-open" id="fmOpen" aria-expanded="false" aria-controls="fmSheet">⌃ Show charts and tables</button>
  <section class="fm-sheet" id="fmSheet" aria-label="Charts and tables" hidden>
@@ -155,11 +150,12 @@ footer{margin-top:18px;font-size:12px;color:var(--text-muted)}
     <button type="button" role="tab" id="tab-dams" aria-selected="false" aria-controls="pane-dams">Dams and Lake Nasser</button>
     <button type="button" role="tab" id="tab-meth" aria-selected="false" aria-controls="pane-meth">How it is estimated</button>
    </div>
+   <button type="button" class="nl-xl" id="nlXl" title="Download what this panel shows as an Excel file"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Excel</button>
    <button type="button" class="fm-close" id="fmClose" aria-label="Close">⌄</button>
   </header>
   <div class="fm-body">
    <div id="pane-in" role="tabpanel" aria-labelledby="tab-in">
-    <div class="note">Monthly, billion m³ (bcm). Bars: what reaches the main Nile below Khartoum and from the Atbara. Line: what reaches Lake Nasser after Merowe, evaporation, Sudan's withdrawals and channel losses.</div>
+    <div class="nl-inhead"><div class="note" id="nlInNote"></div><button type="button" class="nl-quick" id="nlBack" hidden>← Back to Lake Nasser inflow</button></div>
     <div id="nlIn" class="chart"></div>
     <div class="legend-inline" id="nlInLeg"></div>
     <div class="plain" id="nlInSay"></div>
@@ -214,6 +210,6 @@ document.getElementById("themeBtn").onclick = () =>
   setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
 </script>
 <script src="assets/fullmap.js?v=202612292100"></script>
-<script src="assets/nileview.js?v=202612301740"></script>
+<script src="assets/nileview.js?v=202701012000"></script>
 </body>
 </html>

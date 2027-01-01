@@ -52,19 +52,19 @@ def main():
 
     E = {}
     todo = [m for m in months if m <= tlast]
-    for i in range(0, len(todo), 24):
-        chunk = todo[i:i + 24]
-
-        def one(m):
-            y, mo = int(m[:4]), int(m[5:])
-            img = terra.filterDate(ee.Date.fromYMD(y, mo, 1), ee.Date.fromYMD(y, mo, 1).advance(1, "month")).first()
-            r = img.multiply(0.1).reduceRegions(fc, ee.Reducer.mean(), 4638)
-            return r.map(lambda f: ee.Feature(None, {"zone": f.get("zone"), "v": f.get("mean"), "m": m}))
-        out = retry(lambda: ee.FeatureCollection([one(m) for m in chunk]).flatten().getInfo())
+    for y in sorted({m[:4] for m in todo}):
+        ms = [m for m in todo if m[:4] == y]
+        col = terra.filterDate(ee.Date.fromYMD(int(y), 1, 1), ee.Date.fromYMD(int(y) + 1, 1, 1)).sort("system:time_start")
+        img = col.toBands().multiply(0.1)
+        names = retry(lambda: img.bandNames().getInfo())
+        img = img.rename(["b%02d" % (k + 1) for k in range(len(names))])
+        out = retry(lambda: img.reduceRegions(fc, ee.Reducer.mean(), 4638).getInfo())
         for f in out["features"]:
             p = f["properties"]
-            E.setdefault(p["m"], {})[p["zone"]] = None if p.get("v") is None else round(p["v"], 1)
-        print("done to", chunk[-1], flush=True)
+            for k, m in enumerate(ms):
+                v = p.get("b%02d" % (k + 1))
+                E.setdefault(m, {})[p["zone"]] = None if v is None else round(v, 1)
+        print("done", y, len(names), "months", flush=True)
 
     # 1991-2020 mean of each month for the months TerraClimate has not reached yet
     clim = {}

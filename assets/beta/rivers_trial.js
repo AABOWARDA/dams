@@ -114,12 +114,12 @@ function renderCards(){
   v.forEach(s=>{const li=document.createElement('li');const t=st[s.id]||{};
     const gm=`https://www.google.com/maps/@${s.lat},${s.lon},1200m/data=!3m1!1e3`,wb=`https://livingatlas.arcgis.com/wayback/#mapCenter=${s.lon}%2C${s.lat}%2C17`;
     li.innerHTML=`<article class="fcard" data-id="${esc(s.id)}" aria-current="${SEL===s.id}">
-      <header><h3>Site <span class="num">${s.n}</span> · ${esc(short(s.run))}</h3><span class="ha num">${s.ha.toFixed(1)} ha</span>
-        <span class="meta">${esc(RULEDESC[s.rule]||KIND[s.rule]||s.rule)} · ${esc(SYSN[s.sys]||'')}</span>
-        <span class="meta num">${s.lat.toFixed(5)}° N, ${s.lon.toFixed(5)}° E</span>
-        <span class="meta rtl" dir="rtl">${esc(s.sub||'')}</span>${s.river?`<span class="meta">River: ${esc(s.river)}</span>`:''}
+      <header><h3>Site <span class="num">${s.n}</span> · ${esc(short(s.run))}</h3>
         <span class="acts2"><button type="button" class="btn ghost" data-a="map">Show on map</button><button type="button" class="btn out" data-a="s2">Sentinel‑2 timeline</button>
         <a class="btn ghost" href="${gm}" target="_blank" rel="noopener">Google Maps ↗</a><a class="btn ghost" href="${wb}" target="_blank" rel="noopener">Esri Wayback ↗</a></span></header>
+      <div class="facts2"><div><span>Area</span><b class="num">${s.ha.toFixed(1)} ha</b></div><div><span>Kind</span><b>${esc(KIND[s.rule]||s.rule)}</b></div>
+        <div><span>Location</span><b class="num">${s.lat.toFixed(4)}° N, ${s.lon.toFixed(4)}° E</b></div><div><span>River system</span><b>${esc(SYSN[s.sys]||'–')}</b></div>
+        <div class="wide"><span>Sub-basin</span><b class="rtl" dir="rtl">${esc(s.sub||'–')}</b></div>${s.river?`<div><span>River</span><b>${esc(s.river)}</b></div>`:''}</div>
       <div class="imgs">${s.img.map((im,i)=>`<figure tabindex="0" role="button" aria-label="Enlarge ${i<2?'before':'after'}, ${esc(s.lbl[i])}"><span class="tag ${i<2?'b':'a'}">${i<2?'Before':'After'}</span><img loading="lazy" src="${BASE+im}" alt="Sentinel-2 ${esc(s.lbl[i])}, site ${s.n}"><span class="ovl"></span><figcaption>${esc(s.lbl[i])} · ${i%2?'rainy season':'dry season'}</figcaption></figure>`).join('')}</div>
       <div class="foot"><div class="metrics" data-m="${esc(s.id)}"><span>Loading the measurements…</span></div>
         <div class="verdict2"><label>Engineer's verdict<select><option value="">— choose —</option>${Object.entries(V).map(([k,tt])=>`<option value="${k}" ${k===t.v?'selected':''}>${tt}</option>`).join('')}</select></label>
